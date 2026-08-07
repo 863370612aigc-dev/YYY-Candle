@@ -1,0 +1,202 @@
+/* ============================================================
+   股息卡片与档位地块
+   ============================================================ */
+
+.dcard { display: flex; flex-direction: column; }
+
+/* —— 卡头 —— */
+.dcard-top {
+  display: flex; align-items: flex-start; gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5) var(--sp-3);
+}
+.dcard-id { min-width: 0; flex: 1; }
+.dcard-name {
+  display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap;
+}
+.dcard-name b {
+  font-size: var(--fs-lg); font-weight: 650; letter-spacing: -.01em;
+}
+.dcard-name code {
+  font-family: var(--font-mono); font-size: var(--fs-xxs);
+  color: var(--ink-3); letter-spacing: .02em;
+}
+.dcard-px {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  margin-top: 2px; font-variant-numeric: tabular-nums;
+}
+.dcard-px .px { font-size: var(--fs-xl); font-weight: 620; letter-spacing: -.02em; }
+.dcard-px .delta { font-size: var(--fs-sm); }
+
+/* —— 股息率大字 —— */
+.dcard-yield { text-align: right; flex: none; }
+.dcard-yield .y {
+  font-size: var(--fs-hero); font-weight: 680; line-height: 1;
+  letter-spacing: -.035em; font-variant-numeric: tabular-nums;
+}
+.dcard-yield .lbl {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .05em; text-transform: uppercase; margin-top: 3px;
+}
+/* 股息率高低分色：≥5% 强、4–5% 中、<4% 弱 */
+.y-hi  { color: var(--met); }
+.y-mid { color: var(--accent); }
+.y-lo  { color: var(--ink-2); }
+
+/* —— 指标行 —— */
+.dcard-meta {
+  display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4);
+  padding: 0 var(--sp-5) var(--sp-4);
+  font-size: var(--fs-xs);
+}
+.dcard-meta .mi { display: flex; align-items: baseline; gap: 5px; }
+.dcard-meta .mi > span:first-child { color: var(--ink-3); }
+.dcard-meta .mi b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* —— 偏差告警 —— */
+.diverge {
+  display: flex; align-items: flex-start; gap: var(--sp-2);
+  margin: 0 var(--sp-5) var(--sp-4);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--unmet-wash);
+  box-shadow: inset 0 0 0 1px var(--unmet-edge);
+  font-size: var(--fs-xs); line-height: 1.55; color: var(--ink-2);
+}
+.diverge .ic { color: var(--st-warning); font-size: var(--fs-sm); line-height: 1.3; flex: none; }
+.diverge b { color: var(--st-warning); }
+
+/* ============================================================
+   档位地块
+   ------------------------------------------------------------
+   最左 6%、最右 4%，5 格每格 0.5%。
+
+   达标判定：某档股息率 T 达标 ⟺ 当前股息率 ≥ T。
+   股息率越高对应的股价越低，所以已达标的一定是右侧的低档位，
+   未达标的在左侧、需要股价继续下跌才能够到。
+
+   （原始需求把绿/红写反了——它说「浮标左侧=已达标」，但左侧是
+   6% 这类高档位，恰恰是还没够到的。这里按其真实意图实现：
+   绿=已达标、橙=还需再跌，并在每格标出还需下跌的幅度。）
+   ============================================================ */
+
+.ladder { padding: 0 var(--sp-5) var(--sp-4); }
+
+.ladder-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+
+/* 浮标轨道 */
+.ladder-track { position: relative; height: 34px; margin-bottom: 3px; }
+
+.marker {
+  position: absolute; bottom: 0; translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  transition: left var(--dur-mid) var(--ease);
+  cursor: help; z-index: 2;
+}
+.marker-bubble {
+  padding: 3px 9px; border-radius: var(--r-pill);
+  background: var(--ink); color: var(--surface);
+  font-size: var(--fs-xxs); font-weight: 650; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-2);
+}
+.marker-stem {
+  width: 2px; height: 9px; background: var(--ink);
+}
+.marker-tip {
+  width: 0; height: 0; margin-top: -1px;
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-top: 6px solid var(--ink);
+}
+/* 超出 6%–4% 区间时贴边并提示 */
+.marker.is-clamped .marker-bubble {
+  background: var(--accent); color: var(--accent-ink);
+}
+
+/* 格子 */
+.ladder-cells {
+  display: grid; gap: 3px;
+  grid-template-columns: repeat(var(--n, 5), 1fr);
+}
+.cell {
+  padding: var(--sp-3) var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  text-align: center; min-width: 0;
+  transition: background var(--dur-mid) var(--ease), box-shadow var(--dur-mid) var(--ease);
+}
+.cell .tier {
+  font-size: var(--fs-xxs); font-weight: 650; letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.cell .price {
+  font-size: var(--fs-lg); font-weight: 650; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.cell .note {
+  font-size: var(--fs-xxs); font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; gap: 2px; line-height: 1.2;
+}
+
+/* 已达标 */
+.cell.met {
+  background: var(--met-wash);
+  box-shadow: inset 0 0 0 1px var(--met-edge);
+}
+.cell.met .tier, .cell.met .note { color: var(--met); }
+.cell.met .price { color: var(--met); }
+
+/* 未达标 —— 需要股价继续下跌 */
+.cell.unmet {
+  background: var(--unmet-wash);
+  box-shadow: inset 0 0 0 1px var(--unmet-edge);
+}
+.cell.unmet .tier, .cell.unmet .note { color: var(--unmet); }
+
+/* 当前浮标所在格 */
+.cell.here { box-shadow: inset 0 0 0 2px var(--ink-2); }
+
+/* —— 可编辑区 —— */
+.dcard-edit {
+  display: flex; align-items: flex-end; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5) var(--sp-4);
+  border-top: 1px solid var(--line-2);
+  background: var(--raised);
+  flex-wrap: wrap;
+}
+.dcard-edit .field { width: 104px; }
+.dcard-edit .spacer { flex: 1; }
+.dcard-edit .lbl-row { display: flex; align-items: center; gap: 4px; }
+
+/* 口径切换 */
+.basis-bar {
+  display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+  padding: var(--sp-3) var(--sp-5);
+  background: var(--raised);
+  border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px var(--line);
+  margin-bottom: var(--sp-5);
+}
+.basis-bar .lab {
+  font-size: var(--fs-xs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.basis-bar .spacer { flex: 1; }
+
+/* 分红历史小表 */
+.divhist { max-height: 190px; overflow-y: auto; }
+.divhist .tbl td { padding: 5px 9px; font-size: var(--fs-xs); }
+
+@media (max-width: 720px) {
+  .dcard-yield .y { font-size: var(--fs-3xl); }
+  .cell .price { font-size: var(--fs-md); }
+  .cell { padding: var(--sp-2) 3px; }
+  .ladder, .dcard-top, .dcard-meta, .dcard-edit { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+  .basis-bar { padding: var(--sp-3) var(--sp-4); }
+}

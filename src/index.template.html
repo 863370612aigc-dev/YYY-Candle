@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="A股投研工作台 · 股息率 / 估值 / 技术 / 质量 五维买入性价比">
+<title>股票投研工作台 · Stock Workbench</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<style>
+<!--INJECT:CSS-->
+</style>
+</head>
+<body>
+
+<div class="boot" id="boot"><div class="boot-spinner"></div><div class="boot-text">正在加载行情…</div></div>
+
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <b data-i18n="app.title">股票投研工作台</b>
+        <i data-i18n="app.subtitle">买入性价比 · 五维透视</i>
+      </span>
+    </div>
+
+    <nav class="modnav" id="modnav" aria-label="模块导航"></nav>
+
+    <div class="topbar-actions">
+      <div class="mkt-status" id="mktStatus" title="">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="mkt-label"></span>
+        <time class="mkt-time"></time>
+      </div>
+      <button class="btn btn-primary" id="btnRefresh" type="button">
+        <span class="ico ico-refresh" aria-hidden="true"></span>
+        <span data-i18n="act.refresh">刷新行情</span>
+      </button>
+      <button class="btn btn-icon" id="btnLang" type="button" title="中文 / English" aria-label="Language">
+        <span class="lang-badge">中</span>
+      </button>
+      <button class="btn btn-icon" id="btnTheme" type="button" title="深色 / 浅色" aria-label="Theme">
+        <span class="ico ico-theme" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="stale-banner" id="staleBanner" hidden></div>
+</header>
+
+<main class="main" id="main" hidden></main>
+
+<footer class="footer" id="footer" hidden>
+  <div class="footer-inner">
+    <p class="disclaimer" data-i18n="foot.disclaimer"></p>
+    <p class="sources">
+      <span data-i18n="foot.sources">数据来源</span>:
+      <span class="src">腾讯财经 qt.gtimg.cn</span>
+      <span class="src">东方财富 datacenter</span>
+      <span class="build" title="build time">__BUILD_TIME__</span>
+    </p>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+<script>
+<!--INJECT:JS-->
+</script>
+</body>
+</html>

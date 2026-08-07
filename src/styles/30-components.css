@@ -1,0 +1,184 @@
+/* ============================ 按钮 ============================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  padding: 6px 12px; border-radius: var(--r-md);
+  font-size: var(--fs-sm); font-weight: 550; color: var(--ink-2);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  white-space: nowrap;
+}
+.btn:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn:active { transform: translateY(.5px); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+
+.btn-primary {
+  color: var(--accent-ink); background: var(--accent);
+  box-shadow: 0 1px 3px var(--accent-wash), inset 0 0 0 1px transparent;
+}
+.btn-primary:hover {
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 88%, white);
+  box-shadow: 0 2px 10px var(--accent-wash);
+}
+.btn-icon { width: 32px; height: 32px; padding: 0; flex: none; }
+.btn-sm { padding: 3px 9px; font-size: var(--fs-xs); border-radius: var(--r-sm); }
+.btn-ghost { background: transparent; box-shadow: none; }
+.btn-ghost:hover { background: var(--line-2); box-shadow: none; }
+.btn-danger:hover { color: var(--st-critical); box-shadow: inset 0 0 0 1px var(--st-critical); }
+
+.btn.is-busy .ico-refresh { animation: spin .7s linear infinite; }
+
+/* 图标（纯 CSS，无外部依赖） */
+.ico { width: 14px; height: 14px; flex: none; display: inline-block; background: currentColor; }
+.ico-refresh {
+  -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat;
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-2.64-6.36'/%3E%3Cpath d='M21 3v6h-6'/%3E%3C/svg%3E");
+}
+.ico-theme {
+  -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat;
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4'/%3E%3C/svg%3E");
+}
+:root[data-theme="light"] .ico-theme {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'/%3E%3C/svg%3E");
+}
+.lang-badge { font-size: var(--fs-xs); font-weight: 700; letter-spacing: -.02em; }
+
+/* ============================ 卡片 ============================ */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1), 0 0 0 1px var(--line);
+  overflow: hidden;
+  transition: box-shadow var(--dur-mid) var(--ease);
+}
+.card:hover { box-shadow: var(--shadow-2), 0 0 0 1px var(--line-strong); }
+.card-pad { padding: var(--sp-5); }
+.card-head {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--line-2);
+}
+.card-head h3 { font-size: var(--fs-md); font-weight: 620; }
+.card-head .spacer { flex: 1; }
+.card-body { padding: var(--sp-5); }
+
+/* ============================ 徽标 / 药丸 ============================ */
+.badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 1.5px 7px; border-radius: var(--r-sm);
+  font-size: var(--fs-xxs); font-weight: 600; letter-spacing: .02em;
+  background: var(--sunken); color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  white-space: nowrap;
+}
+.badge-good     { color: var(--st-good);     background: color-mix(in srgb, var(--st-good) 13%, transparent);     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-good) 32%, transparent); }
+.badge-warning  { color: var(--st-warning);  background: color-mix(in srgb, var(--st-warning) 14%, transparent);  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-warning) 34%, transparent); }
+.badge-serious  { color: var(--st-serious);  background: color-mix(in srgb, var(--st-serious) 14%, transparent);  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-serious) 34%, transparent); }
+.badge-critical { color: var(--st-critical); background: color-mix(in srgb, var(--st-critical) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-critical) 36%, transparent); }
+.badge-accent   { color: var(--accent);      background: var(--accent-wash);  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
+.badge-manual   { color: var(--accent); background: var(--accent-wash); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent); }
+
+/* 涨跌数值 —— 永远带 ▲▼ 与正负号，颜色不是唯一通道 */
+.delta { display: inline-flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.delta .arrow { font-size: .78em; line-height: 1; }
+
+/* 分段控件 */
+.seg {
+  display: inline-flex; padding: 2px; gap: 1px; border-radius: var(--r-md);
+  background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.seg button {
+  padding: 3px 10px; border-radius: 6px;
+  font-size: var(--fs-xs); font-weight: 550; color: var(--ink-3);
+  transition: all var(--dur-fast) var(--ease);
+}
+.seg button:hover { color: var(--ink-2); }
+.seg button[aria-pressed="true"] {
+  color: var(--ink); background: var(--surface); box-shadow: var(--shadow-1);
+}
+
+/* ============================ 统计磁贴 ============================ */
+.stat {
+  padding: var(--sp-4);
+  background: var(--surface); border-radius: var(--r-md);
+  box-shadow: 0 0 0 1px var(--line);
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+}
+.stat .k {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 4px;
+}
+.stat .v {
+  font-size: var(--fs-2xl); font-weight: 620; letter-spacing: -.02em;
+  line-height: 1.15; font-variant-numeric: tabular-nums;
+}
+.stat .sub { font-size: var(--fs-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* ============================ 输入 ============================ */
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field > label { font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .03em; }
+.input {
+  padding: 5px 9px; border-radius: var(--r-sm);
+  background: var(--sunken); color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: var(--fs-sm); font-variant-numeric: tabular-nums;
+  min-width: 0; width: 100%;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.input:hover { border-color: var(--line-strong); }
+.input:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+.input.is-manual { border-color: var(--accent); background: var(--accent-wash); }
+.input::-webkit-outer-spin-button, .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.input[type="number"] { -moz-appearance: textfield; }
+
+/* ============================ 表格 ============================ */
+.tbl-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.tbl th, .tbl td {
+  padding: 7px 10px; text-align: right; white-space: nowrap;
+  border-bottom: 1px solid var(--line-2);
+  font-variant-numeric: tabular-nums;
+}
+.tbl th {
+  font-size: var(--fs-xxs); font-weight: 600; color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+  position: sticky; top: 0; background: var(--raised); z-index: 1;
+}
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl tbody tr:hover td { background: var(--line-2); }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+
+/* ============================ 提示气泡 ============================ */
+.toast-host {
+  position: fixed; bottom: var(--sp-6); left: 50%; translate: -50% 0; z-index: 90;
+  display: flex; flex-direction: column; gap: var(--sp-2); align-items: center;
+  pointer-events: none;
+}
+.toast {
+  padding: 8px 15px; border-radius: var(--r-pill);
+  background: var(--overlay); color: var(--ink);
+  box-shadow: var(--shadow-3), 0 0 0 1px var(--line);
+  font-size: var(--fs-sm); white-space: nowrap;
+  animation: toastIn var(--dur-mid) var(--ease);
+}
+.toast-err { color: var(--st-critical); box-shadow: var(--shadow-3), 0 0 0 1px color-mix(in srgb, var(--st-critical) 40%, transparent); }
+@keyframes toastIn { from { opacity: 0; translate: 0 10px; } }
+
+/* ============================ 空态 ============================ */
+.empty {
+  padding: var(--sp-9) var(--sp-5); text-align: center;
+  color: var(--ink-3); font-size: var(--fs-sm);
+  display: flex; flex-direction: column; gap: var(--sp-3); align-items: center;
+}
+.empty b { color: var(--ink-2); font-size: var(--fs-md); font-weight: 600; }
+
+/* ============================ 骨架屏 ============================ */
+.skel {
+  background: linear-gradient(90deg, var(--line-2) 25%, var(--line) 37%, var(--line-2) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--r-sm); color: transparent !important;
+}
+@keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }

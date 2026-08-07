@@ -1,0 +1,224 @@
+/* ============================================================
+   模块 2 · 股息率工作台
+   ============================================================ */
+
+/** 股息率大字的分色档 */
+function yieldClass(y) {
+  if (!Number.isFinite(y)) return 'y-lo';
+  if (y >= 5) return 'y-hi';
+  if (y >= 4) return 'y-mid';
+  return 'y-lo';
+}
+
+/**
+ * 浮标位置（占轨道宽度的百分比）。
+ * 档位值落在各格中心：最左格中心 10%，最右格中心 90%。
+ */
+function markerPos(y, tiers) {
+  const hi = tiers[0], lo = tiers[tiers.length - 1];
+  const n = tiers.length;
+  const halfCell = 100 / n / 2;                 // 10% (n=5)
+  const span = 100 - halfCell * 2;              // 80%
+  if (!Number.isFinite(y) || hi === lo) return { pos: 50, clamped: false };
+  const raw = halfCell + ((hi - y) / (hi - lo)) * span;
+  return { pos: clamp(raw, 2, 98), clamped: raw < halfCell - 0.01 || raw > 100 - halfCell + 0.01 };
+}
+
+function renderLadder(code, dps, price, y) {
+  const tiers = tiersOf(code);
+  const { pos, clamped } = markerPos(y, tiers);
+
+  const cells = tiers.map((tier, i) => {
+    const tp = targetPrice(dps, tier);
+    // 达标 ⟺ 当前股息率 ≥ 该档（等价于 当前价 ≤ 该档目标价）
+    const met = Number.isFinite(y) && y >= tier - 1e-9;
+    const dropPct = Number.isFinite(tp) && Number.isFinite(price) && price > 0
+      ? ((price - tp) / price) * 100 : null;
+
+    const note = met
+      ? `<span class="note"><span aria-hidden="true">✓</span>${esc(t('div.met'))}</span>`
+      : `<span class="note"><span aria-hidden="true">↓</span>${fmt(Math.abs(dropPct ?? NaN), 1)}%</span>`;
+
+    // 浮标所在格：位置落在该格区间内
+    const w = 100 / tiers.length;
+    const here = pos >= i * w && pos < (i + 1) * w;
+
+    const title = met
+      ? `${tier}% ${t('div.met')} · ${t('f.target')} ${fmt(tp, 2)}`
+      : `${tier}% · ${t('f.target')} ${fmt(tp, 2)} · ${t('div.unmet')} ${fmt(Math.abs(dropPct ?? NaN), 1)}%`;
+
+    return `<div class="cell ${met ? 'met' : 'unmet'}${here ? ' here' : ''}" title="${esc(title)}">
+      <span class="tier">${tier}%</span>
+      <span class="price">${fmt(tp, 2)}</span>
+      ${note}
+    </div>`;
+  }).join('');
+
+  const bubble = `${fmt(price, 2)} / ${fmtPct(y, 2)}`;
+  const markerTitle = `${t('div.marker')}: ${bubble}`;
+
+  return `<div class="ladder">
+    <div class="ladder-head">
+      <span>${esc(t('div.tierHead'))}</span>
+      <span>${tiers[0]}% → ${tiers[tiers.length - 1]}%</span>
+    </div>
+    <div class="ladder-track">
+      <div class="marker${clamped ? ' is-clamped' : ''}" style="left:${pos.toFixed(2)}%"
+           title="${esc(markerTitle)}">
+        <span class="marker-bubble">${esc(bubble)}</span>
+        <span class="marker-stem"></span>
+        <span class="marker-tip"></span>
+      </div>
+    </div>
+    <div class="ladder-cells" style="--n:${tiers.length}">${cells}</div>
+  </div>`;
+}
+
+function renderDividendCard(stock) {
+  const code = stock.code;
+  const q = State.data.quotes[code];
+  const price = priceOf(code);
+  const bases = dividendBases(code);
+  const dps = bases.active;
+  const y = currentYield(code);
+
+  const priceManual = hasOverride(code, 'price');
+  const dpsManual = hasOverride(code, 'dps');
+
+  const pct = yieldPercentile(code);
+  const dpr = payoutRatio(code);
+  const years = consecutiveDividendYears(code);
+  const spread = yieldSpread(code);
+  const next = nextExDividend(code);
+  const afterTax = afterTaxYield(y);
+  const taxLabel = { over1y: 'div.taxOver1y', '1m_1y': 'div.tax1m1y', under1m: 'div.taxUnder1m' }[State.taxTier];
+
+  // 派息构成：财年口径下把「年报 + 中期」拆开展示，含待除息标记
+  let dpsTip = '';
+  if (bases.activeBasis === 'fy' && bases.fyGroup) {
+    const parts = bases.fyGroup.parts
+      .map((p) => `${p.period} ${p.dps.toFixed(4)}${p.pending ? `(${t('div.fyPending')})` : ''}`)
+      .join(' + ');
+    dpsTip = `${t('div.fyLabel', { y: bases.fyGroup.year })}: ${parts} = ${bases.fyGroup.sum.toFixed(4)}`;
+  }
+
+  const meta = [];
+  meta.push(`<span class="mi"${dpsTip ? ` title="${esc(dpsTip)}"` : ''}><span>${esc(t('f.dps'))}</span><b>${fmt(dps, 4)}${
+    bases.activeBasis === 'fy' && bases.fyGroup?.pendingSum > 0 ? ' <span class="badge badge-accent">★</span>' : ''
+  }</b></span>`);
+  if (bases.activeBasis === 'fy' && bases.fyGroup) {
+    meta.push(`<span class="mi"><span>${esc(t('div.fyLabel', { y: bases.fyGroup.year }))}</span><b class="muted">${
+      bases.fyGroup.parts.map((p) => p.dps.toFixed(4) + (p.pending ? '*' : '')).join(' + ')
+    }</b></span>`);
+  }
+  if (Number.isFinite(afterTax)) {
+    meta.push(`<span class="mi" title="${esc(t(taxLabel))}"><span>${esc(t('div.afterTax'))}</span><b>${fmtPct(afterTax)}</b></span>`);
+  }
+  if (Number.isFinite(pct)) {
+    meta.push(`<span class="mi" title="${esc(t('div.percentileTip', { p: Math.round(pct) }))}"><span>${esc(t('div.percentile'))}</span><b>${Math.round(pct)}%</b></span>`);
+  }
+  if (Number.isFinite(dpr)) {
+    const bad = dpr > 100;
+    meta.push(`<span class="mi" title="${esc(t('div.dprTip'))}"><span>${esc(t('div.dpr'))}</span><b class="${bad ? 'up' : ''}">${fmtPct(dpr, 1)}${bad ? ' ⚠' : ''}</b></span>`);
+  }
+  if (years > 0) {
+    meta.push(`<span class="mi"><span>${esc(t('div.years'))}</span><b>${years}${esc(t('unit.year'))}</b></span>`);
+  }
+  if (Number.isFinite(spread)) {
+    meta.push(`<span class="mi" title="${esc(t('div.spread'))} = ${fmtPct(y)} − ${fmtPct(State.bondYield)}"><span>${esc(t('div.spread'))}</span><b class="${spread > 0 ? 'down' : 'up'}">${fmtSigned(spread, 2)}pp</b></span>`);
+  }
+  if (Number.isFinite(q?.pe)) meta.push(`<span class="mi"><span>${esc(t('f.pe'))}</span><b>${fmt(q.pe, 1)}</b></span>`);
+  if (Number.isFinite(q?.pb)) meta.push(`<span class="mi"><span>${esc(t('f.pb'))}</span><b>${fmt(q.pb, 2)}</b></span>`);
+  if (next) {
+    meta.push(`<span class="mi" title="${esc(next.profile || '')}"><span>${esc(t('div.nextEx'))}</span><b>+${fmt(next.dps, 4)} · ${esc(next.progress)}</b></span>`);
+  }
+
+  const diverge = bases.diverge ? `<div class="diverge">
+      <span class="ic" aria-hidden="true">⚠</span>
+      <span><b>${esc(t('div.diverge'))}</b> · ${esc(t('div.divergeMsg', {
+        manual: fmt(bases.diverge.manual, 4),
+        auto: fmt(bases.diverge.auto, 4),
+        pct: fmtSigned(bases.diverge.pct, 1),
+      }))}</span>
+    </div>` : '';
+
+  return `<article class="card dcard" data-code="${esc(code)}">
+    <div class="dcard-top">
+      <div class="dcard-id">
+        <div class="dcard-name">
+          <b>${esc(stockName(stock))}</b>
+          <code>${esc(code)}</code>
+          ${priceManual || dpsManual ? `<span class="badge badge-manual">${esc(t('div.basisManual'))}</span>` : ''}
+        </div>
+        <div class="dcard-px">
+          <span class="px ${dirClass(q?.changePct)}">${fmt(price, 2)}</span>
+          ${deltaHtml(q?.changePct)}
+        </div>
+      </div>
+      <div class="dcard-yield">
+        <div class="y ${yieldClass(y)}">${Number.isFinite(y) ? y.toFixed(2) : dash}<span style="font-size:.44em">%</span></div>
+        <div class="lbl">${esc(t('f.yieldNow'))}</div>
+      </div>
+    </div>
+
+    <div class="dcard-meta">${meta.join('')}</div>
+    ${diverge}
+    ${renderLadder(code, dps, price, y)}
+
+    <div class="dcard-edit">
+      <div class="field">
+        <label class="lbl-row" for="dps-${esc(code)}">
+          ${esc(t('f.dps'))}${dpsManual ? ' <span class="badge badge-manual">M</span>' : ''}
+        </label>
+        <input class="input${dpsManual ? ' is-manual' : ''}" id="dps-${esc(code)}" type="number" step="0.0001" min="0"
+               value="${Number.isFinite(dps) ? dps : ''}" data-edit="dps" data-code="${esc(code)}">
+      </div>
+      <div class="field">
+        <label class="lbl-row" for="px-${esc(code)}">
+          ${esc(t('f.price'))}${priceManual ? ' <span class="badge badge-manual">M</span>' : ''}
+        </label>
+        <input class="input${priceManual ? ' is-manual' : ''}" id="px-${esc(code)}" type="number" step="0.01" min="0"
+               value="${Number.isFinite(price) ? price : ''}" data-edit="price" data-code="${esc(code)}">
+      </div>
+      <span class="spacer"></span>
+      ${(priceManual || dpsManual)
+        ? `<button class="btn btn-sm" data-act="reset" data-code="${esc(code)}">${esc(t('act.reset'))}</button>`
+        : ''}
+    </div>
+  </article>`;
+}
+
+function viewDividend() {
+  const basisBtn = (id, key, tip) => `<button type="button" data-basis="${id}"
+      aria-pressed="${State.basis === id}" title="${esc(t(tip))}">${esc(t(key))}</button>`;
+
+  const bar = `<div class="basis-bar">
+    <span class="lab">${esc(t('div.basis'))}</span>
+    <div class="seg">
+      ${basisBtn('fy', 'div.basisFy', 'div.basisFyTip')}
+      ${basisBtn('ttm', 'div.basisTtm', 'div.basisTtmTip')}
+      ${basisBtn('manual', 'div.basisManual', 'div.basisManualTip')}
+    </div>
+    <span class="lab">${esc(t('div.afterTax'))}</span>
+    <div class="seg">
+      <button type="button" data-tax="over1y" aria-pressed="${State.taxTier === 'over1y'}">${esc(t('div.taxOver1y'))}</button>
+      <button type="button" data-tax="1m_1y" aria-pressed="${State.taxTier === '1m_1y'}">${esc(t('div.tax1m1y'))}</button>
+      <button type="button" data-tax="under1m" aria-pressed="${State.taxTier === 'under1m'}">${esc(t('div.taxUnder1m'))}</button>
+    </div>
+    <span class="spacer"></span>
+    <div class="field" style="width:118px">
+      <label for="bondYield">${esc(t('div.spread'))} · 10Y %</label>
+      <input class="input" id="bondYield" type="number" step="0.05" min="0" value="${State.bondYield}">
+    </div>
+  </div>`;
+
+  const cards = State.watchlist.map(renderDividendCard).join('');
+
+  return `<div class="view">
+    <section>
+      ${secHead(t('div.title'), t('div.hint'))}
+      ${bar}
+      <div class="grid grid-cards">${cards}</div>
+    </section>
+  </div>`;
+}

@@ -1,0 +1,309 @@
+/* ============================================================
+   数据接入层
+   ------------------------------------------------------------
+   三个端点均返回 Access-Control-Allow-Origin: *，可直接 fetch。
+   腾讯行情为 GBK 编码，必须 arrayBuffer + TextDecoder('gbk')。
+
+   字段索引仅使用 docs/FIELD_MAP.md 中经一致性校验的部分；
+   索引 54 及以后含义不可靠，一律不读——52 周高低、多周期
+   涨跌幅等改由 K 线自行计算。
+   ============================================================ */
+
+const gbk = new TextDecoder('gbk');
+
+/* ------------------------------ 通用请求 ------------------------------ */
+
+async function httpGet(url, { as = 'text', timeout = CFG.fetchTimeoutMs } = {}) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const res = await fetch(url, { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (as === 'gbk') return gbk.decode(await res.arrayBuffer());
+    if (as === 'json') return JSON.parse(await res.text());
+    return await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ------------------------------ 缓存 ------------------------------ */
+
+const memCache = new Map();
+
+function cacheGet(key, ttl) {
+  const hit = memCache.get(key);
+  if (hit && Date.now() - hit.at < ttl) return hit.val;
+  try {
+    const raw = localStorage.getItem('cache:' + key);
+    if (raw) {
+      const rec = JSON.parse(raw);
+      if (Date.now() - rec.at < ttl) { memCache.set(key, rec); return rec.val; }
+    }
+  } catch { /* 忽略 */ }
+  return null;
+}
+
+function cacheSet(key, val) {
+  const rec = { at: Date.now(), val };
+  memCache.set(key, rec);
+  try { localStorage.setItem('cache:' + key, JSON.stringify(rec)); }
+  catch { /* 配额满时仅保留内存缓存 */ }
+}
+
+/* ------------------------------ 交易时段 ------------------------------ */
+
+/**
+ * 北京时间（UTC+8），不依赖用户本地时区。
+ * Date.now() 本身就是 UTC 纪元毫秒，与本地时区无关，
+ * 因此只需 +8h 后读 getUTC* 分量——再叠加 getTimezoneOffset() 会重复校正。
+ */
+function beijingNow() {
+  return new Date(Date.now() + 8 * 3600000);
+}
+
+/**
+ * 交易状态。仅按周一至周五 + 时段判断，无法识别法定节假日；
+ * 因此再用行情自身时间戳兜底：若在「应当开盘」的时段里行情已超过
+ * 10 分钟没更新，判定为休市（节假日或接口停更）。
+ */
+function marketStatus() {
+  const bj = beijingNow();
+  const dow = bj.getUTCDay();
+  const mins = bj.getUTCHours() * 60 + bj.getUTCMinutes();
+
+  let state = 'closed';
+  if (dow >= 1 && dow <= 5) {
+    if (mins >= 555 && mins < 570) state = 'pre';            // 09:15–09:30
+    else if (mins >= 570 && mins < 690) state = 'open';      // 09:30–11:30
+    else if (mins >= 690 && mins < 780) state = 'lunch';     // 11:30–13:00
+    else if (mins >= 780 && mins < 900) state = 'open';      // 13:00–15:00
+  }
+
+  if (state === 'open' && State.lastQuoteAt) {
+    const ts = quoteTimestamp();
+    if (ts && Date.now() - ts > 10 * 60 * 1000) state = 'closed';
+  }
+  return state;
+}
+
+/** 从任一行情记录取交易所时间戳（毫秒） */
+function quoteTimestamp() {
+  for (const q of Object.values(State.data.quotes)) if (q?.time) return q.time;
+  for (const q of Object.values(State.data.indices)) if (q?.time) return q.time;
+  return 0;
+}
+
+/** "20260807132256" → epoch ms（按北京时间解释） */
+function parseQuoteTime(s) {
+  if (!/^\d{14}$/.test(s)) return 0;
+  const [y, mo, d, h, mi, se] = [
+    +s.slice(0, 4), +s.slice(4, 6), +s.slice(6, 8),
+    +s.slice(8, 10), +s.slice(10, 12), +s.slice(12, 14),
+  ];
+  return Date.UTC(y, mo - 1, d, h, mi, se) - 8 * 3600000;
+}
+
+/* ------------------------------ 实时行情 ------------------------------ */
+
+const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+
+/** 解析腾讯行情单条记录。索引依据 docs/FIELD_MAP.md（已通过一致性校验）。 */
+function parseQuote(code, f) {
+  if (!f || f.length < 54) return null;
+  const price = num(f[3]);
+  if (price == null) return null;
+  return {
+    code,
+    name: f[1],
+    price,
+    prevClose: num(f[4]),
+    open: num(f[5]),
+    change: num(f[31]),
+    changePct: num(f[32]),
+    high: num(f[33]),
+    low: num(f[34]),
+    volume: num(f[6]),          // 手
+    amount: num(f[37]),         // 万元
+    turnover: num(f[38]),       // %
+    pe: num(f[39]),             // TTM
+    amplitude: num(f[43]),      // %
+    floatCap: num(f[44]),       // 亿元
+    totalCap: num(f[45]),       // 亿元
+    pb: num(f[46]),
+    limitUp: num(f[47]),
+    limitDown: num(f[48]),
+    volRatio: num(f[49]),
+    avgPrice: num(f[51]),
+    time: parseQuoteTime(f[30]),
+  };
+}
+
+/** 批量拉行情。失败时抛错，由调用方决定是否保留旧数据。 */
+async function fetchQuotes(codes) {
+  if (!codes.length) return {};
+  const out = {};
+  // 单次请求代码数量做个上限，过长的 URL 有被拒风险
+  const chunks = [];
+  for (let i = 0; i < codes.length; i += 50) chunks.push(codes.slice(i, i + 50));
+
+  for (const chunk of chunks) {
+    let text = null, lastErr = null;
+    for (const host of CFG.quoteHosts) {
+      try { text = await httpGet(`${host}/q=${chunk.join(',')}`, { as: 'gbk' }); break; }
+      catch (e) { lastErr = e; }
+    }
+    if (text == null) throw lastErr || new Error('all quote hosts failed');
+
+    for (const line of text.split(';')) {
+      const m = line.match(/v_(\w+)="([^"]*)"/);
+      if (!m) continue;
+      const q = parseQuote(m[1], m[2].split('~'));
+      if (q) out[m[1]] = q;
+    }
+  }
+  return out;
+}
+
+/* ------------------------------ K 线 ------------------------------ */
+
+/** [日期, 开, 收, 高, 低, 量] → 结构化。注意顺序是 开-收-高-低，不是 OHLC。 */
+function parseKline(rows) {
+  if (!Array.isArray(rows)) return [];
+  return rows.map((r) => ({
+    date: r[0],
+    open: +r[1],
+    close: +r[2],
+    high: +r[3],
+    low: +r[4],
+    volume: +r[5],
+  })).filter((b) => Number.isFinite(b.close));
+}
+
+/**
+ * 取 K 线。period: 'day' | 'week'
+ * 指数返回的 key 无 qfq 前缀，两种都要兼容。
+ */
+async function fetchKline(code, period = 'day') {
+  const n = period === 'week' ? CFG.klineWeeks : CFG.klineDays;
+  const key = `k:${code}:${period}:${n}`;
+  const hit = cacheGet(key, CFG.ttl.kline);
+  if (hit) return hit;
+
+  const url = `${CFG.klineHost}/appstock/app/fqkline/get?param=${code},${period},,,${n},qfq`;
+  const json = await httpGet(url, { as: 'json' });
+  const node = json?.data?.[code];
+  if (!node) throw new Error('kline: empty');
+
+  const rows = node[`qfq${period}`] || node[period] || [];
+  const bars = parseKline(rows);
+  if (bars.length) cacheSet(key, bars);
+  return bars;
+}
+
+/* ------------------------------ 东方财富数据中心 ------------------------------ */
+
+const codeOf = (c) => c.replace(/^(sh|sz|bj)/i, '');
+
+async function emReport(reportName, columns, filter, { pageSize = 200, sort = '', sortType = -1 } = {}) {
+  const p = new URLSearchParams({
+    reportName,
+    columns,
+    pageSize: String(pageSize),
+    pageNumber: '1',
+    filter,
+    source: 'WEB',
+    client: 'WEB',
+  });
+  if (sort) { p.set('sortColumns', sort); p.set('sortTypes', String(sortType)); }
+  const json = await httpGet(`${CFG.emHost}/api/data/v1/get?${p}`, { as: 'json' });
+  if (json?.success === false) throw new Error(json.message || 'eastmoney error');
+  return json?.result?.data ?? [];
+}
+
+const inList = (codes) => `(SECURITY_CODE in (${codes.map((c) => `"${codeOf(c)}"`).join(',')}))`;
+
+/** 分红送配全历史（含尚未除息的预案） */
+async function fetchDividends(codes) {
+  if (!codes.length) return {};
+  const key = 'div:' + codes.map(codeOf).sort().join(',');
+  const hit = cacheGet(key, CFG.ttl.dividend);
+  if (hit) return hit;
+
+  const rows = await emReport(
+    'RPT_SHAREBONUS_DET',
+    'SECURITY_CODE,SECURITY_NAME_ABBR,PRETAX_BONUS_RMB,EX_DIVIDEND_DATE,REPORT_DATE,PLAN_NOTICE_DATE,ASSIGN_PROGRESS,IMPL_PLAN_PROFILE,BASIC_EPS',
+    inList(codes),
+    { pageSize: 400, sort: 'PLAN_NOTICE_DATE', sortType: -1 },
+  );
+
+  const out = {};
+  for (const c of codes) out[c] = [];
+  const byPlain = {};
+  for (const c of codes) byPlain[codeOf(c)] = c;
+
+  for (const r of rows) {
+    const full = byPlain[r.SECURITY_CODE];
+    if (!full) continue;
+    out[full].push({
+      dps: (r.PRETAX_BONUS_RMB ?? 0) / 10,          // 「10派X元」→ 每股
+      exDate: r.EX_DIVIDEND_DATE ? r.EX_DIVIDEND_DATE.slice(0, 10) : null,
+      reportDate: r.REPORT_DATE ? r.REPORT_DATE.slice(0, 10) : null,
+      noticeDate: r.PLAN_NOTICE_DATE ? r.PLAN_NOTICE_DATE.slice(0, 10) : null,
+      progress: r.ASSIGN_PROGRESS || '',
+      profile: r.IMPL_PLAN_PROFILE || '',
+      eps: r.BASIC_EPS ?? null,
+      name: r.SECURITY_NAME_ABBR || '',
+    });
+  }
+  for (const c of codes) {
+    out[c].sort((a, b) => (b.exDate || b.noticeDate || '').localeCompare(a.exDate || a.noticeDate || ''));
+  }
+  cacheSet(key, out);
+  return out;
+}
+
+/** 业绩报表（EPS / BPS / ROE / 营收同比 / 净利同比） */
+async function fetchFinancials(codes) {
+  if (!codes.length) return {};
+  const key = 'fin:' + codes.map(codeOf).sort().join(',');
+  const hit = cacheGet(key, CFG.ttl.financial);
+  if (hit) return hit;
+
+  const rows = await emReport(
+    'RPT_LICO_FN_CPD',
+    'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
+    inList(codes),
+    { pageSize: 400, sort: 'REPORTDATE', sortType: -1 },
+  );
+
+  const out = {};
+  for (const c of codes) out[c] = [];
+  const byPlain = {};
+  for (const c of codes) byPlain[codeOf(c)] = c;
+
+  for (const r of rows) {
+    const full = byPlain[r.SECURITY_CODE];
+    if (!full) continue;
+    out[full].push({
+      date: r.REPORTDATE ? r.REPORTDATE.slice(0, 10) : null,
+      q: r.QDATE || '',
+      eps: r.BASIC_EPS ?? null,          // 当期累计每股收益
+      bps: r.BPS ?? null,
+      roe: r.WEIGHTAVG_ROE ?? null,      // 加权 ROE（累计）
+      revYoY: r.YSTZ ?? null,            // 营收同比 %
+      profitYoY: r.SJLTZ ?? null,        // 净利同比 %
+      revenue: r.TOTAL_OPERATE_INCOME ?? null,
+      profit: r.PARENT_NETPROFIT ?? null,
+    });
+  }
+  for (const c of codes) out[c].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  cacheSet(key, out);
+  return out;
+}
+
+/** 校验一个代码是否有效（用于「添加股票」） */
+async function validateCode(code) {
+  const q = await fetchQuotes([code]);
+  return q[code] || null;
+}

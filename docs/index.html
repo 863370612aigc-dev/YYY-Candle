@@ -1,0 +1,2873 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="A股投研工作台 · 股息率 / 估值 / 技术 / 质量 五维买入性价比">
+<title>股票投研工作台 · Stock Workbench</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<style>
+
+/* ==================================================================
+   00-tokens.css
+   ================================================================== */
+/* ============================================================
+   设计令牌
+   ------------------------------------------------------------
+   配色经 dataviz validate_palette.js 针对本站自有画布逐项验证：
+
+   · 分类色 3 槽 (blue/orange/aqua) —— 图表序列上限 3 条
+       深色面 #111721  all-pairs  CVD ΔE 9.4 · 常视 20.9 · 对比 ≥3:1   全 PASS
+       浅色面 #ffffff  all-pairs  CVD ΔE 9.2 · 常视 24.0              全 PASS
+       (浅色 aqua 对比 2.82 触发 relief 义务 → 全站图表序列一律直接标注)
+
+   · 涨跌语义对（A股惯例 红涨绿跌，跌色取青绿以拉开色盲距离）
+       深色面  #f2555a ↔ #00bfa0   CVD ΔE 9.5   常视 32.4   全 PASS
+       浅色面  #d92b2b ↔ #00a388   CVD ΔE 11.7  常视 32.4   全 PASS
+       红绿本身是色盲最差组合 —— 全站涨跌值一律附 ▲▼ 与正负号，
+       颜色永远不是唯一信息通道。
+
+   · 三条以上的有序序列（MA5/10/20/60/120/250）不使用分类色，
+     改用「3 主色 + 灰虚线参考线」，避免 all-pairs 色盲不可分。
+   ============================================================ */
+
+:root {
+  /* —— 字体 —— */
+  --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas,
+               "Liberation Mono", monospace;
+
+  --fs-xxs: 10.5px;
+  --fs-xs:  11.5px;
+  --fs-sm:  12.5px;
+  --fs-md:  13.5px;
+  --fs-lg:  15px;
+  --fs-xl:  18px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+  --fs-hero: 42px;
+
+  /* —— 间距 —— */
+  --sp-1: 4px;   --sp-2: 6px;   --sp-3: 8px;   --sp-4: 12px;
+  --sp-5: 16px;  --sp-6: 20px;  --sp-7: 24px;  --sp-8: 32px;  --sp-9: 44px;
+
+  --r-sm: 4px;  --r-md: 8px;  --r-lg: 12px;  --r-xl: 16px;  --r-pill: 999px;
+
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  --topbar-h: 56px;
+  --maxw: 1560px;
+
+  /* —— 状态色（固定，不随主题变化）—— */
+  --st-good:     #0ca30c;
+  --st-warning:  #fab219;
+  --st-serious:  #ec835a;
+  --st-critical: #d03b3b;
+}
+
+/* ============================ 深色（默认）============================ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --plane:      #0a0e14;   /* 页面底 */
+  --surface:    #111721;   /* 卡片 / 图表画布 */
+  --raised:     #161d29;   /* 抬升块：表头、内嵌面板 */
+  --sunken:     #0c1119;   /* 凹陷块：输入框、地块槽 */
+  --overlay:    #1b2331;   /* 浮层：tooltip、下拉 */
+
+  --ink:        #eef2f7;   /* 主文字 */
+  --ink-2:      #a8b4c4;   /* 次文字 */
+  --ink-3:      #6b7889;   /* 弱文字 / 轴标签 */
+
+  --line:       rgba(255,255,255,.09);   /* 描边 */
+  --line-2:     rgba(255,255,255,.05);   /* 网格线 */
+  --line-strong:rgba(255,255,255,.17);
+
+  --accent:     #4c8dff;   /* 品牌强调 */
+  --accent-ink: #ffffff;
+  --accent-wash:rgba(76,141,255,.13);
+
+  /* 涨跌（A股：红涨绿跌） */
+  --up:         #f2555a;
+  --down:       #00bfa0;
+  --flat:       #7b879a;
+  --up-wash:    rgba(242,85,90,.14);
+  --down-wash:  rgba(0,191,160,.13);
+
+  /* 股息地块：达标 / 未达标 */
+  --met:        #00bfa0;
+  --met-wash:   rgba(0,191,160,.15);
+  --met-edge:   rgba(0,191,160,.42);
+  --unmet:      #f5a524;
+  --unmet-wash: rgba(245,165,36,.12);
+  --unmet-edge: rgba(245,165,36,.34);
+
+  /* 图表分类色（上限 3 条序列） */
+  --series-1:   #3987e5;
+  --series-2:   #d95926;
+  --series-3:   #199e70;
+  --series-ref: #6b7889;   /* 灰虚线参考线，不计入分类槽 */
+
+  --band:       rgba(76,141,255,.14);   /* 分位带填充 */
+  --band-edge:  rgba(76,141,255,.32);
+
+  --shadow-1: 0 1px 2px rgba(0,0,0,.5);
+  --shadow-2: 0 4px 16px rgba(0,0,0,.45);
+  --shadow-3: 0 12px 40px rgba(0,0,0,.55);
+
+  --scrim: rgba(5,8,12,.72);
+}
+
+/* ============================ 浅色 ============================ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --plane:      #eef1f5;
+  --surface:    #ffffff;
+  --raised:     #f6f8fa;
+  --sunken:     #f0f3f7;
+  --overlay:    #ffffff;
+
+  --ink:        #101725;
+  --ink-2:      #4a5568;
+  --ink-3:      #78849a;
+
+  --line:       rgba(16,23,37,.11);
+  --line-2:     rgba(16,23,37,.06);
+  --line-strong:rgba(16,23,37,.2);
+
+  --accent:     #1f6feb;
+  --accent-ink: #ffffff;
+  --accent-wash:rgba(31,111,235,.09);
+
+  --up:         #d92b2b;
+  --down:       #00a388;
+  --flat:       #78849a;
+  --up-wash:    rgba(217,43,43,.09);
+  --down-wash:  rgba(0,163,136,.10);
+
+  --met:        #00a388;
+  --met-wash:   rgba(0,163,136,.11);
+  --met-edge:   rgba(0,163,136,.38);
+  --unmet:      #c77700;
+  --unmet-wash: rgba(199,119,0,.10);
+  --unmet-edge: rgba(199,119,0,.30);
+
+  --series-1:   #2a78d6;
+  --series-2:   #eb6834;
+  --series-3:   #1baf7a;
+  --series-ref: #98a2b3;
+
+  --band:       rgba(42,120,214,.11);
+  --band-edge:  rgba(42,120,214,.30);
+
+  --shadow-1: 0 1px 2px rgba(16,23,37,.07);
+  --shadow-2: 0 4px 14px rgba(16,23,37,.09);
+  --shadow-3: 0 12px 36px rgba(16,23,37,.13);
+
+  --scrim: rgba(16,23,37,.4);
+}
+
+/* 无 data-theme 显式声明时跟随系统 —— :where() 保证优先级低于上面的显式主题 */
+@media (prefers-color-scheme: light) {
+  :root:where(:not([data-theme])) {
+    color-scheme: light;
+    --plane: #eef1f5;  --surface: #ffffff;  --raised: #f6f8fa;
+    --sunken: #f0f3f7; --overlay: #ffffff;
+    --ink: #101725;    --ink-2: #4a5568;    --ink-3: #78849a;
+    --line: rgba(16,23,37,.11); --line-2: rgba(16,23,37,.06);
+    --line-strong: rgba(16,23,37,.2);
+    --accent: #1f6feb; --accent-wash: rgba(31,111,235,.09);
+    --up: #d92b2b;     --down: #00a388;     --flat: #78849a;
+    --up-wash: rgba(217,43,43,.09); --down-wash: rgba(0,163,136,.10);
+    --met: #00a388;    --met-wash: rgba(0,163,136,.11); --met-edge: rgba(0,163,136,.38);
+    --unmet: #c77700;  --unmet-wash: rgba(199,119,0,.10); --unmet-edge: rgba(199,119,0,.30);
+    --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-ref: #98a2b3;
+    --band: rgba(42,120,214,.11); --band-edge: rgba(42,120,214,.30);
+    --shadow-1: 0 1px 2px rgba(16,23,37,.07);
+    --shadow-2: 0 4px 14px rgba(16,23,37,.09);
+    --shadow-3: 0 12px 36px rgba(16,23,37,.13);
+    --scrim: rgba(16,23,37,.4);
+  }
+}
+
+
+/* ==================================================================
+   10-base.css
+   ================================================================== */
+/* ============================ 基础重置与排版 ============================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 12% -8%, var(--accent-wash), transparent 62%),
+    var(--plane);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, figure { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+svg { display: block; }
+[hidden] { display: none !important; }
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* 数字对齐：表格与轴刻度用等宽数字 */
+.num { font-variant-numeric: tabular-nums; }
+
+/* 滚动条 */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: var(--r-pill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ink-3); background-clip: content-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================ 启动态 ============================ */
+.boot {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-content: center; justify-items: center; gap: var(--sp-5);
+  background: var(--plane);
+}
+.boot-spinner {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2.5px solid var(--line);
+  border-top-color: var(--accent);
+  animation: spin .8s linear infinite;
+}
+.boot-text { color: var(--ink-3); font-size: var(--fs-sm); letter-spacing: .04em; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================ 通用文字工具 ============================ */
+.up    { color: var(--up); }
+.down  { color: var(--down); }
+.flat  { color: var(--flat); }
+.muted { color: var(--ink-3); }
+.dim   { color: var(--ink-2); }
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 章节标题 */
+.sec-head {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  margin: 0 0 var(--sp-4);
+}
+.sec-head h2 {
+  font-size: var(--fs-lg); font-weight: 650; letter-spacing: -.01em;
+}
+.sec-head .hint { font-size: var(--fs-xs); color: var(--ink-3); }
+.sec-head .rule {
+  flex: 1; height: 1px; background: var(--line-2); align-self: center;
+}
+
+
+/* ==================================================================
+   20-layout.css
+   ================================================================== */
+/* ============================ 顶栏 ============================ */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--plane) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: var(--maxw); margin: 0 auto;
+  min-height: var(--topbar-h);
+  padding: var(--sp-2) var(--sp-5);
+  display: flex; align-items: center; gap: var(--sp-5);
+}
+
+.brand { display: flex; align-items: center; gap: var(--sp-3); flex: none; }
+.brand-mark {
+  width: 26px; height: 26px; border-radius: 7px; flex: none;
+  background: linear-gradient(140deg, var(--accent), var(--met));
+  box-shadow: 0 0 0 1px var(--line), 0 3px 10px var(--accent-wash);
+  position: relative;
+}
+.brand-mark::after {
+  content: ""; position: absolute; inset: 6px 5px;
+  border-left: 1.5px solid rgba(255,255,255,.92);
+  border-bottom: 1.5px solid rgba(255,255,255,.92);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text b { font-size: var(--fs-md); font-weight: 650; letter-spacing: -.01em; }
+.brand-text i {
+  font-style: normal; font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .05em;
+}
+
+/* 模块导航 */
+.modnav {
+  display: flex; gap: 2px; flex: 1; min-width: 0;
+  overflow-x: auto; scrollbar-width: none;
+  padding: 3px; border-radius: var(--r-pill);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.modnav::-webkit-scrollbar { display: none; }
+.modnav button {
+  flex: none; display: inline-flex; align-items: center; gap: var(--sp-2);
+  padding: 6px 13px; border-radius: var(--r-pill);
+  font-size: var(--fs-sm); font-weight: 550; color: var(--ink-2);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.modnav button:hover { color: var(--ink); background: var(--line-2); }
+.modnav button[aria-current="page"] {
+  color: var(--ink); background: var(--surface);
+  box-shadow: var(--shadow-1), 0 0 0 1px var(--line);
+}
+.modnav .nav-idx {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.modnav button[aria-current="page"] .nav-idx { color: var(--accent); }
+
+.topbar-actions { display: flex; align-items: center; gap: var(--sp-2); flex: none; }
+
+/* 市场状态 */
+.mkt-status {
+  display: flex; align-items: center; gap: var(--sp-2);
+  padding: 5px 11px; border-radius: var(--r-pill);
+  background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: var(--fs-xs); white-space: nowrap;
+}
+.mkt-status .dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--flat); flex: none;
+}
+.mkt-status[data-open="1"] .dot {
+  background: var(--met);
+  box-shadow: 0 0 0 3px var(--met-wash);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .45; } }
+.mkt-status .mkt-label { color: var(--ink-2); font-weight: 550; }
+.mkt-status .mkt-time {
+  color: var(--ink-3); font-family: var(--font-mono); font-size: var(--fs-xxs);
+}
+
+/* 数据陈旧横幅 */
+.stale-banner {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: var(--sp-2) var(--sp-5);
+  display: flex; align-items: center; gap: var(--sp-3);
+  font-size: var(--fs-xs); color: var(--st-warning);
+  background: var(--unmet-wash);
+  border-top: 1px solid var(--unmet-edge);
+}
+
+/* ============================ 主区 ============================ */
+.main {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: var(--sp-6) var(--sp-5) var(--sp-9);
+}
+.view { display: flex; flex-direction: column; gap: var(--sp-7); }
+
+/* 自适应卡片栅格 */
+.grid { display: grid; gap: var(--sp-4); }
+.grid-cards { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+.grid-wide  { grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); }
+.grid-stats { grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); }
+
+/* ============================ 页脚 ============================ */
+.footer {
+  border-top: 1px solid var(--line);
+  margin-top: var(--sp-8);
+  background: color-mix(in srgb, var(--plane) 60%, transparent);
+}
+.footer-inner {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: var(--sp-6) var(--sp-5);
+  display: flex; flex-direction: column; gap: var(--sp-2);
+  font-size: var(--fs-xs); color: var(--ink-3);
+}
+.footer .disclaimer { line-height: 1.65; max-width: 88ch; }
+.footer .sources { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.footer .src {
+  padding: 2px 8px; border-radius: var(--r-sm);
+  background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2);
+  font-family: var(--font-mono); font-size: var(--fs-xxs);
+}
+.footer .build { margin-left: auto; opacity: .55; font-family: var(--font-mono); }
+
+/* ============================ 响应式 ============================ */
+@media (max-width: 1180px) {
+  .topbar-inner { flex-wrap: wrap; gap: var(--sp-3); }
+  .modnav { order: 3; width: 100%; flex-basis: 100%; }
+  .topbar-actions { margin-left: auto; }
+}
+
+@media (max-width: 720px) {
+  :root { --fs-hero: 34px; --fs-3xl: 26px; --fs-2xl: 20px; }
+  .main { padding: var(--sp-4) var(--sp-3) var(--sp-8); }
+  .topbar-inner { padding: var(--sp-2) var(--sp-3); }
+  .grid-cards, .grid-wide { grid-template-columns: 1fr; }
+  .grid-stats { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
+  .brand-text i { display: none; }
+  .mkt-status .mkt-time { display: none; }
+  #btnRefresh span:not(.ico) { display: none; }
+  .footer-inner { padding: var(--sp-5) var(--sp-3); }
+  .footer .build { margin-left: 0; width: 100%; }
+}
+
+
+/* ==================================================================
+   30-components.css
+   ================================================================== */
+/* ============================ 按钮 ============================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  padding: 6px 12px; border-radius: var(--r-md);
+  font-size: var(--fs-sm); font-weight: 550; color: var(--ink-2);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  white-space: nowrap;
+}
+.btn:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn:active { transform: translateY(.5px); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+
+.btn-primary {
+  color: var(--accent-ink); background: var(--accent);
+  box-shadow: 0 1px 3px var(--accent-wash), inset 0 0 0 1px transparent;
+}
+.btn-primary:hover {
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 88%, white);
+  box-shadow: 0 2px 10px var(--accent-wash);
+}
+.btn-icon { width: 32px; height: 32px; padding: 0; flex: none; }
+.btn-sm { padding: 3px 9px; font-size: var(--fs-xs); border-radius: var(--r-sm); }
+.btn-ghost { background: transparent; box-shadow: none; }
+.btn-ghost:hover { background: var(--line-2); box-shadow: none; }
+.btn-danger:hover { color: var(--st-critical); box-shadow: inset 0 0 0 1px var(--st-critical); }
+
+.btn.is-busy .ico-refresh { animation: spin .7s linear infinite; }
+
+/* 图标（纯 CSS，无外部依赖） */
+.ico { width: 14px; height: 14px; flex: none; display: inline-block; background: currentColor; }
+.ico-refresh {
+  -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat;
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-2.64-6.36'/%3E%3Cpath d='M21 3v6h-6'/%3E%3C/svg%3E");
+}
+.ico-theme {
+  -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat;
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4'/%3E%3C/svg%3E");
+}
+:root[data-theme="light"] .ico-theme {
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'/%3E%3C/svg%3E");
+}
+.lang-badge { font-size: var(--fs-xs); font-weight: 700; letter-spacing: -.02em; }
+
+/* ============================ 卡片 ============================ */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1), 0 0 0 1px var(--line);
+  overflow: hidden;
+  transition: box-shadow var(--dur-mid) var(--ease);
+}
+.card:hover { box-shadow: var(--shadow-2), 0 0 0 1px var(--line-strong); }
+.card-pad { padding: var(--sp-5); }
+.card-head {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--line-2);
+}
+.card-head h3 { font-size: var(--fs-md); font-weight: 620; }
+.card-head .spacer { flex: 1; }
+.card-body { padding: var(--sp-5); }
+
+/* ============================ 徽标 / 药丸 ============================ */
+.badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 1.5px 7px; border-radius: var(--r-sm);
+  font-size: var(--fs-xxs); font-weight: 600; letter-spacing: .02em;
+  background: var(--sunken); color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  white-space: nowrap;
+}
+.badge-good     { color: var(--st-good);     background: color-mix(in srgb, var(--st-good) 13%, transparent);     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-good) 32%, transparent); }
+.badge-warning  { color: var(--st-warning);  background: color-mix(in srgb, var(--st-warning) 14%, transparent);  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-warning) 34%, transparent); }
+.badge-serious  { color: var(--st-serious);  background: color-mix(in srgb, var(--st-serious) 14%, transparent);  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-serious) 34%, transparent); }
+.badge-critical { color: var(--st-critical); background: color-mix(in srgb, var(--st-critical) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-critical) 36%, transparent); }
+.badge-accent   { color: var(--accent);      background: var(--accent-wash);  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
+.badge-manual   { color: var(--accent); background: var(--accent-wash); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent); }
+
+/* 涨跌数值 —— 永远带 ▲▼ 与正负号，颜色不是唯一通道 */
+.delta { display: inline-flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.delta .arrow { font-size: .78em; line-height: 1; }
+
+/* 分段控件 */
+.seg {
+  display: inline-flex; padding: 2px; gap: 1px; border-radius: var(--r-md);
+  background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.seg button {
+  padding: 3px 10px; border-radius: 6px;
+  font-size: var(--fs-xs); font-weight: 550; color: var(--ink-3);
+  transition: all var(--dur-fast) var(--ease);
+}
+.seg button:hover { color: var(--ink-2); }
+.seg button[aria-pressed="true"] {
+  color: var(--ink); background: var(--surface); box-shadow: var(--shadow-1);
+}
+
+/* ============================ 统计磁贴 ============================ */
+.stat {
+  padding: var(--sp-4);
+  background: var(--surface); border-radius: var(--r-md);
+  box-shadow: 0 0 0 1px var(--line);
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+}
+.stat .k {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 4px;
+}
+.stat .v {
+  font-size: var(--fs-2xl); font-weight: 620; letter-spacing: -.02em;
+  line-height: 1.15; font-variant-numeric: tabular-nums;
+}
+.stat .sub { font-size: var(--fs-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* ============================ 输入 ============================ */
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field > label { font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .03em; }
+.input {
+  padding: 5px 9px; border-radius: var(--r-sm);
+  background: var(--sunken); color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: var(--fs-sm); font-variant-numeric: tabular-nums;
+  min-width: 0; width: 100%;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.input:hover { border-color: var(--line-strong); }
+.input:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+.input.is-manual { border-color: var(--accent); background: var(--accent-wash); }
+.input::-webkit-outer-spin-button, .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.input[type="number"] { -moz-appearance: textfield; }
+
+/* ============================ 表格 ============================ */
+.tbl-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.tbl th, .tbl td {
+  padding: 7px 10px; text-align: right; white-space: nowrap;
+  border-bottom: 1px solid var(--line-2);
+  font-variant-numeric: tabular-nums;
+}
+.tbl th {
+  font-size: var(--fs-xxs); font-weight: 600; color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+  position: sticky; top: 0; background: var(--raised); z-index: 1;
+}
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl tbody tr:hover td { background: var(--line-2); }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+
+/* ============================ 提示气泡 ============================ */
+.toast-host {
+  position: fixed; bottom: var(--sp-6); left: 50%; translate: -50% 0; z-index: 90;
+  display: flex; flex-direction: column; gap: var(--sp-2); align-items: center;
+  pointer-events: none;
+}
+.toast {
+  padding: 8px 15px; border-radius: var(--r-pill);
+  background: var(--overlay); color: var(--ink);
+  box-shadow: var(--shadow-3), 0 0 0 1px var(--line);
+  font-size: var(--fs-sm); white-space: nowrap;
+  animation: toastIn var(--dur-mid) var(--ease);
+}
+.toast-err { color: var(--st-critical); box-shadow: var(--shadow-3), 0 0 0 1px color-mix(in srgb, var(--st-critical) 40%, transparent); }
+@keyframes toastIn { from { opacity: 0; translate: 0 10px; } }
+
+/* ============================ 空态 ============================ */
+.empty {
+  padding: var(--sp-9) var(--sp-5); text-align: center;
+  color: var(--ink-3); font-size: var(--fs-sm);
+  display: flex; flex-direction: column; gap: var(--sp-3); align-items: center;
+}
+.empty b { color: var(--ink-2); font-size: var(--fs-md); font-weight: 600; }
+
+/* ============================ 骨架屏 ============================ */
+.skel {
+  background: linear-gradient(90deg, var(--line-2) 25%, var(--line) 37%, var(--line-2) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--r-sm); color: transparent !important;
+}
+@keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+
+/* ==================================================================
+   40-dividend.css
+   ================================================================== */
+/* ============================================================
+   股息卡片与档位地块
+   ============================================================ */
+
+.dcard { display: flex; flex-direction: column; }
+
+/* —— 卡头 —— */
+.dcard-top {
+  display: flex; align-items: flex-start; gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5) var(--sp-3);
+}
+.dcard-id { min-width: 0; flex: 1; }
+.dcard-name {
+  display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap;
+}
+.dcard-name b {
+  font-size: var(--fs-lg); font-weight: 650; letter-spacing: -.01em;
+}
+.dcard-name code {
+  font-family: var(--font-mono); font-size: var(--fs-xxs);
+  color: var(--ink-3); letter-spacing: .02em;
+}
+.dcard-px {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  margin-top: 2px; font-variant-numeric: tabular-nums;
+}
+.dcard-px .px { font-size: var(--fs-xl); font-weight: 620; letter-spacing: -.02em; }
+.dcard-px .delta { font-size: var(--fs-sm); }
+
+/* —— 股息率大字 —— */
+.dcard-yield { text-align: right; flex: none; }
+.dcard-yield .y {
+  font-size: var(--fs-hero); font-weight: 680; line-height: 1;
+  letter-spacing: -.035em; font-variant-numeric: tabular-nums;
+}
+.dcard-yield .lbl {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .05em; text-transform: uppercase; margin-top: 3px;
+}
+/* 股息率高低分色：≥5% 强、4–5% 中、<4% 弱 */
+.y-hi  { color: var(--met); }
+.y-mid { color: var(--accent); }
+.y-lo  { color: var(--ink-2); }
+
+/* —— 指标行 —— */
+.dcard-meta {
+  display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4);
+  padding: 0 var(--sp-5) var(--sp-4);
+  font-size: var(--fs-xs);
+}
+.dcard-meta .mi { display: flex; align-items: baseline; gap: 5px; }
+.dcard-meta .mi > span:first-child { color: var(--ink-3); }
+.dcard-meta .mi b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* —— 偏差告警 —— */
+.diverge {
+  display: flex; align-items: flex-start; gap: var(--sp-2);
+  margin: 0 var(--sp-5) var(--sp-4);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--unmet-wash);
+  box-shadow: inset 0 0 0 1px var(--unmet-edge);
+  font-size: var(--fs-xs); line-height: 1.55; color: var(--ink-2);
+}
+.diverge .ic { color: var(--st-warning); font-size: var(--fs-sm); line-height: 1.3; flex: none; }
+.diverge b { color: var(--st-warning); }
+
+/* ============================================================
+   档位地块
+   ------------------------------------------------------------
+   最左 6%、最右 4%，5 格每格 0.5%。
+
+   达标判定：某档股息率 T 达标 ⟺ 当前股息率 ≥ T。
+   股息率越高对应的股价越低，所以已达标的一定是右侧的低档位，
+   未达标的在左侧、需要股价继续下跌才能够到。
+
+   （原始需求把绿/红写反了——它说「浮标左侧=已达标」，但左侧是
+   6% 这类高档位，恰恰是还没够到的。这里按其真实意图实现：
+   绿=已达标、橙=还需再跌，并在每格标出还需下跌的幅度。）
+   ============================================================ */
+
+.ladder { padding: 0 var(--sp-5) var(--sp-4); }
+
+.ladder-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+
+/* 浮标轨道 */
+.ladder-track { position: relative; height: 34px; margin-bottom: 3px; }
+
+.marker {
+  position: absolute; bottom: 0; translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  transition: left var(--dur-mid) var(--ease);
+  cursor: help; z-index: 2;
+}
+.marker-bubble {
+  padding: 3px 9px; border-radius: var(--r-pill);
+  background: var(--ink); color: var(--surface);
+  font-size: var(--fs-xxs); font-weight: 650; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-2);
+}
+.marker-stem {
+  width: 2px; height: 9px; background: var(--ink);
+}
+.marker-tip {
+  width: 0; height: 0; margin-top: -1px;
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-top: 6px solid var(--ink);
+}
+/* 超出 6%–4% 区间时贴边并提示 */
+.marker.is-clamped .marker-bubble {
+  background: var(--accent); color: var(--accent-ink);
+}
+
+/* 格子 */
+.ladder-cells {
+  display: grid; gap: 3px;
+  grid-template-columns: repeat(var(--n, 5), 1fr);
+}
+.cell {
+  padding: var(--sp-3) var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  text-align: center; min-width: 0;
+  transition: background var(--dur-mid) var(--ease), box-shadow var(--dur-mid) var(--ease);
+}
+.cell .tier {
+  font-size: var(--fs-xxs); font-weight: 650; letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.cell .price {
+  font-size: var(--fs-lg); font-weight: 650; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.cell .note {
+  font-size: var(--fs-xxs); font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; gap: 2px; line-height: 1.2;
+}
+
+/* 已达标 */
+.cell.met {
+  background: var(--met-wash);
+  box-shadow: inset 0 0 0 1px var(--met-edge);
+}
+.cell.met .tier, .cell.met .note { color: var(--met); }
+.cell.met .price { color: var(--met); }
+
+/* 未达标 —— 需要股价继续下跌 */
+.cell.unmet {
+  background: var(--unmet-wash);
+  box-shadow: inset 0 0 0 1px var(--unmet-edge);
+}
+.cell.unmet .tier, .cell.unmet .note { color: var(--unmet); }
+
+/* 当前浮标所在格 */
+.cell.here { box-shadow: inset 0 0 0 2px var(--ink-2); }
+
+/* —— 可编辑区 —— */
+.dcard-edit {
+  display: flex; align-items: flex-end; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5) var(--sp-4);
+  border-top: 1px solid var(--line-2);
+  background: var(--raised);
+  flex-wrap: wrap;
+}
+.dcard-edit .field { width: 104px; }
+.dcard-edit .spacer { flex: 1; }
+.dcard-edit .lbl-row { display: flex; align-items: center; gap: 4px; }
+
+/* 口径切换 */
+.basis-bar {
+  display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+  padding: var(--sp-3) var(--sp-5);
+  background: var(--raised);
+  border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px var(--line);
+  margin-bottom: var(--sp-5);
+}
+.basis-bar .lab {
+  font-size: var(--fs-xs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.basis-bar .spacer { flex: 1; }
+
+/* 分红历史小表 */
+.divhist { max-height: 190px; overflow-y: auto; }
+.divhist .tbl td { padding: 5px 9px; font-size: var(--fs-xs); }
+
+@media (max-width: 720px) {
+  .dcard-yield .y { font-size: var(--fs-3xl); }
+  .cell .price { font-size: var(--fs-md); }
+  .cell { padding: var(--sp-2) 3px; }
+  .ladder, .dcard-top, .dcard-meta, .dcard-edit { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+  .basis-bar { padding: var(--sp-3) var(--sp-4); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="boot" id="boot"><div class="boot-spinner"></div><div class="boot-text">正在加载行情…</div></div>
+
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <b data-i18n="app.title">股票投研工作台</b>
+        <i data-i18n="app.subtitle">买入性价比 · 五维透视</i>
+      </span>
+    </div>
+
+    <nav class="modnav" id="modnav" aria-label="模块导航"></nav>
+
+    <div class="topbar-actions">
+      <div class="mkt-status" id="mktStatus" title="">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="mkt-label"></span>
+        <time class="mkt-time"></time>
+      </div>
+      <button class="btn btn-primary" id="btnRefresh" type="button">
+        <span class="ico ico-refresh" aria-hidden="true"></span>
+        <span data-i18n="act.refresh">刷新行情</span>
+      </button>
+      <button class="btn btn-icon" id="btnLang" type="button" title="中文 / English" aria-label="Language">
+        <span class="lang-badge">中</span>
+      </button>
+      <button class="btn btn-icon" id="btnTheme" type="button" title="深色 / 浅色" aria-label="Theme">
+        <span class="ico ico-theme" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="stale-banner" id="staleBanner" hidden></div>
+</header>
+
+<main class="main" id="main" hidden></main>
+
+<footer class="footer" id="footer" hidden>
+  <div class="footer-inner">
+    <p class="disclaimer" data-i18n="foot.disclaimer"></p>
+    <p class="sources">
+      <span data-i18n="foot.sources">数据来源</span>:
+      <span class="src">腾讯财经 qt.gtimg.cn</span>
+      <span class="src">东方财富 datacenter</span>
+      <span class="build" title="build time">2026-08-07 08:28:29</span>
+    </p>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+<script>
+
+/* ==================================================================
+   00-config.js
+   ================================================================== */
+/* ============================================================
+   全局配置与常量
+   ============================================================ */
+'use strict';
+
+const APP = {
+  version: '1.0.0',
+  storeKey: 'stock-workbench.v1',
+};
+
+/** 默认自选股。dps 为「每股派息」的初始手工值（客户朋友提供的原始数字）。 */
+const DEFAULT_WATCHLIST = [
+  { code: 'sh600795', zh: '国电电力', en: 'GD Power Development',      dps: 0.241  },
+  { code: 'sz000933', zh: '神火股份', en: 'Henan Shenhuo Coal & Power', dps: 1.4    },
+  { code: 'sh600011', zh: '华能国际', en: 'Huaneng Power Intl',        dps: 0.4    },
+  { code: 'sh600036', zh: '招商银行', en: 'China Merchants Bank',      dps: 2.016  },
+  { code: 'sh601318', zh: '中国平安', en: 'Ping An Insurance',         dps: 2.7    },
+  { code: 'sh600690', zh: '海尔智家', en: 'Haier Smart Home',          dps: 1.1559 },
+  { code: 'sz000423', zh: '东阿阿胶', en: 'Dong-E-E-Jiao',             dps: 2.7056 },
+  { code: 'sz000538', zh: '云南白药', en: 'Yunnan Baiyao',             dps: 2.602  },
+  { code: 'sh600887', zh: '伊利股份', en: 'Inner Mongolia Yili',       dps: 1.38   },
+  { code: 'sz000333', zh: '美的集团', en: 'Midea Group',               dps: 4.3    },
+  { code: 'sz000651', zh: '格力电器', en: 'Gree Electric',             dps: 3      },
+  { code: 'sh600941', zh: '中国移动', en: 'China Mobile',              dps: 4.7037 },
+];
+
+/** 驾驶舱指数条 */
+const INDICES = [
+  { code: 'sh000001', zh: '上证指数', en: 'SSE Composite' },
+  { code: 'sz399001', zh: '深证成指', en: 'SZSE Component' },
+  { code: 'sh000300', zh: '沪深300',  en: 'CSI 300' },
+  { code: 'sh000905', zh: '中证500',  en: 'CSI 500' },
+  { code: 'sz399006', zh: '创业板指', en: 'ChiNext' },
+  { code: 'sh000688', zh: '科创50',   en: 'STAR 50' },
+];
+
+/** 股息率地块档位：最左 6%、最右 4%，每格 0.5%（原始需求指定） */
+const DEFAULT_TIERS = [6, 5.5, 5, 4.5, 4];
+
+/** A股股息红利差别化个人所得税 */
+const TAX_TIERS = [
+  { id: 'over1y',  rate: 0    },  // 持股 > 1 年，免征
+  { id: '1m_1y',   rate: 0.10 },  // 1 个月 ~ 1 年
+  { id: 'under1m', rate: 0.20 },  // < 1 个月
+];
+
+/** 分批建仓默认阶梯：档位越高（股价越低）投入越重 */
+const DEFAULT_LADDER = [
+  { tier: 4.5, weight: 20 },
+  { tier: 5.0, weight: 30 },
+  { tier: 5.5, weight: 50 },
+];
+
+/** 五维评分权重，合计 100 */
+const SCORE_WEIGHTS = { dividend: 30, valuation: 20, quality: 20, technical: 20, momentum: 10 };
+
+const CFG = {
+  /** 自动刷新间隔（毫秒），仅在交易时段生效 */
+  refreshMs: 15000,
+  /** 各类数据缓存有效期 */
+  ttl: {
+    quote: 10 * 1000,
+    kline: 30 * 60 * 1000,
+    dividend: 12 * 60 * 60 * 1000,
+    financial: 12 * 60 * 60 * 1000,
+  },
+  /** 行情主机降级链 */
+  quoteHosts: ['https://qt.gtimg.cn', 'https://web.sqt.gtimg.cn', 'https://sqt.gtimg.cn'],
+  klineHost: 'https://web.ifzq.gtimg.cn',
+  emHost: 'https://datacenter-web.eastmoney.com',
+  fetchTimeoutMs: 12000,
+  /** 手工派息与接口实算偏差超过该比例即告警 */
+  dpsDivergePct: 5,
+  /** 十年期国债收益率默认值（可在界面修改），用于股息-债息利差 */
+  bondYield: 1.8,
+  /** K 线请求根数 */
+  klineDays: 660,
+  klineWeeks: 300,
+};
+
+
+/* ==================================================================
+   10-i18n.js
+   ================================================================== */
+/* ============================================================
+   中英文词条
+   ============================================================ */
+
+const I18N = {
+  zh: {
+    'app.title': '股票投研工作台',
+    'app.subtitle': '买入性价比 · 五维透视',
+
+    'act.refresh': '刷新行情',
+    'act.refreshing': '刷新中',
+    'act.reset': '还原',
+    'act.add': '添加',
+    'act.remove': '删除',
+    'act.export': '导出 JSON',
+    'act.import': '导入 JSON',
+    'act.share': '复制分享链接',
+    'act.copyOk': '已复制到剪贴板',
+    'act.expand': '展开',
+    'act.collapse': '收起',
+
+    'mkt.open': '交易中',
+    'mkt.lunch': '午间休市',
+    'mkt.closed': '休市',
+    'mkt.pre': '盘前',
+    'mkt.updated': '更新于',
+    'mkt.stale': '行情获取失败，当前显示为最后一次成功的数据',
+
+    'nav.dashboard': '驾驶舱',
+    'nav.dividend': '股息',
+    'nav.valuation': '估值',
+    'nav.technical': '技术',
+    'nav.quality': '质量',
+    'nav.scorecard': '评分卡',
+    'nav.manage': '管理',
+
+    'f.price': '实时价',
+    'f.change': '涨跌幅',
+    'f.dps': '每股派息',
+    'f.yield': '股息率',
+    'f.yieldNow': '当前股息率',
+    'f.target': '目标价',
+    'f.pe': '市盈率 TTM',
+    'f.pb': '市净率',
+    'f.mcap': '总市值',
+    'f.turnover': '换手率',
+    'f.volRatio': '量比',
+    'f.amount': '成交额',
+    'f.high': '最高',
+    'f.low': '最低',
+    'f.open': '今开',
+    'f.prevClose': '昨收',
+    'f.amplitude': '振幅',
+
+    'div.title': '股息率工作台',
+    'div.hint': '每股派息 ÷ 目标股息率 = 该档位对应的买入价',
+    'div.marker': '实时价 / 当前股息率',
+    'div.met': '已达标',
+    'div.unmet': '需再跌',
+    'div.tierHead': '股息率档位 → 目标买入价',
+    'div.basis': '派息口径',
+    'div.basisFy': '财年归集',
+    'div.basisTtm': 'TTM 已落袋',
+    'div.basisManual': '手工值',
+    'div.basisFyTip': '最近一个完整财年的派息合计（年报 + 中期/季度分红，含已公告尚未除息的方案）。这是股息投资者口语里的「每股分红」。',
+    'div.basisTtmTip': '近 12 个月已完成除息的派息合计 —— 纯事实口径，已经落袋的钱。',
+    'div.basisManualTip': '你手工输入的数值，不受自动刷新覆盖，方便测算。',
+    'div.fyLabel': '{y} 财年',
+    'div.fyPending': '待除息',
+    'div.diverge': '口径偏差',
+    'div.divergeMsg': '手工值 {manual} 与接口实算 {auto} 相差 {pct}%。用偏高的派息算出的股息率会虚高，请确认依据。',
+    'div.afterTax': '税后股息率',
+    'div.taxOver1y': '持股 > 1 年（免税）',
+    'div.tax1m1y': '1 个月 ~ 1 年（10%）',
+    'div.taxUnder1m': '< 1 个月（20%）',
+    'div.percentile': '股息率历史分位',
+    'div.percentileTip': '以每个时点往前 12 个月的实际派息 ÷ 当时股价还原历史股息率，当前值处在近 6 年的第 {p} 分位。分位越高说明相对自身历史越便宜。',
+    'div.dpr': '派息率',
+    'div.dprTip': '每股派息 ÷ 每股收益。超过 100% 意味着分红超出当期盈利，不可持续。',
+    'div.years': '连续分红',
+    'div.nextEx': '下次除息',
+    'div.exIn': '还有 {n} 天',
+    'div.exPassed': '已除息',
+    'div.noPlan': '暂无待实施方案',
+    'div.spread': '股息-国债利差',
+    'div.history': '分红历史',
+    'div.implemented': '已实施',
+    'div.pending': '待实施',
+
+    'unit.yuan': '元',
+    'unit.pct': '%',
+    'unit.day': '天',
+    'unit.year': '年',
+    'unit.yi': '亿',
+
+    'foot.disclaimer': '本页所有数据来自公开行情接口，仅供研究参考，不构成任何投资建议。股市有风险，据此操作风险自负。历史分红不代表未来分红能力，请自行核实数据准确性。',
+    'foot.sources': '数据来源',
+
+    'err.quote': '行情接口获取失败',
+    'err.noData': '暂无数据',
+    'err.badCode': '代码无效或接口无返回',
+  },
+
+  en: {
+    'app.title': 'Stock Workbench',
+    'app.subtitle': 'Buy-value across five dimensions',
+
+    'act.refresh': 'Refresh',
+    'act.refreshing': 'Refreshing',
+    'act.reset': 'Reset',
+    'act.add': 'Add',
+    'act.remove': 'Remove',
+    'act.export': 'Export JSON',
+    'act.import': 'Import JSON',
+    'act.share': 'Copy share link',
+    'act.copyOk': 'Copied to clipboard',
+    'act.expand': 'Expand',
+    'act.collapse': 'Collapse',
+
+    'mkt.open': 'Market open',
+    'mkt.lunch': 'Lunch break',
+    'mkt.closed': 'Closed',
+    'mkt.pre': 'Pre-open',
+    'mkt.updated': 'Updated',
+    'mkt.stale': 'Quote fetch failed — showing the last successful data',
+
+    'nav.dashboard': 'Dashboard',
+    'nav.dividend': 'Dividend',
+    'nav.valuation': 'Valuation',
+    'nav.technical': 'Technical',
+    'nav.quality': 'Quality',
+    'nav.scorecard': 'Scorecard',
+    'nav.manage': 'Manage',
+
+    'f.price': 'Price',
+    'f.change': 'Change',
+    'f.dps': 'Dividend / share',
+    'f.yield': 'Yield',
+    'f.yieldNow': 'Current yield',
+    'f.target': 'Target price',
+    'f.pe': 'P/E TTM',
+    'f.pb': 'P/B',
+    'f.mcap': 'Market cap',
+    'f.turnover': 'Turnover',
+    'f.volRatio': 'Vol ratio',
+    'f.amount': 'Amount',
+    'f.high': 'High',
+    'f.low': 'Low',
+    'f.open': 'Open',
+    'f.prevClose': 'Prev close',
+    'f.amplitude': 'Amplitude',
+
+    'div.title': 'Dividend Yield Workbench',
+    'div.hint': 'Dividend per share ÷ target yield = the price to buy at',
+    'div.marker': 'Price / current yield',
+    'div.met': 'Reached',
+    'div.unmet': 'Needs drop',
+    'div.tierHead': 'Target yield → buy price',
+    'div.basis': 'Dividend basis',
+    'div.basisFy': 'Fiscal year',
+    'div.basisTtm': 'TTM received',
+    'div.basisManual': 'Manual',
+    'div.basisFyTip': 'Total dividends for the latest complete fiscal year (annual + interim/quarterly, including plans declared but not yet ex). This is what dividend investors mean by "dividend per share".',
+    'div.basisTtmTip': 'Dividends that actually went ex over the last 12 months — pure fact, cash already in hand.',
+    'div.basisManualTip': 'Your own figure — never overwritten by auto-refresh.',
+    'div.fyLabel': 'FY{y}',
+    'div.fyPending': 'not yet ex',
+    'div.diverge': 'Basis mismatch',
+    'div.divergeMsg': 'Manual {manual} differs from the computed {auto} by {pct}%. A yield built on an inflated dividend reads too high — please verify.',
+    'div.afterTax': 'After-tax yield',
+    'div.taxOver1y': 'Held > 1 year (exempt)',
+    'div.tax1m1y': '1 month – 1 year (10%)',
+    'div.taxUnder1m': '< 1 month (20%)',
+    'div.percentile': 'Yield percentile',
+    'div.percentileTip': 'Historical yield reconstructed as trailing-12-month actual dividends ÷ price at each point. The current value sits at the {p}th percentile of the last 6 years — higher means cheaper versus its own history.',
+    'div.dpr': 'Payout ratio',
+    'div.dprTip': 'Dividend per share ÷ earnings per share. Above 100% means the payout exceeds current earnings and is not sustainable.',
+    'div.years': 'Consecutive years',
+    'div.nextEx': 'Next ex-date',
+    'div.exIn': 'in {n} days',
+    'div.exPassed': 'passed',
+    'div.noPlan': 'No pending plan',
+    'div.spread': 'Yield vs 10Y bond',
+    'div.history': 'Dividend history',
+    'div.implemented': 'Paid',
+    'div.pending': 'Declared',
+
+    'unit.yuan': 'CNY',
+    'unit.pct': '%',
+    'unit.day': 'd',
+    'unit.year': 'y',
+    'unit.yi': '00M',
+
+    'foot.disclaimer': 'All data comes from public market endpoints and is provided for research only. Nothing here is investment advice. Past dividends do not guarantee future payouts — verify independently before acting.',
+    'foot.sources': 'Sources',
+
+    'err.quote': 'Quote endpoint failed',
+    'err.noData': 'No data',
+    'err.badCode': 'Invalid code, or the endpoint returned nothing',
+  },
+};
+
+/** 取词条；支持 {name} 占位替换 */
+function t(key, vars) {
+  const lang = State.lang;
+  let s = (I18N[lang] && I18N[lang][key]) ?? I18N.zh[key] ?? key;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
+  return s;
+}
+
+/** 按当前语言取股票显示名 */
+function stockName(item) {
+  return State.lang === 'en' ? (item.en || item.zh || item.code) : (item.zh || item.code);
+}
+
+
+/* ==================================================================
+   20-store.js
+   ================================================================== */
+/* ============================================================
+   状态、持久化、分享链接
+   ------------------------------------------------------------
+   手动覆盖保护：自动刷新只写 State.data.*（auto 值），
+   用户手输的值单独存在 State.overrides，渲染时优先。
+   两者永不互相污染，因此定时刷新绝不会冲掉手工测算。
+   ============================================================ */
+
+const State = {
+  lang: 'zh',
+  theme: 'dark',
+  view: 'dashboard',
+
+  /** 派息口径: 'fy' | 'ttm' | 'manual' */
+  basis: 'fy',
+  bondYield: CFG.bondYield,
+  taxTier: 'over1y',
+
+  watchlist: [],
+  /** { [code]: { price?: number, dps?: number } } —— 仅存用户手输值 */
+  overrides: {},
+  /** 每只股票自定义档位；缺省用 DEFAULT_TIERS */
+  tiers: {},
+  ladder: DEFAULT_LADDER.map((x) => ({ ...x })),
+
+  /** 接口数据（auto） */
+  data: {
+    quotes: {},      // code -> quote object
+    indices: {},     // code -> quote object
+    klines: {},      // code -> { day: [...], week: [...] }
+    dividends: {},   // code -> [record]
+    financials: {},  // code -> [record]
+  },
+
+  /** 运行时 */
+  lastQuoteAt: 0,
+  quoteFailed: false,
+  loading: false,
+};
+
+/* ------------------------------ 持久化 ------------------------------ */
+
+function persist() {
+  try {
+    localStorage.setItem(APP.storeKey, JSON.stringify({
+      v: APP.version,
+      lang: State.lang,
+      theme: State.theme,
+      view: State.view,
+      basis: State.basis,
+      bondYield: State.bondYield,
+      taxTier: State.taxTier,
+      watchlist: State.watchlist,
+      overrides: State.overrides,
+      tiers: State.tiers,
+      ladder: State.ladder,
+    }));
+  } catch { /* 隐私模式下 localStorage 不可用，忽略即可 */ }
+}
+
+function restore() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(APP.storeKey) || 'null'); } catch { /* 忽略损坏的数据 */ }
+
+  const shared = readShareHash();
+
+  State.lang  = saved?.lang  ?? (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  if (saved?.lang) State.lang = saved.lang;
+  State.theme = saved?.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  State.view  = saved?.view  ?? 'dashboard';
+  State.basis = saved?.basis ?? 'fy';
+  State.bondYield = saved?.bondYield ?? CFG.bondYield;
+  State.taxTier = saved?.taxTier ?? 'over1y';
+  State.ladder = saved?.ladder?.length ? saved.ladder : DEFAULT_LADDER.map((x) => ({ ...x }));
+  State.tiers = saved?.tiers ?? {};
+  State.overrides = saved?.overrides ?? {};
+
+  // 分享链接里的持仓优先于本地存档
+  if (shared?.watchlist?.length) {
+    State.watchlist = shared.watchlist;
+    State.overrides = shared.overrides ?? {};
+    if (shared.tiers) State.tiers = shared.tiers;
+  } else if (saved?.watchlist?.length) {
+    State.watchlist = saved.watchlist;
+  } else {
+    State.watchlist = DEFAULT_WATCHLIST.map((x) => ({ ...x }));
+  }
+}
+
+/* ------------------------------ 分享链接 ------------------------------ */
+
+function b64urlEncode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function b64urlDecode(s) {
+  const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function buildShareUrl() {
+  const payload = {
+    w: State.watchlist.map((s) => [s.code, s.zh, s.en, s.dps]),
+    o: State.overrides,
+    t: State.tiers,
+  };
+  const hash = 's=' + b64urlEncode(JSON.stringify(payload));
+  return location.origin + location.pathname + '#' + hash;
+}
+
+function readShareHash() {
+  const m = location.hash.match(/[#&]s=([A-Za-z0-9\-_]+)/);
+  if (!m) return null;
+  try {
+    const p = JSON.parse(b64urlDecode(m[1]));
+    if (!Array.isArray(p.w)) return null;
+    return {
+      watchlist: p.w.map(([code, zh, en, dps]) => ({ code, zh, en, dps })),
+      overrides: p.o || {},
+      tiers: p.t || {},
+    };
+  } catch { return null; }
+}
+
+/* ------------------------------ 读写辅助 ------------------------------ */
+
+/** 手工覆盖值；传 undefined/null 表示清除 */
+function setOverride(code, field, value) {
+  const o = State.overrides[code] || (State.overrides[code] = {});
+  if (value == null || !Number.isFinite(value)) delete o[field];
+  else o[field] = value;
+  if (!Object.keys(o).length) delete State.overrides[code];
+  persist();
+}
+
+function getOverride(code, field) {
+  const v = State.overrides[code]?.[field];
+  return Number.isFinite(v) ? v : null;
+}
+
+function hasOverride(code, field) { return getOverride(code, field) !== null; }
+
+/** 实时价：手工值优先，否则取行情 */
+function priceOf(code) {
+  const manual = getOverride(code, 'price');
+  if (manual !== null) return manual;
+  const q = State.data.quotes[code];
+  return q && Number.isFinite(q.price) ? q.price : null;
+}
+
+function tiersOf(code) {
+  const custom = State.tiers[code];
+  return Array.isArray(custom) && custom.length ? custom : DEFAULT_TIERS;
+}
+
+function findStock(code) { return State.watchlist.find((s) => s.code === code) || null; }
+
+
+/* ==================================================================
+   30-api.js
+   ================================================================== */
+/* ============================================================
+   数据接入层
+   ------------------------------------------------------------
+   三个端点均返回 Access-Control-Allow-Origin: *，可直接 fetch。
+   腾讯行情为 GBK 编码，必须 arrayBuffer + TextDecoder('gbk')。
+
+   字段索引仅使用 docs/FIELD_MAP.md 中经一致性校验的部分；
+   索引 54 及以后含义不可靠，一律不读——52 周高低、多周期
+   涨跌幅等改由 K 线自行计算。
+   ============================================================ */
+
+const gbk = new TextDecoder('gbk');
+
+/* ------------------------------ 通用请求 ------------------------------ */
+
+async function httpGet(url, { as = 'text', timeout = CFG.fetchTimeoutMs } = {}) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const res = await fetch(url, { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (as === 'gbk') return gbk.decode(await res.arrayBuffer());
+    if (as === 'json') return JSON.parse(await res.text());
+    return await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ------------------------------ 缓存 ------------------------------ */
+
+const memCache = new Map();
+
+function cacheGet(key, ttl) {
+  const hit = memCache.get(key);
+  if (hit && Date.now() - hit.at < ttl) return hit.val;
+  try {
+    const raw = localStorage.getItem('cache:' + key);
+    if (raw) {
+      const rec = JSON.parse(raw);
+      if (Date.now() - rec.at < ttl) { memCache.set(key, rec); return rec.val; }
+    }
+  } catch { /* 忽略 */ }
+  return null;
+}
+
+function cacheSet(key, val) {
+  const rec = { at: Date.now(), val };
+  memCache.set(key, rec);
+  try { localStorage.setItem('cache:' + key, JSON.stringify(rec)); }
+  catch { /* 配额满时仅保留内存缓存 */ }
+}
+
+/* ------------------------------ 交易时段 ------------------------------ */
+
+/**
+ * 北京时间（UTC+8），不依赖用户本地时区。
+ * Date.now() 本身就是 UTC 纪元毫秒，与本地时区无关，
+ * 因此只需 +8h 后读 getUTC* 分量——再叠加 getTimezoneOffset() 会重复校正。
+ */
+function beijingNow() {
+  return new Date(Date.now() + 8 * 3600000);
+}
+
+/**
+ * 交易状态。仅按周一至周五 + 时段判断，无法识别法定节假日；
+ * 因此再用行情自身时间戳兜底：若在「应当开盘」的时段里行情已超过
+ * 10 分钟没更新，判定为休市（节假日或接口停更）。
+ */
+function marketStatus() {
+  const bj = beijingNow();
+  const dow = bj.getUTCDay();
+  const mins = bj.getUTCHours() * 60 + bj.getUTCMinutes();
+
+  let state = 'closed';
+  if (dow >= 1 && dow <= 5) {
+    if (mins >= 555 && mins < 570) state = 'pre';            // 09:15–09:30
+    else if (mins >= 570 && mins < 690) state = 'open';      // 09:30–11:30
+    else if (mins >= 690 && mins < 780) state = 'lunch';     // 11:30–13:00
+    else if (mins >= 780 && mins < 900) state = 'open';      // 13:00–15:00
+  }
+
+  if (state === 'open' && State.lastQuoteAt) {
+    const ts = quoteTimestamp();
+    if (ts && Date.now() - ts > 10 * 60 * 1000) state = 'closed';
+  }
+  return state;
+}
+
+/** 从任一行情记录取交易所时间戳（毫秒） */
+function quoteTimestamp() {
+  for (const q of Object.values(State.data.quotes)) if (q?.time) return q.time;
+  for (const q of Object.values(State.data.indices)) if (q?.time) return q.time;
+  return 0;
+}
+
+/** "20260807132256" → epoch ms（按北京时间解释） */
+function parseQuoteTime(s) {
+  if (!/^\d{14}$/.test(s)) return 0;
+  const [y, mo, d, h, mi, se] = [
+    +s.slice(0, 4), +s.slice(4, 6), +s.slice(6, 8),
+    +s.slice(8, 10), +s.slice(10, 12), +s.slice(12, 14),
+  ];
+  return Date.UTC(y, mo - 1, d, h, mi, se) - 8 * 3600000;
+}
+
+/* ------------------------------ 实时行情 ------------------------------ */
+
+const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+
+/** 解析腾讯行情单条记录。索引依据 docs/FIELD_MAP.md（已通过一致性校验）。 */
+function parseQuote(code, f) {
+  if (!f || f.length < 54) return null;
+  const price = num(f[3]);
+  if (price == null) return null;
+  return {
+    code,
+    name: f[1],
+    price,
+    prevClose: num(f[4]),
+    open: num(f[5]),
+    change: num(f[31]),
+    changePct: num(f[32]),
+    high: num(f[33]),
+    low: num(f[34]),
+    volume: num(f[6]),          // 手
+    amount: num(f[37]),         // 万元
+    turnover: num(f[38]),       // %
+    pe: num(f[39]),             // TTM
+    amplitude: num(f[43]),      // %
+    floatCap: num(f[44]),       // 亿元
+    totalCap: num(f[45]),       // 亿元
+    pb: num(f[46]),
+    limitUp: num(f[47]),
+    limitDown: num(f[48]),
+    volRatio: num(f[49]),
+    avgPrice: num(f[51]),
+    time: parseQuoteTime(f[30]),
+  };
+}
+
+/** 批量拉行情。失败时抛错，由调用方决定是否保留旧数据。 */
+async function fetchQuotes(codes) {
+  if (!codes.length) return {};
+  const out = {};
+  // 单次请求代码数量做个上限，过长的 URL 有被拒风险
+  const chunks = [];
+  for (let i = 0; i < codes.length; i += 50) chunks.push(codes.slice(i, i + 50));
+
+  for (const chunk of chunks) {
+    let text = null, lastErr = null;
+    for (const host of CFG.quoteHosts) {
+      try { text = await httpGet(`${host}/q=${chunk.join(',')}`, { as: 'gbk' }); break; }
+      catch (e) { lastErr = e; }
+    }
+    if (text == null) throw lastErr || new Error('all quote hosts failed');
+
+    for (const line of text.split(';')) {
+      const m = line.match(/v_(\w+)="([^"]*)"/);
+      if (!m) continue;
+      const q = parseQuote(m[1], m[2].split('~'));
+      if (q) out[m[1]] = q;
+    }
+  }
+  return out;
+}
+
+/* ------------------------------ K 线 ------------------------------ */
+
+/** [日期, 开, 收, 高, 低, 量] → 结构化。注意顺序是 开-收-高-低，不是 OHLC。 */
+function parseKline(rows) {
+  if (!Array.isArray(rows)) return [];
+  return rows.map((r) => ({
+    date: r[0],
+    open: +r[1],
+    close: +r[2],
+    high: +r[3],
+    low: +r[4],
+    volume: +r[5],
+  })).filter((b) => Number.isFinite(b.close));
+}
+
+/**
+ * 取 K 线。period: 'day' | 'week'
+ * 指数返回的 key 无 qfq 前缀，两种都要兼容。
+ */
+async function fetchKline(code, period = 'day') {
+  const n = period === 'week' ? CFG.klineWeeks : CFG.klineDays;
+  const key = `k:${code}:${period}:${n}`;
+  const hit = cacheGet(key, CFG.ttl.kline);
+  if (hit) return hit;
+
+  const url = `${CFG.klineHost}/appstock/app/fqkline/get?param=${code},${period},,,${n},qfq`;
+  const json = await httpGet(url, { as: 'json' });
+  const node = json?.data?.[code];
+  if (!node) throw new Error('kline: empty');
+
+  const rows = node[`qfq${period}`] || node[period] || [];
+  const bars = parseKline(rows);
+  if (bars.length) cacheSet(key, bars);
+  return bars;
+}
+
+/* ------------------------------ 东方财富数据中心 ------------------------------ */
+
+const codeOf = (c) => c.replace(/^(sh|sz|bj)/i, '');
+
+async function emReport(reportName, columns, filter, { pageSize = 200, sort = '', sortType = -1 } = {}) {
+  const p = new URLSearchParams({
+    reportName,
+    columns,
+    pageSize: String(pageSize),
+    pageNumber: '1',
+    filter,
+    source: 'WEB',
+    client: 'WEB',
+  });
+  if (sort) { p.set('sortColumns', sort); p.set('sortTypes', String(sortType)); }
+  const json = await httpGet(`${CFG.emHost}/api/data/v1/get?${p}`, { as: 'json' });
+  if (json?.success === false) throw new Error(json.message || 'eastmoney error');
+  return json?.result?.data ?? [];
+}
+
+const inList = (codes) => `(SECURITY_CODE in (${codes.map((c) => `"${codeOf(c)}"`).join(',')}))`;
+
+/** 分红送配全历史（含尚未除息的预案） */
+async function fetchDividends(codes) {
+  if (!codes.length) return {};
+  const key = 'div:' + codes.map(codeOf).sort().join(',');
+  const hit = cacheGet(key, CFG.ttl.dividend);
+  if (hit) return hit;
+
+  const rows = await emReport(
+    'RPT_SHAREBONUS_DET',
+    'SECURITY_CODE,SECURITY_NAME_ABBR,PRETAX_BONUS_RMB,EX_DIVIDEND_DATE,REPORT_DATE,PLAN_NOTICE_DATE,ASSIGN_PROGRESS,IMPL_PLAN_PROFILE,BASIC_EPS',
+    inList(codes),
+    { pageSize: 400, sort: 'PLAN_NOTICE_DATE', sortType: -1 },
+  );
+
+  const out = {};
+  for (const c of codes) out[c] = [];
+  const byPlain = {};
+  for (const c of codes) byPlain[codeOf(c)] = c;
+
+  for (const r of rows) {
+    const full = byPlain[r.SECURITY_CODE];
+    if (!full) continue;
+    out[full].push({
+      dps: (r.PRETAX_BONUS_RMB ?? 0) / 10,          // 「10派X元」→ 每股
+      exDate: r.EX_DIVIDEND_DATE ? r.EX_DIVIDEND_DATE.slice(0, 10) : null,
+      reportDate: r.REPORT_DATE ? r.REPORT_DATE.slice(0, 10) : null,
+      noticeDate: r.PLAN_NOTICE_DATE ? r.PLAN_NOTICE_DATE.slice(0, 10) : null,
+      progress: r.ASSIGN_PROGRESS || '',
+      profile: r.IMPL_PLAN_PROFILE || '',
+      eps: r.BASIC_EPS ?? null,
+      name: r.SECURITY_NAME_ABBR || '',
+    });
+  }
+  for (const c of codes) {
+    out[c].sort((a, b) => (b.exDate || b.noticeDate || '').localeCompare(a.exDate || a.noticeDate || ''));
+  }
+  cacheSet(key, out);
+  return out;
+}
+
+/** 业绩报表（EPS / BPS / ROE / 营收同比 / 净利同比） */
+async function fetchFinancials(codes) {
+  if (!codes.length) return {};
+  const key = 'fin:' + codes.map(codeOf).sort().join(',');
+  const hit = cacheGet(key, CFG.ttl.financial);
+  if (hit) return hit;
+
+  const rows = await emReport(
+    'RPT_LICO_FN_CPD',
+    'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
+    inList(codes),
+    { pageSize: 400, sort: 'REPORTDATE', sortType: -1 },
+  );
+
+  const out = {};
+  for (const c of codes) out[c] = [];
+  const byPlain = {};
+  for (const c of codes) byPlain[codeOf(c)] = c;
+
+  for (const r of rows) {
+    const full = byPlain[r.SECURITY_CODE];
+    if (!full) continue;
+    out[full].push({
+      date: r.REPORTDATE ? r.REPORTDATE.slice(0, 10) : null,
+      q: r.QDATE || '',
+      eps: r.BASIC_EPS ?? null,          // 当期累计每股收益
+      bps: r.BPS ?? null,
+      roe: r.WEIGHTAVG_ROE ?? null,      // 加权 ROE（累计）
+      revYoY: r.YSTZ ?? null,            // 营收同比 %
+      profitYoY: r.SJLTZ ?? null,        // 净利同比 %
+      revenue: r.TOTAL_OPERATE_INCOME ?? null,
+      profit: r.PARENT_NETPROFIT ?? null,
+    });
+  }
+  for (const c of codes) out[c].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  cacheSet(key, out);
+  return out;
+}
+
+/** 校验一个代码是否有效（用于「添加股票」） */
+async function validateCode(code) {
+  const q = await fetchQuotes([code]);
+  return q[code] || null;
+}
+
+
+/* ==================================================================
+   40-indicators.js
+   ================================================================== */
+/* ============================================================
+   技术指标与统计工具
+   所有指标从 K 线自行计算，不依赖行情接口的不可靠尾部字段。
+   ============================================================ */
+
+/** 简单移动平均。不足周期处返回 null，保持与输入等长。 */
+function sma(values, period) {
+  const out = new Array(values.length).fill(null);
+  let sum = 0;
+  for (let i = 0; i < values.length; i++) {
+    sum += values[i];
+    if (i >= period) sum -= values[i - period];
+    if (i >= period - 1) out[i] = sum / period;
+  }
+  return out;
+}
+
+/** 指数移动平均。首值以第一个数据点起步（与主流行情软件一致）。 */
+function ema(values, period) {
+  const out = new Array(values.length).fill(null);
+  const k = 2 / (period + 1);
+  let prev = null;
+  for (let i = 0; i < values.length; i++) {
+    prev = prev === null ? values[i] : values[i] * k + prev * (1 - k);
+    out[i] = prev;
+  }
+  return out;
+}
+
+/** MACD(12,26,9)：DIF / DEA / 柱（柱为 2×(DIF−DEA)，与国内软件口径一致） */
+function macd(closes, fast = 12, slow = 26, signal = 9) {
+  const ef = ema(closes, fast);
+  const es = ema(closes, slow);
+  const dif = closes.map((_, i) => (ef[i] == null || es[i] == null ? null : ef[i] - es[i]));
+  const difClean = dif.map((v) => v ?? 0);
+  const dea = ema(difClean, signal);
+  const hist = dif.map((v, i) => (v == null || dea[i] == null ? null : (v - dea[i]) * 2));
+  return { dif, dea, hist };
+}
+
+/** RSI(14)，Wilder 平滑 */
+function rsi(closes, period = 14) {
+  const out = new Array(closes.length).fill(null);
+  if (closes.length <= period) return out;
+  let gain = 0, loss = 0;
+  for (let i = 1; i <= period; i++) {
+    const d = closes[i] - closes[i - 1];
+    if (d >= 0) gain += d; else loss -= d;
+  }
+  gain /= period; loss /= period;
+  out[period] = loss === 0 ? 100 : 100 - 100 / (1 + gain / loss);
+  for (let i = period + 1; i < closes.length; i++) {
+    const d = closes[i] - closes[i - 1];
+    gain = (gain * (period - 1) + (d > 0 ? d : 0)) / period;
+    loss = (loss * (period - 1) + (d < 0 ? -d : 0)) / period;
+    out[i] = loss === 0 ? 100 : 100 - 100 / (1 + gain / loss);
+  }
+  return out;
+}
+
+/** 布林带(20, 2) */
+function boll(closes, period = 20, mult = 2) {
+  const mid = sma(closes, period);
+  const upper = new Array(closes.length).fill(null);
+  const lower = new Array(closes.length).fill(null);
+  for (let i = period - 1; i < closes.length; i++) {
+    const win = closes.slice(i - period + 1, i + 1);
+    const m = mid[i];
+    const sd = Math.sqrt(win.reduce((a, v) => a + (v - m) ** 2, 0) / period);
+    upper[i] = m + mult * sd;
+    lower[i] = m - mult * sd;
+  }
+  return { mid, upper, lower };
+}
+
+/** ATR(14)，Wilder 平滑 */
+function atr(bars, period = 14) {
+  const out = new Array(bars.length).fill(null);
+  if (bars.length < 2) return out;
+  const tr = bars.map((b, i) => {
+    if (i === 0) return b.high - b.low;
+    const pc = bars[i - 1].close;
+    return Math.max(b.high - b.low, Math.abs(b.high - pc), Math.abs(b.low - pc));
+  });
+  let acc = 0;
+  for (let i = 1; i <= period && i < tr.length; i++) acc += tr[i];
+  let a = acc / period;
+  out[period] = a;
+  for (let i = period + 1; i < tr.length; i++) {
+    a = (a * (period - 1) + tr[i]) / period;
+    out[i] = a;
+  }
+  return out;
+}
+
+/** value 在 arr 中的百分位（0–100）。越高表示越大。 */
+function percentileOf(arr, value) {
+  const xs = arr.filter(Number.isFinite);
+  if (!xs.length || !Number.isFinite(value)) return null;
+  let below = 0;
+  for (const v of xs) if (v < value) below++;
+  return (below / xs.length) * 100;
+}
+
+/** 取分位数值（p 为 0–100） */
+function quantile(arr, p) {
+  const xs = arr.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!xs.length) return null;
+  const idx = (p / 100) * (xs.length - 1);
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  return lo === hi ? xs[lo] : xs[lo] + (xs[hi] - xs[lo]) * (idx - lo);
+}
+
+/** 年化波动率（按日线，252 个交易日） */
+function annualVol(closes) {
+  if (closes.length < 20) return null;
+  const rets = [];
+  for (let i = 1; i < closes.length; i++) {
+    if (closes[i - 1] > 0) rets.push(Math.log(closes[i] / closes[i - 1]));
+  }
+  if (rets.length < 20) return null;
+  const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
+  const sd = Math.sqrt(rets.reduce((a, v) => a + (v - mean) ** 2, 0) / (rets.length - 1));
+  return sd * Math.sqrt(252) * 100;
+}
+
+/** 最大回撤（%） */
+function maxDrawdown(closes) {
+  let peak = -Infinity, mdd = 0;
+  for (const c of closes) {
+    if (c > peak) peak = c;
+    if (peak > 0) mdd = Math.min(mdd, (c - peak) / peak);
+  }
+  return mdd * 100;
+}
+
+/** 区间涨跌幅（%），n 为回看根数 */
+function pctChange(closes, n) {
+  if (closes.length <= n) return null;
+  const a = closes[closes.length - 1 - n], b = closes[closes.length - 1];
+  return a > 0 ? ((b - a) / a) * 100 : null;
+}
+
+/** 连涨/连跌根数：正数表示连涨，负数表示连跌 */
+function streak(closes) {
+  let n = 0;
+  for (let i = closes.length - 1; i > 0; i--) {
+    const up = closes[i] > closes[i - 1];
+    if (n === 0) n = up ? 1 : -1;
+    else if (up && n > 0) n++;
+    else if (!up && n < 0) n--;
+    else break;
+  }
+  return n;
+}
+
+/**
+ * 支撑压力位：把近期显著高低点、关键均线、整数关口聚成簇，
+ * 取簇内均值作为位价，簇内成员数即强度。
+ */
+function supportResistance(bars, refs = []) {
+  if (bars.length < 30) return { support: [], resistance: [] };
+  const last = bars[bars.length - 1].close;
+  const win = bars.slice(-250);
+  const pts = [];
+
+  // 摆动高低点（左右各 4 根都不超过它）
+  const span = 4;
+  for (let i = span; i < win.length - span; i++) {
+    const seg = win.slice(i - span, i + span + 1);
+    if (win[i].high === Math.max(...seg.map((b) => b.high))) pts.push(win[i].high);
+    if (win[i].low === Math.min(...seg.map((b) => b.low))) pts.push(win[i].low);
+  }
+  for (const r of refs) if (Number.isFinite(r)) pts.push(r);
+
+  // 整数关口
+  const mag = Math.pow(10, Math.floor(Math.log10(Math.max(last, 1))) - 1);
+  for (let k = -5; k <= 5; k++) {
+    const lvl = Math.round(last / mag + k) * mag;
+    if (lvl > 0) pts.push(lvl);
+  }
+
+  // 以 1.2% 为半径聚簇
+  pts.sort((a, b) => a - b);
+  const clusters = [];
+  for (const p of pts) {
+    const c = clusters[clusters.length - 1];
+    if (c && Math.abs(p - c.sum / c.n) / (c.sum / c.n) < 0.012) { c.sum += p; c.n++; }
+    else clusters.push({ sum: p, n: 1 });
+  }
+
+  const levels = clusters
+    .map((c) => ({ price: c.sum / c.n, strength: c.n }))
+    .filter((l) => l.strength >= 2 && Math.abs(l.price - last) / last < 0.35);
+
+  return {
+    support: levels.filter((l) => l.price < last).sort((a, b) => b.price - a.price).slice(0, 3),
+    resistance: levels.filter((l) => l.price > last).sort((a, b) => a.price - b.price).slice(0, 3),
+  };
+}
+
+/** 一次算齐一只股票的技术面 */
+function computeTechnicals(bars) {
+  if (!bars || bars.length < 30) return null;
+  const closes = bars.map((b) => b.close);
+  const vols = bars.map((b) => b.volume);
+  const i = closes.length - 1;
+
+  const ma = {};
+  for (const p of [5, 10, 20, 60, 120, 250]) {
+    const s = sma(closes, p);
+    ma[p] = s[i];
+    ma['series' + p] = s;
+  }
+
+  const m = macd(closes);
+  const r = rsi(closes);
+  const b = boll(closes);
+  const a = atr(bars);
+
+  const win52 = bars.slice(-250);
+  const high52 = Math.max(...win52.map((x) => x.high));
+  const low52 = Math.min(...win52.map((x) => x.low));
+  const price = closes[i];
+
+  const volMa5 = sma(vols, 5)[i];
+  const volMa20 = sma(vols, 20)[i];
+
+  return {
+    bars, closes, price,
+    ma,
+    macd: { dif: m.dif[i], dea: m.dea[i], hist: m.hist[i], series: m },
+    rsi: r[i], rsiSeries: r,
+    boll: { mid: b.mid[i], upper: b.upper[i], lower: b.lower[i], series: b },
+    atr: a[i],
+    atrPct: a[i] != null && price ? (a[i] / price) * 100 : null,
+    high52, low52,
+    pos52: high52 > low52 ? ((price - low52) / (high52 - low52)) * 100 : null,
+    vol: vols[i], volMa5, volMa20,
+    volSurge: volMa20 ? vols[i] / volMa20 : null,
+    ret: {
+      d5:   pctChange(closes, 5),
+      d20:  pctChange(closes, 20),
+      d60:  pctChange(closes, 60),
+      d250: pctChange(closes, 250),
+    },
+    streak: streak(closes),
+    vol1y: annualVol(closes.slice(-250)),
+    mdd1y: maxDrawdown(closes.slice(-250)),
+    levels: supportResistance(bars, [ma[20], ma[60], ma[120], ma[250]]),
+    /** 均线多头排列：MA5>MA20>MA60>MA120 */
+    bullStack: [ma[5], ma[20], ma[60], ma[120]].every(Number.isFinite)
+      && ma[5] > ma[20] && ma[20] > ma[60] && ma[60] > ma[120],
+    bearStack: [ma[5], ma[20], ma[60], ma[120]].every(Number.isFinite)
+      && ma[5] < ma[20] && ma[20] < ma[60] && ma[60] < ma[120],
+  };
+}
+
+
+/* ==================================================================
+   45-utils.js
+   ================================================================== */
+/* ============================================================
+   格式化与 DOM 工具
+   ============================================================ */
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+/** HTML 转义 —— 所有插值文本必须过这一层 */
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+const dash = '—';
+
+/** 定点数字；无效值返回破折号 */
+function fmt(v, digits = 2) {
+  return Number.isFinite(v) ? v.toFixed(digits) : dash;
+}
+
+/** 带正负号 */
+function fmtSigned(v, digits = 2) {
+  if (!Number.isFinite(v)) return dash;
+  return (v > 0 ? '+' : '') + v.toFixed(digits);
+}
+
+function fmtPct(v, digits = 2) {
+  return Number.isFinite(v) ? v.toFixed(digits) + '%' : dash;
+}
+
+function fmtPctSigned(v, digits = 2) {
+  return Number.isFinite(v) ? fmtSigned(v, digits) + '%' : dash;
+}
+
+/** 大额数字：亿 / 万 */
+function fmtBig(v, lang = State.lang) {
+  if (!Number.isFinite(v)) return dash;
+  if (lang === 'en') {
+    if (Math.abs(v) >= 10000) return (v / 10000).toFixed(2) + 'T';
+    if (Math.abs(v) >= 1) return v.toFixed(0) + '00M';
+    return v.toFixed(2) + '00M';
+  }
+  if (Math.abs(v) >= 10000) return (v / 10000).toFixed(2) + '万亿';
+  return v.toFixed(v >= 100 ? 0 : 2) + '亿';
+}
+
+/** 成交额（输入单位：万元） */
+function fmtAmount(wan) {
+  if (!Number.isFinite(wan)) return dash;
+  if (wan >= 10000) return (wan / 10000).toFixed(2) + (State.lang === 'en' ? '00M' : '亿');
+  return wan.toFixed(0) + (State.lang === 'en' ? '0k' : '万');
+}
+
+/** 涨跌方向 → CSS 类 */
+function dirClass(v) {
+  if (!Number.isFinite(v) || v === 0) return 'flat';
+  return v > 0 ? 'up' : 'down';
+}
+
+/** 涨跌箭头。颜色之外的第二信息通道，色盲可读。 */
+function dirArrow(v) {
+  if (!Number.isFinite(v) || v === 0) return '—';
+  return v > 0 ? '▲' : '▼';
+}
+
+/**
+ * 渲染一个涨跌值：箭头 + 正负号 + 数值。
+ * 全站涨跌一律走这里，保证颜色永远不是唯一的信息通道。
+ */
+function deltaHtml(v, { digits = 2, suffix = '%', arrow = true } = {}) {
+  const cls = dirClass(v);
+  const txt = Number.isFinite(v) ? fmtSigned(v, digits) + suffix : dash;
+  const arw = arrow && Number.isFinite(v) && v !== 0
+    ? `<span class="arrow" aria-hidden="true">${dirArrow(v)}</span>` : '';
+  return `<span class="delta ${cls}">${arw}<span>${txt}</span></span>`;
+}
+
+/** 时间戳 → HH:MM:SS（北京时间） */
+function fmtTime(ms) {
+  if (!ms) return dash;
+  const d = new Date(ms + 8 * 3600000);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}`;
+}
+
+function fmtDate(iso) { return iso ? iso.replace(/-/g, '/') : dash; }
+
+/** 距今天数（正数=未来） */
+function daysFromToday(iso) {
+  if (!iso) return null;
+  const today = new Date();
+  const t0 = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  return Math.round((Date.parse(iso + 'T00:00:00Z') - t0) / DAY);
+}
+
+/* ------------------------------ DOM ------------------------------ */
+
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function el(tag, attrs = {}, html = '') {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'dataset') Object.assign(n.dataset, v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  if (html) n.innerHTML = html;
+  return n;
+}
+
+let toastTimer = null;
+function toast(msg, isErr = false) {
+  const host = $('#toastHost');
+  if (!host) return;
+  host.innerHTML = `<div class="toast${isErr ? ' toast-err' : ''}">${esc(msg)}</div>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { host.innerHTML = ''; }, 2600);
+}
+
+/** 章节标题 */
+function secHead(title, hint = '') {
+  return `<div class="sec-head">
+    <h2>${esc(title)}</h2>
+    ${hint ? `<span class="hint">${esc(hint)}</span>` : ''}
+    <span class="rule"></span>
+  </div>`;
+}
+
+/** 统计磁贴 */
+function statTile({ k, v, sub = '', cls = '', tip = '' }) {
+  return `<div class="stat"${tip ? ` title="${esc(tip)}"` : ''}>
+    <div class="k">${esc(k)}</div>
+    <div class="v ${cls}">${v}</div>
+    ${sub ? `<div class="sub">${sub}</div>` : ''}
+  </div>`;
+}
+
+
+/* ==================================================================
+   50-dividend.js
+   ================================================================== */
+/* ============================================================
+   股息计算引擎
+   ------------------------------------------------------------
+   「每股派息」有三个口径，差别落在真金白银上：
+
+     fy      最近一个完整财年的派息合计（年报 + 中期/季度分红，
+             含已公告但尚未除息的方案）。这是股息投资者口语里的
+             「每股分红」，也是客户朋友那份名单实际使用的口径。
+     ttm     近 12 个月已完成除息的派息合计 —— 纯事实，已经落袋。
+     manual  手工输入，通常是对未来的预估。
+
+   对客户朋友给的 12 个数字逐一核对（数据来自东方财富分红明细）：
+     · fy 口径 10/12 精确命中，含两个关键案例：
+         海尔智家 1.1559 = 年报 0.8867（已过股东大会、尚未除息）+ 中期 0.2692
+         格力电器 3.0000 = 年报 2.0000（尚未除息）+ 三季度 1.0000
+     · 神火股份 1.4、云南白药 2.602 三个口径都对不上（FY2025 实为
+       0.80 / 1.583），属于人为预估。
+
+   为什么不用「滚动12个月 + 待实施」：格力会被算成 5.0
+   （2024年报2.0 + 2025三季1.0 + 2025年报2.0），把一年半的分红
+   塞进一个窗口，股息率虚高到 10% 以上。按财年归集才不会重复计数。
+
+   用虚高的派息算股息率，正是股息陷阱的入口，所以三个口径必须
+   同时可见，且偏差超阈值要报警。
+   ============================================================ */
+
+const DAY = 86400000;
+
+/** 明确「不分配 / 已终止」的状态，其余只要没除息且有金额就算已公告待实施 */
+const DEAD_PROGRESS = ['不分配', '不转增', '终止', '取消', '停止实施', '未通过'];
+
+/**
+ * 已公告但尚未除息。
+ * 不去枚举「预案 / 董事会决议通过 / 股东大会决议通过 / 实施方案 …」——
+ * 接口的措辞有多种变体（实测就有「股东大会决议通过」而非「股东大会通过」），
+ * 白名单一漏就静默少算。改成：没有除息日 + 有金额 + 不在死亡状态里。
+ */
+const isPending = (r) => !r.exDate && r.dps > 0 && !DEAD_PROGRESS.some((p) => r.progress.includes(p));
+
+function daysBetween(aIso, bMs) { return (bMs - Date.parse(aIso + 'T00:00:00Z')) / DAY; }
+
+/* ------------------------------ 财年归集 ------------------------------ */
+
+/**
+ * 按报告期所属财年归集派息。
+ * 取「最近一个已经有年报分红记录（已实施或已公告）的财年」——
+ * 只有年报落地，这个财年的分红才算完整，否则会拿半年数据当全年用。
+ */
+function fiscalYearDividend(code) {
+  const recs = (State.data.dividends[code] || []).filter((r) => r.dps > 0 && r.reportDate);
+  if (!recs.length) return null;
+
+  const byYear = new Map();
+  for (const r of recs) {
+    const y = +r.reportDate.slice(0, 4);
+    if (!byYear.has(y)) byYear.set(y, { year: y, sum: 0, parts: [], hasAnnual: false });
+    const g = byYear.get(y);
+    g.sum += r.dps;
+    g.parts.push({ period: r.reportDate.slice(5), dps: r.dps, pending: !r.exDate, exDate: r.exDate, progress: r.progress });
+    if (r.reportDate.slice(5) === '12-31') g.hasAnnual = true;
+  }
+
+  const years = [...byYear.keys()].sort((a, b) => b - a);
+  const y = years.find((yy) => byYear.get(yy).hasAnnual);
+  if (y == null) return null;
+
+  const g = byYear.get(y);
+  g.parts.sort((a, b) => b.period.localeCompare(a.period));
+  g.pendingSum = g.parts.filter((p) => p.pending).reduce((a, p) => a + p.dps, 0);
+  return g;
+}
+
+/** 近 12 个月已除息派息合计 */
+function ttmPaid(records, atMs = Date.now()) {
+  let sum = 0;
+  for (const r of records) {
+    if (!r.exDate || !(r.dps > 0)) continue;
+    const d = daysBetween(r.exDate, atMs);
+    if (d >= 0 && d <= 365) sum += r.dps;
+  }
+  return sum;
+}
+
+/** 三口径 + 当前生效值 + 偏差判定 */
+function dividendBases(code) {
+  const recs = State.data.dividends[code] || [];
+  const stock = findStock(code);
+  const manual = getOverride(code, 'dps') ?? stock?.dps ?? null;
+
+  const fyGroup = fiscalYearDividend(code);
+  const fy = fyGroup ? fyGroup.sum : null;
+  const ttm = recs.length ? ttmPaid(recs) : null;
+
+  const pick = { fy, ttm, manual }[State.basis];
+  // 选中口径没数据时退回手工值，页面永远有可算的数
+  const ok = Number.isFinite(pick) && pick > 0;
+  const active = ok ? pick : (manual ?? null);
+  const activeBasis = ok ? State.basis : 'manual';
+
+  // 以财年口径为基准判偏差 —— 它是接口能证实的、最接近投资者语义的口径
+  let diverge = null;
+  if (Number.isFinite(manual) && Number.isFinite(fy) && fy > 0) {
+    const pct = ((manual - fy) / fy) * 100;
+    if (Math.abs(pct) >= CFG.dpsDivergePct) diverge = { pct, manual, auto: fy };
+  }
+
+  return { fy, fyGroup, ttm, manual, active, activeBasis, diverge, records: recs };
+}
+
+/** 当前股息率（%） */
+function currentYield(code) {
+  const price = priceOf(code);
+  const { active } = dividendBases(code);
+  if (!price || !active) return null;
+  return (active / price) * 100;
+}
+
+/** 某档股息率对应的目标买入价 */
+function targetPrice(dps, tierPct) {
+  if (!dps || !tierPct) return null;
+  return dps / (tierPct / 100);
+}
+
+/** 税后股息率 */
+function afterTaxYield(grossPct, tierId = State.taxTier) {
+  const tier = TAX_TIERS.find((x) => x.id === tierId) || TAX_TIERS[0];
+  return grossPct == null ? null : grossPct * (1 - tier.rate);
+}
+
+/* ------------------------------ EPS TTM ------------------------------ */
+
+/**
+ * 季报是「年初至今累计」，不能直接当 TTM 用。
+ * 拼接：TTM = 上一年年报 + 最新累计 − 去年同期累计
+ * 若最新一期本身是年报，直接取用。
+ */
+function epsTTM(code) {
+  const fin = (State.data.financials[code] || []).filter((f) => f.date && Number.isFinite(f.eps));
+  if (!fin.length) return null;
+
+  const latest = fin[0];
+  const mmdd = latest.date.slice(5);
+  if (mmdd === '12-31') return latest.eps;
+
+  const year = +latest.date.slice(0, 4);
+  const lastAnnual = fin.find((f) => f.date === `${year - 1}-12-31`);
+  const yearAgo = fin.find((f) => f.date === `${year - 1}-${mmdd}`);
+  if (lastAnnual && yearAgo) return lastAnnual.eps + latest.eps - yearAgo.eps;
+  return lastAnnual ? lastAnnual.eps : latest.eps;
+}
+
+/** 派息率 DPR = 每股派息 / EPS(TTM)，超过 100% 不可持续 */
+function payoutRatio(code) {
+  const { active } = dividendBases(code);
+  const eps = epsTTM(code);
+  if (!active || !Number.isFinite(eps) || eps <= 0) return null;
+  return (active / eps) * 100;
+}
+
+/* ------------------------------ 分红连续性 ------------------------------ */
+
+/** 按财年看连续派息年数（用报告期而非除息日，跨年除息不会算错） */
+function consecutiveDividendYears(code) {
+  const recs = State.data.dividends[code] || [];
+  const years = new Set();
+  for (const r of recs) if (r.dps > 0 && r.reportDate) years.add(+r.reportDate.slice(0, 4));
+  if (!years.size) return 0;
+  let y = Math.max(...years);
+  let n = 0;
+  while (years.has(y)) { n++; y--; }
+  return n;
+}
+
+/** 近 5 个完整财年是否有断档 */
+function hasDividendGap(code) {
+  const recs = State.data.dividends[code] || [];
+  const years = new Set(recs.filter((r) => r.dps > 0 && r.reportDate).map((r) => +r.reportDate.slice(0, 4)));
+  if (!years.size) return true;
+  const end = new Date().getUTCFullYear() - 1;
+  for (let y = end - 4; y <= end; y++) if (!years.has(y)) return true;
+  return false;
+}
+
+/** 下一次除息：已公告未除息的方案里最早公告的一个 */
+function nextExDividend(code) {
+  const pend = (State.data.dividends[code] || []).filter(isPending);
+  if (!pend.length) return null;
+  pend.sort((a, b) => (a.noticeDate || '').localeCompare(b.noticeDate || ''));
+  const r = pend[0];
+  return { dps: r.dps, progress: r.progress, profile: r.profile, reportDate: r.reportDate, noticeDate: r.noticeDate };
+}
+
+/* ------------------------------ 股息率历史分位 ------------------------------ */
+
+/**
+ * 还原真实的历史股息率序列：对每根周 K，取「该时点所属财年之前最近一个
+ * 完整财年的派息」除以当时收盘价。比用当期派息去套历史股价准确得多——
+ * 派息本身逐年变化。
+ */
+function historicalYieldSeries(code) {
+  const bars = State.data.klines[code]?.week;
+  const recs = State.data.dividends[code];
+  if (!bars?.length || !recs?.length) return null;
+
+  // 按财年汇总派息，并记下该财年分红「可被市场知晓」的时点（最早公告日）
+  const fyMap = new Map();
+  for (const r of recs) {
+    if (!(r.dps > 0) || !r.reportDate) continue;
+    const y = +r.reportDate.slice(0, 4);
+    if (!fyMap.has(y)) fyMap.set(y, { sum: 0, knownMs: Infinity });
+    const g = fyMap.get(y);
+    g.sum += r.dps;
+    const known = r.noticeDate || r.exDate;
+    if (known) g.knownMs = Math.min(g.knownMs, Date.parse(known + 'T00:00:00Z'));
+  }
+  const fys = [...fyMap.entries()].sort((a, b) => a[0] - b[0]);
+  if (!fys.length) return null;
+
+  const out = [];
+  for (const b of bars) {
+    const ms = Date.parse(b.date + 'T00:00:00Z');
+    if (!Number.isFinite(ms) || !(b.close > 0)) continue;
+    // 取当时已经公告过的最近一个财年派息
+    let dps = null;
+    for (const [, g] of fys) if (g.knownMs <= ms) dps = g.sum;
+    if (dps > 0) out.push({ date: b.date, yield: (dps / b.close) * 100 });
+  }
+  // 少于两年样本谈分位没有意义
+  return out.length >= 60 ? out : null;
+}
+
+/** 当前股息率在历史序列中的分位（0–100，越高=相对自身历史越便宜） */
+function yieldPercentile(code) {
+  const series = historicalYieldSeries(code);
+  const now = currentYield(code);
+  if (!series || now == null) return null;
+  return percentileOf(series.map((p) => p.yield), now);
+}
+
+/** 股息-国债利差（百分点） */
+function yieldSpread(code) {
+  const y = currentYield(code);
+  return y == null ? null : y - State.bondYield;
+}
+
+
+/* ==================================================================
+   69-view-stubs.js
+   ================================================================== */
+/* ============================================================
+   视图占位符
+   ------------------------------------------------------------
+   后续阶段的真实实现放在编号更大的文件里（70+），
+   同名函数声明会覆盖这里的占位版本。
+   ============================================================ */
+
+function stubView(titleKey) {
+  return `<div class="view">
+    <section>
+      ${secHead(t(titleKey))}
+      <div class="card"><div class="empty">
+        <b>${esc(t(titleKey))}</b>
+        <span>${State.lang === 'zh' ? '该模块正在建设中' : 'This module is under construction'}</span>
+      </div></div>
+    </section>
+  </div>`;
+}
+
+function viewDashboard() { return stubView('nav.dashboard'); }
+function viewValuation() { return stubView('nav.valuation'); }
+function viewTechnical() { return stubView('nav.technical'); }
+function viewQuality()   { return stubView('nav.quality'); }
+function viewScorecard() { return stubView('nav.scorecard'); }
+function viewManage()    { return stubView('nav.manage'); }
+
+
+/* ==================================================================
+   71-view-dividend.js
+   ================================================================== */
+/* ============================================================
+   模块 2 · 股息率工作台
+   ============================================================ */
+
+/** 股息率大字的分色档 */
+function yieldClass(y) {
+  if (!Number.isFinite(y)) return 'y-lo';
+  if (y >= 5) return 'y-hi';
+  if (y >= 4) return 'y-mid';
+  return 'y-lo';
+}
+
+/**
+ * 浮标位置（占轨道宽度的百分比）。
+ * 档位值落在各格中心：最左格中心 10%，最右格中心 90%。
+ */
+function markerPos(y, tiers) {
+  const hi = tiers[0], lo = tiers[tiers.length - 1];
+  const n = tiers.length;
+  const halfCell = 100 / n / 2;                 // 10% (n=5)
+  const span = 100 - halfCell * 2;              // 80%
+  if (!Number.isFinite(y) || hi === lo) return { pos: 50, clamped: false };
+  const raw = halfCell + ((hi - y) / (hi - lo)) * span;
+  return { pos: clamp(raw, 2, 98), clamped: raw < halfCell - 0.01 || raw > 100 - halfCell + 0.01 };
+}
+
+function renderLadder(code, dps, price, y) {
+  const tiers = tiersOf(code);
+  const { pos, clamped } = markerPos(y, tiers);
+
+  const cells = tiers.map((tier, i) => {
+    const tp = targetPrice(dps, tier);
+    // 达标 ⟺ 当前股息率 ≥ 该档（等价于 当前价 ≤ 该档目标价）
+    const met = Number.isFinite(y) && y >= tier - 1e-9;
+    const dropPct = Number.isFinite(tp) && Number.isFinite(price) && price > 0
+      ? ((price - tp) / price) * 100 : null;
+
+    const note = met
+      ? `<span class="note"><span aria-hidden="true">✓</span>${esc(t('div.met'))}</span>`
+      : `<span class="note"><span aria-hidden="true">↓</span>${fmt(Math.abs(dropPct ?? NaN), 1)}%</span>`;
+
+    // 浮标所在格：位置落在该格区间内
+    const w = 100 / tiers.length;
+    const here = pos >= i * w && pos < (i + 1) * w;
+
+    const title = met
+      ? `${tier}% ${t('div.met')} · ${t('f.target')} ${fmt(tp, 2)}`
+      : `${tier}% · ${t('f.target')} ${fmt(tp, 2)} · ${t('div.unmet')} ${fmt(Math.abs(dropPct ?? NaN), 1)}%`;
+
+    return `<div class="cell ${met ? 'met' : 'unmet'}${here ? ' here' : ''}" title="${esc(title)}">
+      <span class="tier">${tier}%</span>
+      <span class="price">${fmt(tp, 2)}</span>
+      ${note}
+    </div>`;
+  }).join('');
+
+  const bubble = `${fmt(price, 2)} / ${fmtPct(y, 2)}`;
+  const markerTitle = `${t('div.marker')}: ${bubble}`;
+
+  return `<div class="ladder">
+    <div class="ladder-head">
+      <span>${esc(t('div.tierHead'))}</span>
+      <span>${tiers[0]}% → ${tiers[tiers.length - 1]}%</span>
+    </div>
+    <div class="ladder-track">
+      <div class="marker${clamped ? ' is-clamped' : ''}" style="left:${pos.toFixed(2)}%"
+           title="${esc(markerTitle)}">
+        <span class="marker-bubble">${esc(bubble)}</span>
+        <span class="marker-stem"></span>
+        <span class="marker-tip"></span>
+      </div>
+    </div>
+    <div class="ladder-cells" style="--n:${tiers.length}">${cells}</div>
+  </div>`;
+}
+
+function renderDividendCard(stock) {
+  const code = stock.code;
+  const q = State.data.quotes[code];
+  const price = priceOf(code);
+  const bases = dividendBases(code);
+  const dps = bases.active;
+  const y = currentYield(code);
+
+  const priceManual = hasOverride(code, 'price');
+  const dpsManual = hasOverride(code, 'dps');
+
+  const pct = yieldPercentile(code);
+  const dpr = payoutRatio(code);
+  const years = consecutiveDividendYears(code);
+  const spread = yieldSpread(code);
+  const next = nextExDividend(code);
+  const afterTax = afterTaxYield(y);
+  const taxLabel = { over1y: 'div.taxOver1y', '1m_1y': 'div.tax1m1y', under1m: 'div.taxUnder1m' }[State.taxTier];
+
+  // 派息构成：财年口径下把「年报 + 中期」拆开展示，含待除息标记
+  let dpsTip = '';
+  if (bases.activeBasis === 'fy' && bases.fyGroup) {
+    const parts = bases.fyGroup.parts
+      .map((p) => `${p.period} ${p.dps.toFixed(4)}${p.pending ? `(${t('div.fyPending')})` : ''}`)
+      .join(' + ');
+    dpsTip = `${t('div.fyLabel', { y: bases.fyGroup.year })}: ${parts} = ${bases.fyGroup.sum.toFixed(4)}`;
+  }
+
+  const meta = [];
+  meta.push(`<span class="mi"${dpsTip ? ` title="${esc(dpsTip)}"` : ''}><span>${esc(t('f.dps'))}</span><b>${fmt(dps, 4)}${
+    bases.activeBasis === 'fy' && bases.fyGroup?.pendingSum > 0 ? ' <span class="badge badge-accent">★</span>' : ''
+  }</b></span>`);
+  if (bases.activeBasis === 'fy' && bases.fyGroup) {
+    meta.push(`<span class="mi"><span>${esc(t('div.fyLabel', { y: bases.fyGroup.year }))}</span><b class="muted">${
+      bases.fyGroup.parts.map((p) => p.dps.toFixed(4) + (p.pending ? '*' : '')).join(' + ')
+    }</b></span>`);
+  }
+  if (Number.isFinite(afterTax)) {
+    meta.push(`<span class="mi" title="${esc(t(taxLabel))}"><span>${esc(t('div.afterTax'))}</span><b>${fmtPct(afterTax)}</b></span>`);
+  }
+  if (Number.isFinite(pct)) {
+    meta.push(`<span class="mi" title="${esc(t('div.percentileTip', { p: Math.round(pct) }))}"><span>${esc(t('div.percentile'))}</span><b>${Math.round(pct)}%</b></span>`);
+  }
+  if (Number.isFinite(dpr)) {
+    const bad = dpr > 100;
+    meta.push(`<span class="mi" title="${esc(t('div.dprTip'))}"><span>${esc(t('div.dpr'))}</span><b class="${bad ? 'up' : ''}">${fmtPct(dpr, 1)}${bad ? ' ⚠' : ''}</b></span>`);
+  }
+  if (years > 0) {
+    meta.push(`<span class="mi"><span>${esc(t('div.years'))}</span><b>${years}${esc(t('unit.year'))}</b></span>`);
+  }
+  if (Number.isFinite(spread)) {
+    meta.push(`<span class="mi" title="${esc(t('div.spread'))} = ${fmtPct(y)} − ${fmtPct(State.bondYield)}"><span>${esc(t('div.spread'))}</span><b class="${spread > 0 ? 'down' : 'up'}">${fmtSigned(spread, 2)}pp</b></span>`);
+  }
+  if (Number.isFinite(q?.pe)) meta.push(`<span class="mi"><span>${esc(t('f.pe'))}</span><b>${fmt(q.pe, 1)}</b></span>`);
+  if (Number.isFinite(q?.pb)) meta.push(`<span class="mi"><span>${esc(t('f.pb'))}</span><b>${fmt(q.pb, 2)}</b></span>`);
+  if (next) {
+    meta.push(`<span class="mi" title="${esc(next.profile || '')}"><span>${esc(t('div.nextEx'))}</span><b>+${fmt(next.dps, 4)} · ${esc(next.progress)}</b></span>`);
+  }
+
+  const diverge = bases.diverge ? `<div class="diverge">
+      <span class="ic" aria-hidden="true">⚠</span>
+      <span><b>${esc(t('div.diverge'))}</b> · ${esc(t('div.divergeMsg', {
+        manual: fmt(bases.diverge.manual, 4),
+        auto: fmt(bases.diverge.auto, 4),
+        pct: fmtSigned(bases.diverge.pct, 1),
+      }))}</span>
+    </div>` : '';
+
+  return `<article class="card dcard" data-code="${esc(code)}">
+    <div class="dcard-top">
+      <div class="dcard-id">
+        <div class="dcard-name">
+          <b>${esc(stockName(stock))}</b>
+          <code>${esc(code)}</code>
+          ${priceManual || dpsManual ? `<span class="badge badge-manual">${esc(t('div.basisManual'))}</span>` : ''}
+        </div>
+        <div class="dcard-px">
+          <span class="px ${dirClass(q?.changePct)}">${fmt(price, 2)}</span>
+          ${deltaHtml(q?.changePct)}
+        </div>
+      </div>
+      <div class="dcard-yield">
+        <div class="y ${yieldClass(y)}">${Number.isFinite(y) ? y.toFixed(2) : dash}<span style="font-size:.44em">%</span></div>
+        <div class="lbl">${esc(t('f.yieldNow'))}</div>
+      </div>
+    </div>
+
+    <div class="dcard-meta">${meta.join('')}</div>
+    ${diverge}
+    ${renderLadder(code, dps, price, y)}
+
+    <div class="dcard-edit">
+      <div class="field">
+        <label class="lbl-row" for="dps-${esc(code)}">
+          ${esc(t('f.dps'))}${dpsManual ? ' <span class="badge badge-manual">M</span>' : ''}
+        </label>
+        <input class="input${dpsManual ? ' is-manual' : ''}" id="dps-${esc(code)}" type="number" step="0.0001" min="0"
+               value="${Number.isFinite(dps) ? dps : ''}" data-edit="dps" data-code="${esc(code)}">
+      </div>
+      <div class="field">
+        <label class="lbl-row" for="px-${esc(code)}">
+          ${esc(t('f.price'))}${priceManual ? ' <span class="badge badge-manual">M</span>' : ''}
+        </label>
+        <input class="input${priceManual ? ' is-manual' : ''}" id="px-${esc(code)}" type="number" step="0.01" min="0"
+               value="${Number.isFinite(price) ? price : ''}" data-edit="price" data-code="${esc(code)}">
+      </div>
+      <span class="spacer"></span>
+      ${(priceManual || dpsManual)
+        ? `<button class="btn btn-sm" data-act="reset" data-code="${esc(code)}">${esc(t('act.reset'))}</button>`
+        : ''}
+    </div>
+  </article>`;
+}
+
+function viewDividend() {
+  const basisBtn = (id, key, tip) => `<button type="button" data-basis="${id}"
+      aria-pressed="${State.basis === id}" title="${esc(t(tip))}">${esc(t(key))}</button>`;
+
+  const bar = `<div class="basis-bar">
+    <span class="lab">${esc(t('div.basis'))}</span>
+    <div class="seg">
+      ${basisBtn('fy', 'div.basisFy', 'div.basisFyTip')}
+      ${basisBtn('ttm', 'div.basisTtm', 'div.basisTtmTip')}
+      ${basisBtn('manual', 'div.basisManual', 'div.basisManualTip')}
+    </div>
+    <span class="lab">${esc(t('div.afterTax'))}</span>
+    <div class="seg">
+      <button type="button" data-tax="over1y" aria-pressed="${State.taxTier === 'over1y'}">${esc(t('div.taxOver1y'))}</button>
+      <button type="button" data-tax="1m_1y" aria-pressed="${State.taxTier === '1m_1y'}">${esc(t('div.tax1m1y'))}</button>
+      <button type="button" data-tax="under1m" aria-pressed="${State.taxTier === 'under1m'}">${esc(t('div.taxUnder1m'))}</button>
+    </div>
+    <span class="spacer"></span>
+    <div class="field" style="width:118px">
+      <label for="bondYield">${esc(t('div.spread'))} · 10Y %</label>
+      <input class="input" id="bondYield" type="number" step="0.05" min="0" value="${State.bondYield}">
+    </div>
+  </div>`;
+
+  const cards = State.watchlist.map(renderDividendCard).join('');
+
+  return `<div class="view">
+    <section>
+      ${secHead(t('div.title'), t('div.hint'))}
+      ${bar}
+      <div class="grid grid-cards">${cards}</div>
+    </section>
+  </div>`;
+}
+
+
+/* ==================================================================
+   90-app.js
+   ================================================================== */
+/* ============================================================
+   应用外壳：路由、主题、语言、刷新调度、事件
+   ============================================================ */
+
+const VIEWS = [
+  { id: 'dashboard', key: 'nav.dashboard', render: () => viewDashboard() },
+  { id: 'dividend',  key: 'nav.dividend',  render: () => viewDividend() },
+  { id: 'valuation', key: 'nav.valuation', render: () => viewValuation() },
+  { id: 'technical', key: 'nav.technical', render: () => viewTechnical() },
+  { id: 'quality',   key: 'nav.quality',   render: () => viewQuality() },
+  { id: 'scorecard', key: 'nav.scorecard', render: () => viewScorecard() },
+  { id: 'manage',    key: 'nav.manage',    render: () => viewManage() },
+];
+
+/* ------------------------------ 主题 / 语言 ------------------------------ */
+
+function applyTheme() {
+  document.documentElement.dataset.theme = State.theme;
+  document.documentElement.style.colorScheme = State.theme;
+}
+
+function applyLang() {
+  const root = document.documentElement;
+  root.dataset.lang = State.lang;
+  root.lang = State.lang === 'en' ? 'en' : 'zh-CN';
+  for (const n of $$('[data-i18n]')) n.textContent = t(n.dataset.i18n);
+  const badge = $('#btnLang .lang-badge');
+  if (badge) badge.textContent = State.lang === 'zh' ? '中' : 'EN';
+  $('#boot .boot-text') && ($('#boot .boot-text').textContent = t('act.refreshing'));
+}
+
+/* ------------------------------ 顶栏 ------------------------------ */
+
+function renderNav() {
+  $('#modnav').innerHTML = VIEWS.map((v, i) => `
+    <button type="button" data-view="${v.id}" ${State.view === v.id ? 'aria-current="page"' : ''}>
+      <span class="nav-idx">${i + 1}</span>${esc(t(v.key))}
+    </button>`).join('');
+}
+
+function renderMarketStatus() {
+  const st = marketStatus();
+  const node = $('#mktStatus');
+  const label = { open: 'mkt.open', lunch: 'mkt.lunch', pre: 'mkt.pre', closed: 'mkt.closed' }[st];
+  node.dataset.open = st === 'open' ? '1' : '0';
+  $('.mkt-label', node).textContent = t(label);
+  const ts = quoteTimestamp();
+  $('.mkt-time', node).textContent = ts ? fmtTime(ts) : '';
+  node.title = ts ? `${t('mkt.updated')} ${fmtTime(ts)}` : '';
+}
+
+function renderStaleBanner() {
+  const b = $('#staleBanner');
+  if (State.quoteFailed && State.lastQuoteAt) {
+    b.hidden = false;
+    b.innerHTML = `<span aria-hidden="true">⚠</span><span>${esc(t('mkt.stale'))} · ${fmtTime(quoteTimestamp())}</span>`;
+  } else {
+    b.hidden = true;
+  }
+}
+
+/* ------------------------------ 渲染 ------------------------------ */
+
+let renderQueued = false;
+/**
+ * 合并同一轮内的多次 render 调用。
+ * 用 setTimeout 而非 requestAnimationFrame —— 后台标签页不合成帧，
+ * rAF 回调可能永远不触发，页面会停在空白骨架上。
+ */
+function render() {
+  if (renderQueued) return;
+  renderQueued = true;
+  setTimeout(() => {
+    renderQueued = false;
+    renderNav();
+    renderMarketStatus();
+    renderStaleBanner();
+    const view = VIEWS.find((v) => v.id === State.view) || VIEWS[0];
+    const main = $('#main');
+    const keepScroll = main.dataset.view === view.id ? window.scrollY : 0;
+    main.dataset.view = view.id;
+    try {
+      main.innerHTML = view.render();
+    } catch (err) {
+      console.error('[render]', err);
+      main.innerHTML = `<div class="empty"><b>${esc(t('err.noData'))}</b><span>${esc(String(err && err.message || err))}</span></div>`;
+    }
+    if (keepScroll) window.scrollTo(0, keepScroll);
+    afterRender();
+  }, 0);
+}
+
+/** 渲染后需要 JS 介入的部分（图表等）由各视图自行挂钩 */
+function afterRender() {
+  if (typeof mountCharts === 'function') mountCharts();
+}
+
+function go(viewId) {
+  if (!VIEWS.some((v) => v.id === viewId)) return;
+  State.view = viewId;
+  persist();
+  render();
+}
+
+/* ------------------------------ 取数 ------------------------------ */
+
+async function refreshQuotes({ silent = false } = {}) {
+  const codes = [...State.watchlist.map((s) => s.code), ...INDICES.map((i) => i.code)];
+  const btn = $('#btnRefresh');
+  if (!silent) btn?.classList.add('is-busy');
+  try {
+    const q = await fetchQuotes(codes);
+    if (!Object.keys(q).length) throw new Error('empty');
+    for (const [code, v] of Object.entries(q)) {
+      if (INDICES.some((i) => i.code === code)) State.data.indices[code] = v;
+      else State.data.quotes[code] = v;
+    }
+    State.lastQuoteAt = Date.now();
+    State.quoteFailed = false;
+  } catch (err) {
+    console.warn('[quotes]', err);
+    State.quoteFailed = true;
+    if (!silent) toast(t('err.quote'), true);
+  } finally {
+    if (!silent) btn?.classList.remove('is-busy');
+    render();
+  }
+}
+
+/** 分红与财报：日内基本不变，缓存 12 小时 */
+async function refreshFundamentals() {
+  const codes = State.watchlist.map((s) => s.code);
+  if (!codes.length) return;
+  const [div, fin] = await Promise.allSettled([fetchDividends(codes), fetchFinancials(codes)]);
+  if (div.status === 'fulfilled') Object.assign(State.data.dividends, div.value);
+  else console.warn('[dividends]', div.reason);
+  if (fin.status === 'fulfilled') Object.assign(State.data.financials, fin.value);
+  else console.warn('[financials]', fin.reason);
+  render();
+}
+
+/** K 线按需加载，一只一只来，避免瞬间打满接口 */
+async function loadKlines(codes, period = 'day') {
+  for (const code of codes) {
+    if (State.data.klines[code]?.[period]) continue;
+    try {
+      const bars = await fetchKline(code, period);
+      (State.data.klines[code] ||= {})[period] = bars;
+    } catch (err) {
+      console.warn('[kline]', code, period, err);
+      (State.data.klines[code] ||= {})[period] = [];
+    }
+  }
+  render();
+}
+
+/* ------------------------------ 自动刷新 ------------------------------ */
+
+let refreshTimer = null;
+function scheduleRefresh() {
+  clearInterval(refreshTimer);
+  refreshTimer = setInterval(() => {
+    if (document.hidden) return;
+    const st = marketStatus();
+    if (st === 'open' || st === 'pre') refreshQuotes({ silent: true });
+    else renderMarketStatus();
+  }, CFG.refreshMs);
+}
+
+/* ------------------------------ 事件 ------------------------------ */
+
+function bindEvents() {
+  $('#btnTheme').addEventListener('click', () => {
+    State.theme = State.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(); persist(); render();
+  });
+
+  $('#btnLang').addEventListener('click', () => {
+    State.lang = State.lang === 'zh' ? 'en' : 'zh';
+    applyLang(); persist(); render();
+  });
+
+  $('#btnRefresh').addEventListener('click', () => refreshQuotes());
+
+  document.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-view]');
+    if (nav) { go(nav.dataset.view); return; }
+
+    const basis = e.target.closest('[data-basis]');
+    if (basis) { State.basis = basis.dataset.basis; persist(); render(); return; }
+
+    const tax = e.target.closest('[data-tax]');
+    if (tax) { State.taxTier = tax.dataset.tax; persist(); render(); return; }
+
+    const act = e.target.closest('[data-act]');
+    if (act) { handleAction(act.dataset.act, act.dataset, e); return; }
+  });
+
+  // 手工编辑：change 事件（失焦或回车）才写入，避免边打字边重算
+  document.addEventListener('change', (e) => {
+    const inp = e.target.closest('[data-edit]');
+    if (inp) {
+      const v = parseFloat(inp.value);
+      setOverride(inp.dataset.code, inp.dataset.edit, Number.isFinite(v) ? v : null);
+      render();
+      return;
+    }
+    if (e.target.id === 'bondYield') {
+      const v = parseFloat(e.target.value);
+      if (Number.isFinite(v)) { State.bondYield = v; persist(); render(); }
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur();
+  });
+
+  // 标签页重新可见时补一次行情
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && ['open', 'pre'].includes(marketStatus())) refreshQuotes({ silent: true });
+  });
+
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (ev) => {
+    // 用户没手动切过主题时才跟随系统
+    try { if (!JSON.parse(localStorage.getItem(APP.storeKey) || '{}').theme) {
+      State.theme = ev.matches ? 'light' : 'dark'; applyTheme(); render();
+    } } catch { /* 忽略 */ }
+  });
+}
+
+function handleAction(act, data) {
+  switch (act) {
+    case 'reset':
+      delete State.overrides[data.code];
+      persist(); render();
+      break;
+    default:
+      if (typeof handleViewAction === 'function') handleViewAction(act, data);
+  }
+}
+
+/* ------------------------------ 启动 ------------------------------ */
+
+async function boot() {
+  restore();
+  applyTheme();
+  applyLang();
+  bindEvents();
+
+  $('#boot').hidden = true;
+  $('#topbar').hidden = false;
+  $('#main').hidden = false;
+  $('#footer').hidden = false;
+  applyLang();
+  render();
+
+  await refreshQuotes({ silent: true });
+  scheduleRefresh();
+  refreshFundamentals();
+  loadKlines(State.watchlist.map((s) => s.code), 'week');
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+/* ============================================================
+   设计令牌
+   ------------------------------------------------------------
+   配色经 dataviz validate_palette.js 针对本站自有画布逐项验证：
+
+   · 分类色 3 槽 (blue/orange/aqua) —— 图表序列上限 3 条
+       深色面 #111721  all-pairs  CVD ΔE 9.4 · 常视 20.9 · 对比 ≥3:1   全 PASS
+       浅色面 #ffffff  all-pairs  CVD ΔE 9.2 · 常视 24.0              全 PASS
+       (浅色 aqua 对比 2.82 触发 relief 义务 → 全站图表序列一律直接标注)
+
+   · 涨跌语义对（A股惯例 红涨绿跌，跌色取青绿以拉开色盲距离）
+       深色面  #f2555a ↔ #00bfa0   CVD ΔE 9.5   常视 32.4   全 PASS
+       浅色面  #d92b2b ↔ #00a388   CVD ΔE 11.7  常视 32.4   全 PASS
+       红绿本身是色盲最差组合 —— 全站涨跌值一律附 ▲▼ 与正负号，
+       颜色永远不是唯一信息通道。
+
+   · 三条以上的有序序列（MA5/10/20/60/120/250）不使用分类色，
+     改用「3 主色 + 灰虚线参考线」，避免 all-pairs 色盲不可分。
+   ============================================================ */
+
+:root {
+  /* —— 字体 —— */
+  --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas,
+               "Liberation Mono", monospace;
+
+  --fs-xxs: 10.5px;
+  --fs-xs:  11.5px;
+  --fs-sm:  12.5px;
+  --fs-md:  13.5px;
+  --fs-lg:  15px;
+  --fs-xl:  18px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+  --fs-hero: 42px;
+
+  /* —— 间距 —— */
+  --sp-1: 4px;   --sp-2: 6px;   --sp-3: 8px;   --sp-4: 12px;
+  --sp-5: 16px;  --sp-6: 20px;  --sp-7: 24px;  --sp-8: 32px;  --sp-9: 44px;
+
+  --r-sm: 4px;  --r-md: 8px;  --r-lg: 12px;  --r-xl: 16px;  --r-pill: 999px;
+
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  --topbar-h: 56px;
+  --maxw: 1560px;
+
+  /* —— 状态色（固定，不随主题变化）—— */
+  --st-good:     #0ca30c;
+  --st-warning:  #fab219;
+  --st-serious:  #ec835a;
+  --st-critical: #d03b3b;
+}
+
+/* ============================ 深色（默认）============================ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --plane:      #0a0e14;   /* 页面底 */
+  --surface:    #111721;   /* 卡片 / 图表画布 */
+  --raised:     #161d29;   /* 抬升块：表头、内嵌面板 */
+  --sunken:     #0c1119;   /* 凹陷块：输入框、地块槽 */
+  --overlay:    #1b2331;   /* 浮层：tooltip、下拉 */
+
+  --ink:        #eef2f7;   /* 主文字 */
+  --ink-2:      #a8b4c4;   /* 次文字 */
+  --ink-3:      #6b7889;   /* 弱文字 / 轴标签 */
+
+  --line:       rgba(255,255,255,.09);   /* 描边 */
+  --line-2:     rgba(255,255,255,.05);   /* 网格线 */
+  --line-strong:rgba(255,255,255,.17);
+
+  --accent:     #4c8dff;   /* 品牌强调 */
+  --accent-ink: #ffffff;
+  --accent-wash:rgba(76,141,255,.13);
+
+  /* 涨跌（A股：红涨绿跌） */
+  --up:         #f2555a;
+  --down:       #00bfa0;
+  --flat:       #7b879a;
+  --up-wash:    rgba(242,85,90,.14);
+  --down-wash:  rgba(0,191,160,.13);
+
+  /* 股息地块：达标 / 未达标 */
+  --met:        #00bfa0;
+  --met-wash:   rgba(0,191,160,.15);
+  --met-edge:   rgba(0,191,160,.42);
+  --unmet:      #f5a524;
+  --unmet-wash: rgba(245,165,36,.12);
+  --unmet-edge: rgba(245,165,36,.34);
+
+  /* 图表分类色（上限 3 条序列） */
+  --series-1:   #3987e5;
+  --series-2:   #d95926;
+  --series-3:   #199e70;
+  --series-ref: #6b7889;   /* 灰虚线参考线，不计入分类槽 */
+
+  --band:       rgba(76,141,255,.14);   /* 分位带填充 */
+  --band-edge:  rgba(76,141,255,.32);
+
+  --shadow-1: 0 1px 2px rgba(0,0,0,.5);
+  --shadow-2: 0 4px 16px rgba(0,0,0,.45);
+  --shadow-3: 0 12px 40px rgba(0,0,0,.55);
+
+  --scrim: rgba(5,8,12,.72);
+}
+
+/* ============================ 浅色 ============================ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --plane:      #eef1f5;
+  --surface:    #ffffff;
+  --raised:     #f6f8fa;
+  --sunken:     #f0f3f7;
+  --overlay:    #ffffff;
+
+  --ink:        #101725;
+  --ink-2:      #4a5568;
+  --ink-3:      #78849a;
+
+  --line:       rgba(16,23,37,.11);
+  --line-2:     rgba(16,23,37,.06);
+  --line-strong:rgba(16,23,37,.2);
+
+  --accent:     #1f6feb;
+  --accent-ink: #ffffff;
+  --accent-wash:rgba(31,111,235,.09);
+
+  --up:         #d92b2b;
+  --down:       #00a388;
+  --flat:       #78849a;
+  --up-wash:    rgba(217,43,43,.09);
+  --down-wash:  rgba(0,163,136,.10);
+
+  --met:        #00a388;
+  --met-wash:   rgba(0,163,136,.11);
+  --met-edge:   rgba(0,163,136,.38);
+  --unmet:      #c77700;
+  --unmet-wash: rgba(199,119,0,.10);
+  --unmet-edge: rgba(199,119,0,.30);
+
+  --series-1:   #2a78d6;
+  --series-2:   #eb6834;
+  --series-3:   #1baf7a;
+  --series-ref: #98a2b3;
+
+  --band:       rgba(42,120,214,.11);
+  --band-edge:  rgba(42,120,214,.30);
+
+  --shadow-1: 0 1px 2px rgba(16,23,37,.07);
+  --shadow-2: 0 4px 14px rgba(16,23,37,.09);
+  --shadow-3: 0 12px 36px rgba(16,23,37,.13);
+
+  --scrim: rgba(16,23,37,.4);
+}
+
+/* 无 data-theme 显式声明时跟随系统 —— :where() 保证优先级低于上面的显式主题 */
+@media (prefers-color-scheme: light) {
+  :root:where(:not([data-theme])) {
+    color-scheme: light;
+    --plane: #eef1f5;  --surface: #ffffff;  --raised: #f6f8fa;
+    --sunken: #f0f3f7; --overlay: #ffffff;
+    --ink: #101725;    --ink-2: #4a5568;    --ink-3: #78849a;
+    --line: rgba(16,23,37,.11); --line-2: rgba(16,23,37,.06);
+    --line-strong: rgba(16,23,37,.2);
+    --accent: #1f6feb; --accent-wash: rgba(31,111,235,.09);
+    --up: #d92b2b;     --down: #00a388;     --flat: #78849a;
+    --up-wash: rgba(217,43,43,.09); --down-wash: rgba(0,163,136,.10);
+    --met: #00a388;    --met-wash: rgba(0,163,136,.11); --met-edge: rgba(0,163,136,.38);
+    --unmet: #c77700;  --unmet-wash: rgba(199,119,0,.10); --unmet-edge: rgba(199,119,0,.30);
+    --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-ref: #98a2b3;
+    --band: rgba(42,120,214,.11); --band-edge: rgba(42,120,214,.30);
+    --shadow-1: 0 1px 2px rgba(16,23,37,.07);
+    --shadow-2: 0 4px 14px rgba(16,23,37,.09);
+    --shadow-3: 0 12px 36px rgba(16,23,37,.13);
+    --scrim: rgba(16,23,37,.4);
+  }
+}
