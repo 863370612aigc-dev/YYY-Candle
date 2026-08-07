@@ -272,7 +272,7 @@ async function fetchFinancials(codes) {
 
   const rows = await emReport(
     'RPT_LICO_FN_CPD',
-    'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
+    'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
     inList(codes),
     { pageSize: 400, sort: 'REPORTDATE', sortType: -1 },
   );
@@ -287,6 +287,9 @@ async function fetchFinancials(codes) {
     if (!full) continue;
     out[full].push({
       date: r.REPORTDATE ? r.REPORTDATE.slice(0, 10) : null,
+      // 公告日 —— 算历史 PE/PB 分位时必须用它做时点对齐，
+      // 否则会把还没披露的财报用在更早的股价上（前视偏差）
+      noticeDate: r.NOTICE_DATE ? r.NOTICE_DATE.slice(0, 10) : null,
       q: r.QDATE || '',
       eps: r.BASIC_EPS ?? null,          // 当期累计每股收益
       bps: r.BPS ?? null,

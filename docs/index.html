@@ -849,6 +849,382 @@ svg { display: block; }
   .basis-bar { padding: var(--sp-3) var(--sp-4); }
 }
 
+
+/* ==================================================================
+   50-charts.css
+   ================================================================== */
+/* ============================================================
+   图表
+   ============================================================ */
+
+.chart { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.chart-title {
+  font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2);
+  letter-spacing: .02em;
+}
+.chart-canvas { position: relative; width: 100%; min-width: 0; }
+.chart-canvas svg { width: 100%; height: auto; overflow: visible; }
+
+/* 图例 —— 序列 ≥2 条时必有 */
+.chart-legend {
+  display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-xxs); color: var(--ink-3);
+}
+.lg-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.lg-mark { width: 12px; height: 2px; border-radius: 1px; background: currentColor; flex: none; }
+.lg-mark.is-dash {
+  height: 0; border-top: 2px dashed currentColor; border-radius: 0;
+}
+.lg-mark.c-s1 { color: var(--series-1); }
+.lg-mark.c-s2 { color: var(--series-2); }
+.lg-mark.c-s3 { color: var(--series-3); }
+.lg-mark.c-ref { color: var(--series-ref); }
+.lg-mark.c-band-mark { height: 8px; border-radius: 2px; background: var(--band); box-shadow: inset 0 0 0 1px var(--band-edge); }
+.lg-mark.c-median-mark { color: var(--ink-3); }
+.lg-mark.c-now-mark { color: var(--accent); height: 8px; width: 8px; border-radius: 50%; }
+
+/* —— 轴与网格：发丝线，退到背景 —— */
+.c-grid { stroke: var(--line-2); stroke-width: 1; }
+.c-grid.c-zero { stroke: var(--line-strong); }
+.c-axis { stroke: var(--line); stroke-width: 1; }
+.c-tick {
+  fill: var(--ink-3); font-size: 9.5px; font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.c-xlab { fill: var(--ink-3); font-size: 9px; font-family: var(--font-mono); }
+
+/* —— 涨跌（A股 红涨绿跌）—— */
+.c-up   { stroke: var(--up); fill: var(--up); color: var(--up); }
+.c-down { stroke: var(--down); fill: var(--down); color: var(--down); }
+.c-wick { stroke-width: 1; }
+.c-body { stroke-width: 0; }
+.c-vol  { stroke-width: 0; opacity: .58; }
+
+/* —— 均线：主线 2px 实线，长周期灰虚线 —— */
+.c-ma { fill: none; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.c-ma.c-s1 { stroke: var(--series-1); }
+.c-ma.c-s2 { stroke: var(--series-2); }
+.c-ma.c-s3 { stroke: var(--series-3); }
+.c-ma.c-ref { stroke: var(--series-ref); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .75; }
+
+/* 线尾直接标注 —— 识别不靠颜色单独承担 */
+.c-lab {
+  font-size: 9px; font-weight: 650; font-family: var(--font-mono);
+}
+.c-lab.c-s1 { fill: var(--series-1); }
+.c-lab.c-s2 { fill: var(--series-2); }
+.c-lab.c-s3 { fill: var(--series-3); }
+
+/* —— 分位带 —— */
+.c-band { fill: var(--band); }
+.c-median { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.c-area { fill: var(--band); opacity: .5; stroke: none; }
+.c-line { fill: none; stroke: var(--series-1); stroke-width: 1.8; stroke-linejoin: round; }
+.c-now { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 5 3; }
+.c-now-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.c-now-lab {
+  fill: var(--accent); font-size: 9.5px; font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+/* —— 柱 —— */
+.c-bar { stroke: none; }
+.c-bar.c-s1 { fill: var(--series-1); }
+.c-bar.c-s2 { fill: var(--series-2); }
+.c-bar.c-s3 { fill: var(--series-3); }
+
+/* —— 十字光标 —— */
+.c-cross-v { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.c-cross-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+
+.chart-tip {
+  position: absolute; z-index: 5; pointer-events: none;
+  display: grid; grid-template-columns: auto auto; gap: 1px var(--sp-3);
+  padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md);
+  background: var(--overlay); box-shadow: var(--shadow-2), 0 0 0 1px var(--line);
+  font-size: var(--fs-xxs); white-space: nowrap;
+}
+.chart-tip u {
+  grid-column: 1 / -1; text-decoration: none; font-weight: 650;
+  color: var(--ink); font-family: var(--font-mono);
+  padding-bottom: 2px; margin-bottom: 2px; border-bottom: 1px solid var(--line-2);
+}
+.chart-tip i { font-style: normal; color: var(--ink-3); }
+.chart-tip b {
+  font-weight: 600; text-align: right;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+}
+
+/* —— 迷你走势 —— */
+.spark { width: 96px; height: 26px; flex: none; }
+
+/* —— 位置条 —— */
+.posbar { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.posbar-track {
+  position: relative; height: 6px; border-radius: var(--r-pill);
+  background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.posbar-fill {
+  position: absolute; inset: 0 auto 0 0; border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--down), var(--accent), var(--up));
+  opacity: .8;
+}
+.posbar-knob {
+  position: absolute; top: 50%; translate: -50% -50%;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 2px var(--surface), var(--shadow-1);
+}
+.posbar-knob span {
+  position: absolute; bottom: 13px; left: 50%; translate: -50% 0;
+  font-size: var(--fs-xxs); font-weight: 650; white-space: nowrap;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.posbar-ends {
+  display: flex; justify-content: space-between;
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— 雷达 —— */
+.radar { width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
+.r-ring { fill: none; stroke: var(--line-2); stroke-width: 1; }
+.r-spoke { stroke: var(--line-2); stroke-width: 1; }
+.r-area { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.8; }
+.r-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.r-lab { fill: var(--ink-2); font-size: 9.5px; font-weight: 600; }
+.r-val {
+  fill: var(--ink-3); font-size: 9px; font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==================================================================
+   60-modules.css
+   ================================================================== */
+/* ============================================================
+   驾驶舱 / 技术 / 估值 / 质量 / 评分卡 / 管理
+   ============================================================ */
+
+/* —— 指数条 —— */
+.idx-ribbon {
+  display: grid; gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.idx {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface); border-radius: var(--r-md);
+  box-shadow: 0 0 0 1px var(--line);
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+}
+.idx-name {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.idx-px {
+  font-size: var(--fs-xl); font-weight: 640; letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.idx-chg { font-size: var(--fs-xs); }
+
+/* —— 信号列表 —— */
+.siglist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.sig {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line-2);
+  font-size: var(--fs-sm);
+}
+.sig:last-child { border-bottom: 0; }
+.sig-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex: none;
+  background: var(--ink-3); translate: 0 -1px;
+}
+.sig-critical .sig-dot { background: var(--st-critical); box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-critical) 20%, transparent); }
+.sig-warning  .sig-dot { background: var(--st-warning); }
+.sig-serious  .sig-dot { background: var(--st-serious); }
+.sig-good     .sig-dot { background: var(--met); }
+.sig-accent   .sig-dot { background: var(--accent); }
+.sig-name {
+  font-weight: 620; color: var(--ink); flex: none;
+  border-bottom: 1px dotted var(--line-strong);
+}
+.sig-name:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.sig-text { color: var(--ink-2); min-width: 0; }
+.sig-critical .sig-text { color: var(--st-critical); }
+
+/* 表内链接按钮 */
+.link {
+  font: inherit; font-weight: 600; color: var(--ink);
+  border-bottom: 1px dotted var(--line-strong);
+}
+.link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.spark-cell { width: 100px; padding-top: 3px !important; padding-bottom: 3px !important; }
+
+/* —— 标的选择器 —— */
+.picker {
+  display: flex; gap: var(--sp-2); flex-wrap: wrap;
+  padding: var(--sp-3);
+  background: var(--raised); border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px var(--line);
+  margin-bottom: var(--sp-5);
+}
+.picker button {
+  padding: 5px 11px; border-radius: var(--r-pill);
+  font-size: var(--fs-xs); font-weight: 550; color: var(--ink-2);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  transition: all var(--dur-fast) var(--ease);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.picker button:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.picker button[aria-pressed="true"] {
+  color: var(--accent-ink); background: var(--accent);
+  box-shadow: 0 1px 4px var(--accent-wash);
+}
+.picker button .py {
+  font-size: var(--fs-xxs); opacity: .82; font-variant-numeric: tabular-nums;
+}
+
+/* —— 指标网格 —— */
+.metrics {
+  display: grid; gap: var(--sp-3) var(--sp-5);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.metric { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.metric .mk {
+  font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .03em;
+  display: flex; align-items: center; gap: 4px;
+}
+.metric .mv {
+  font-size: var(--fs-lg); font-weight: 620; letter-spacing: -.015em;
+  font-variant-numeric: tabular-nums;
+}
+.metric .ms { font-size: var(--fs-xxs); color: var(--ink-3); }
+
+/* —— 支撑压力位 —— */
+.levels { display: flex; flex-direction: column; gap: var(--sp-2); }
+.lvl {
+  display: flex; align-items: center; gap: var(--sp-3);
+  font-size: var(--fs-sm); font-variant-numeric: tabular-nums;
+}
+.lvl .lp { font-weight: 620; width: 62px; }
+.lvl .ld { font-size: var(--fs-xs); color: var(--ink-3); width: 58px; }
+.lvl .lbar { flex: 1; height: 4px; border-radius: var(--r-pill); background: var(--sunken); overflow: hidden; }
+.lvl .lbar i { display: block; height: 100%; border-radius: var(--r-pill); }
+.lvl.sup .lp { color: var(--down); }
+.lvl.sup .lbar i { background: var(--down); }
+.lvl.res .lp { color: var(--up); }
+.lvl.res .lbar i { background: var(--up); }
+
+/* —— 信号标签组 —— */
+.sigtags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+/* —— 红旗列表 —— */
+.flaglist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.flaglist li {
+  display: flex; align-items: flex-start; gap: var(--sp-2);
+  padding: var(--sp-3); border-radius: var(--r-md);
+  font-size: var(--fs-xs); line-height: 1.55;
+}
+.flaglist li .fi { flex: none; font-size: var(--fs-sm); line-height: 1.3; }
+.fl-critical { background: color-mix(in srgb, var(--st-critical) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-critical) 30%, transparent); color: var(--ink-2); }
+.fl-critical .fi { color: var(--st-critical); }
+.fl-serious  { background: color-mix(in srgb, var(--st-serious) 11%, transparent);  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-serious) 28%, transparent);  color: var(--ink-2); }
+.fl-serious .fi { color: var(--st-serious); }
+.fl-warning  { background: color-mix(in srgb, var(--st-warning) 12%, transparent);  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-warning) 30%, transparent);  color: var(--ink-2); }
+.fl-warning .fi { color: var(--st-warning); }
+.fl-none { background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-3); }
+.fl-none .fi { color: var(--met); }
+
+/* —— 评分卡 —— */
+.scorecard {
+  display: grid; gap: var(--sp-5);
+  grid-template-columns: minmax(220px, 260px) 1fr;
+  align-items: start;
+}
+.score-hero {
+  display: flex; flex-direction: column; align-items: center; gap: var(--sp-2);
+  text-align: center;
+}
+.score-hero .sv {
+  font-size: var(--fs-hero); font-weight: 700; line-height: 1;
+  letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+}
+.score-hero .sl {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .05em; text-transform: uppercase;
+}
+.s-strong { color: var(--met); }
+.s-ok     { color: var(--accent); }
+.s-watch  { color: var(--st-warning); }
+.s-weak   { color: var(--st-serious); }
+.s-trap   { color: var(--st-critical); }
+
+/* 维度条 */
+.dims { display: flex; flex-direction: column; gap: var(--sp-3); }
+.dim { display: grid; grid-template-columns: 58px 1fr 40px; gap: var(--sp-3); align-items: center; font-size: var(--fs-sm); }
+.dim .dk { color: var(--ink-2); }
+.dim .dbar { height: 7px; border-radius: var(--r-pill); background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); overflow: hidden; }
+.dim .dbar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--accent); }
+.dim .dv { text-align: right; font-weight: 620; font-variant-numeric: tabular-nums; }
+.dim .dw { font-size: var(--fs-xxs); color: var(--ink-3); }
+
+/* 建仓阶梯 */
+.ladder-steps { display: flex; flex-direction: column; gap: var(--sp-2); }
+.step {
+  display: grid; grid-template-columns: 54px 1fr auto auto; gap: var(--sp-3);
+  align-items: center; padding: var(--sp-3);
+  border-radius: var(--r-md); background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: var(--fs-sm); font-variant-numeric: tabular-nums;
+}
+.step.reached { background: var(--met-wash); box-shadow: inset 0 0 0 1px var(--met-edge); }
+.step .st { font-weight: 650; }
+.step.reached .st { color: var(--met); }
+.step .sp { font-size: var(--fs-lg); font-weight: 640; letter-spacing: -.02em; }
+.step .sw {
+  padding: 2px 8px; border-radius: var(--r-sm);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-xs); font-weight: 600;
+}
+.step .sn { font-size: var(--fs-xs); color: var(--ink-3); }
+.step.reached .sn { color: var(--met); }
+
+/* —— 管理 —— */
+.mg-form {
+  display: flex; gap: var(--sp-3); align-items: flex-end; flex-wrap: wrap;
+}
+.mg-form .field { width: 156px; }
+.mg-list { display: flex; flex-direction: column; }
+.mg-row {
+  display: grid; grid-template-columns: 1fr 96px 96px 150px auto;
+  gap: var(--sp-3); align-items: center;
+  padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-2);
+  font-size: var(--fs-sm);
+}
+.mg-row:last-child { border-bottom: 0; }
+.mg-row .mn { display: flex; flex-direction: column; min-width: 0; }
+.mg-row .mn b { font-weight: 620; }
+.mg-row .mn code { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-3); }
+.mg-io { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: center; }
+.mg-io textarea {
+  width: 100%; min-height: 92px; resize: vertical;
+  padding: var(--sp-3); border-radius: var(--r-md);
+  background: var(--sunken); color: var(--ink); border: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.5;
+}
+.mg-io textarea:focus { outline: none; border-color: var(--accent); }
+
+@media (max-width: 900px) {
+  .scorecard { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .mg-row { grid-template-columns: 1fr auto; gap: var(--sp-2); }
+  .mg-row .mt, .mg-row .md { display: none; }
+  .step { grid-template-columns: 48px 1fr auto; }
+  .step .sn { display: none; }
+  .dim { grid-template-columns: 50px 1fr 34px; }
+}
+
 </style>
 </head>
 <body>
@@ -897,7 +1273,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-07 08:28:29</span>
+      <span class="build" title="build time">2026-08-07 08:48:25</span>
     </p>
   </div>
 </footer>
@@ -1088,6 +1464,103 @@ const I18N = {
     'unit.year': '年',
     'unit.yi': '亿',
 
+    'score.dividend': '股息',
+    'score.valuation': '估值',
+    'score.quality': '质量',
+    'score.technical': '技术',
+    'score.momentum': '动量',
+    'score.total': '买入性价比',
+    'score.totalTip': '五维加权：股息 30% · 估值 20% · 质量 20% · 技术 20% · 动量 10%。分数是相对自身历史与常用阈值的位置，不是预测。',
+    'score.coverage': '{n}/5 维有数据',
+    'score.ladder': '分批建仓阶梯',
+    'score.ladderTip': '档位越高对应股价越低，投入越重 —— 不在最贵的地方下最重的注。',
+    'score.batch': '批次',
+    'score.weight': '仓位',
+    'score.avgCost': '满仓摊平成本',
+    'score.avgYield': '摊平后股息率',
+    'score.filled': '已触发',
+    'score.reached': '已到价',
+    'score.waiting': '待回落',
+
+    'verdict.strong': '深度低估 · 可分批建仓',
+    'verdict.ok': '性价比尚可 · 逢跌分批',
+    'verdict.watch': '仅可观察 · 等更好价格',
+    'verdict.avoid': '性价比不足 · 暂避',
+    'verdict.trap': '股息陷阱风险 · 优先回避',
+    'verdict.na': '数据不足',
+
+    'flag.title': '风险红旗',
+    'flag.none': '未触发红旗',
+    'flag.dprOver': '派息率 {v}，分红已超出当期盈利，不可持续',
+    'flag.trap': '典型股息陷阱形态：净利同比 {p} 却挂着 {y} 股息率，高股息由业绩下滑与股价下跌被动推高',
+    'flag.profitDrop': '净利同比 {p}，盈利明显下滑',
+    'flag.gap': '近 5 个财年分红有断档，分红连续性不可靠',
+    'flag.passive': '近一年跌 {p}，当前高股息很可能是「被动高股息」',
+    'flag.overEstimate': '手工派息比接口实算高 {pct}%，股息率被高估',
+    'flag.lowRoe': '年化 ROE 仅 {v}，资本回报偏低',
+
+    'dash.indices': '大盘温度',
+    'dash.portfolio': '组合概览',
+    'dash.signals': '今日信号',
+    'dash.count': '标的数',
+    'dash.avgYield': '加权股息率',
+    'dash.todayChg': '组合today涨跌',
+    'dash.metCount': '达标标的',
+    'dash.avgScore': '平均评分',
+    'dash.noSignal': '今日无触发信号',
+    'dash.sigMet': '已达 {tier}% 股息率档位',
+    'dash.sigNear': '距 {tier}% 档位仅 {pct}%',
+    'dash.sigTop': '评分 {v} 分，组合内领先',
+    'dash.sigFlag': '触发风险红旗',
+    'dash.sigEx': '{n} 天内公布的分红方案待除息',
+
+    'tech.title': '技术面',
+    'tech.pos52': '52周位置',
+    'tech.maStack': '均线排列',
+    'tech.bull': '多头排列',
+    'tech.bear': '空头排列',
+    'tech.mixed': '交织',
+    'tech.support': '支撑',
+    'tech.resistance': '压力',
+    'tech.vol': '年化波动',
+    'tech.mdd': '近一年最大回撤',
+    'tech.streak': '连续',
+    'tech.streakUp': '连涨 {n} 日',
+    'tech.streakDown': '连跌 {n} 日',
+    'tech.volSurge': '量能比',
+    'tech.signals': '量价信号',
+
+    'val.title': '估值分位',
+    'val.pePct': 'PE 分位',
+    'val.pbPct': 'PB 分位',
+    'val.pctTip': '近 6 年周线分位，用当时已披露的财报做时点对齐。分位越低越便宜。',
+    'val.cheap': '低估区',
+    'val.fair': '合理区',
+    'val.rich': '高估区',
+
+    'qual.title': '基本面质量',
+    'qual.roe': '年化 ROE',
+    'qual.revYoY': '营收同比',
+    'qual.profitYoY': '净利同比',
+    'qual.eps': '每股收益 TTM',
+    'qual.bps': '每股净资产',
+    'qual.trend': '近八期趋势',
+
+    'mg.title': '自选股管理',
+    'mg.addCode': '股票代码',
+    'mg.addHint': '如 sh601088 或 601088、000651',
+    'mg.dps': '每股派息（可留空自动取）',
+    'mg.checking': '校验中…',
+    'mg.added': '已添加 {name}',
+    'mg.exists': '该股票已在列表中',
+    'mg.tiers': '档位设置',
+    'mg.tiersHint': '逗号分隔，从高到低，如 6,5.5,5,4.5,4',
+    'mg.ladderCfg': '建仓阶梯',
+    'mg.shareHint': '分享链接包含你的股票池与手工值，不含任何账户信息',
+    'mg.importOk': '已导入 {n} 只股票',
+    'mg.importErr': 'JSON 格式不正确',
+    'mg.resetAll': '恢复默认股票池',
+
     'foot.disclaimer': '本页所有数据来自公开行情接口，仅供研究参考，不构成任何投资建议。股市有风险，据此操作风险自负。历史分红不代表未来分红能力，请自行核实数据准确性。',
     'foot.sources': '数据来源',
 
@@ -1186,6 +1659,103 @@ const I18N = {
     'unit.year': 'y',
     'unit.yi': '00M',
 
+    'score.dividend': 'Dividend',
+    'score.valuation': 'Valuation',
+    'score.quality': 'Quality',
+    'score.technical': 'Technical',
+    'score.momentum': 'Momentum',
+    'score.total': 'Buy-value score',
+    'score.totalTip': 'Weighted: dividend 30% · valuation 20% · quality 20% · technical 20% · momentum 10%. The score places the stock against its own history and common thresholds — it is not a forecast.',
+    'score.coverage': '{n}/5 dimensions have data',
+    'score.ladder': 'Scale-in ladder',
+    'score.ladderTip': 'Higher target yield means a lower price and a heavier tranche — never put the biggest bet at the most expensive price.',
+    'score.batch': 'Tranche',
+    'score.weight': 'Size',
+    'score.avgCost': 'Blended cost if fully filled',
+    'score.avgYield': 'Yield at blended cost',
+    'score.filled': 'Triggered',
+    'score.reached': 'At price',
+    'score.waiting': 'Awaiting drop',
+
+    'verdict.strong': 'Deeply undervalued · scale in',
+    'verdict.ok': 'Reasonable value · buy dips',
+    'verdict.watch': 'Watch only · wait for a better price',
+    'verdict.avoid': 'Poor value · stand aside',
+    'verdict.trap': 'Dividend-trap risk · avoid',
+    'verdict.na': 'Insufficient data',
+
+    'flag.title': 'Red flags',
+    'flag.none': 'No red flags',
+    'flag.dprOver': 'Payout ratio {v} — the dividend exceeds current earnings and cannot hold',
+    'flag.trap': 'Classic dividend trap: net profit {p} yet a {y} yield — the high yield is being propped up by falling earnings and a falling price',
+    'flag.profitDrop': 'Net profit {p} — earnings clearly deteriorating',
+    'flag.gap': 'A dividend was skipped in the last 5 fiscal years — continuity is unreliable',
+    'flag.passive': 'Down {p} over the past year — the high yield is likely passive, not earned',
+    'flag.overEstimate': 'Manual dividend runs {pct}% above the computed figure — the yield is overstated',
+    'flag.lowRoe': 'Annualised ROE only {v} — weak return on capital',
+
+    'dash.indices': 'Market temperature',
+    'dash.portfolio': 'Portfolio',
+    'dash.signals': 'Signals today',
+    'dash.count': 'Holdings',
+    'dash.avgYield': 'Weighted yield',
+    'dash.todayChg': 'Portfolio today',
+    'dash.metCount': 'At target',
+    'dash.avgScore': 'Average score',
+    'dash.noSignal': 'No signals triggered today',
+    'dash.sigMet': 'Reached the {tier}% yield tier',
+    'dash.sigNear': 'Only {pct}% from the {tier}% tier',
+    'dash.sigTop': 'Score {v} — leads the portfolio',
+    'dash.sigFlag': 'Red flag triggered',
+    'dash.sigEx': 'Declared dividend awaiting ex-date ({n}d since notice)',
+
+    'tech.title': 'Technicals',
+    'tech.pos52': '52-week position',
+    'tech.maStack': 'MA structure',
+    'tech.bull': 'Bullish stack',
+    'tech.bear': 'Bearish stack',
+    'tech.mixed': 'Mixed',
+    'tech.support': 'Support',
+    'tech.resistance': 'Resistance',
+    'tech.vol': 'Annualised vol',
+    'tech.mdd': 'Max drawdown 1y',
+    'tech.streak': 'Streak',
+    'tech.streakUp': '{n} up days',
+    'tech.streakDown': '{n} down days',
+    'tech.volSurge': 'Volume ratio',
+    'tech.signals': 'Price-volume signals',
+
+    'val.title': 'Valuation percentile',
+    'val.pePct': 'P/E percentile',
+    'val.pbPct': 'P/B percentile',
+    'val.pctTip': 'Six-year weekly percentile, aligned to the financials actually published at each point. Lower is cheaper.',
+    'val.cheap': 'Cheap',
+    'val.fair': 'Fair',
+    'val.rich': 'Rich',
+
+    'qual.title': 'Fundamental quality',
+    'qual.roe': 'Annualised ROE',
+    'qual.revYoY': 'Revenue YoY',
+    'qual.profitYoY': 'Net profit YoY',
+    'qual.eps': 'EPS TTM',
+    'qual.bps': 'Book value / share',
+    'qual.trend': 'Last eight periods',
+
+    'mg.title': 'Watchlist',
+    'mg.addCode': 'Stock code',
+    'mg.addHint': 'e.g. sh601088, 601088, 000651',
+    'mg.dps': 'Dividend / share (blank = auto)',
+    'mg.checking': 'Checking…',
+    'mg.added': 'Added {name}',
+    'mg.exists': 'Already in the list',
+    'mg.tiers': 'Yield tiers',
+    'mg.tiersHint': 'Comma separated, high to low, e.g. 6,5.5,5,4.5,4',
+    'mg.ladderCfg': 'Scale-in ladder',
+    'mg.shareHint': 'The share link carries your watchlist and manual figures — never any account information',
+    'mg.importOk': 'Imported {n} stocks',
+    'mg.importErr': 'Malformed JSON',
+    'mg.resetAll': 'Restore default watchlist',
+
     'foot.disclaimer': 'All data comes from public market endpoints and is provided for research only. Nothing here is investment advice. Past dividends do not guarantee future payouts — verify independently before acting.',
     'foot.sources': 'Sources',
 
@@ -1245,6 +1815,9 @@ const State = {
     dividends: {},   // code -> [record]
     financials: {},  // code -> [record]
   },
+
+  /** 当前聚焦的标的（技术/估值/质量/评分卡为单只标的视图） */
+  focus: null,
 
   /** 运行时 */
   lastQuoteAt: 0,
@@ -1373,6 +1946,11 @@ function tiersOf(code) {
 }
 
 function findStock(code) { return State.watchlist.find((s) => s.code === code) || null; }
+
+/** 当前聚焦标的，缺省取第一只 */
+function focusStock() {
+  return findStock(State.focus) || State.watchlist[0] || null;
+}
 
 
 /* ==================================================================
@@ -1652,7 +2230,7 @@ async function fetchFinancials(codes) {
 
   const rows = await emReport(
     'RPT_LICO_FN_CPD',
-    'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
+    'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
     inList(codes),
     { pageSize: 400, sort: 'REPORTDATE', sortType: -1 },
   );
@@ -1667,6 +2245,9 @@ async function fetchFinancials(codes) {
     if (!full) continue;
     out[full].push({
       date: r.REPORTDATE ? r.REPORTDATE.slice(0, 10) : null,
+      // 公告日 —— 算历史 PE/PB 分位时必须用它做时点对齐，
+      // 否则会把还没披露的财报用在更早的股价上（前视偏差）
+      noticeDate: r.NOTICE_DATE ? r.NOTICE_DATE.slice(0, 10) : null,
       q: r.QDATE || '',
       eps: r.BASIC_EPS ?? null,          // 当期累计每股收益
       bps: r.BPS ?? null,
@@ -2343,33 +2924,1007 @@ function yieldSpread(code) {
 
 
 /* ==================================================================
-   69-view-stubs.js
+   52-valuation.js
    ================================================================== */
 /* ============================================================
-   视图占位符
+   估值：PE / PB 历史分位
    ------------------------------------------------------------
-   后续阶段的真实实现放在编号更大的文件里（70+），
-   同名函数声明会覆盖这里的占位版本。
+   时点对齐用「公告日」而不是「报告期」。2025 年报的报告期是
+   2025-12-31，但市场要到 2026-04 才看得到它——用报告期对齐会把
+   未来信息用在过去的股价上（前视偏差），分位数会失真。
    ============================================================ */
 
-function stubView(titleKey) {
-  return `<div class="view">
-    <section>
-      ${secHead(t(titleKey))}
-      <div class="card"><div class="empty">
-        <b>${esc(t(titleKey))}</b>
-        <span>${State.lang === 'zh' ? '该模块正在建设中' : 'This module is under construction'}</span>
-      </div></div>
-    </section>
+/** 每股收益 TTM 的时间序列：[{ knownMs, eps, bps }]，按可知时点升序 */
+function fundamentalTimeline(code) {
+  const fin = (State.data.financials[code] || [])
+    .filter((f) => f.date)
+    .slice()
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (!fin.length) return [];
+
+  const byDate = new Map(fin.map((f) => [f.date, f]));
+  const out = [];
+
+  for (const f of fin) {
+    // 没有公告日的老记录，退化为「报告期 + 60 天」的保守估计
+    const knownIso = f.noticeDate || null;
+    const knownMs = knownIso
+      ? Date.parse(knownIso + 'T00:00:00Z')
+      : Date.parse(f.date + 'T00:00:00Z') + 60 * DAY;
+
+    let epsTtm = null;
+    if (Number.isFinite(f.eps)) {
+      const mmdd = f.date.slice(5);
+      if (mmdd === '12-31') {
+        epsTtm = f.eps;
+      } else {
+        const y = +f.date.slice(0, 4);
+        const lastAnnual = byDate.get(`${y - 1}-12-31`);
+        const yearAgo = byDate.get(`${y - 1}-${mmdd}`);
+        if (lastAnnual && yearAgo && Number.isFinite(lastAnnual.eps) && Number.isFinite(yearAgo.eps)) {
+          epsTtm = lastAnnual.eps + f.eps - yearAgo.eps;
+        }
+      }
+    }
+
+    out.push({ knownMs, date: f.date, epsTtm, bps: Number.isFinite(f.bps) ? f.bps : null });
+  }
+  out.sort((a, b) => a.knownMs - b.knownMs);
+  return out;
+}
+
+/**
+ * 历史 PE / PB 序列。用周 K 收盘价配当时已披露的 EPS(TTM) / BPS。
+ * 亏损期（EPS ≤ 0）的 PE 无意义，直接跳过而不是画成负数。
+ */
+function valuationSeries(code) {
+  const bars = State.data.klines[code]?.week;
+  const tl = fundamentalTimeline(code);
+  if (!bars?.length || !tl.length) return null;
+
+  const pe = [], pb = [];
+  for (const b of bars) {
+    const ms = Date.parse(b.date + 'T00:00:00Z');
+    if (!Number.isFinite(ms) || !(b.close > 0)) continue;
+
+    let cur = null;
+    for (const f of tl) { if (f.knownMs <= ms) cur = f; else break; }
+    if (!cur) continue;
+
+    if (Number.isFinite(cur.epsTtm) && cur.epsTtm > 0) {
+      pe.push({ date: b.date, value: b.close / cur.epsTtm });
+    }
+    if (Number.isFinite(cur.bps) && cur.bps > 0) {
+      pb.push({ date: b.date, value: b.close / cur.bps });
+    }
+  }
+  return {
+    pe: pe.length >= 60 ? pe : null,
+    pb: pb.length >= 60 ? pb : null,
+  };
+}
+
+/** PE / PB 当前值与分位。当前值优先用行情接口给的现成 PE/PB。 */
+function valuationSnapshot(code) {
+  const q = State.data.quotes[code];
+  const s = valuationSeries(code);
+  const price = priceOf(code);
+
+  // 手工改过价格时，用价格比例把行情 PE/PB 同步缩放，保持自洽
+  const scale = (q?.price > 0 && Number.isFinite(price)) ? price / q.price : 1;
+  const pe = Number.isFinite(q?.pe) && q.pe > 0 ? q.pe * scale : null;
+  const pb = Number.isFinite(q?.pb) && q.pb > 0 ? q.pb * scale : null;
+
+  return {
+    pe,
+    pb,
+    peSeries: s?.pe || null,
+    pbSeries: s?.pb || null,
+    pePct: s?.pe && pe != null ? percentileOf(s.pe.map((p) => p.value), pe) : null,
+    pbPct: s?.pb && pb != null ? percentileOf(s.pb.map((p) => p.value), pb) : null,
+  };
+}
+
+
+/* ==================================================================
+   55-scoring.js
+   ================================================================== */
+/* ============================================================
+   五维评分 + 股息陷阱红旗 + 分批建仓阶梯
+   ------------------------------------------------------------
+   评分是「相对自身历史与同类阈值的位置」，不是预测。
+   红旗独立于评分单列 —— 一个 85 分的高股息标的如果分红超出盈利，
+   分数再高也要先看到警告。
+   ============================================================ */
+
+/** 线性映射到 0–100 并截断 */
+function scoreLinear(v, lo, hi) {
+  if (!Number.isFinite(v)) return null;
+  return clamp(((v - lo) / (hi - lo)) * 100, 0, 100);
+}
+
+/** 把若干 (分值, 权重) 折算成 0–100；全为空则返回 null */
+function blend(parts) {
+  let sum = 0, wsum = 0;
+  for (const [s, w] of parts) {
+    if (!Number.isFinite(s)) continue;
+    sum += s * w; wsum += w;
+  }
+  return wsum > 0 ? sum / wsum : null;
+}
+
+/* ------------------------------ 各维度 ------------------------------ */
+
+/** 股息面：绝对股息率 + 历史分位 + 相对国债的利差 */
+function scoreDividend(code) {
+  const y = currentYield(code);
+  const pct = yieldPercentile(code);
+  const spread = yieldSpread(code);
+  return blend([
+    // 3% 起步、7% 满分：A股高股息标的的常见区间
+    [scoreLinear(y, 3, 7), 45],
+    [pct, 35],
+    // 相对十年国债多赚 0～4 个百分点
+    [scoreLinear(spread, 0, 4), 20],
+  ]);
+}
+
+/** 估值面：PE / PB 分位越低越好，所以取反 */
+function scoreValuation(code) {
+  const v = valuationSnapshot(code);
+  const inv = (p) => (Number.isFinite(p) ? 100 - p : null);
+  return blend([
+    [inv(v.pePct), 50],
+    [inv(v.pbPct), 50],
+  ]);
+}
+
+/** 质量面：ROE、盈利增速、派息可持续性、分红连续性 */
+function scoreQuality(code) {
+  const fin = State.data.financials[code] || [];
+  const latest = fin[0];
+  const roeAnnualized = annualizedRoe(code);
+  const dpr = payoutRatio(code);
+  const years = consecutiveDividendYears(code);
+
+  // 派息率：50–70% 是健康区间；过低说明不舍得分，过高不可持续
+  let dprScore = null;
+  if (Number.isFinite(dpr)) {
+    if (dpr <= 0) dprScore = 0;
+    else if (dpr < 30) dprScore = 45 + (dpr / 30) * 25;
+    else if (dpr <= 70) dprScore = 100;
+    else if (dpr <= 100) dprScore = 100 - ((dpr - 70) / 30) * 45;
+    else dprScore = clamp(55 - (dpr - 100) / 2, 0, 55);
+  }
+
+  return blend([
+    [scoreLinear(roeAnnualized, 4, 20), 30],
+    [scoreLinear(latest?.profitYoY, -20, 25), 25],
+    [scoreLinear(latest?.revYoY, -10, 20), 15],
+    [dprScore, 20],
+    [scoreLinear(years, 1, 8), 10],
+  ]);
+}
+
+/**
+ * ROE（TTM 口径）= EPS(TTM) / 每股净资产。
+ *
+ * 不用「季报累计 ROE × 折算倍数」的做法：那等于假设四个季度赚得一样多，
+ * 对季节性明显的生意会严重高估 —— 伊利一季度是旺季，Q1 的 ROE ×4
+ * 会算出 37% 这种离谱数字。用 EPS(TTM)/BPS 天然覆盖完整四个季度。
+ */
+function annualizedRoe(code) {
+  const eps = epsTTM(code);
+  const fin = State.data.financials[code] || [];
+  const bps = fin.find((f) => Number.isFinite(f.bps))?.bps;
+  if (!Number.isFinite(eps) || !Number.isFinite(bps) || bps <= 0) {
+    // 拿不到 BPS 时退回年报 ROE（年报本身就是全年口径，无需折算）
+    const annual = fin.find((f) => f.date?.endsWith('12-31') && Number.isFinite(f.roe));
+    return annual ? annual.roe : null;
+  }
+  return (eps / bps) * 100;
+}
+
+/** 技术面：位置低、结构不坏、指标不过热 */
+function scoreTechnical(code) {
+  const tech = techOf(code);
+  if (!tech) return null;
+
+  // 52 周位置：越低越有性价比，但跌到 0 附近往往是趋势破坏，给个折返
+  let posScore = null;
+  if (Number.isFinite(tech.pos52)) {
+    posScore = tech.pos52 <= 15 ? 60 + tech.pos52 * (40 / 15) : clamp(100 - (tech.pos52 - 15) * (100 / 85), 0, 100);
+  }
+
+  // RSI：超卖给高分，超买扣分
+  let rsiScore = null;
+  if (Number.isFinite(tech.rsi)) {
+    rsiScore = tech.rsi <= 30 ? 100 : tech.rsi >= 70 ? 15 : 100 - ((tech.rsi - 30) / 40) * 85;
+  }
+
+  const stackScore = tech.bullStack ? 80 : tech.bearStack ? 30 : 60;
+  const macdScore = Number.isFinite(tech.macd.hist) ? (tech.macd.hist > 0 ? 72 : 42) : null;
+
+  return blend([
+    [posScore, 40],
+    [rsiScore, 25],
+    [stackScore, 20],
+    [macdScore, 15],
+  ]);
+}
+
+/** 动量：中期趋势与量能 */
+function scoreMomentum(code) {
+  const tech = techOf(code);
+  if (!tech) return null;
+  return blend([
+    [scoreLinear(tech.ret.d20, -15, 15), 40],
+    [scoreLinear(tech.ret.d60, -25, 25), 35],
+    // 量能温和放大最好；过度放量常是情绪高点
+    [Number.isFinite(tech.volSurge)
+      ? (tech.volSurge <= 1 ? 45 + tech.volSurge * 25 : clamp(100 - (tech.volSurge - 1) * 35, 20, 100))
+      : null, 25],
+  ]);
+}
+
+/** 技术面缓存：K 线不变就不重算 */
+const techCache = new Map();
+function techOf(code) {
+  const bars = State.data.klines[code]?.day;
+  if (!bars?.length) return null;
+  const key = code + ':' + bars.length + ':' + bars[bars.length - 1].date + ':' + bars[bars.length - 1].close;
+  if (techCache.has(key)) return techCache.get(key);
+  const v = computeTechnicals(bars);
+  techCache.clear();          // 只留当前一份，避免长会话内存膨胀
+  techCache.set(key, v);
+  return v;
+}
+
+/* ------------------------------ 汇总 ------------------------------ */
+
+function scoreOf(code) {
+  const dims = [
+    { id: 'dividend',  label: t('score.dividend'),  score: scoreDividend(code),  weight: SCORE_WEIGHTS.dividend },
+    { id: 'valuation', label: t('score.valuation'), score: scoreValuation(code), weight: SCORE_WEIGHTS.valuation },
+    { id: 'quality',   label: t('score.quality'),   score: scoreQuality(code),   weight: SCORE_WEIGHTS.quality },
+    { id: 'technical', label: t('score.technical'), score: scoreTechnical(code), weight: SCORE_WEIGHTS.technical },
+    { id: 'momentum',  label: t('score.momentum'),  score: scoreMomentum(code),  weight: SCORE_WEIGHTS.momentum },
+  ];
+  const total = blend(dims.map((d) => [d.score, d.weight]));
+  const covered = dims.filter((d) => Number.isFinite(d.score)).length;
+  return { dims, total, covered, flags: redFlags(code) };
+}
+
+/** 评分 → 一句话结论 */
+function scoreVerdict(total, flags) {
+  if (!Number.isFinite(total)) return { key: 'verdict.na', cls: '' };
+  const severe = flags.some((f) => f.level === 'critical');
+  if (severe) return { key: 'verdict.trap', cls: 'badge-critical' };
+  if (total >= 75) return { key: 'verdict.strong', cls: 'badge-good' };
+  if (total >= 60) return { key: 'verdict.ok', cls: 'badge-good' };
+  if (total >= 45) return { key: 'verdict.watch', cls: 'badge-warning' };
+  return { key: 'verdict.avoid', cls: 'badge-serious' };
+}
+
+/* ------------------------------ 股息陷阱红旗 ------------------------------ */
+
+/**
+ * 红旗是「会让高股息变成亏钱」的具体形态，独立于评分展示。
+ * 每条都给出可核对的数值，而不是笼统的风险提示。
+ */
+function redFlags(code) {
+  const out = [];
+  const fin = State.data.financials[code] || [];
+  const latest = fin[0];
+  const dpr = payoutRatio(code);
+  const y = currentYield(code);
+  const tech = techOf(code);
+
+  if (Number.isFinite(dpr) && dpr > 100) {
+    out.push({ level: 'critical', key: 'flag.dprOver', vars: { v: fmtPct(dpr, 0) } });
+  }
+  if (Number.isFinite(latest?.profitYoY) && latest.profitYoY < -20 && Number.isFinite(y) && y > 5) {
+    out.push({ level: 'critical', key: 'flag.trap', vars: { p: fmtPctSigned(latest.profitYoY, 0), y: fmtPct(y, 2) } });
+  } else if (Number.isFinite(latest?.profitYoY) && latest.profitYoY < -20) {
+    out.push({ level: 'warning', key: 'flag.profitDrop', vars: { p: fmtPctSigned(latest.profitYoY, 0) } });
+  }
+  if (hasDividendGap(code)) {
+    out.push({ level: 'warning', key: 'flag.gap', vars: {} });
+  }
+  if (tech && Number.isFinite(tech.ret.d250) && tech.ret.d250 < -30) {
+    out.push({ level: 'serious', key: 'flag.passive', vars: { p: fmtPctSigned(tech.ret.d250, 0) } });
+  }
+  const bases = dividendBases(code);
+  if (bases.diverge && bases.diverge.pct > 0) {
+    out.push({ level: 'warning', key: 'flag.overEstimate', vars: { pct: fmtSigned(bases.diverge.pct, 0) } });
+  }
+  const roe = annualizedRoe(code);
+  if (Number.isFinite(roe) && roe < 5) {
+    out.push({ level: 'serious', key: 'flag.lowRoe', vars: { v: fmtPct(roe, 1) } });
+  }
+  return out;
+}
+
+/* ------------------------------ 分批建仓阶梯 ------------------------------ */
+
+/**
+ * 按目标股息率档位算出各批次的买入价与仓位。
+ * 档位越高（股价越低）投入越重 —— 这是分批建仓的基本纪律：
+ * 不在最贵的地方下最重的注。
+ */
+function buildLadder(code) {
+  const { active: dps } = dividendBases(code);
+  const price = priceOf(code);
+  if (!dps || !price) return null;
+
+  const steps = State.ladder
+    .slice()
+    .sort((a, b) => a.tier - b.tier)
+    .map((s) => {
+      const tp = targetPrice(dps, s.tier);
+      return {
+        tier: s.tier,
+        weight: s.weight,
+        price: tp,
+        reached: price <= tp,
+        dropNeeded: tp < price ? ((price - tp) / price) * 100 : 0,
+      };
+    })
+    .sort((a, b) => b.tier - a.tier);   // 展示上从高档位（低价）到低档位
+
+  const totalW = steps.reduce((a, s) => a + s.weight, 0) || 1;
+  const filled = steps.filter((s) => s.reached).reduce((a, s) => a + s.weight, 0);
+
+  // 加权平均成本（假设全部档位都成交）
+  const avgCost = steps.reduce((a, s) => a + s.price * s.weight, 0) / totalW;
+
+  return { steps, totalW, filledPct: (filled / totalW) * 100, avgCost, avgYield: (dps / avgCost) * 100 };
+}
+
+
+/* ==================================================================
+   60-charts.js
+   ================================================================== */
+/* ============================================================
+   图表基元 —— 纯手写 SVG，零外部依赖
+   ------------------------------------------------------------
+   遵循的硬约束（dataviz）：
+   · 绝不做双 Y 轴。成交量、MACD、RSI 一律独立子图共享 X 轴。
+   · 序列 ≥2 条时必有图例，且直接标注在线尾，识别不靠颜色单独承担。
+   · 细笔画：线 2px、网格发丝线、标记 ≥8px。
+   · 折线/面积图默认带十字光标 + tooltip 悬停层。
+   ============================================================ */
+
+/** 图表数据注册表：id -> 悬停所需的数据与几何 */
+const chartReg = new Map();
+let chartSeq = 0;
+const nextChartId = () => `ch${++chartSeq}`;
+
+const svgEsc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+
+/** 数值 → 紧凑刻度文本 */
+function tickLabel(v) {
+  const a = Math.abs(v);
+  if (a >= 1e8) return (v / 1e8).toFixed(1) + '亿';
+  if (a >= 1e4) return (v / 1e4).toFixed(0) + '万';
+  if (a >= 100) return v.toFixed(0);
+  if (a >= 1) return v.toFixed(2);
+  return v.toFixed(3);
+}
+
+/** 生成「好看」的刻度值 */
+function niceTicks(min, max, count = 4) {
+  if (!Number.isFinite(min) || !Number.isFinite(max) || min === max) return [min];
+  const span = max - min;
+  const raw = span / count;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step = (norm >= 5 ? 10 : norm >= 2 ? 5 : norm >= 1 ? 2 : 1) * mag;
+  const out = [];
+  for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+
+/* ============================================================
+   日K + 均线 + 成交量（独立子图）
+   ============================================================ */
+
+function chartCandles(bars, opts = {}) {
+  const {
+    width = 720, priceH = 240, volH = 64, gap = 10,
+    showMA = [5, 20, 60], refMA = [120, 250], title = '',
+  } = opts;
+
+  if (!bars?.length) return `<div class="empty">${esc(t('err.noData'))}</div>`;
+
+  const padL = 4, padR = 52, padT = 8, padB = 18;
+  const W = width, plotW = W - padL - padR;
+  const totalH = padT + priceH + gap + volH + padB;
+
+  const view = bars.slice(-Math.min(bars.length, opts.limit || 160));
+  const n = view.length;
+  const closes = view.map((b) => b.close);
+
+  // 均线用完整序列计算后再截取，避免开头缺值
+  const allCloses = bars.map((b) => b.close);
+  const maSeries = {};
+  for (const p of [...showMA, ...refMA]) maSeries[p] = sma(allCloses, p).slice(-n);
+
+  const lo = Math.min(...view.map((b) => b.low), ...Object.values(maSeries).flat().filter(Number.isFinite));
+  const hi = Math.max(...view.map((b) => b.high), ...Object.values(maSeries).flat().filter(Number.isFinite));
+  const pad = (hi - lo) * 0.06 || 1;
+  const yMin = lo - pad, yMax = hi + pad;
+
+  const x = (i) => padL + (n <= 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+  const y = (v) => padT + priceH - ((v - yMin) / (yMax - yMin)) * priceH;
+  const volMax = Math.max(...view.map((b) => b.volume), 1);
+  const vy = (v) => padT + priceH + gap + volH - (v / volMax) * volH;
+
+  const cw = Math.max(1.5, Math.min(7, (plotW / n) * 0.62));
+
+  // 价格网格 + 右侧刻度
+  let grid = '';
+  for (const tk of niceTicks(yMin, yMax, 4)) {
+    const yy = y(tk);
+    if (yy < padT || yy > padT + priceH) continue;
+    grid += `<line class="c-grid" x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + plotW}" y2="${yy.toFixed(1)}"/>`
+      + `<text class="c-tick" x="${padL + plotW + 5}" y="${(yy + 3).toFixed(1)}">${tickLabel(tk)}</text>`;
+  }
+
+  // 蜡烛（A股：红涨绿跌）+ 成交量子图，一次遍历同时产出
+  const volBase = padT + priceH + gap + volH;
+  let candles = '', vols = '';
+  for (let i = 0; i < n; i++) {
+    const b = view[i];
+    const up = b.close >= b.open;
+    const cls = up ? 'c-up' : 'c-down';
+    const cx = x(i);
+    const yO = y(b.open), yC = y(b.close);
+    const top = Math.min(yO, yC);
+    const h = Math.max(Math.abs(yC - yO), 1);
+    candles += `<line class="${cls} c-wick" x1="${cx.toFixed(1)}" y1="${y(b.high).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${y(b.low).toFixed(1)}"/>`
+      + `<rect class="${cls} c-body" x="${(cx - cw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${cw.toFixed(1)}" height="${h.toFixed(1)}" rx="0.5"/>`;
+
+    const vyy = vy(b.volume);
+    vols += `<rect class="${cls} c-vol" x="${(cx - cw / 2).toFixed(1)}" y="${vyy.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(volBase - vyy, 0.8).toFixed(1)}"/>`;
+  }
+
+  // 均线：主线用分类色槽（上限 3 条），长周期参考线用灰虚线
+  const path = (arr) => {
+    let d = '', started = false;
+    for (let i = 0; i < arr.length; i++) {
+      const v = arr[i];
+      if (!Number.isFinite(v)) { started = false; continue; }
+      d += `${started ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`;
+      started = true;
+    }
+    return d;
+  };
+
+  let lines = '', labels = '', legend = [];
+  showMA.forEach((p, k) => {
+    const arr = maSeries[p];
+    lines += `<path class="c-ma c-s${k + 1}" d="${path(arr)}"/>`;
+    const last = [...arr].reverse().find(Number.isFinite);
+    if (Number.isFinite(last)) {
+      labels += `<text class="c-lab c-s${k + 1}" x="${padL + plotW + 5}" y="${(y(last) + 3).toFixed(1)}">MA${p}</text>`;
+    }
+    legend.push({ cls: `c-s${k + 1}`, label: `MA${p}`, dash: false });
+  });
+  refMA.forEach((p) => {
+    const arr = maSeries[p];
+    if (!arr.some(Number.isFinite)) return;
+    lines += `<path class="c-ma c-ref" d="${path(arr)}"/>`;
+    legend.push({ cls: 'c-ref', label: `MA${p}`, dash: true });
+  });
+
+  const id = nextChartId();
+  chartReg.set(id, {
+    kind: 'candles', bars: view, x, y, padL, padT, plotW, priceH, n,
+    maSeries, showMA, refMA,
+  });
+
+  const legendHtml = legend.map((l) =>
+    `<span class="lg-item"><span class="lg-mark ${l.cls}${l.dash ? ' is-dash' : ''}"></span>${svgEsc(l.label)}</span>`).join('');
+
+  return `<div class="chart" data-chart="${id}">
+    ${title ? `<div class="chart-title">${esc(title)}</div>` : ''}
+    <div class="chart-legend">${legendHtml}</div>
+    <div class="chart-canvas">
+      <svg viewBox="0 0 ${W} ${totalH}" preserveAspectRatio="none" role="img" aria-label="${esc(title || 'K')}">
+        ${grid}
+        <line class="c-axis" x1="${padL}" y1="${padT + priceH + gap + volH}" x2="${padL + plotW}" y2="${padT + priceH + gap + volH}"/>
+        ${candles}${vols}${lines}${labels}
+        <g class="c-cross" hidden>
+          <line class="c-cross-v" y1="${padT}" y2="${padT + priceH + gap + volH}"/>
+          <circle class="c-cross-dot" r="3.2"/>
+        </g>
+      </svg>
+      <div class="chart-tip" hidden></div>
+    </div>
   </div>`;
 }
 
-function viewDashboard() { return stubView('nav.dashboard'); }
-function viewValuation() { return stubView('nav.valuation'); }
-function viewTechnical() { return stubView('nav.technical'); }
-function viewQuality()   { return stubView('nav.quality'); }
-function viewScorecard() { return stubView('nav.scorecard'); }
-function viewManage()    { return stubView('nav.manage'); }
+/* ============================================================
+   分位带折线：历史序列 + 分位参考带 + 当前值标记
+   ============================================================ */
+
+function chartBand(series, opts = {}) {
+  const {
+    width = 720, height = 150, current = null, title = '',
+    valueFmt = (v) => v.toFixed(2), unit = '',
+  } = opts;
+
+  if (!series?.length) return `<div class="empty">${esc(t('err.noData'))}</div>`;
+
+  const padL = 4, padR = 52, padT = 10, padB = 18;
+  const plotW = width - padL - padR, plotH = height - padT - padB;
+  const vals = series.map((p) => p.value ?? p.yield);
+  const n = vals.length;
+
+  const q = { p10: quantile(vals, 10), p25: quantile(vals, 25), p50: quantile(vals, 50), p75: quantile(vals, 75), p90: quantile(vals, 90) };
+  const lo = Math.min(...vals, current ?? Infinity);
+  const hi = Math.max(...vals, current ?? -Infinity);
+  const pad = (hi - lo) * 0.08 || 1;
+  const yMin = lo - pad, yMax = hi + pad;
+
+  const x = (i) => padL + (n <= 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+  const y = (v) => padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+  // 25–75 分位带
+  const bandY1 = y(q.p75), bandY2 = y(q.p25);
+  const band = `<rect class="c-band" x="${padL}" y="${bandY1.toFixed(1)}" width="${plotW}" height="${Math.max(bandY2 - bandY1, 1).toFixed(1)}"/>`
+    + `<line class="c-median" x1="${padL}" y1="${y(q.p50).toFixed(1)}" x2="${padL + plotW}" y2="${y(q.p50).toFixed(1)}"/>`;
+
+  let d = '';
+  for (let i = 0; i < n; i++) d += `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(vals[i]).toFixed(1)}`;
+  const area = d + `L${x(n - 1).toFixed(1)} ${(padT + plotH).toFixed(1)}L${padL} ${(padT + plotH).toFixed(1)}Z`;
+
+  let grid = '';
+  for (const tk of niceTicks(yMin, yMax, 3)) {
+    const yy = y(tk);
+    if (yy < padT || yy > padT + plotH) continue;
+    grid += `<line class="c-grid" x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + plotW}" y2="${yy.toFixed(1)}"/>`
+      + `<text class="c-tick" x="${padL + plotW + 5}" y="${(yy + 3).toFixed(1)}">${valueFmt(tk)}</text>`;
+  }
+
+  const cur = Number.isFinite(current) ? `
+    <line class="c-now" x1="${padL}" y1="${y(current).toFixed(1)}" x2="${padL + plotW}" y2="${y(current).toFixed(1)}"/>
+    <circle class="c-now-dot" cx="${x(n - 1).toFixed(1)}" cy="${y(current).toFixed(1)}" r="4"/>
+    <text class="c-now-lab" x="${padL + plotW + 5}" y="${(y(current) + 3).toFixed(1)}">${valueFmt(current)}</text>` : '';
+
+  const id = nextChartId();
+  chartReg.set(id, { kind: 'band', series, vals, x, y, padL, padT, plotW, plotH, n, unit, valueFmt, q });
+
+  // 单序列不需要图例框（标题已经指明了它是什么），分位带另附说明
+  const note = `<span class="lg-item"><span class="lg-mark c-band-mark"></span>25–75%</span>
+    <span class="lg-item"><span class="lg-mark c-median-mark"></span>${State.lang === 'zh' ? '中位' : 'Median'}</span>
+    ${Number.isFinite(current) ? `<span class="lg-item"><span class="lg-mark c-now-mark"></span>${State.lang === 'zh' ? '当前' : 'Now'}</span>` : ''}`;
+
+  return `<div class="chart" data-chart="${id}">
+    ${title ? `<div class="chart-title">${esc(title)}</div>` : ''}
+    <div class="chart-legend">${note}</div>
+    <div class="chart-canvas">
+      <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${esc(title)}">
+        ${grid}${band}
+        <path class="c-area" d="${area}"/>
+        <path class="c-line" d="${d}"/>
+        ${cur}
+        <g class="c-cross" hidden>
+          <line class="c-cross-v" y1="${padT}" y2="${padT + plotH}"/>
+          <circle class="c-cross-dot" r="3.2"/>
+        </g>
+      </svg>
+      <div class="chart-tip" hidden></div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   迷你走势线（无坐标轴，用于列表内嵌）
+   ============================================================ */
+
+function sparkline(values, opts = {}) {
+  const { width = 96, height = 26 } = opts;
+  const vals = values.filter(Number.isFinite);
+  if (vals.length < 2) return '';
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const span = hi - lo || 1;
+  const x = (i) => (i / (vals.length - 1)) * width;
+  const y = (v) => height - 2 - ((v - lo) / span) * (height - 4);
+  let d = '';
+  for (let i = 0; i < vals.length; i++) d += `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(vals[i]).toFixed(1)}`;
+  const rising = vals[vals.length - 1] >= vals[0];
+  return `<svg class="spark" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">
+    <path class="${rising ? 'c-up' : 'c-down'}" d="${d}" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </svg>`;
+}
+
+/* ============================================================
+   位置条（52周位置等 0–100 定位）
+   ============================================================ */
+
+function posBar(pct, opts = {}) {
+  const { lo = '', hi = '', now = '', title = '' } = opts;
+  if (!Number.isFinite(pct)) return '';
+  const p = clamp(pct, 0, 100);
+  return `<div class="posbar" title="${esc(title)}">
+    <div class="posbar-track">
+      <div class="posbar-fill" style="width:${p.toFixed(1)}%"></div>
+      <div class="posbar-knob" style="left:${p.toFixed(1)}%"><span>${esc(now)}</span></div>
+    </div>
+    <div class="posbar-ends"><span>${esc(lo)}</span><span>${esc(hi)}</span></div>
+  </div>`;
+}
+
+/* ============================================================
+   雷达图（五维评分）
+   ============================================================ */
+
+function chartRadar(dims, opts = {}) {
+  const { size = 220 } = opts;
+  const cx = size / 2, cy = size / 2, R = size / 2 - 30;
+  const n = dims.length;
+  if (!n) return '';
+
+  const ang = (i) => (Math.PI * 2 * i) / n - Math.PI / 2;
+  const pt = (i, r) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
+
+  let rings = '';
+  for (const f of [0.25, 0.5, 0.75, 1]) {
+    const p = dims.map((_, i) => pt(i, R * f).map((v) => v.toFixed(1)).join(',')).join(' ');
+    rings += `<polygon class="r-ring" points="${p}"/>`;
+  }
+  let spokes = '', labels = '';
+  dims.forEach((d, i) => {
+    const [ex, ey] = pt(i, R);
+    spokes += `<line class="r-spoke" x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"/>`;
+    const [lx, ly] = pt(i, R + 16);
+    const anchor = Math.abs(lx - cx) < 6 ? 'middle' : lx > cx ? 'start' : 'end';
+    labels += `<text class="r-lab" x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="${anchor}">${svgEsc(d.label)}</text>`
+      + `<text class="r-val" x="${lx.toFixed(1)}" y="${(ly + 14).toFixed(1)}" text-anchor="${anchor}">${Math.round(d.score)}</text>`;
+  });
+
+  const poly = dims.map((d, i) => pt(i, R * clamp(d.score, 0, 100) / 100).map((v) => v.toFixed(1)).join(',')).join(' ');
+  const dots = dims.map((d, i) => {
+    const [px, py] = pt(i, R * clamp(d.score, 0, 100) / 100);
+    return `<circle class="r-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4"/>`;
+  }).join('');
+
+  return `<svg class="radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(t('nav.scorecard'))}">
+    ${rings}${spokes}
+    <polygon class="r-area" points="${poly}"/>
+    ${dots}${labels}
+  </svg>`;
+}
+
+/* ============================================================
+   分组柱（财务趋势：营收同比 vs 净利同比，两条序列 → 分类槽 1/2）
+   ============================================================ */
+
+function chartBars(rows, opts = {}) {
+  const { width = 560, height = 150, series = [], title = '' } = opts;
+  if (!rows?.length || !series.length) return `<div class="empty">${esc(t('err.noData'))}</div>`;
+
+  const padL = 4, padR = 46, padT = 10, padB = 26;
+  const plotW = width - padL - padR, plotH = height - padT - padB;
+  const all = rows.flatMap((r) => series.map((s) => r[s.key])).filter(Number.isFinite);
+  if (!all.length) return `<div class="empty">${esc(t('err.noData'))}</div>`;
+
+  const lo = Math.min(0, ...all), hi = Math.max(0, ...all);
+  const span = (hi - lo) || 1;
+  const y = (v) => padT + plotH - ((v - lo) / span) * plotH;
+  const y0 = y(0);
+
+  const groupW = plotW / rows.length;
+  const barW = Math.max(3, (groupW * 0.64) / series.length);
+
+  let grid = '';
+  for (const tk of niceTicks(lo, hi, 3)) {
+    const yy = y(tk);
+    grid += `<line class="c-grid${tk === 0 ? ' c-zero' : ''}" x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + plotW}" y2="${yy.toFixed(1)}"/>`
+      + `<text class="c-tick" x="${padL + plotW + 5}" y="${(yy + 3).toFixed(1)}">${tk.toFixed(0)}%</text>`;
+  }
+
+  let bars = '', xlabs = '';
+  rows.forEach((r, i) => {
+    const gx = padL + groupW * i + groupW / 2;
+    series.forEach((s, k) => {
+      const v = r[s.key];
+      if (!Number.isFinite(v)) return;
+      // 2px 表面间隙隔开相邻柱
+      const bx = gx - (series.length * barW + 2) / 2 + k * (barW + 2);
+      const yy = Math.min(y(v), y0), hh = Math.max(Math.abs(y(v) - y0), 1);
+      bars += `<rect class="c-bar c-s${k + 1}" x="${bx.toFixed(1)}" y="${yy.toFixed(1)}" width="${barW.toFixed(1)}" height="${hh.toFixed(1)}" rx="2"><title>${svgEsc(r.label + ' · ' + s.label + ' ' + fmtPctSigned(v, 1))}</title></rect>`;
+    });
+    if (rows.length <= 10 || i % 2 === 0) {
+      xlabs += `<text class="c-xlab" x="${gx.toFixed(1)}" y="${(padT + plotH + 14).toFixed(1)}" text-anchor="middle">${svgEsc(r.label)}</text>`;
+    }
+  });
+
+  const legend = series.map((s, k) =>
+    `<span class="lg-item"><span class="lg-mark c-s${k + 1}"></span>${svgEsc(s.label)}</span>`).join('');
+
+  return `<div class="chart">
+    ${title ? `<div class="chart-title">${esc(title)}</div>` : ''}
+    <div class="chart-legend">${legend}</div>
+    <div class="chart-canvas">
+      <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${esc(title)}">
+        ${grid}${bars}${xlabs}
+      </svg>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   悬停层：十字光标 + tooltip
+   ============================================================ */
+
+function mountCharts() {
+  for (const wrap of $$('[data-chart]')) {
+    const reg = chartReg.get(wrap.dataset.chart);
+    if (!reg || wrap.dataset.bound === '1') continue;
+    wrap.dataset.bound = '1';
+
+    const canvas = $('.chart-canvas', wrap);
+    const svg = $('svg', canvas);
+    const cross = $('.c-cross', svg);
+    const vline = $('.c-cross-v', svg);
+    const dot = $('.c-cross-dot', svg);
+    const tip = $('.chart-tip', canvas);
+    if (!canvas || !svg || !cross) continue;
+
+    const vb = svg.viewBox.baseVal;
+
+    const onMove = (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const cxPx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+      // 画布用 preserveAspectRatio="none"，X 方向按宽度比例线性映射
+      const ux = (cxPx / rect.width) * vb.width;
+      const i = clamp(Math.round(((ux - reg.padL) / reg.plotW) * (reg.n - 1)), 0, reg.n - 1);
+
+      const ux2 = reg.x(i);
+      cross.removeAttribute('hidden');
+      vline.setAttribute('x1', ux2); vline.setAttribute('x2', ux2);
+
+      let html = '', uy;
+      if (reg.kind === 'candles') {
+        const b = reg.bars[i];
+        uy = reg.y(b.close);
+        const chg = b.open ? ((b.close - b.open) / b.open) * 100 : null;
+        const maRows = [...reg.showMA, ...reg.refMA]
+          .map((p) => { const v = reg.maSeries[p]?.[i]; return Number.isFinite(v) ? `<i>MA${p}</i><b>${fmt(v, 2)}</b>` : ''; })
+          .join('');
+        html = `<u>${b.date}</u>
+          <i>${t('f.open')}</i><b>${fmt(b.open, 2)}</b>
+          <i>${t('f.high')}</i><b>${fmt(b.high, 2)}</b>
+          <i>${t('f.low')}</i><b>${fmt(b.low, 2)}</b>
+          <i>${State.lang === 'zh' ? '收' : 'Close'}</i><b class="${dirClass(chg)}">${fmt(b.close, 2)}</b>
+          <i>${State.lang === 'zh' ? '涨跌' : 'Chg'}</i><b class="${dirClass(chg)}">${fmtPctSigned(chg, 2)}</b>
+          <i>${State.lang === 'zh' ? '量' : 'Vol'}</i><b>${tickLabel(b.volume)}</b>
+          ${maRows}`;
+      } else {
+        const p = reg.series[i];
+        const v = reg.vals[i];
+        uy = reg.y(v);
+        html = `<u>${p.date}</u><i>${State.lang === 'zh' ? '数值' : 'Value'}</i><b>${reg.valueFmt(v)}</b>`;
+      }
+
+      dot.setAttribute('cx', ux2); dot.setAttribute('cy', uy);
+
+      tip.innerHTML = html;
+      tip.removeAttribute('hidden');
+      const tw = tip.offsetWidth || 150;
+      const px = (ux2 / vb.width) * rect.width;
+      tip.style.left = clamp(px + 12, 4, Math.max(rect.width - tw - 4, 4)) + 'px';
+      tip.style.top = '6px';
+    };
+
+    const onLeave = () => { cross.setAttribute('hidden', ''); tip.setAttribute('hidden', ''); };
+
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerleave', onLeave);
+    canvas.addEventListener('touchmove', onMove, { passive: true });
+    canvas.addEventListener('touchend', onLeave);
+  }
+}
+
+
+/* ==================================================================
+   70-view-dashboard.js
+   ================================================================== */
+/* ============================================================
+   模块 1 · 驾驶舱
+   ============================================================ */
+
+function renderIndexRibbon() {
+  const cards = INDICES.map((idx) => {
+    const q = State.data.indices[idx.code];
+    const name = State.lang === 'en' ? idx.en : idx.zh;
+    return `<div class="idx" title="${esc(name)} ${esc(idx.code)}">
+      <div class="idx-name">${esc(name)}</div>
+      <div class="idx-px ${dirClass(q?.changePct)}">${fmt(q?.price, 2)}</div>
+      <div class="idx-chg">${deltaHtml(q?.changePct)}</div>
+    </div>`;
+  }).join('');
+  return `<div class="idx-ribbon">${cards}</div>`;
+}
+
+/** 组合概览：以等权重看待自选股（没有持仓数量信息，等权是最诚实的口径） */
+function portfolioSummary() {
+  const list = State.watchlist;
+  const yields = [], chgs = [], scores = [];
+  let metCount = 0;
+
+  for (const s of list) {
+    const y = currentYield(s.code);
+    if (Number.isFinite(y)) yields.push(y);
+    const q = State.data.quotes[s.code];
+    if (Number.isFinite(q?.changePct)) chgs.push(q.changePct);
+    const sc = scoreOf(s.code).total;
+    if (Number.isFinite(sc)) scores.push(sc);
+    // 达标 = 已经到了最低档位（最容易达成的那档）
+    const tiers = tiersOf(s.code);
+    if (Number.isFinite(y) && y >= tiers[tiers.length - 1]) metCount++;
+  }
+
+  const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+  return {
+    count: list.length,
+    avgYield: avg(yields),
+    avgChg: avg(chgs),
+    metCount,
+    avgScore: avg(scores),
+  };
+}
+
+/**
+ * 今日信号：只放「今天需要动作或注意」的东西。
+ * 排序按紧要程度 —— 红旗在最前，其次是刚够到的买点。
+ */
+function todaySignals() {
+  const sigs = [];
+  const scored = State.watchlist
+    .map((s) => ({ s, sc: scoreOf(s.code) }))
+    .filter((x) => Number.isFinite(x.sc.total))
+    .sort((a, b) => b.sc.total - a.sc.total);
+  const topCodes = new Set(scored.slice(0, 3).map((x) => x.s.code));
+
+  for (const stock of State.watchlist) {
+    const code = stock.code;
+    const y = currentYield(code);
+    const price = priceOf(code);
+    const tiers = tiersOf(code);
+    const { active: dps } = dividendBases(code);
+    const sc = scoreOf(code);
+
+    for (const f of sc.flags) {
+      if (f.level === 'critical') {
+        sigs.push({ rank: 0, code, stock, level: 'critical', text: t(f.key, f.vars) });
+      }
+    }
+
+    if (Number.isFinite(y)) {
+      // 已达到的最高档位
+      const met = tiers.filter((tr) => y >= tr);
+      if (met.length) {
+        sigs.push({ rank: 1, code, stock, level: 'good', text: t('dash.sigMet', { tier: Math.max(...met) }) });
+      }
+      // 距下一个更高档位很近
+      const next = tiers.filter((tr) => tr > y).sort((a, b) => a - b)[0];
+      if (next && dps && price) {
+        const tp = targetPrice(dps, next);
+        const need = ((price - tp) / price) * 100;
+        if (need > 0 && need <= 3) {
+          sigs.push({ rank: 2, code, stock, level: 'warning', text: t('dash.sigNear', { tier: next, pct: fmt(need, 1) }) });
+        }
+      }
+    }
+
+    if (topCodes.has(code) && Number.isFinite(sc.total) && sc.total >= 60) {
+      sigs.push({ rank: 3, code, stock, level: 'accent', text: t('dash.sigTop', { v: Math.round(sc.total) }) });
+    }
+
+    const next = nextExDividend(code);
+    if (next?.noticeDate) {
+      const days = -daysFromToday(next.noticeDate);
+      if (days >= 0 && days <= 120) {
+        sigs.push({ rank: 4, code, stock, level: '', text: t('dash.sigEx', { n: days }) });
+      }
+    }
+  }
+
+  return sigs.sort((a, b) => a.rank - b.rank).slice(0, 14);
+}
+
+function viewDashboard() {
+  const p = portfolioSummary();
+  const sigs = todaySignals();
+
+  const stats = [
+    statTile({ k: t('dash.count'), v: p.count }),
+    statTile({
+      k: t('dash.avgYield'), v: fmtPct(p.avgYield, 2),
+      cls: yieldClass(p.avgYield),
+      sub: t('div.basis') + ' · ' + t('div.basis' + State.basis[0].toUpperCase() + State.basis.slice(1)),
+    }),
+    statTile({ k: t('dash.todayChg'), v: deltaHtml(p.avgChg), cls: '' }),
+    statTile({ k: t('dash.metCount'), v: `${p.metCount}<span class="muted" style="font-size:.5em"> / ${p.count}</span>` }),
+    statTile({ k: t('dash.avgScore'), v: Number.isFinite(p.avgScore) ? Math.round(p.avgScore) : dash, tip: t('score.totalTip') }),
+  ].join('');
+
+  const sigRows = sigs.length ? sigs.map((s) => `
+    <li class="sig sig-${s.level || 'plain'}">
+      <span class="sig-dot" aria-hidden="true"></span>
+      <button class="sig-name" data-act="focus" data-code="${esc(s.code)}">${esc(stockName(s.stock))}</button>
+      <span class="sig-text">${esc(s.text)}</span>
+    </li>`).join('')
+    : `<li class="sig sig-plain"><span class="sig-text muted">${esc(t('dash.noSignal'))}</span></li>`;
+
+  // 组合速览表：一行一只，密度拉满
+  const rows = State.watchlist.map((stock) => {
+    const code = stock.code;
+    const q = State.data.quotes[code];
+    const y = currentYield(code);
+    const sc = scoreOf(code);
+    const v = valuationSnapshot(code);
+    const tech = techOf(code);
+    const bars = State.data.klines[code]?.week;
+    const spark = bars?.length ? sparkline(bars.slice(-52).map((b) => b.close)) : '';
+    const verdict = scoreVerdict(sc.total, sc.flags);
+    return `<tr>
+      <td><button class="link" data-act="focus" data-code="${esc(code)}">${esc(stockName(stock))}</button>
+          <span class="muted mono" style="font-size:var(--fs-xxs)"> ${esc(code.slice(2))}</span></td>
+      <td class="${dirClass(q?.changePct)}">${fmt(priceOf(code), 2)}</td>
+      <td>${deltaHtml(q?.changePct)}</td>
+      <td class="${yieldClass(y)}"><b>${fmtPct(y, 2)}</b></td>
+      <td>${Number.isFinite(v.pePct) ? Math.round(v.pePct) + '%' : dash}</td>
+      <td>${Number.isFinite(v.pbPct) ? Math.round(v.pbPct) + '%' : dash}</td>
+      <td>${Number.isFinite(tech?.pos52) ? Math.round(tech.pos52) + '%' : dash}</td>
+      <td class="spark-cell">${spark}</td>
+      <td><b>${Number.isFinite(sc.total) ? Math.round(sc.total) : dash}</b></td>
+      <td><span class="badge ${verdict.cls}">${esc(t(verdict.key))}</span></td>
+      <td>${sc.flags.length ? `<span class="badge badge-${sc.flags[0].level}">${sc.flags.length}</span>` : ''}</td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="view">
+    <section>
+      ${secHead(t('dash.indices'))}
+      ${renderIndexRibbon()}
+    </section>
+
+    <section>
+      ${secHead(t('dash.portfolio'))}
+      <div class="grid grid-stats">${stats}</div>
+    </section>
+
+    <section>
+      ${secHead(t('dash.signals'))}
+      <div class="card card-pad"><ul class="siglist">${sigRows}</ul></div>
+    </section>
+
+    <section>
+      ${secHead(State.lang === 'zh' ? '组合速览' : 'Portfolio at a glance')}
+      <div class="card"><div class="tbl-wrap"><table class="tbl">
+        <thead><tr>
+          <th>${esc(State.lang === 'zh' ? '标的' : 'Name')}</th>
+          <th>${esc(t('f.price'))}</th>
+          <th>${esc(t('f.change'))}</th>
+          <th>${esc(t('f.yield'))}</th>
+          <th>${esc(t('val.pePct'))}</th>
+          <th>${esc(t('val.pbPct'))}</th>
+          <th>${esc(t('tech.pos52'))}</th>
+          <th>${esc(State.lang === 'zh' ? '52周' : '52w')}</th>
+          <th>${esc(t('score.total'))}</th>
+          <th>${esc(State.lang === 'zh' ? '结论' : 'Verdict')}</th>
+          <th>${esc(t('flag.title'))}</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div></div>
+    </section>
+  </div>`;
+}
 
 
 /* ==================================================================
@@ -2602,6 +4157,578 @@ function viewDividend() {
 
 
 /* ==================================================================
+   72-view-detail.js
+   ================================================================== */
+/* ============================================================
+   模块 3/4/5/6 · 估值 / 技术 / 质量 / 评分卡（单只标的视图）
+   ============================================================ */
+
+/** 标的选择器 —— 四个单标的视图共用 */
+function stockPicker(active) {
+  const btns = State.watchlist.map((s) => {
+    const y = currentYield(s.code);
+    return `<button type="button" data-act="focus" data-code="${esc(s.code)}"
+      aria-pressed="${s.code === active}">${esc(stockName(s))}<span class="py">${fmtPct(y, 1)}</span></button>`;
+  }).join('');
+  return `<div class="picker">${btns}</div>`;
+}
+
+function metric({ k, v, s = '', cls = '', tip = '' }) {
+  return `<div class="metric"${tip ? ` title="${esc(tip)}"` : ''}>
+    <div class="mk">${esc(k)}</div>
+    <div class="mv ${cls}">${v}</div>
+    ${s ? `<div class="ms">${s}</div>` : ''}
+  </div>`;
+}
+
+/** 没有 K 线时的占位 —— K 线是按需加载的 */
+function needKline(code, period = 'day') {
+  if (State.data.klines[code]?.[period]) return null;
+  loadKlines([code], period);
+  return `<div class="card card-pad"><div class="empty">
+    <div class="boot-spinner" style="width:22px;height:22px"></div>
+    <span>${esc(t('act.refreshing'))}</span>
+  </div></div>`;
+}
+
+/* ============================================================
+   技术面
+   ============================================================ */
+
+function viewTechnical() {
+  const stock = focusStock();
+  if (!stock) return `<div class="view">${secHead(t('tech.title'))}<div class="empty">${esc(t('err.noData'))}</div></div>`;
+  const code = stock.code;
+
+  const pending = needKline(code, 'day');
+  if (pending) return `<div class="view"><section>${secHead(t('tech.title'))}${stockPicker(code)}${pending}</section></div>`;
+
+  const tech = techOf(code);
+  const bars = State.data.klines[code].day;
+  if (!tech) {
+    return `<div class="view"><section>${secHead(t('tech.title'))}${stockPicker(code)}
+      <div class="card card-pad"><div class="empty"><b>${esc(t('err.noData'))}</b></div></div></section></div>`;
+  }
+
+  const stack = tech.bullStack ? { k: 'tech.bull', c: 'up' } : tech.bearStack ? { k: 'tech.bear', c: 'down' } : { k: 'tech.mixed', c: 'muted' };
+
+  const metrics = [
+    metric({ k: t('f.price'), v: fmt(tech.price, 2), cls: dirClass(State.data.quotes[code]?.changePct) }),
+    metric({ k: t('tech.pos52'), v: fmtPct(tech.pos52, 0), s: `${fmt(tech.low52, 2)} – ${fmt(tech.high52, 2)}` }),
+    metric({ k: t('tech.maStack'), v: `<span class="${stack.c}">${esc(t(stack.k))}</span>` }),
+    metric({ k: 'RSI(14)', v: fmt(tech.rsi, 1), cls: tech.rsi >= 70 ? 'up' : tech.rsi <= 30 ? 'down' : '' }),
+    metric({ k: 'MACD', v: fmtSigned(tech.macd.hist, 3), cls: dirClass(tech.macd.hist), s: `DIF ${fmt(tech.macd.dif, 3)} · DEA ${fmt(tech.macd.dea, 3)}` }),
+    metric({ k: t('tech.volSurge'), v: fmt(tech.volSurge, 2), s: 'vs MA20' }),
+    metric({ k: t('tech.vol'), v: fmtPct(tech.vol1y, 1) }),
+    metric({ k: t('tech.mdd'), v: fmtPct(tech.mdd1y, 1), cls: 'down' }),
+    metric({ k: `ATR(14)`, v: `${fmt(tech.atr, 2)}`, s: fmtPct(tech.atrPct, 1) }),
+    metric({ k: t('tech.streak'), v: tech.streak > 0 ? t('tech.streakUp', { n: tech.streak }) : t('tech.streakDown', { n: -tech.streak }), cls: tech.streak > 0 ? 'up' : 'down' }),
+  ].join('');
+
+  const rets = [
+    ['5D', tech.ret.d5], ['20D', tech.ret.d20], ['60D', tech.ret.d60], ['250D', tech.ret.d250],
+  ].map(([k, v]) => metric({ k, v: deltaHtml(v) })).join('');
+
+  // 支撑压力：条长表示强度（聚簇成员数）
+  const maxStrength = Math.max(1, ...[...tech.levels.support, ...tech.levels.resistance].map((l) => l.strength));
+  const lvlRow = (l, kind) => `<div class="lvl ${kind}">
+    <span class="lp">${fmt(l.price, 2)}</span>
+    <span class="ld">${fmtPctSigned(((l.price - tech.price) / tech.price) * 100, 1)}</span>
+    <span class="lbar"><i style="width:${((l.strength / maxStrength) * 100).toFixed(0)}%"></i></span>
+  </div>`;
+
+  const levels = `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <div>
+      <div class="mk" style="font-size:var(--fs-xxs);color:var(--ink-3);margin-bottom:6px">${esc(t('tech.resistance'))}</div>
+      <div class="levels">${tech.levels.resistance.length ? tech.levels.resistance.map((l) => lvlRow(l, 'res')).join('') : `<span class="muted" style="font-size:var(--fs-xs)">${dash}</span>`}</div>
+    </div>
+    <div>
+      <div class="mk" style="font-size:var(--fs-xxs);color:var(--ink-3);margin-bottom:6px">${esc(t('tech.support'))}</div>
+      <div class="levels">${tech.levels.support.length ? tech.levels.support.map((l) => lvlRow(l, 'sup')).join('') : `<span class="muted" style="font-size:var(--fs-xs)">${dash}</span>`}</div>
+    </div>
+  </div>`;
+
+  // 量价信号
+  const tags = [];
+  if (tech.volSurge > 1.8) tags.push({ c: 'badge-warning', s: State.lang === 'zh' ? '显著放量' : 'Volume surge' });
+  else if (tech.volSurge < 0.7) tags.push({ c: '', s: State.lang === 'zh' ? '缩量' : 'Volume dry-up' });
+  if (tech.pos52 >= 95) tags.push({ c: 'badge-critical', s: State.lang === 'zh' ? '接近52周高' : 'Near 52w high' });
+  if (tech.pos52 <= 5) tags.push({ c: 'badge-good', s: State.lang === 'zh' ? '接近52周低' : 'Near 52w low' });
+  if (tech.bullStack) tags.push({ c: 'badge-good', s: t('tech.bull') });
+  if (tech.bearStack) tags.push({ c: 'badge-serious', s: t('tech.bear') });
+  if (tech.macd.hist > 0) tags.push({ c: 'badge-good', s: State.lang === 'zh' ? 'MACD 柱转正' : 'MACD positive' });
+  if (Math.abs(tech.streak) >= 3) {
+    tags.push({ c: tech.streak > 0 ? 'badge-warning' : 'badge-accent',
+      s: tech.streak > 0 ? t('tech.streakUp', { n: tech.streak }) : t('tech.streakDown', { n: -tech.streak }) });
+  }
+  if (Number.isFinite(tech.ma[20]) && tech.price > tech.ma[20]) tags.push({ c: '', s: State.lang === 'zh' ? '站上20日线' : 'Above MA20' });
+  else if (Number.isFinite(tech.ma[20])) tags.push({ c: '', s: State.lang === 'zh' ? '跌破20日线' : 'Below MA20' });
+
+  return `<div class="view">
+    <section>
+      ${secHead(t('tech.title'), stockName(stock))}
+      ${stockPicker(code)}
+      <div class="card card-pad">${chartCandles(bars, { title: `${stockName(stock)} · ${State.lang === 'zh' ? '日K' : 'Daily'}`, limit: 160 })}</div>
+    </section>
+    <section>
+      ${secHead(State.lang === 'zh' ? '关键指标' : 'Key metrics')}
+      <div class="card card-pad"><div class="metrics">${metrics}</div></div>
+    </section>
+    <section>
+      ${secHead(State.lang === 'zh' ? '区间涨跌' : 'Period returns')}
+      <div class="card card-pad"><div class="metrics">${rets}</div></div>
+    </section>
+    <section>
+      ${secHead(t('tech.signals'))}
+      <div class="card card-pad"><div class="sigtags">${tags.map((x) => `<span class="badge ${x.c}">${esc(x.s)}</span>`).join('')}</div></div>
+    </section>
+    <section>
+      ${secHead(`${t('tech.support')} / ${t('tech.resistance')}`, State.lang === 'zh' ? '摆动高低点 + 关键均线 + 整数关口聚簇，条长表示强度' : 'Clustered swing points, key MAs and round numbers; bar length is strength')}
+      <div class="card card-pad">${levels}</div>
+    </section>
+  </div>`;
+}
+
+/* ============================================================
+   估值分位
+   ============================================================ */
+
+function pctBadge(p) {
+  if (!Number.isFinite(p)) return `<span class="badge">${dash}</span>`;
+  if (p <= 30) return `<span class="badge badge-good">${esc(t('val.cheap'))} ${Math.round(p)}%</span>`;
+  if (p <= 70) return `<span class="badge badge-accent">${esc(t('val.fair'))} ${Math.round(p)}%</span>`;
+  return `<span class="badge badge-serious">${esc(t('val.rich'))} ${Math.round(p)}%</span>`;
+}
+
+function viewValuation() {
+  const stock = focusStock();
+  if (!stock) return `<div class="view">${secHead(t('val.title'))}<div class="empty">${esc(t('err.noData'))}</div></div>`;
+  const code = stock.code;
+
+  const pending = needKline(code, 'week');
+  if (pending) return `<div class="view"><section>${secHead(t('val.title'))}${stockPicker(code)}${pending}</section></div>`;
+
+  const v = valuationSnapshot(code);
+  const q = State.data.quotes[code];
+  const y = currentYield(code);
+  const yPct = yieldPercentile(code);
+  const ySeries = historicalYieldSeries(code);
+  const spread = yieldSpread(code);
+
+  const metrics = [
+    metric({ k: t('f.pe'), v: fmt(v.pe, 2), s: pctBadge(v.pePct), tip: t('val.pctTip') }),
+    metric({ k: t('f.pb'), v: fmt(v.pb, 2), s: pctBadge(v.pbPct), tip: t('val.pctTip') }),
+    metric({ k: t('f.yield'), v: fmtPct(y, 2), s: Number.isFinite(yPct) ? pctBadge(100 - yPct) : '', cls: yieldClass(y), tip: t('div.percentileTip', { p: Math.round(yPct ?? 0) }) }),
+    metric({ k: t('div.spread'), v: fmtSigned(spread, 2) + 'pp', cls: spread > 0 ? 'down' : 'up', s: `10Y ${fmtPct(State.bondYield, 2)}` }),
+    metric({ k: t('f.mcap'), v: fmtBig(q?.totalCap), s: `${State.lang === 'zh' ? '流通' : 'Float'} ${fmtBig(q?.floatCap)}` }),
+    metric({ k: t('qual.eps'), v: fmt(epsTTM(code), 3) }),
+  ].join('');
+
+  const charts = [];
+  if (v.pbSeries) {
+    charts.push(`<div class="card card-pad">${chartBand(v.pbSeries, {
+      title: `${t('f.pb')} · ${State.lang === 'zh' ? '近6年周线' : '6y weekly'}`,
+      current: v.pb, valueFmt: (x) => x.toFixed(2),
+    })}</div>`);
+  }
+  if (v.peSeries) {
+    charts.push(`<div class="card card-pad">${chartBand(v.peSeries, {
+      title: `${t('f.pe')} · ${State.lang === 'zh' ? '近6年周线' : '6y weekly'}`,
+      current: v.pe, valueFmt: (x) => x.toFixed(1),
+    })}</div>`);
+  }
+  if (ySeries) {
+    charts.push(`<div class="card card-pad">${chartBand(ySeries.map((p) => ({ date: p.date, value: p.yield })), {
+      title: `${t('f.yield')} · ${State.lang === 'zh' ? '近6年周线（按财年派息还原）' : '6y weekly (reconstructed)'}`,
+      current: y, valueFmt: (x) => x.toFixed(2) + '%',
+    })}</div>`);
+  }
+
+  return `<div class="view">
+    <section>
+      ${secHead(t('val.title'), stockName(stock))}
+      ${stockPicker(code)}
+      <div class="card card-pad"><div class="metrics">${metrics}</div></div>
+    </section>
+    ${charts.length ? `<section>
+      ${secHead(State.lang === 'zh' ? '分位带' : 'Percentile bands', t('val.pctTip'))}
+      <div class="grid grid-wide">${charts.join('')}</div>
+    </section>` : `<section><div class="card card-pad"><div class="empty">${esc(t('err.noData'))}</div></div></section>`}
+  </div>`;
+}
+
+/* ============================================================
+   基本面质量
+   ============================================================ */
+
+function viewQuality() {
+  const stock = focusStock();
+  if (!stock) return `<div class="view">${secHead(t('qual.title'))}<div class="empty">${esc(t('err.noData'))}</div></div>`;
+  const code = stock.code;
+
+  const fin = State.data.financials[code] || [];
+  const latest = fin[0];
+  const flags = redFlags(code);
+  const dpr = payoutRatio(code);
+  const roeA = annualizedRoe(code);
+  const years = consecutiveDividendYears(code);
+
+  const metrics = [
+    metric({ k: t('qual.roe'), v: fmtPct(roeA, 2), s: latest?.q || '', cls: roeA >= 12 ? 'down' : roeA < 5 ? 'up' : '' }),
+    metric({ k: t('qual.profitYoY'), v: deltaHtml(latest?.profitYoY, { digits: 1 }) }),
+    metric({ k: t('qual.revYoY'), v: deltaHtml(latest?.revYoY, { digits: 1 }) }),
+    metric({ k: t('div.dpr'), v: fmtPct(dpr, 1), cls: dpr > 100 ? 'up' : '', tip: t('div.dprTip') }),
+    metric({ k: t('qual.eps'), v: fmt(epsTTM(code), 3) }),
+    metric({ k: t('qual.bps'), v: fmt(latest?.bps, 2) }),
+    metric({ k: t('div.years'), v: `${years}${t('unit.year')}` }),
+  ].join('');
+
+  // 近八期趋势（时间轴从左到右）
+  const rows = fin.slice(0, 8).reverse().map((f) => ({
+    label: f.q || (f.date || '').slice(2, 7),
+    rev: f.revYoY, profit: f.profitYoY,
+  }));
+
+  const trend = rows.length >= 2 ? chartBars(rows, {
+    title: t('qual.trend'),
+    series: [
+      { key: 'rev', label: t('qual.revYoY') },
+      { key: 'profit', label: t('qual.profitYoY') },
+    ],
+  }) : `<div class="empty">${esc(t('err.noData'))}</div>`;
+
+  const flagList = flags.length
+    ? flags.map((f) => `<li class="fl-${f.level}"><span class="fi" aria-hidden="true">${f.level === 'critical' ? '⛔' : '⚠'}</span><span>${esc(t(f.key, f.vars))}</span></li>`).join('')
+    : `<li class="fl-none"><span class="fi" aria-hidden="true">✓</span><span>${esc(t('flag.none'))}</span></li>`;
+
+  // 财务明细表
+  const finRows = fin.slice(0, 8).map((f) => `<tr>
+    <td>${esc(f.q || f.date)}</td>
+    <td>${fmt(f.eps, 3)}</td>
+    <td>${fmt(f.bps, 2)}</td>
+    <td>${fmtPct(f.roe, 2)}</td>
+    <td>${deltaHtml(f.revYoY, { digits: 1 })}</td>
+    <td>${deltaHtml(f.profitYoY, { digits: 1 })}</td>
+    <td>${fmtBig(f.revenue / 1e8)}</td>
+    <td>${fmtBig(f.profit / 1e8)}</td>
+  </tr>`).join('');
+
+  return `<div class="view">
+    <section>
+      ${secHead(t('qual.title'), stockName(stock))}
+      ${stockPicker(code)}
+      <div class="card card-pad"><div class="metrics">${metrics}</div></div>
+    </section>
+    <section>
+      ${secHead(t('flag.title'), State.lang === 'zh' ? '会让高股息变成亏钱的具体形态' : 'The shapes that turn a high yield into a loss')}
+      <div class="card card-pad"><ul class="flaglist">${flagList}</ul></div>
+    </section>
+    <section>
+      ${secHead(t('qual.trend'))}
+      <div class="card card-pad">${trend}</div>
+    </section>
+    ${finRows ? `<section>
+      ${secHead(State.lang === 'zh' ? '财务明细' : 'Financial detail')}
+      <div class="card"><div class="tbl-wrap"><table class="tbl">
+        <thead><tr>
+          <th>${esc(State.lang === 'zh' ? '报告期' : 'Period')}</th>
+          <th>EPS</th><th>BPS</th><th>ROE</th>
+          <th>${esc(t('qual.revYoY'))}</th><th>${esc(t('qual.profitYoY'))}</th>
+          <th>${esc(State.lang === 'zh' ? '营收' : 'Revenue')}</th>
+          <th>${esc(State.lang === 'zh' ? '净利' : 'Net profit')}</th>
+        </tr></thead>
+        <tbody>${finRows}</tbody>
+      </table></div></div>
+    </section>` : ''}
+  </div>`;
+}
+
+/* ============================================================
+   评分卡
+   ============================================================ */
+
+function scoreClass(v) {
+  if (!Number.isFinite(v)) return '';
+  if (v >= 75) return 's-strong';
+  if (v >= 60) return 's-ok';
+  if (v >= 45) return 's-watch';
+  return 's-weak';
+}
+
+function viewScorecard() {
+  const stock = focusStock();
+  if (!stock) return `<div class="view">${secHead(t('score.total'))}<div class="empty">${esc(t('err.noData'))}</div></div>`;
+  const code = stock.code;
+
+  // 评分依赖日K（技术/动量两维）
+  const pending = needKline(code, 'day');
+
+  const sc = scoreOf(code);
+  const verdict = scoreVerdict(sc.total, sc.flags);
+  const severe = sc.flags.some((f) => f.level === 'critical');
+  const ladder = buildLadder(code);
+
+  const dims = sc.dims.map((d) => `<div class="dim" title="${esc(d.label)} · ${t('score.weight')} ${d.weight}%">
+    <span class="dk">${esc(d.label)}<span class="dw"> ${d.weight}%</span></span>
+    <span class="dbar"><i style="width:${Number.isFinite(d.score) ? clamp(d.score, 0, 100).toFixed(0) : 0}%"></i></span>
+    <span class="dv">${Number.isFinite(d.score) ? Math.round(d.score) : dash}</span>
+  </div>`).join('');
+
+  const steps = ladder ? ladder.steps.map((s, i) => `<div class="step${s.reached ? ' reached' : ''}">
+    <span class="st">${s.tier}%</span>
+    <span class="sp">${fmt(s.price, 2)}</span>
+    <span class="sw">${s.weight}%</span>
+    <span class="sn">${s.reached ? `✓ ${t('score.reached')}` : `↓ ${fmt(s.dropNeeded, 1)}%`}</span>
+  </div>`).join('') : '';
+
+  const flagList = sc.flags.length
+    ? sc.flags.map((f) => `<li class="fl-${f.level}"><span class="fi" aria-hidden="true">${f.level === 'critical' ? '⛔' : '⚠'}</span><span>${esc(t(f.key, f.vars))}</span></li>`).join('')
+    : `<li class="fl-none"><span class="fi" aria-hidden="true">✓</span><span>${esc(t('flag.none'))}</span></li>`;
+
+  return `<div class="view">
+    <section>
+      ${secHead(t('score.total'), stockName(stock))}
+      ${stockPicker(code)}
+      ${pending || ''}
+      <div class="card card-pad">
+        <div class="scorecard">
+          <div>
+            <div class="score-hero">
+              <div class="sv ${severe ? 's-trap' : scoreClass(sc.total)}">${Number.isFinite(sc.total) ? Math.round(sc.total) : dash}</div>
+              <div class="sl">${esc(t('score.total'))}</div>
+              <span class="badge ${verdict.cls}">${esc(t(verdict.key))}</span>
+              <span class="muted" style="font-size:var(--fs-xxs)">${esc(t('score.coverage', { n: sc.covered }))}</span>
+            </div>
+            ${chartRadar(sc.dims.map((d) => ({ label: d.label, score: Number.isFinite(d.score) ? d.score : 0 })))}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--sp-5)">
+            <div class="dims">${dims}</div>
+            <ul class="flaglist">${flagList}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    ${ladder ? `<section>
+      ${secHead(t('score.ladder'), t('score.ladderTip'))}
+      <div class="card card-pad">
+        <div class="grid grid-stats" style="margin-bottom:var(--sp-4)">
+          ${statTile({ k: t('score.filled'), v: fmtPct(ladder.filledPct, 0), sub: `${t('score.weight')} ${ladder.totalW}%` })}
+          ${statTile({ k: t('score.avgCost'), v: fmt(ladder.avgCost, 2) })}
+          ${statTile({ k: t('score.avgYield'), v: fmtPct(ladder.avgYield, 2), cls: yieldClass(ladder.avgYield) })}
+        </div>
+        <div class="ladder-steps">${steps}</div>
+      </div>
+    </section>` : ''}
+  </div>`;
+}
+
+
+/* ==================================================================
+   76-view-manage.js
+   ================================================================== */
+/* ============================================================
+   模块 7 · 自选股管理
+   ============================================================ */
+
+/** 把用户输入的代码规范化成 shXXXXXX / szXXXXXX / bjXXXXXX */
+function normalizeCode(raw) {
+  const s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
+  if (!s) return null;
+  if (/^(sh|sz|bj)\d{6}$/.test(s)) return s;
+  const m = s.match(/^(\d{6})$/);
+  if (!m) return null;
+  const n = m[1];
+  // 6/9 开头沪市，0/2/3 开头深市，4/8 开头北交所
+  if (/^(6|9)/.test(n)) return 'sh' + n;
+  if (/^(0|2|3)/.test(n)) return 'sz' + n;
+  if (/^(4|8)/.test(n)) return 'bj' + n;
+  return null;
+}
+
+function viewManage() {
+  const rows = State.watchlist.map((s) => {
+    const tiers = tiersOf(s.code).join(',');
+    const bases = dividendBases(s.code);
+    return `<div class="mg-row">
+      <span class="mn"><b>${esc(stockName(s))}</b><code>${esc(s.code)}</code></span>
+      <span class="mt"><input class="input" type="number" step="0.0001" min="0"
+        value="${Number.isFinite(bases.manual) ? bases.manual : ''}"
+        data-mg="dps" data-code="${esc(s.code)}" aria-label="${esc(t('f.dps'))}"></span>
+      <span class="mt muted mono" style="font-size:var(--fs-xs)">${fmt(bases.fy, 4)}</span>
+      <span class="md"><input class="input" type="text"
+        value="${esc(tiers)}" data-mg="tiers" data-code="${esc(s.code)}"
+        aria-label="${esc(t('mg.tiers'))}" placeholder="${esc(t('mg.tiersHint'))}"></span>
+      <button class="btn btn-sm btn-danger" data-act="del" data-code="${esc(s.code)}">${esc(t('act.remove'))}</button>
+    </div>`;
+  }).join('');
+
+  const ladderRows = State.ladder.slice().sort((a, b) => b.tier - a.tier).map((s, i) => `
+    <div class="mg-row" style="grid-template-columns:1fr 96px 96px auto">
+      <span class="mn"><b>${esc(t('score.batch'))} ${i + 1}</b></span>
+      <span><input class="input" type="number" step="0.1" min="0.5" max="20" value="${s.tier}"
+        data-ld="tier" data-idx="${i}" aria-label="${esc(t('f.yield'))}"></span>
+      <span><input class="input" type="number" step="5" min="0" max="100" value="${s.weight}"
+        data-ld="weight" data-idx="${i}" aria-label="${esc(t('score.weight'))}"></span>
+      <span class="muted" style="font-size:var(--fs-xs)">${esc(t('score.weight'))} %</span>
+    </div>`).join('');
+
+  const exportJson = JSON.stringify({
+    watchlist: State.watchlist,
+    overrides: State.overrides,
+    tiers: State.tiers,
+    ladder: State.ladder,
+  }, null, 2);
+
+  return `<div class="view">
+    <section>
+      ${secHead(t('mg.title'))}
+      <div class="card card-pad">
+        <div class="mg-form">
+          <div class="field">
+            <label for="mgCode">${esc(t('mg.addCode'))}</label>
+            <input class="input" id="mgCode" type="text" placeholder="${esc(t('mg.addHint'))}" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="mgDps">${esc(t('mg.dps'))}</label>
+            <input class="input" id="mgDps" type="number" step="0.0001" min="0" placeholder="auto">
+          </div>
+          <button class="btn btn-primary" data-act="add">${esc(t('act.add'))}</button>
+          <span class="spacer" style="flex:1"></span>
+          <button class="btn" data-act="resetAll">${esc(t('mg.resetAll'))}</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      ${secHead(State.lang === 'zh' ? '股票池' : 'Watchlist',
+        State.lang === 'zh' ? '手工派息留空则用财年实算值；档位逗号分隔' : 'Blank dividend falls back to the computed figure; tiers are comma separated')}
+      <div class="card card-pad">
+        <div class="mg-row" style="border-bottom:1px solid var(--line);padding-bottom:var(--sp-2)">
+          <span class="mn muted" style="font-size:var(--fs-xxs)">${esc(State.lang === 'zh' ? '标的' : 'Name')}</span>
+          <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisManual'))}</span>
+          <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisFy'))}</span>
+          <span class="md muted" style="font-size:var(--fs-xxs)">${esc(t('mg.tiers'))}</span>
+          <span></span>
+        </div>
+        <div class="mg-list">${rows || `<div class="empty">${esc(t('err.noData'))}</div>`}</div>
+      </div>
+    </section>
+
+    <section>
+      ${secHead(t('mg.ladderCfg'), t('score.ladderTip'))}
+      <div class="card card-pad"><div class="mg-list">${ladderRows}</div></div>
+    </section>
+
+    <section>
+      ${secHead(State.lang === 'zh' ? '分享与备份' : 'Share & backup', t('mg.shareHint'))}
+      <div class="card card-pad">
+        <div class="mg-io" style="flex-direction:column;align-items:stretch;gap:var(--sp-3)">
+          <div class="mg-io">
+            <button class="btn btn-primary" data-act="share">${esc(t('act.share'))}</button>
+            <button class="btn" data-act="copyJson">${esc(t('act.export'))}</button>
+            <button class="btn" data-act="importJson">${esc(t('act.import'))}</button>
+          </div>
+          <textarea id="mgJson" spellcheck="false" aria-label="JSON">${esc(exportJson)}</textarea>
+        </div>
+      </div>
+    </section>
+  </div>`;
+}
+
+/* ------------------------------ 视图内动作 ------------------------------ */
+
+async function handleViewAction(act, data) {
+  switch (act) {
+    case 'focus': {
+      State.focus = data.code;
+      // 从驾驶舱点标的名 → 直接跳到评分卡（最完整的单只标的视图）
+      if (State.view === 'dashboard') State.view = 'scorecard';
+      persist(); render();
+      break;
+    }
+
+    case 'add': {
+      const code = normalizeCode($('#mgCode')?.value);
+      if (!code) { toast(t('err.badCode'), true); return; }
+      if (findStock(code)) { toast(t('mg.exists'), true); return; }
+      const dpsRaw = parseFloat($('#mgDps')?.value);
+      const btn = $('[data-act="add"]');
+      btn?.setAttribute('disabled', '');
+      try {
+        const q = await validateCode(code);
+        if (!q) throw new Error('no data');
+        State.watchlist.push({ code, zh: q.name, en: q.name, dps: Number.isFinite(dpsRaw) ? dpsRaw : null });
+        State.data.quotes[code] = q;
+        persist();
+        toast(t('mg.added', { name: q.name }));
+        $('#mgCode').value = ''; $('#mgDps').value = '';
+        render();
+        // 新增标的的分红/财报要重新批量拉一次
+        refreshFundamentals();
+      } catch {
+        toast(t('err.badCode'), true);
+      } finally {
+        btn?.removeAttribute('disabled');
+      }
+      break;
+    }
+
+    case 'del': {
+      State.watchlist = State.watchlist.filter((s) => s.code !== data.code);
+      delete State.overrides[data.code];
+      delete State.tiers[data.code];
+      if (State.focus === data.code) State.focus = null;
+      persist(); render();
+      break;
+    }
+
+    case 'resetAll': {
+      State.watchlist = DEFAULT_WATCHLIST.map((x) => ({ ...x }));
+      State.overrides = {}; State.tiers = {};
+      persist(); render(); refreshQuotes({ silent: true }); refreshFundamentals();
+      break;
+    }
+
+    case 'share': {
+      const url = buildShareUrl();
+      try { await navigator.clipboard.writeText(url); toast(t('act.copyOk')); }
+      catch { const ta = $('#mgJson'); if (ta) { ta.value = url; ta.select(); } toast(url.slice(0, 60) + '…'); }
+      break;
+    }
+
+    case 'copyJson': {
+      const ta = $('#mgJson');
+      if (!ta) return;
+      try { await navigator.clipboard.writeText(ta.value); toast(t('act.copyOk')); }
+      catch { ta.select(); }
+      break;
+    }
+
+    case 'importJson': {
+      const ta = $('#mgJson');
+      if (!ta) return;
+      try {
+        const p = JSON.parse(ta.value);
+        if (!Array.isArray(p.watchlist) || !p.watchlist.length) throw new Error('bad');
+        State.watchlist = p.watchlist.filter((s) => normalizeCode(s.code))
+          .map((s) => ({ code: normalizeCode(s.code), zh: s.zh || s.code, en: s.en || s.zh || s.code, dps: s.dps ?? null }));
+        State.overrides = p.overrides && typeof p.overrides === 'object' ? p.overrides : {};
+        State.tiers = p.tiers && typeof p.tiers === 'object' ? p.tiers : {};
+        if (Array.isArray(p.ladder) && p.ladder.length) State.ladder = p.ladder;
+        persist();
+        toast(t('mg.importOk', { n: State.watchlist.length }));
+        render(); refreshQuotes({ silent: true }); refreshFundamentals();
+      } catch {
+        toast(t('mg.importErr'), true);
+      }
+      break;
+    }
+  }
+}
+
+
+/* ==================================================================
    90-app.js
    ================================================================== */
 /* ============================================================
@@ -2745,19 +4872,33 @@ async function refreshFundamentals() {
   render();
 }
 
-/** K 线按需加载，一只一只来，避免瞬间打满接口 */
+/**
+ * K 线按需加载，一只一只串行，避免瞬间打满接口。
+ * 每拿到一只就重渲染一次，界面渐进填充而不是空等一整批。
+ * 同一 (code, period) 的并发请求用 inflight 去重。
+ */
+const klineInflight = new Set();
+
 async function loadKlines(codes, period = 'day') {
+  let got = 0;
   for (const code of codes) {
     if (State.data.klines[code]?.[period]) continue;
+    const key = code + ':' + period;
+    if (klineInflight.has(key)) continue;
+    klineInflight.add(key);
     try {
       const bars = await fetchKline(code, period);
       (State.data.klines[code] ||= {})[period] = bars;
     } catch (err) {
       console.warn('[kline]', code, period, err);
+      // 存空数组，避免视图反复重试同一个失败的请求
       (State.data.klines[code] ||= {})[period] = [];
+    } finally {
+      klineInflight.delete(key);
     }
+    if (++got % 3 === 0) render();
   }
-  render();
+  if (got) render();
 }
 
 /* ------------------------------ 自动刷新 ------------------------------ */
@@ -2814,6 +4955,41 @@ function bindEvents() {
     if (e.target.id === 'bondYield') {
       const v = parseFloat(e.target.value);
       if (Number.isFinite(v)) { State.bondYield = v; persist(); render(); }
+      return;
+    }
+
+    // 管理页：每股派息与档位
+    const mg = e.target.closest('[data-mg]');
+    if (mg) {
+      const code = mg.dataset.code;
+      if (mg.dataset.mg === 'dps') {
+        const v = parseFloat(mg.value);
+        const stock = findStock(code);
+        if (stock) stock.dps = Number.isFinite(v) ? v : null;
+        // 管理页改的是「这只股票的手工基准值」，不是临时覆盖，因此清掉覆盖
+        setOverride(code, 'dps', null);
+      } else if (mg.dataset.mg === 'tiers') {
+        const list = mg.value.split(/[,，\s]+/).map(parseFloat)
+          .filter((x) => Number.isFinite(x) && x > 0 && x <= 30);
+        if (list.length >= 2) State.tiers[code] = [...new Set(list)].sort((a, b) => b - a);
+        else delete State.tiers[code];
+      }
+      persist(); render();
+      return;
+    }
+
+    // 管理页：建仓阶梯
+    const ld = e.target.closest('[data-ld]');
+    if (ld) {
+      const i = +ld.dataset.idx;
+      const sorted = State.ladder.slice().sort((a, b) => b.tier - a.tier);
+      const target = sorted[i];
+      const v = parseFloat(ld.value);
+      if (target && Number.isFinite(v)) {
+        target[ld.dataset.ld] = v;
+        persist(); render();
+      }
+      return;
     }
   });
 
@@ -2862,8 +5038,12 @@ async function boot() {
 
   await refreshQuotes({ silent: true });
   scheduleRefresh();
-  refreshFundamentals();
-  loadKlines(State.watchlist.map((s) => s.code), 'week');
+  await refreshFundamentals();
+
+  // 周线供估值/股息分位，日线供技术面与评分。串行拉，界面渐进填充。
+  const codes = State.watchlist.map((s) => s.code);
+  await loadKlines(codes, 'week');
+  await loadKlines(codes, 'day');
 }
 
 document.addEventListener('DOMContentLoaded', boot);

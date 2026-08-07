@@ -139,19 +139,33 @@ async function refreshFundamentals() {
   render();
 }
 
-/** K 线按需加载，一只一只来，避免瞬间打满接口 */
+/**
+ * K 线按需加载，一只一只串行，避免瞬间打满接口。
+ * 每拿到一只就重渲染一次，界面渐进填充而不是空等一整批。
+ * 同一 (code, period) 的并发请求用 inflight 去重。
+ */
+const klineInflight = new Set();
+
 async function loadKlines(codes, period = 'day') {
+  let got = 0;
   for (const code of codes) {
     if (State.data.klines[code]?.[period]) continue;
+    const key = code + ':' + period;
+    if (klineInflight.has(key)) continue;
+    klineInflight.add(key);
     try {
       const bars = await fetchKline(code, period);
       (State.data.klines[code] ||= {})[period] = bars;
     } catch (err) {
       console.warn('[kline]', code, period, err);
+      // 存空数组，避免视图反复重试同一个失败的请求
       (State.data.klines[code] ||= {})[period] = [];
+    } finally {
+      klineInflight.delete(key);
     }
+    if (++got % 3 === 0) render();
   }
-  render();
+  if (got) render();
 }
 
 /* ------------------------------ 自动刷新 ------------------------------ */
@@ -208,6 +222,41 @@ function bindEvents() {
     if (e.target.id === 'bondYield') {
       const v = parseFloat(e.target.value);
       if (Number.isFinite(v)) { State.bondYield = v; persist(); render(); }
+      return;
+    }
+
+    // 管理页：每股派息与档位
+    const mg = e.target.closest('[data-mg]');
+    if (mg) {
+      const code = mg.dataset.code;
+      if (mg.dataset.mg === 'dps') {
+        const v = parseFloat(mg.value);
+        const stock = findStock(code);
+        if (stock) stock.dps = Number.isFinite(v) ? v : null;
+        // 管理页改的是「这只股票的手工基准值」，不是临时覆盖，因此清掉覆盖
+        setOverride(code, 'dps', null);
+      } else if (mg.dataset.mg === 'tiers') {
+        const list = mg.value.split(/[,，\s]+/).map(parseFloat)
+          .filter((x) => Number.isFinite(x) && x > 0 && x <= 30);
+        if (list.length >= 2) State.tiers[code] = [...new Set(list)].sort((a, b) => b - a);
+        else delete State.tiers[code];
+      }
+      persist(); render();
+      return;
+    }
+
+    // 管理页：建仓阶梯
+    const ld = e.target.closest('[data-ld]');
+    if (ld) {
+      const i = +ld.dataset.idx;
+      const sorted = State.ladder.slice().sort((a, b) => b.tier - a.tier);
+      const target = sorted[i];
+      const v = parseFloat(ld.value);
+      if (target && Number.isFinite(v)) {
+        target[ld.dataset.ld] = v;
+        persist(); render();
+      }
+      return;
     }
   });
 
@@ -256,8 +305,12 @@ async function boot() {
 
   await refreshQuotes({ silent: true });
   scheduleRefresh();
-  refreshFundamentals();
-  loadKlines(State.watchlist.map((s) => s.code), 'week');
+  await refreshFundamentals();
+
+  // 周线供估值/股息分位，日线供技术面与评分。串行拉，界面渐进填充。
+  const codes = State.watchlist.map((s) => s.code);
+  await loadKlines(codes, 'week');
+  await loadKlines(codes, 'day');
 }
 
 document.addEventListener('DOMContentLoaded', boot);

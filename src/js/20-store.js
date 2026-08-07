@@ -32,6 +32,9 @@ const State = {
     financials: {},  // code -> [record]
   },
 
+  /** 当前聚焦的标的（技术/估值/质量/评分卡为单只标的视图） */
+  focus: null,
+
   /** 运行时 */
   lastQuoteAt: 0,
   quoteFailed: false,
@@ -159,3 +162,8 @@ function tiersOf(code) {
 }
 
 function findStock(code) { return State.watchlist.find((s) => s.code === code) || null; }
+
+/** 当前聚焦标的，缺省取第一只 */
+function focusStock() {
+  return findStock(State.focus) || State.watchlist[0] || null;
+}
