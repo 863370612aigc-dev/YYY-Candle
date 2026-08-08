@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 零依赖项目，没有 node_modules 要装，直接跑
+      - name: 单元测试
+        run: npm test
+
+      # docs/index.html 是手动跑 build.mjs 产出的构建物，不是源码——
+      # 改了 src/ 忘记重新 build 是最容易漏掉的一步，这里当场戳破。
+      # build.mjs 会把构建时间戳进产物，两次构建必然不是字节级相同，
+      # 所以比较前先把时间戳这一行抹掉，只看内容是否真的一致。
+      - name: docs/index.html 与 src/ 是否同步
+        run: |
+          node build.mjs
+          redact() { sed -E 's/(class="build" title="build time">)[^<]*/\1REDACTED/'; }
+          diff -u <(git show HEAD:docs/index.html | redact) <(redact < docs/index.html)
