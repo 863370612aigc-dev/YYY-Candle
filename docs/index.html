@@ -1293,7 +1293,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-08 12:59:06</span>
+      <span class="build" title="build time">2026-08-08 14:16:43</span>
     </p>
   </div>
 </footer>
@@ -2588,13 +2588,18 @@ function fmtPctSigned(v, digits = 2) {
   return Number.isFinite(v) ? fmtSigned(v, digits) + '%' : dash;
 }
 
-/** 大额数字：亿 / 万 */
+/** 大额数字：亿 / 万；v 的单位是「亿」 */
 function fmtBig(v, lang = State.lang) {
   if (!Number.isFinite(v)) return dash;
   if (lang === 'en') {
-    if (Math.abs(v) >= 10000) return (v / 10000).toFixed(2) + 'T';
-    if (Math.abs(v) >= 1) return v.toFixed(0) + '00M';
-    return v.toFixed(2) + '00M';
+    // 之前是 v.toFixed(0) + '00M' 硬拼字符串模拟 ×100——
+    // 既在拼接前就把小数丢了（13.98 亿会先四舍五入成 14 再拼成 1400M，
+    // 真实值其实是 1398M），量级大的又读不动（88800M 应该是 88.80B）。
+    // 换成按真实量级选 T/B/M 单位，直接用数值运算，不经过字符串。
+    const abs = Math.abs(v);
+    if (abs >= 10000) return (v / 10000).toFixed(2) + 'T';
+    if (abs >= 10) return (v / 10).toFixed(2) + 'B';
+    return (v * 100).toFixed(0) + 'M';
   }
   if (Math.abs(v) >= 10000) return (v / 10000).toFixed(2) + '万亿';
   return v.toFixed(v >= 100 ? 0 : 2) + '亿';
