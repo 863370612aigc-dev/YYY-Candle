@@ -90,9 +90,10 @@ function render() {
   }, 0);
 }
 
-/** 渲染后需要 JS 介入的部分（图表等）由各视图自行挂钩 */
+/** 渲染后需要实测几何的部分 */
 function afterRender() {
-  if (typeof mountCharts === 'function') mountCharts();
+  mountCharts();
+  mountLadders();
 }
 
 function go(viewId) {
@@ -262,6 +263,13 @@ function bindEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur();
+  });
+
+  // 浮标贴边修正依赖实测宽度，窗口尺寸变了要重算
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(mountLadders, 120);
   });
 
   // 标签页重新可见时补一次行情

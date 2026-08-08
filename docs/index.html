@@ -986,7 +986,9 @@ svg { display: block; }
 }
 
 /* —— 雷达 —— */
-.radar { width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
+/* 内嵌 svg 默认按 viewBox 裁边（不是文档根节点，UA 样式判它 overflow:hidden）；
+   标签留了余量仍可能压线，交给外层卡片的 padding 兜底 */
+.radar { width: 100%; max-width: 240px; height: auto; margin: 0 auto; overflow: visible; }
 .r-ring { fill: none; stroke: var(--line-2); stroke-width: 1; }
 .r-spoke { stroke: var(--line-2); stroke-width: 1; }
 .r-area { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.8; }
@@ -1161,8 +1163,12 @@ svg { display: block; }
 
 /* 维度条 */
 .dims { display: flex; flex-direction: column; gap: var(--sp-3); }
-.dim { display: grid; grid-template-columns: 58px 1fr 40px; gap: var(--sp-3); align-items: center; font-size: var(--fs-sm); }
-.dim .dk { color: var(--ink-2); }
+/* 首列按内容取宽 —— 英文维度名（"Momentum 10%"）比中文长得多，固定宽度会溢出 */
+.dim {
+  display: grid; grid-template-columns: minmax(58px, max-content) 1fr 40px;
+  gap: var(--sp-3); align-items: center; font-size: var(--fs-sm);
+}
+.dim .dk { white-space: nowrap; color: var(--ink-2); }
 .dim .dbar { height: 7px; border-radius: var(--r-pill); background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); overflow: hidden; }
 .dim .dbar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--accent); }
 .dim .dv { text-align: right; font-weight: 620; font-variant-numeric: tabular-nums; }
@@ -1273,7 +1279,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-07 08:48:25</span>
+      <span class="build" title="build time">2026-08-07 23:52:38</span>
     </p>
   </div>
 </footer>
@@ -3563,7 +3569,12 @@ function posBar(pct, opts = {}) {
 
 function chartRadar(dims, opts = {}) {
   const { size = 220 } = opts;
-  const cx = size / 2, cy = size / 2, R = size / 2 - 30;
+  // viewBox 比绘图区留出更多余量：轴标签在英文下可达 60px 宽，
+  // 否则「Momentum」「Valuation」会顶到卡片边缘。
+  // 最长的英文维度名（9 字符）按当前字号实测仍会压线几个像素，
+  // 靠 .radar { overflow: visible } 溢出到外层卡片 padding 里兜底。
+  const pad = 54;
+  const cx = size / 2, cy = size / 2, R = size / 2 - pad;
   const n = dims.length;
   if (!n) return '';
 
@@ -4118,6 +4129,29 @@ function renderDividendCard(stock) {
         : ''}
     </div>
   </article>`;
+}
+
+/**
+ * 浮标气泡贴边修正。
+ * 气泡默认以浮标为中心，浮标滑到两端时会横向溢出卡片。
+ * 宽度依赖语言与数值位数，只能渲染后实测再纠偏。
+ */
+function mountLadders() {
+  for (const track of $$('.ladder-track')) {
+    const marker = $('.marker', track);
+    const bubble = $('.marker-bubble', marker || track);
+    if (!marker || !bubble) continue;
+
+    bubble.style.translate = '';                  // 先清掉上一轮的修正再测量
+    const tw = track.getBoundingClientRect();
+    const bw = bubble.getBoundingClientRect();
+    if (!tw.width || !bw.width) continue;
+
+    const overLeft = tw.left - bw.left;
+    const overRight = bw.right - tw.right;
+    if (overLeft > 0) bubble.style.translate = `${overLeft.toFixed(1)}px 0`;
+    else if (overRight > 0) bubble.style.translate = `${(-overRight).toFixed(1)}px 0`;
+  }
 }
 
 function viewDividend() {
@@ -4823,9 +4857,10 @@ function render() {
   }, 0);
 }
 
-/** 渲染后需要 JS 介入的部分（图表等）由各视图自行挂钩 */
+/** 渲染后需要实测几何的部分 */
 function afterRender() {
-  if (typeof mountCharts === 'function') mountCharts();
+  mountCharts();
+  mountLadders();
 }
 
 function go(viewId) {
@@ -4995,6 +5030,13 @@ function bindEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur();
+  });
+
+  // 浮标贴边修正依赖实测宽度，窗口尺寸变了要重算
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(mountLadders, 120);
   });
 
   // 标签页重新可见时补一次行情

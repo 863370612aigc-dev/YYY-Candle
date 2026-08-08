@@ -188,6 +188,29 @@ function renderDividendCard(stock) {
   </article>`;
 }
 
+/**
+ * 浮标气泡贴边修正。
+ * 气泡默认以浮标为中心，浮标滑到两端时会横向溢出卡片。
+ * 宽度依赖语言与数值位数，只能渲染后实测再纠偏。
+ */
+function mountLadders() {
+  for (const track of $$('.ladder-track')) {
+    const marker = $('.marker', track);
+    const bubble = $('.marker-bubble', marker || track);
+    if (!marker || !bubble) continue;
+
+    bubble.style.translate = '';                  // 先清掉上一轮的修正再测量
+    const tw = track.getBoundingClientRect();
+    const bw = bubble.getBoundingClientRect();
+    if (!tw.width || !bw.width) continue;
+
+    const overLeft = tw.left - bw.left;
+    const overRight = bw.right - tw.right;
+    if (overLeft > 0) bubble.style.translate = `${overLeft.toFixed(1)}px 0`;
+    else if (overRight > 0) bubble.style.translate = `${(-overRight).toFixed(1)}px 0`;
+  }
+}
+
 function viewDividend() {
   const basisBtn = (id, key, tip) => `<button type="button" data-basis="${id}"
       aria-pressed="${State.basis === id}" title="${esc(t(tip))}">${esc(t(key))}</button>`;

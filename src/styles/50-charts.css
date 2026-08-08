@@ -131,7 +131,9 @@
 }
 
 /* —— 雷达 —— */
-.radar { width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
+/* 内嵌 svg 默认按 viewBox 裁边（不是文档根节点，UA 样式判它 overflow:hidden）；
+   标签留了余量仍可能压线，交给外层卡片的 padding 兜底 */
+.radar { width: 100%; max-width: 240px; height: auto; margin: 0 auto; overflow: visible; }
 .r-ring { fill: none; stroke: var(--line-2); stroke-width: 1; }
 .r-spoke { stroke: var(--line-2); stroke-width: 1; }
 .r-area { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 1.8; }

@@ -158,8 +158,12 @@
 
 /* 维度条 */
 .dims { display: flex; flex-direction: column; gap: var(--sp-3); }
-.dim { display: grid; grid-template-columns: 58px 1fr 40px; gap: var(--sp-3); align-items: center; font-size: var(--fs-sm); }
-.dim .dk { color: var(--ink-2); }
+/* 首列按内容取宽 —— 英文维度名（"Momentum 10%"）比中文长得多，固定宽度会溢出 */
+.dim {
+  display: grid; grid-template-columns: minmax(58px, max-content) 1fr 40px;
+  gap: var(--sp-3); align-items: center; font-size: var(--fs-sm);
+}
+.dim .dk { white-space: nowrap; color: var(--ink-2); }
 .dim .dbar { height: 7px; border-radius: var(--r-pill); background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); overflow: hidden; }
 .dim .dbar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--accent); }
 .dim .dv { text-align: right; font-weight: 620; font-variant-numeric: tabular-nums; }

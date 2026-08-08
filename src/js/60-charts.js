@@ -276,7 +276,12 @@ function posBar(pct, opts = {}) {
 
 function chartRadar(dims, opts = {}) {
   const { size = 220 } = opts;
-  const cx = size / 2, cy = size / 2, R = size / 2 - 30;
+  // viewBox 比绘图区留出更多余量：轴标签在英文下可达 60px 宽，
+  // 否则「Momentum」「Valuation」会顶到卡片边缘。
+  // 最长的英文维度名（9 字符）按当前字号实测仍会压线几个像素，
+  // 靠 .radar { overflow: visible } 溢出到外层卡片 padding 里兜底。
+  const pad = 54;
+  const cx = size / 2, cy = size / 2, R = size / 2 - pad;
   const n = dims.length;
   if (!n) return '';
 
