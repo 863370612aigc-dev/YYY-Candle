@@ -23,11 +23,11 @@ function viewManage() {
     const bases = dividendBases(s.code);
     return `<div class="mg-row">
       <span class="mn"><b>${esc(stockName(s))}</b><code>${esc(s.code)}</code></span>
-      <span class="mt"><input class="input" type="number" step="0.0001" min="0"
+      <span class="mt" data-label="${esc(t('div.basisManual'))}"><input class="input" type="number" step="0.0001" min="0"
         value="${Number.isFinite(bases.manual) ? bases.manual : ''}"
         data-mg="dps" data-code="${esc(s.code)}" aria-label="${esc(t('f.dps'))}"></span>
-      <span class="mt muted mono" style="font-size:var(--fs-xs)">${fmt(bases.fy, 4)}</span>
-      <span class="md"><input class="input" type="text"
+      <span class="mt muted mono" data-label="${esc(t('div.basisFy'))}" style="font-size:var(--fs-xs)">${fmt(bases.fy, 4)}</span>
+      <span class="md" data-label="${esc(t('mg.tiers'))}"><input class="input" type="text"
         value="${esc(tiers)}" data-mg="tiers" data-code="${esc(s.code)}"
         aria-label="${esc(t('mg.tiers'))}" placeholder="${esc(t('mg.tiersHint'))}"></span>
       <button class="btn btn-sm btn-danger" data-act="del" data-code="${esc(s.code)}">${esc(t('act.remove'))}</button>
@@ -75,7 +75,7 @@ function viewManage() {
       ${secHead(State.lang === 'zh' ? '股票池' : 'Watchlist',
         State.lang === 'zh' ? '手工派息留空则用财年实算值；档位逗号分隔' : 'Blank dividend falls back to the computed figure; tiers are comma separated')}
       <div class="card card-pad">
-        <div class="mg-row" style="border-bottom:1px solid var(--line);padding-bottom:var(--sp-2)">
+        <div class="mg-row mg-head" style="border-bottom:1px solid var(--line);padding-bottom:var(--sp-2)">
           <span class="mn muted" style="font-size:var(--fs-xxs)">${esc(State.lang === 'zh' ? '标的' : 'Name')}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisManual'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisFy'))}</span>

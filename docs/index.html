@@ -1224,8 +1224,18 @@ svg { display: block; }
   .scorecard { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
-  .mg-row { grid-template-columns: 1fr auto; gap: var(--sp-2); }
-  .mg-row .mt, .mg-row .md { display: none; }
+  /* 手工值/财年归集/档位设置这三栏原来是 display:none 直接砍掉的——
+     在窄屏上等于用户完全看不到也改不了自己的持仓设置。改成换行堆叠，
+     用 data-label 在每个字段前补一个小标签（表头本身在窄屏下隐藏，
+     不然两份标签会重复出现）。ladder-config 行没有 .mt/.md，不受影响。 */
+  .mg-row { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+  .mg-row.mg-head { display: none; } /* 两个类选择器，特异度盖过上面单类的 .mg-row，顺序不敏感 */
+  .mg-row .mn { flex: 1 1 100%; }
+  .mg-row .mt, .mg-row .md { display: flex; align-items: center; flex: 1 1 auto; min-width: 120px; }
+  .mg-row .mt::before, .mg-row .md::before {
+    content: attr(data-label) '：'; color: var(--ink-3); margin-right: 4px;
+    white-space: nowrap; font-size: var(--fs-xxs);
+  }
   .step { grid-template-columns: 48px 1fr auto; }
   .step .sn { display: none; }
   .dim { grid-template-columns: 50px 1fr 34px; }
@@ -1279,7 +1289,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-07 23:52:38</span>
+      <span class="build" title="build time">2026-08-08 06:16:29</span>
     </p>
   </div>
 </footer>
@@ -4586,11 +4596,11 @@ function viewManage() {
     const bases = dividendBases(s.code);
     return `<div class="mg-row">
       <span class="mn"><b>${esc(stockName(s))}</b><code>${esc(s.code)}</code></span>
-      <span class="mt"><input class="input" type="number" step="0.0001" min="0"
+      <span class="mt" data-label="${esc(t('div.basisManual'))}"><input class="input" type="number" step="0.0001" min="0"
         value="${Number.isFinite(bases.manual) ? bases.manual : ''}"
         data-mg="dps" data-code="${esc(s.code)}" aria-label="${esc(t('f.dps'))}"></span>
-      <span class="mt muted mono" style="font-size:var(--fs-xs)">${fmt(bases.fy, 4)}</span>
-      <span class="md"><input class="input" type="text"
+      <span class="mt muted mono" data-label="${esc(t('div.basisFy'))}" style="font-size:var(--fs-xs)">${fmt(bases.fy, 4)}</span>
+      <span class="md" data-label="${esc(t('mg.tiers'))}"><input class="input" type="text"
         value="${esc(tiers)}" data-mg="tiers" data-code="${esc(s.code)}"
         aria-label="${esc(t('mg.tiers'))}" placeholder="${esc(t('mg.tiersHint'))}"></span>
       <button class="btn btn-sm btn-danger" data-act="del" data-code="${esc(s.code)}">${esc(t('act.remove'))}</button>
@@ -4638,7 +4648,7 @@ function viewManage() {
       ${secHead(State.lang === 'zh' ? '股票池' : 'Watchlist',
         State.lang === 'zh' ? '手工派息留空则用财年实算值；档位逗号分隔' : 'Blank dividend falls back to the computed figure; tiers are comma separated')}
       <div class="card card-pad">
-        <div class="mg-row" style="border-bottom:1px solid var(--line);padding-bottom:var(--sp-2)">
+        <div class="mg-row mg-head" style="border-bottom:1px solid var(--line);padding-bottom:var(--sp-2)">
           <span class="mn muted" style="font-size:var(--fs-xxs)">${esc(State.lang === 'zh' ? '标的' : 'Name')}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisManual'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisFy'))}</span>
