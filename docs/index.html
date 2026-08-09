@@ -1293,7 +1293,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-08 14:16:43</span>
+      <span class="build" title="build time">2026-08-09 16:42:45</span>
     </p>
   </div>
 </footer>
@@ -1535,6 +1535,7 @@ const I18N = {
     'dash.sigEx': '{n} 天内公布的分红方案待除息',
 
     'tech.title': '技术面',
+    'tech.today': '今日行情',
     'tech.pos52': '52周位置',
     'tech.maStack': '均线排列',
     'tech.bull': '多头排列',
@@ -1730,6 +1731,7 @@ const I18N = {
     'dash.sigEx': 'Declared dividend awaiting ex-date ({n}d since notice)',
 
     'tech.title': 'Technicals',
+    'tech.today': "Today's quote",
     'tech.pos52': '52-week position',
     'tech.maStack': 'MA structure',
     'tech.bull': 'Bullish stack',
@@ -1742,7 +1744,7 @@ const I18N = {
     'tech.streak': 'Streak',
     'tech.streakUp': '{n} up days',
     'tech.streakDown': '{n} down days',
-    'tech.volSurge': 'Volume ratio',
+    'tech.volSurge': 'Vol vs MA20',
     'tech.signals': 'Price-volume signals',
 
     'val.title': 'Valuation percentile',
@@ -2608,8 +2610,17 @@ function fmtBig(v, lang = State.lang) {
 /** 成交额（输入单位：万元） */
 function fmtAmount(wan) {
   if (!Number.isFinite(wan)) return dash;
-  if (wan >= 10000) return (wan / 10000).toFixed(2) + (State.lang === 'en' ? '00M' : '亿');
-  return wan.toFixed(0) + (State.lang === 'en' ? '0k' : '万');
+  if (State.lang === 'en') {
+    // 和 fmtBig() 同一个坑：之前是 (wan/10000).toFixed(2) + '00M' 硬拼字符串，
+    // 分母已经除了一次 10000（换算成「亿」）又在字符串末尾拼 '00M' 假装再乘 100，
+    // 单位对不上，量级大的会直接错 100 倍（1亿写成 "1.00" 却当 1M 显示）。
+    // 老实按真实量级换算成 T/B/M。
+    if (wan >= 1e8) return (wan / 1e8).toFixed(2) + 'T';
+    if (wan >= 1e5) return (wan / 1e5).toFixed(2) + 'B';
+    return (wan / 100).toFixed(0) + 'M';
+  }
+  if (wan >= 10000) return (wan / 10000).toFixed(2) + '亿';
+  return wan.toFixed(0) + '万';
 }
 
 /** 涨跌方向 → CSS 类 */
@@ -4258,6 +4269,7 @@ function viewTechnical() {
 
   const tech = techOf(code);
   const bars = State.data.klines[code].day;
+  const q = State.data.quotes[code];
   if (!tech) {
     return `<div class="view"><section>${secHead(t('tech.title'))}${stockPicker(code)}
       <div class="card card-pad"><div class="empty"><b>${esc(t('err.noData'))}</b></div></div></section></div>`;
@@ -4265,13 +4277,25 @@ function viewTechnical() {
 
   const stack = tech.bullStack ? { k: 'tech.bull', c: 'up' } : tech.bearStack ? { k: 'tech.bear', c: 'down' } : { k: 'tech.mixed', c: 'muted' };
 
+  // 行情接口已经带了这些字段（换手率/振幅/量比/成交额等），只是此前一直没接进任何视图
+  const todayMetrics = q ? [
+    metric({ k: t('f.open'), v: fmt(q.open, 2) }),
+    metric({ k: t('f.prevClose'), v: fmt(q.prevClose, 2) }),
+    metric({ k: t('f.high'), v: fmt(q.high, 2), cls: 'up' }),
+    metric({ k: t('f.low'), v: fmt(q.low, 2), cls: 'down' }),
+    metric({ k: t('f.amplitude'), v: fmtPct(q.amplitude, 2) }),
+    metric({ k: t('f.turnover'), v: fmtPct(q.turnover, 2) }),
+    metric({ k: t('f.volRatio'), v: fmt(q.volRatio, 2) }),
+    metric({ k: t('f.amount'), v: fmtAmount(q.amount) }),
+  ].join('') : '';
+
   const metrics = [
-    metric({ k: t('f.price'), v: fmt(tech.price, 2), cls: dirClass(State.data.quotes[code]?.changePct) }),
+    metric({ k: t('f.price'), v: fmt(tech.price, 2), cls: dirClass(q?.changePct) }),
     metric({ k: t('tech.pos52'), v: fmtPct(tech.pos52, 0), s: `${fmt(tech.low52, 2)} – ${fmt(tech.high52, 2)}` }),
     metric({ k: t('tech.maStack'), v: `<span class="${stack.c}">${esc(t(stack.k))}</span>` }),
     metric({ k: 'RSI(14)', v: fmt(tech.rsi, 1), cls: tech.rsi >= 70 ? 'up' : tech.rsi <= 30 ? 'down' : '' }),
     metric({ k: 'MACD', v: fmtSigned(tech.macd.hist, 3), cls: dirClass(tech.macd.hist), s: `DIF ${fmt(tech.macd.dif, 3)} · DEA ${fmt(tech.macd.dea, 3)}` }),
-    metric({ k: t('tech.volSurge'), v: fmt(tech.volSurge, 2), s: 'vs MA20' }),
+    metric({ k: t('tech.volSurge'), v: fmt(tech.volSurge, 2) }),
     metric({ k: t('tech.vol'), v: fmtPct(tech.vol1y, 1) }),
     metric({ k: t('tech.mdd'), v: fmtPct(tech.mdd1y, 1), cls: 'down' }),
     metric({ k: `ATR(14)`, v: `${fmt(tech.atr, 2)}`, s: fmtPct(tech.atrPct, 1) }),
@@ -4323,6 +4347,10 @@ function viewTechnical() {
       ${stockPicker(code)}
       <div class="card card-pad">${chartCandles(bars, { title: `${stockName(stock)} · ${State.lang === 'zh' ? '日K' : 'Daily'}`, limit: 160 })}</div>
     </section>
+    ${todayMetrics ? `<section>
+      ${secHead(t('tech.today'))}
+      <div class="card card-pad"><div class="metrics">${todayMetrics}</div></div>
+    </section>` : ''}
     <section>
       ${secHead(State.lang === 'zh' ? '关键指标' : 'Key metrics')}
       <div class="card card-pad"><div class="metrics">${metrics}</div></div>

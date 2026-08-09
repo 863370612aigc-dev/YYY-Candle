@@ -43,3 +43,35 @@ test('fmtBig 中文分支不受影响', () => {
   assert.equal(fmtBig(888, 'zh'), '888亿');
   assert.equal(fmtBig(12345, 'zh'), '1.23万亿');
 });
+
+/**
+ * fmtAmount（成交额，输入单位「万元」）踩了和 fmtBig 一样的坑，但更严重：
+ * 旧实现英文分支是 (wan/10000).toFixed(2) + '00M'——分母已经除过一次 10000
+ * 换算成「亿」，字符串末尾又拼 '00M' 假装再乘 100，单位对不上，量级大的
+ * 直接错 100 倍（5 亿成交额被显示成约 5M，真实是 500M）。fmtAmount 不接受
+ * lang 参数，要读 State.lang，测试里手动切换。
+ */
+test('fmtAmount 英文：5亿成交额应为 500M，不是旧实现算出的 5.0000M（错 100 倍）', () => {
+  const { State, fmtAmount } = loadApp();
+  State.lang = 'en';
+  assert.equal(fmtAmount(50000), '500M');
+});
+
+test('fmtAmount 英文：1B 是 B/M 的分界', () => {
+  const { State, fmtAmount } = loadApp();
+  State.lang = 'en';
+  assert.equal(fmtAmount(1e5), '1.00B');
+});
+
+test('fmtAmount 英文：万亿级成交额用 T', () => {
+  const { State, fmtAmount } = loadApp();
+  State.lang = 'en';
+  assert.equal(fmtAmount(1e8), '1.00T');
+});
+
+test('fmtAmount 中文分支不受影响', () => {
+  const { State, fmtAmount } = loadApp();
+  State.lang = 'zh';
+  assert.equal(fmtAmount(888), '888万');
+  assert.equal(fmtAmount(50000), '5.00亿');
+});

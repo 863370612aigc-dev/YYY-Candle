@@ -51,8 +51,17 @@ function fmtBig(v, lang = State.lang) {
 /** 成交额（输入单位：万元） */
 function fmtAmount(wan) {
   if (!Number.isFinite(wan)) return dash;
-  if (wan >= 10000) return (wan / 10000).toFixed(2) + (State.lang === 'en' ? '00M' : '亿');
-  return wan.toFixed(0) + (State.lang === 'en' ? '0k' : '万');
+  if (State.lang === 'en') {
+    // 和 fmtBig() 同一个坑：之前是 (wan/10000).toFixed(2) + '00M' 硬拼字符串，
+    // 分母已经除了一次 10000（换算成「亿」）又在字符串末尾拼 '00M' 假装再乘 100，
+    // 单位对不上，量级大的会直接错 100 倍（1亿写成 "1.00" 却当 1M 显示）。
+    // 老实按真实量级换算成 T/B/M。
+    if (wan >= 1e8) return (wan / 1e8).toFixed(2) + 'T';
+    if (wan >= 1e5) return (wan / 1e5).toFixed(2) + 'B';
+    return (wan / 100).toFixed(0) + 'M';
+  }
+  if (wan >= 10000) return (wan / 10000).toFixed(2) + '亿';
+  return wan.toFixed(0) + '万';
 }
 
 /** 涨跌方向 → CSS 类 */

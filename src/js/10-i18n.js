@@ -144,6 +144,7 @@ const I18N = {
     'dash.sigEx': '{n} 天内公布的分红方案待除息',
 
     'tech.title': '技术面',
+    'tech.today': '今日行情',
     'tech.pos52': '52周位置',
     'tech.maStack': '均线排列',
     'tech.bull': '多头排列',
@@ -339,6 +340,7 @@ const I18N = {
     'dash.sigEx': 'Declared dividend awaiting ex-date ({n}d since notice)',
 
     'tech.title': 'Technicals',
+    'tech.today': "Today's quote",
     'tech.pos52': '52-week position',
     'tech.maStack': 'MA structure',
     'tech.bull': 'Bullish stack',
@@ -351,7 +353,7 @@ const I18N = {
     'tech.streak': 'Streak',
     'tech.streakUp': '{n} up days',
     'tech.streakDown': '{n} down days',
-    'tech.volSurge': 'Volume ratio',
+    'tech.volSurge': 'Vol vs MA20',
     'tech.signals': 'Price-volume signals',
 
     'val.title': 'Valuation percentile',
