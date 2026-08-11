@@ -184,7 +184,7 @@ tests/
   harness.mjs              vm 沙箱：按 build 顺序加载源码、注入浏览器替身、可冻结时钟
   *.test.mjs               node --test，无第三方断言库
 docs/
-  index.html               构建产物（提交进仓库，GitHub Pages 直接托管）
+  index.html               构建产物（提交进仓库，CI 校验其与 src/ 同步）
   FIELD_MAP.md             腾讯行情字段映射，由 scripts/probe.mjs 生成
 ```
 
@@ -205,6 +205,57 @@ docs/
 
 CI（`.github/workflows/ci.yml`）跑两件事：单元测试，以及校验 `docs/index.html`
 与 `src/` 是否同步。
+
+---
+
+## 部署
+
+Cloudflare Pages，接 Git 自动部署：push 到 `master` 即发布。
+
+面板配置（**Workers & Pages → Create → Pages → Connect to Git**）：
+
+| 项 | 值 |
+|---|---|
+| Repository | `863370612aigc-dev/YYY-Candle` |
+| Production branch | `master` |
+| Framework preset | None |
+| Build command | `node build.mjs` |
+| Build output directory | `docs` |
+| Root directory | `/`（默认） |
+
+Git 集成只能在面板里配 —— `wrangler pages` 没有连接仓库的子命令，
+那个 OAuth 授权要装到 GitHub 仓库上。CLI 只能做手动部署（`wrangler pages deploy docs`），
+两条路选一条就行。
+
+### 为什么让 Cloudflare 跑构建，而不是直接发布已提交的 docs/
+
+`docs/index.html` 是提交进仓库的，理论上把 Build command 留空、直接发布这个目录更省事。
+但那样存在一个真实的失效模式：**改了 `src/` 忘记重新 build，CI 会红，Pages 却照发不误**
+—— 两者是独立的，Pages 不会因为 GitHub Actions 失败而跳过部署，于是线上跑的是旧代码。
+
+让 Pages 自己跑一遍 `node build.mjs` 就没有这个缝。代价几乎为零：项目零依赖，
+`npm install` 是空操作，构建就是一个 Node 脚本拼字符串。
+
+### 已知限制：`pages.dev` 与国内数据源
+
+目前没有绑自有域名，线上地址是 `*.pages.dev`。这个域名在国内有 DNS 污染，需要梯子。
+
+**而这会连带影响数据**：本项目三个数据源全在国内（腾讯行情、腾讯 K 线、东方财富）。
+浏览器挂全局代理打开页面时，这些请求也会跟着绕出境再回来，延迟明显变高，甚至被数据源拒掉。
+也就是说「页面打得开」和「行情刷得出来」在梯子环境下是两回事。
+
+拿到域名后绑上去 + 做 CNAME 优选才是长久方案。在那之前，国内访问建议用分流规则
+把 `*.gtimg.cn` 和 `*.eastmoney.com` 走直连。
+
+### 部署了什么
+
+产物是单个静态 HTML，没有后端、没有环境变量、没有密钥。**不夹带任何个人数据** ——
+默认股票池只有代码和公开派息数字，持仓（股数/成本）只存在浏览器 `localStorage` 里。
+
+注意线上地址是公开的，任何拿到 URL 的人都能打开（这本来就是分享链接功能的前提）。
+
+换 origin 之后本地录的持仓不会跟过去（`localStorage` 按域名隔离），
+用管理页的**导出 JSON → 在新地址导入**搬一次。
 
 ---
 
