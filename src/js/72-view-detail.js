@@ -330,12 +330,43 @@ function viewScorecard() {
     <span class="dv">${Number.isFinite(d.score) ? Math.round(d.score) : dash}</span>
   </div>`).join('');
 
-  const steps = ladder ? ladder.steps.map((s, i) => `<div class="step${s.reached ? ' reached' : ''}">
+  // 录了成本价时，在阶梯上标出成本够到了哪一档。
+  //
+  // 只标「够得到的最高档」这一处：成本低于 5.5% 档的价格，必然也低于 4.5% 档
+  // 的价格，三档全标等于把同一个事实说三遍。steps 已按档位从高到低排序，
+  // 所以第一个满足的就是最严的那档。
+  //
+  // 成本是均价，无法还原每一批实际成交，因此只标位置，不声称这批已经买过。
+  const myCost = positionOf(code)?.cost ?? null;
+  const costIdx = myCost == null ? -1 : (ladder?.steps ?? []).findIndex((s) => myCost <= s.price);
+  const steps = ladder ? ladder.steps.map((s, i) => `<div class="step${s.reached ? ' reached' : ''}${i === costIdx ? ' at-cost' : ''}">
     <span class="st">${s.tier}%</span>
     <span class="sp">${fmt(s.price, 2)}</span>
     <span class="sw">${s.weight}%</span>
-    <span class="sn">${s.reached ? `✓ ${t('score.reached')}` : `↓ ${fmt(s.dropNeeded, 1)}%`}</span>
+    <span class="sn">${s.reached ? `✓ ${t('score.reached')}` : `↓ ${fmt(s.dropNeeded, 1)}%`}${i === costIdx ? ` <span class="cost-tag" title="${esc(t('score.costAtTip'))}">${esc(t('score.costAt', { v: fmt(myCost, 2) }))}</span>` : ''}</span>
   </div>`).join('') : '';
+
+  // 持仓面板：只在录了股数时出现，没录就完全不占版面
+  const pos = positionOf(code);
+  const posPanel = pos ? `<section>
+    ${secHead(t('pos.title'), t('pos.hint'))}
+    <div class="card card-pad"><div class="grid grid-stats">
+      ${statTile({ k: t('pos.shares'), v: fmt(pos.shares, 0), sub: pos.cost != null ? `${t('pos.cost')} ${fmt(pos.cost, 3)}` : t('pos.none') })}
+      ${statTile({ k: t('pos.value'), v: fmtMoney(pos.value) })}
+      ${statTile({
+        k: t('pos.pnl'), v: fmtMoney(pos.pnl, { signed: true }), cls: dirClass(pos.pnl),
+        sub: Number.isFinite(pos.pnlPct) ? fmtPctSigned(pos.pnlPct, 2) : '',
+      })}
+      ${statTile({
+        k: t('pos.yieldOnCost'), v: fmtPct(pos.yieldOnCost, 2), cls: yieldClass(pos.yieldOnCost),
+        sub: `${t('f.yieldNow')} ${fmtPct(currentYield(code), 2)}`, tip: t('pos.yieldOnCostTip'),
+      })}
+      ${statTile({
+        k: t('pos.annualIncome'), v: fmtMoney(pos.annualDividend),
+        sub: pos.annualDividend != null ? `${t('pos.afterTax')} ${fmtMoney(afterTaxYield(pos.annualDividend))}` : '',
+      })}
+    </div></div>
+  </section>` : '';
 
   const flagList = sc.flags.length
     ? sc.flags.map((f) => `<li class="fl-${f.level}"><span class="fi" aria-hidden="true">${f.level === 'critical' ? '⛔' : '⚠'}</span><span>${esc(t(f.key, f.vars))}</span></li>`).join('')
@@ -347,7 +378,7 @@ function viewScorecard() {
       ${stockPicker(code)}
       ${pending || ''}
       <div class="card card-pad">
-        <div class="scorecard">
+        <div class="scorecard" data-has-position="${pos ? '1' : '0'}">
           <div>
             <div class="score-hero">
               <div class="sv ${severe ? 's-trap' : scoreClass(sc.total)}">${Number.isFinite(sc.total) ? Math.round(sc.total) : dash}</div>
@@ -364,6 +395,8 @@ function viewScorecard() {
         </div>
       </div>
     </section>
+
+    ${posPanel}
 
     ${ladder ? `<section>
       ${secHead(t('score.ladder'), t('score.ladderTip'))}

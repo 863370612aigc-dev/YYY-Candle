@@ -39,6 +39,8 @@ const State = {
   lastQuoteAt: 0,
   quoteFailed: false,
   loading: false,
+  /** 本次启动因打开分享链接而被移出股票池、连带丢掉持仓的标的名 */
+  droppedPositions: [],
 };
 
 /* ------------------------------ 持久化 ------------------------------ */
@@ -81,11 +83,28 @@ function restore() {
   State.tiers = saved?.tiers ?? {};
   State.overrides = saved?.overrides ?? {};
 
-  // 分享链接里的持仓优先于本地存档
+  // 分享链接里的股票池优先于本地存档
   if (shared?.watchlist?.length) {
-    State.watchlist = shared.watchlist;
+    // 但持仓（股数/成本）不在分享链接里，本地存档有同一只票就接着用。
+    // 打开别人发来的链接不该把自己的持仓记录抹掉 —— restore 之后任何一次
+    // persist 都会把 State 写回 localStorage，抹掉就是永久性的。
+    const mine = new Map((saved?.watchlist || []).map((s) => [s.code, s]));
+    State.watchlist = shared.watchlist.map((s) => {
+      const own = mine.get(s.code);
+      return own ? { ...s, shares: own.shares ?? null, cost: own.cost ?? null } : s;
+    });
     State.overrides = shared.overrides ?? {};
     if (shared.tiers) State.tiers = shared.tiers;
+
+    // 链接里没有的股票会整只消失，它们身上的持仓也就一起没了。
+    // 这是「分享链接优先」的既定行为，但代价从「重新添加一只票」变成了
+    // 「丢一笔财务记录」，所以至少要当场说一声。
+    // 存原始条目而不是拼好的名字：这一层不该关心用什么语言显示，
+    // 交给展示层过 stockName()。丢掉的标的已经不在 watchlist 里，
+    // 事后查不到，所以必须在这里把条目本身留住。
+    const keep = new Set(State.watchlist.map((s) => s.code));
+    State.droppedPositions = [...mine.values()]
+      .filter((s) => !keep.has(s.code) && Number.isFinite(s.shares) && s.shares > 0);
   } else if (saved?.watchlist?.length) {
     State.watchlist = saved.watchlist;
   } else {
@@ -109,6 +128,16 @@ function b64urlDecode(s) {
   return new TextDecoder().decode(bytes);
 }
 
+/**
+ * 分享链接**不含持仓**（股数与成本价）。
+ *
+ * 分享出去的是「我在看哪些票、按什么派息口径算」，不是「我有多少钱」。
+ * 股数和成本是账户信息，一旦进了 URL 就会躺在对方的浏览器历史、
+ * 聊天记录和服务端日志里。要备份持仓请用管理页的导出 JSON —— 那是
+ * 给自己存的，不是发给别人的。
+ *
+ * 收端 readShareHash 只按前 4 个元素解构，所以这里的数组长度不能乱动。
+ */
 function buildShareUrl() {
   const payload = {
     w: State.watchlist.map((s) => [s.code, s.zh, s.en, s.dps]),

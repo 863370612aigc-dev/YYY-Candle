@@ -64,6 +64,27 @@ function fmtAmount(wan) {
   return wan.toFixed(0) + '万';
 }
 
+/**
+ * 金额（输入单位：元）。持仓市值、浮动盈亏、股息收入都走这里。
+ * 与 fmtBig（单位亿）、fmtAmount（单位万）区分开 —— 三者输入单位不同，
+ * 混用就是量级错，这一族函数历史上已经错过两次了。
+ */
+function fmtMoney(yuan, { signed = false } = {}) {
+  if (!Number.isFinite(yuan)) return dash;
+  // 负号要独立于 signed 生效：不带正号不等于不带负号
+  const sign = yuan < 0 ? '-' : (signed && yuan > 0 ? '+' : '');
+  const a = Math.abs(yuan);
+  if (State.lang === 'en') {
+    if (a >= 1e9) return sign + (a / 1e9).toFixed(2) + 'B';
+    if (a >= 1e6) return sign + (a / 1e6).toFixed(2) + 'M';
+    if (a >= 1e3) return sign + (a / 1e3).toFixed(1) + 'K';
+    return sign + a.toFixed(0);
+  }
+  if (a >= 1e8) return sign + (a / 1e8).toFixed(2) + '亿';
+  if (a >= 1e4) return sign + (a / 1e4).toFixed(2) + '万';
+  return sign + a.toFixed(0);
+}
+
 /** 涨跌方向 → CSS 类 */
 function dirClass(v) {
   if (!Number.isFinite(v) || v === 0) return 'flat';

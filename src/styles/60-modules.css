@@ -189,6 +189,15 @@
 }
 .step .sn { font-size: var(--fs-xs); color: var(--ink-3); }
 .step.reached .sn { color: var(--met); }
+/* 成本落在该档内。用左侧描边而不是换背景色——.reached 已经占了背景，
+   两者可以同时成立（价格已到 且 成本更低），叠加时不能互相盖掉。 */
+.step.at-cost { box-shadow: inset 3px 0 0 0 var(--accent), inset 0 0 0 1px var(--line-2); }
+.step.reached.at-cost { box-shadow: inset 3px 0 0 0 var(--accent), inset 0 0 0 1px var(--met-edge); }
+.step .cost-tag {
+  margin-left: 6px; padding: 1px 6px; border-radius: var(--r-sm);
+  background: var(--accent-wash); color: var(--accent);
+  font-size: var(--fs-xxs); font-weight: 600; white-space: nowrap;
+}
 
 /* —— 管理 —— */
 .mg-form {
@@ -196,8 +205,9 @@
 }
 .mg-form .field { width: 156px; }
 .mg-list { display: flex; flex-direction: column; }
+/* 标的 / 股数 / 成本价 / 手工派息 / 财年归集 / 档位 / 删除 */
 .mg-row {
-  display: grid; grid-template-columns: 1fr 96px 96px 150px auto;
+  display: grid; grid-template-columns: 1fr 92px 92px 92px 84px 138px auto;
   gap: var(--sp-3); align-items: center;
   padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-2);
   font-size: var(--fs-sm);
@@ -217,12 +227,14 @@
 
 @media (max-width: 900px) {
   .scorecard { grid-template-columns: 1fr; }
-}
-@media (max-width: 720px) {
-  /* 手工值/财年归集/档位设置这三栏原来是 display:none 直接砍掉的——
-     在窄屏上等于用户完全看不到也改不了自己的持仓设置。改成换行堆叠，
-     用 data-label 在每个字段前补一个小标签（表头本身在窄屏下隐藏，
-     不然两份标签会重复出现）。ladder-config 行没有 .mt/.md，不受影响。 */
+
+  /* 这几栏原来是 display:none 直接砍掉的——在窄屏上等于用户完全看不到
+     也改不了自己的持仓设置。改成换行堆叠，用 data-label 在每个字段前补
+     一个小标签（表头本身在窄屏下隐藏，不然两份标签会重复出现）。
+     ladder-config 行自带 inline 的 grid-template-columns，没有 .mt/.md，
+     不受影响。
+     断点定在 900 而不是 720：加了「股数 / 成本价」之后固定列宽合计已近
+     500px，720px 时留给标的名的空间会被挤没。 */
   .mg-row { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
   .mg-row.mg-head { display: none; } /* 两个类选择器，特异度盖过上面单类的 .mg-row，顺序不敏感 */
   .mg-row .mn { flex: 1 1 100%; }
@@ -231,6 +243,8 @@
     content: attr(data-label) '：'; color: var(--ink-3); margin-right: 4px;
     white-space: nowrap; font-size: var(--fs-xxs);
   }
+}
+@media (max-width: 720px) {
   .step { grid-template-columns: 48px 1fr auto; }
   .step .sn { display: none; }
   .dim { grid-template-columns: 50px 1fr 34px; }

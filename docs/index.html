@@ -1198,6 +1198,15 @@ svg { display: block; }
 }
 .step .sn { font-size: var(--fs-xs); color: var(--ink-3); }
 .step.reached .sn { color: var(--met); }
+/* 成本落在该档内。用左侧描边而不是换背景色——.reached 已经占了背景，
+   两者可以同时成立（价格已到 且 成本更低），叠加时不能互相盖掉。 */
+.step.at-cost { box-shadow: inset 3px 0 0 0 var(--accent), inset 0 0 0 1px var(--line-2); }
+.step.reached.at-cost { box-shadow: inset 3px 0 0 0 var(--accent), inset 0 0 0 1px var(--met-edge); }
+.step .cost-tag {
+  margin-left: 6px; padding: 1px 6px; border-radius: var(--r-sm);
+  background: var(--accent-wash); color: var(--accent);
+  font-size: var(--fs-xxs); font-weight: 600; white-space: nowrap;
+}
 
 /* —— 管理 —— */
 .mg-form {
@@ -1205,8 +1214,9 @@ svg { display: block; }
 }
 .mg-form .field { width: 156px; }
 .mg-list { display: flex; flex-direction: column; }
+/* 标的 / 股数 / 成本价 / 手工派息 / 财年归集 / 档位 / 删除 */
 .mg-row {
-  display: grid; grid-template-columns: 1fr 96px 96px 150px auto;
+  display: grid; grid-template-columns: 1fr 92px 92px 92px 84px 138px auto;
   gap: var(--sp-3); align-items: center;
   padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-2);
   font-size: var(--fs-sm);
@@ -1226,12 +1236,14 @@ svg { display: block; }
 
 @media (max-width: 900px) {
   .scorecard { grid-template-columns: 1fr; }
-}
-@media (max-width: 720px) {
-  /* 手工值/财年归集/档位设置这三栏原来是 display:none 直接砍掉的——
-     在窄屏上等于用户完全看不到也改不了自己的持仓设置。改成换行堆叠，
-     用 data-label 在每个字段前补一个小标签（表头本身在窄屏下隐藏，
-     不然两份标签会重复出现）。ladder-config 行没有 .mt/.md，不受影响。 */
+
+  /* 这几栏原来是 display:none 直接砍掉的——在窄屏上等于用户完全看不到
+     也改不了自己的持仓设置。改成换行堆叠，用 data-label 在每个字段前补
+     一个小标签（表头本身在窄屏下隐藏，不然两份标签会重复出现）。
+     ladder-config 行自带 inline 的 grid-template-columns，没有 .mt/.md，
+     不受影响。
+     断点定在 900 而不是 720：加了「股数 / 成本价」之后固定列宽合计已近
+     500px，720px 时留给标的名的空间会被挤没。 */
   .mg-row { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
   .mg-row.mg-head { display: none; } /* 两个类选择器，特异度盖过上面单类的 .mg-row，顺序不敏感 */
   .mg-row .mn { flex: 1 1 100%; }
@@ -1240,6 +1252,8 @@ svg { display: block; }
     content: attr(data-label) '：'; color: var(--ink-3); margin-right: 4px;
     white-space: nowrap; font-size: var(--fs-xxs);
   }
+}
+@media (max-width: 720px) {
   .step { grid-template-columns: 48px 1fr auto; }
   .step .sn { display: none; }
   .dim { grid-template-columns: 50px 1fr 34px; }
@@ -1293,7 +1307,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-11 01:57:34</span>
+      <span class="build" title="build time">2026-08-11 02:54:21</span>
     </p>
   </div>
 </footer>
@@ -1400,6 +1414,8 @@ const I18N = {
 
     /** 语言切换按钮上的角标，显示的是「当前语言」 */
     'ui.langBadge': '中',
+    /** 并列项分隔符 —— 中文用顿号，英文用逗号加空格 */
+    'ui.listSep': '、',
 
     'act.refresh': '刷新行情',
     'act.refreshing': '刷新中',
@@ -1516,6 +1532,8 @@ const I18N = {
     'score.filled': '已触发',
     'score.reached': '已到价',
     'score.waiting': '待回落',
+    'score.costAt': '成本 {v}',
+    'score.costAtTip': '你的持仓成本够得到的最高档：成本价低于该档目标价。成本是均价，无法还原每批实际成交，所以这里只标位置，不代表这一批已经买过。',
 
     'verdict.strong': '深度低估 · 可分批建仓',
     'verdict.ok': '性价比尚可 · 逢跌分批',
@@ -1539,11 +1557,25 @@ const I18N = {
     'dash.portfolio': '组合概览',
     'dash.signals': '今日信号',
     'dash.count': '标的数',
-    'dash.avgYield': '加权股息率',
+    'dash.avgYieldEqual': '平均股息率',
     'dash.todayChg': '组合今日涨跌',
     'dash.metCount': '达标标的',
     'dash.avgScore': '平均评分',
     'dash.table': '组合速览',
+    'dash.basisEqual': '等权口径 · 每只标的权重相同（未录入持仓）',
+    'dash.basisPosition': '持仓口径 · 按市值加权',
+    'dash.equalTip': '没有录入持仓时按等权计算：1 万块的仓位和 100 万的仓位一样重。在管理页填上股数后会自动切换为市值加权。',
+    'dash.mktValue': '组合市值',
+    'dash.cost': '成本',
+    'dash.pnl': '浮动盈亏',
+    'dash.todayPnl': '今日盈亏',
+    'dash.weightedYield': '市值加权股息率',
+    'dash.weightedTip': '组合年度股息合计 ÷ 组合市值。等价于按仓位权重对各标的股息率加权平均。',
+    'dash.yieldOnCost': '成本口径',
+    'dash.annualIncome': '年度股息',
+    'dash.incomeTip': '按当前生效的派息口径 × 持股数量估算的一年税前股息，税后按当前选择的持股期限档计算。',
+    'dash.coverAll': '{n} 只已录持仓',
+    'dash.coverPartial': '仅 {n}/{m} 只可计入，金额不完整',
     'dash.noSignal': '今日无触发信号',
     'dash.sigMet': '已达 {tier}% 股息率档位',
     'dash.sigNear': '距 {tier}% 档位仅 {pct}%',
@@ -1601,6 +1633,20 @@ const I18N = {
     'qual.revenue': '营收',
     'qual.profit': '净利',
 
+    'pos.title': '持仓',
+    'pos.shares': '股数',
+    'pos.cost': '成本价',
+    'pos.value': '市值',
+    'pos.weight': '仓位',
+    'pos.pnl': '盈亏',
+    'pos.yieldOnCost': '成本股息率',
+    'pos.yieldOnCostTip': '每股派息 ÷ 买入成本。持有越久、成本越低，这个数越高——它才是你实际拿到的回报率，跟当前股息率是两回事。',
+    'pos.annualIncome': '年度股息',
+    /** 修饰金额，别拿 div.afterTax（那是「税后股息率」）去标金额 */
+    'pos.afterTax': '税后',
+    'pos.none': '未录入持仓',
+    'pos.hint': '填了股数，组合统计就从等权切换到市值加权；成本价用于算盈亏与成本股息率。留空表示只观察不持有。',
+
     'mg.title': '自选股管理',
     'mg.addCode': '股票代码',
     'mg.addHint': '如 sh601088 或 601088、000651',
@@ -1612,9 +1658,10 @@ const I18N = {
     'mg.tiersHint': '逗号分隔，从高到低，如 6,5.5,5,4.5,4',
     'mg.ladderCfg': '建仓阶梯',
     'mg.pool': '股票池',
-    'mg.poolHint': '手工派息留空则用财年实算值；档位逗号分隔',
+    'mg.poolHint': '股数/成本留空 = 只观察不持有；手工派息留空则用财年实算值；档位逗号分隔',
     'mg.share': '分享与备份',
-    'mg.shareHint': '分享链接包含你的股票池与手工值，不含任何账户信息',
+    'mg.shareHint': '分享链接只带股票池与派息设置，不含股数与成本价。要备份持仓请用导出 JSON。',
+    'mg.droppedPositions': '分享链接替换了股票池，{list} 已不在池中，其持仓记录未被保留。可用浏览器后退键返回。',
     'mg.importOk': '已导入 {n} 只股票',
     'mg.importErr': 'JSON 格式不正确',
     'mg.resetAll': '恢复默认股票池',
@@ -1632,6 +1679,7 @@ const I18N = {
     'app.subtitle': 'Buy-value across five dimensions',
 
     'ui.langBadge': 'EN',
+    'ui.listSep': ', ',
 
     'act.refresh': 'Refresh',
     'act.refreshing': 'Refreshing',
@@ -1748,6 +1796,8 @@ const I18N = {
     'score.filled': 'Triggered',
     'score.reached': 'At price',
     'score.waiting': 'Awaiting drop',
+    'score.costAt': 'cost {v}',
+    'score.costAtTip': 'The tightest tranche your cost clears — your cost per share sits below its target price. Cost is an average and cannot reconstruct individual fills, so this marks position only; it does not claim the tranche was bought.',
 
     'verdict.strong': 'Deeply undervalued · scale in',
     'verdict.ok': 'Reasonable value · buy dips',
@@ -1771,11 +1821,25 @@ const I18N = {
     'dash.portfolio': 'Portfolio',
     'dash.signals': 'Signals today',
     'dash.count': 'Holdings',
-    'dash.avgYield': 'Weighted yield',
+    'dash.avgYieldEqual': 'Average yield',
     'dash.todayChg': 'Portfolio today',
     'dash.metCount': 'At target',
     'dash.avgScore': 'Average score',
     'dash.table': 'Portfolio at a glance',
+    'dash.basisEqual': 'Equal weight · no positions entered',
+    'dash.basisPosition': 'By position · weighted by market value',
+    'dash.equalTip': 'Without position sizes every holding counts the same — a 10k stake weighs as much as a 1m one. Enter share counts on the Manage page to switch to market-value weighting.',
+    'dash.mktValue': 'Market value',
+    'dash.cost': 'Cost',
+    'dash.pnl': 'Unrealised P/L',
+    'dash.todayPnl': "Today's P/L",
+    'dash.weightedYield': 'Yield on market value',
+    'dash.weightedTip': 'Total annual dividends ÷ total market value — equivalently, the position-weighted average of each holding’s yield.',
+    'dash.yieldOnCost': 'On cost',
+    'dash.annualIncome': 'Annual dividends',
+    'dash.incomeTip': 'Estimated pre-tax dividends for one year: the active dividend basis × share count. After-tax uses the holding-period bracket currently selected.',
+    'dash.coverAll': '{n} with positions',
+    'dash.coverPartial': 'only {n}/{m} counted — figures incomplete',
     'dash.noSignal': 'No signals triggered today',
     'dash.sigMet': 'Reached the {tier}% yield tier',
     'dash.sigNear': 'Only {pct}% from the {tier}% tier',
@@ -1833,6 +1897,19 @@ const I18N = {
     'qual.revenue': 'Revenue',
     'qual.profit': 'Net profit',
 
+    'pos.title': 'Position',
+    'pos.shares': 'Shares',
+    'pos.cost': 'Cost / share',
+    'pos.value': 'Value',
+    'pos.weight': 'Weight',
+    'pos.pnl': 'P/L',
+    'pos.yieldOnCost': 'Yield on cost',
+    'pos.yieldOnCostTip': 'Dividend per share ÷ your purchase cost. The longer you hold at a lower cost the higher it runs — this, not the current yield, is the return you actually receive.',
+    'pos.annualIncome': 'Annual dividends',
+    'pos.afterTax': 'after tax',
+    'pos.none': 'No position entered',
+    'pos.hint': 'Enter a share count and portfolio stats switch from equal weight to market-value weighting. Cost per share drives P/L and yield on cost. Leave blank to watch without holding.',
+
     'mg.title': 'Watchlist',
     'mg.addCode': 'Stock code',
     'mg.addHint': 'e.g. sh601088, 601088, 000651',
@@ -1844,9 +1921,10 @@ const I18N = {
     'mg.tiersHint': 'Comma separated, high to low, e.g. 6,5.5,5,4.5,4',
     'mg.ladderCfg': 'Scale-in ladder',
     'mg.pool': 'Watchlist',
-    'mg.poolHint': 'Blank dividend falls back to the computed figure; tiers are comma separated',
+    'mg.poolHint': 'Blank shares/cost = watching only; blank dividend falls back to the computed figure; tiers are comma separated',
     'mg.share': 'Share & backup',
-    'mg.shareHint': 'The share link carries your watchlist and manual figures — never any account information',
+    'mg.shareHint': 'The share link carries only the watchlist and dividend settings — never share counts or cost. Use Export JSON to back up positions.',
+    'mg.droppedPositions': 'The share link replaced your watchlist. {list} are no longer in it and their position records were not kept — use the browser back button to return.',
     'mg.importOk': 'Imported {n} stocks',
     'mg.importErr': 'Malformed JSON',
     'mg.resetAll': 'Restore default watchlist',
@@ -1918,6 +1996,8 @@ const State = {
   lastQuoteAt: 0,
   quoteFailed: false,
   loading: false,
+  /** 本次启动因打开分享链接而被移出股票池、连带丢掉持仓的标的名 */
+  droppedPositions: [],
 };
 
 /* ------------------------------ 持久化 ------------------------------ */
@@ -1960,11 +2040,28 @@ function restore() {
   State.tiers = saved?.tiers ?? {};
   State.overrides = saved?.overrides ?? {};
 
-  // 分享链接里的持仓优先于本地存档
+  // 分享链接里的股票池优先于本地存档
   if (shared?.watchlist?.length) {
-    State.watchlist = shared.watchlist;
+    // 但持仓（股数/成本）不在分享链接里，本地存档有同一只票就接着用。
+    // 打开别人发来的链接不该把自己的持仓记录抹掉 —— restore 之后任何一次
+    // persist 都会把 State 写回 localStorage，抹掉就是永久性的。
+    const mine = new Map((saved?.watchlist || []).map((s) => [s.code, s]));
+    State.watchlist = shared.watchlist.map((s) => {
+      const own = mine.get(s.code);
+      return own ? { ...s, shares: own.shares ?? null, cost: own.cost ?? null } : s;
+    });
     State.overrides = shared.overrides ?? {};
     if (shared.tiers) State.tiers = shared.tiers;
+
+    // 链接里没有的股票会整只消失，它们身上的持仓也就一起没了。
+    // 这是「分享链接优先」的既定行为，但代价从「重新添加一只票」变成了
+    // 「丢一笔财务记录」，所以至少要当场说一声。
+    // 存原始条目而不是拼好的名字：这一层不该关心用什么语言显示，
+    // 交给展示层过 stockName()。丢掉的标的已经不在 watchlist 里，
+    // 事后查不到，所以必须在这里把条目本身留住。
+    const keep = new Set(State.watchlist.map((s) => s.code));
+    State.droppedPositions = [...mine.values()]
+      .filter((s) => !keep.has(s.code) && Number.isFinite(s.shares) && s.shares > 0);
   } else if (saved?.watchlist?.length) {
     State.watchlist = saved.watchlist;
   } else {
@@ -1988,6 +2085,16 @@ function b64urlDecode(s) {
   return new TextDecoder().decode(bytes);
 }
 
+/**
+ * 分享链接**不含持仓**（股数与成本价）。
+ *
+ * 分享出去的是「我在看哪些票、按什么派息口径算」，不是「我有多少钱」。
+ * 股数和成本是账户信息，一旦进了 URL 就会躺在对方的浏览器历史、
+ * 聊天记录和服务端日志里。要备份持仓请用管理页的导出 JSON —— 那是
+ * 给自己存的，不是发给别人的。
+ *
+ * 收端 readShareHash 只按前 4 个元素解构，所以这里的数组长度不能乱动。
+ */
 function buildShareUrl() {
   const payload = {
     w: State.watchlist.map((s) => [s.code, s.zh, s.en, s.dps]),
@@ -2702,6 +2809,27 @@ function fmtAmount(wan) {
   return wan.toFixed(0) + '万';
 }
 
+/**
+ * 金额（输入单位：元）。持仓市值、浮动盈亏、股息收入都走这里。
+ * 与 fmtBig（单位亿）、fmtAmount（单位万）区分开 —— 三者输入单位不同，
+ * 混用就是量级错，这一族函数历史上已经错过两次了。
+ */
+function fmtMoney(yuan, { signed = false } = {}) {
+  if (!Number.isFinite(yuan)) return dash;
+  // 负号要独立于 signed 生效：不带正号不等于不带负号
+  const sign = yuan < 0 ? '-' : (signed && yuan > 0 ? '+' : '');
+  const a = Math.abs(yuan);
+  if (State.lang === 'en') {
+    if (a >= 1e9) return sign + (a / 1e9).toFixed(2) + 'B';
+    if (a >= 1e6) return sign + (a / 1e6).toFixed(2) + 'M';
+    if (a >= 1e3) return sign + (a / 1e3).toFixed(1) + 'K';
+    return sign + a.toFixed(0);
+  }
+  if (a >= 1e8) return sign + (a / 1e8).toFixed(2) + '亿';
+  if (a >= 1e4) return sign + (a / 1e4).toFixed(2) + '万';
+  return sign + a.toFixed(0);
+}
+
 /** 涨跌方向 → CSS 类 */
 function dirClass(v) {
   if (!Number.isFinite(v) || v === 0) return 'flat';
@@ -3398,6 +3526,157 @@ function buildLadder(code) {
 
 
 /* ==================================================================
+   56-portfolio.js
+   ================================================================== */
+/* ============================================================
+   持仓与组合口径
+   ------------------------------------------------------------
+   自选股可以只是「观察名单」，也可以是「真实持仓」，区别只在于
+   有没有录入股数：
+
+     一只都没录 → 等权口径。组合股息率 = 各标的股息率的算术平均。
+                  没有仓位信息时，这是唯一诚实的说法。
+     录了至少一只 → 持仓口径。按市值加权，并且能算出真实的年度
+                  股息收入、浮动盈亏、成本股息率。
+
+   两种口径的数字含义完全不同 —— 等权平均里，1 万块的仓位和 100 万
+   的仓位一样重。所以界面上必须标明当前是哪一种，绝不能让用户把
+   等权平均误当成自己的实际收益率。
+
+   「没录入」和「持有 0 股」是两回事：前者 shares 为 null，后者是 0。
+   已清仓但仍想继续观察的标的属于后者，不计入持仓统计。
+   ============================================================ */
+
+/** 取正数字段，非正数或非法值一律当作「没录」 */
+const posNum = (v) => (Number.isFinite(v) && v > 0 ? v : null);
+
+/**
+ * 单只标的的持仓快照；没录股数（或录了 0）返回 null。
+ * 价格、成本、派息任一缺失时，对应的派生字段单独为 null，
+ * 不会把整个快照作废 —— 只录了股数没录成本也是常见用法。
+ */
+function positionOf(code) {
+  const stock = findStock(code);
+  const shares = posNum(stock?.shares);
+  if (shares == null) return null;
+
+  const price = posNum(priceOf(code));
+  const cost = posNum(stock.cost);
+  const dps = posNum(dividendBases(code).active);
+  const q = State.data.quotes[code];
+
+  const value = price != null ? shares * price : null;
+  const costValue = cost != null ? shares * cost : null;
+
+  return {
+    code, shares, cost, price, dps,
+    value,
+    costValue,
+    annualDividend: dps != null ? shares * dps : null,
+    pnl: value != null && costValue != null ? value - costValue : null,
+    pnlPct: value != null && costValue != null ? ((value - costValue) / costValue) * 100 : null,
+    /**
+     * 成本股息率：按买入成本算的股息率，而不是按现价。
+     * 持有越久、成本越低，这个数越高 —— 它才是持有者实际拿到的
+     * 回报率，跟「当前股息率」是两个东西，不能混着看。
+     */
+    yieldOnCost: cost != null && dps != null ? (dps / cost) * 100 : null,
+    /** 今日盈亏用「每股涨跌额 × 股数」，比拿涨跌幅反推少一次精度损失 */
+    todayPnl: Number.isFinite(q?.change) ? shares * q.change : null,
+  };
+}
+
+/** 组合里有没有任何一只录了实际持仓 */
+function hasPositions() {
+  return State.watchlist.some((s) => posNum(s.shares) != null);
+}
+
+/** 求和；一个有效项都没有时返回 null，而不是 0 —— 0 会被误读成「真的是零」 */
+function sumOf(list, pick) {
+  let acc = 0, n = 0;
+  for (const x of list) {
+    const v = pick(x);
+    if (Number.isFinite(v)) { acc += v; n++; }
+  }
+  return n ? acc : null;
+}
+
+/**
+ * 组合汇总。等权口径的字段永远会算（持仓口径下留作对照），
+ * 持仓口径的字段在没录股数时全为 null。
+ */
+function portfolioStats() {
+  const list = State.watchlist;
+
+  /* —— 等权口径 —— */
+  const yields = [], chgs = [], scores = [];
+  let metCount = 0;
+  for (const s of list) {
+    const y = currentYield(s.code);
+    if (Number.isFinite(y)) yields.push(y);
+    const q = State.data.quotes[s.code];
+    if (Number.isFinite(q?.changePct)) chgs.push(q.changePct);
+    const sc = scoreOf(s.code).total;
+    if (Number.isFinite(sc)) scores.push(sc);
+    // 达标 = 已经到了最低档位（最容易达成的那档）
+    const tiers = tiersOf(s.code);
+    if (Number.isFinite(y) && y >= tiers[tiers.length - 1]) metCount++;
+  }
+  const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+
+  /* —— 持仓口径 —— */
+  const positions = [];
+  for (const s of list) {
+    const p = positionOf(s.code);
+    if (p) positions.push(p);
+  }
+
+  const totalValue = sumOf(positions, (p) => p.value);
+  const totalCost = sumOf(positions, (p) => p.costValue);
+  const annualDividend = sumOf(positions, (p) => p.annualDividend);
+  const todayPnl = sumOf(positions, (p) => p.todayPnl);
+
+  // 仓位占比：只有拿到市值的标的才算得出，缺价的留 null
+  if (totalValue) for (const p of positions) {
+    p.weight = p.value != null ? (p.value / totalValue) * 100 : null;
+  }
+
+  const pnl = totalValue != null && totalCost != null ? totalValue - totalCost : null;
+
+  return {
+    mode: positions.length ? 'position' : 'equal',
+    count: list.length,
+    /** 录了持仓的标的数 */
+    covered: positions.length,
+    /** 持仓里拿到了实时价的标的数；小于 covered 说明部分行情缺失，金额是不全的 */
+    priced: positions.filter((p) => p.value != null).length,
+
+    // 等权口径
+    avgYield: avg(yields),
+    avgChg: avg(chgs),
+    avgScore: avg(scores),
+    metCount,
+
+    // 持仓口径
+    positions,
+    totalValue,
+    totalCost,
+    pnl,
+    pnlPct: pnl != null && totalCost ? (pnl / totalCost) * 100 : null,
+    todayPnl,
+    todayPnlPct: todayPnl != null && totalValue ? (todayPnl / (totalValue - todayPnl)) * 100 : null,
+    annualDividend,
+    // afterTaxYield 本质是乘 (1 − 税率)，对「率」和「金额」同样成立
+    annualDividendAfterTax: annualDividend != null ? afterTaxYield(annualDividend) : null,
+    /** 市值加权股息率 —— 等价于按仓位加权的各标的股息率平均 */
+    weightedYield: annualDividend != null && totalValue ? (annualDividend / totalValue) * 100 : null,
+    /** 组合成本股息率 */
+    yieldOnCost: annualDividend != null && totalCost ? (annualDividend / totalCost) * 100 : null,
+  };
+}
+
+
+/* ==================================================================
    60-charts.js
    ================================================================== */
 /* ============================================================
@@ -3870,32 +4149,51 @@ function renderIndexRibbon() {
   return `<div class="idx-ribbon">${cards}</div>`;
 }
 
-/** 组合概览：以等权重看待自选股（没有持仓数量信息，等权是最诚实的口径） */
-function portfolioSummary() {
-  const list = State.watchlist;
-  const yields = [], chgs = [], scores = [];
-  let metCount = 0;
+/**
+ * 组合概览磁贴。两种口径的数字含义完全不同，所以整组磁贴一起换，
+ * 而不是在同一组里混着放 —— 免得用户把等权平均当成自己的实际收益。
+ * 组合口径见 56-portfolio.js。
+ */
+function portfolioTiles(p) {
+  const basisSub = t('div.basis') + ' · ' + t('div.basis' + State.basis[0].toUpperCase() + State.basis.slice(1));
 
-  for (const s of list) {
-    const y = currentYield(s.code);
-    if (Number.isFinite(y)) yields.push(y);
-    const q = State.data.quotes[s.code];
-    if (Number.isFinite(q?.changePct)) chgs.push(q.changePct);
-    const sc = scoreOf(s.code).total;
-    if (Number.isFinite(sc)) scores.push(sc);
-    // 达标 = 已经到了最低档位（最容易达成的那档）
-    const tiers = tiersOf(s.code);
-    if (Number.isFinite(y) && y >= tiers[tiers.length - 1]) metCount++;
+  if (p.mode === 'equal') {
+    return [
+      statTile({ k: t('dash.count'), v: p.count }),
+      statTile({ k: t('dash.avgYieldEqual'), v: fmtPct(p.avgYield, 2), cls: yieldClass(p.avgYield), sub: basisSub, tip: t('dash.equalTip') }),
+      statTile({ k: t('dash.todayChg'), v: deltaHtml(p.avgChg), tip: t('dash.equalTip') }),
+      statTile({ k: t('dash.metCount'), v: `${p.metCount}<span class="muted" style="font-size:.5em"> / ${p.count}</span>` }),
+      statTile({ k: t('dash.avgScore'), v: Number.isFinite(p.avgScore) ? Math.round(p.avgScore) : dash, tip: t('score.totalTip') }),
+    ].join('');
   }
 
-  const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
-  return {
-    count: list.length,
-    avgYield: avg(yields),
-    avgChg: avg(chgs),
-    metCount,
-    avgScore: avg(scores),
-  };
+  // 部分标的没录持仓（或没拿到行情）时，金额是不全的，必须说出来
+  const coverSub = p.covered < p.count || p.priced < p.covered
+    ? t('dash.coverPartial', { n: p.priced, m: p.count })
+    : t('dash.coverAll', { n: p.covered });
+
+  return [
+    statTile({ k: t('dash.mktValue'), v: fmtMoney(p.totalValue), sub: coverSub }),
+    statTile({
+      k: t('dash.pnl'), v: fmtMoney(p.pnl, { signed: true }), cls: dirClass(p.pnl),
+      sub: Number.isFinite(p.pnlPct) ? `${fmtPctSigned(p.pnlPct, 2)} · ${t('dash.cost')} ${fmtMoney(p.totalCost)}` : '',
+    }),
+    statTile({
+      k: t('dash.todayPnl'), v: fmtMoney(p.todayPnl, { signed: true }), cls: dirClass(p.todayPnl),
+      sub: Number.isFinite(p.todayPnlPct) ? fmtPctSigned(p.todayPnlPct, 2) : '',
+    }),
+    statTile({
+      k: t('dash.weightedYield'), v: fmtPct(p.weightedYield, 2), cls: yieldClass(p.weightedYield),
+      sub: Number.isFinite(p.yieldOnCost) ? `${t('dash.yieldOnCost')} ${fmtPct(p.yieldOnCost, 2)}` : basisSub,
+      tip: t('dash.weightedTip'),
+    }),
+    statTile({
+      k: t('dash.annualIncome'), v: fmtMoney(p.annualDividend),
+      sub: Number.isFinite(p.annualDividendAfterTax) ? `${t('pos.afterTax')} ${fmtMoney(p.annualDividendAfterTax)}` : '',
+      tip: t('dash.incomeTip'),
+    }),
+    statTile({ k: t('dash.avgScore'), v: Number.isFinite(p.avgScore) ? Math.round(p.avgScore) : dash, tip: t('score.totalTip') }),
+  ].join('');
 }
 
 /**
@@ -3958,20 +4256,9 @@ function todaySignals() {
 }
 
 function viewDashboard() {
-  const p = portfolioSummary();
+  const p = portfolioStats();
+  const held = p.mode === 'position';
   const sigs = todaySignals();
-
-  const stats = [
-    statTile({ k: t('dash.count'), v: p.count }),
-    statTile({
-      k: t('dash.avgYield'), v: fmtPct(p.avgYield, 2),
-      cls: yieldClass(p.avgYield),
-      sub: t('div.basis') + ' · ' + t('div.basis' + State.basis[0].toUpperCase() + State.basis.slice(1)),
-    }),
-    statTile({ k: t('dash.todayChg'), v: deltaHtml(p.avgChg), cls: '' }),
-    statTile({ k: t('dash.metCount'), v: `${p.metCount}<span class="muted" style="font-size:.5em"> / ${p.count}</span>` }),
-    statTile({ k: t('dash.avgScore'), v: Number.isFinite(p.avgScore) ? Math.round(p.avgScore) : dash, tip: t('score.totalTip') }),
-  ].join('');
 
   const sigRows = sigs.length ? sigs.map((s) => `
     <li class="sig sig-${s.level || 'plain'}">
@@ -3992,12 +4279,20 @@ function viewDashboard() {
     const bars = State.data.klines[code]?.week;
     const spark = bars?.length ? sparkline(bars.slice(-52).map((b) => b.close)) : '';
     const verdict = scoreVerdict(sc.total, sc.flags);
+    const pos = held ? positionOf(code) : null;
+    // 持仓列只在持仓口径下出现；没录这一只时留破折号，不是留空
+    const posCells = held ? `
+      <td class="mono">${pos ? fmtMoney(pos.value) : dash}</td>
+      <td class="mono">${pos && Number.isFinite(pos.weight) ? Math.round(pos.weight) + '%' : dash}</td>
+      <td class="mono ${dirClass(pos?.pnl)}">${pos ? fmtMoney(pos.pnl, { signed: true }) : dash}</td>
+      <td class="mono ${pos ? yieldClass(pos.yieldOnCost) : ''}">${pos ? fmtPct(pos.yieldOnCost, 2) : dash}</td>` : '';
     return `<tr>
       <td><button class="link" data-act="focus" data-code="${esc(code)}">${esc(stockName(stock))}</button>
           <span class="muted mono" style="font-size:var(--fs-xxs)"> ${esc(code.slice(2))}</span></td>
       <td class="${dirClass(q?.changePct)}">${fmt(priceOf(code), 2)}</td>
       <td>${deltaHtml(q?.changePct)}</td>
       <td class="${yieldClass(y)}"><b>${fmtPct(y, 2)}</b></td>
+      ${posCells}
       <td>${Number.isFinite(v.pePct) ? Math.round(v.pePct) + '%' : dash}</td>
       <td>${Number.isFinite(v.pbPct) ? Math.round(v.pbPct) + '%' : dash}</td>
       <td>${Number.isFinite(tech?.pos52) ? Math.round(tech.pos52) + '%' : dash}</td>
@@ -4015,8 +4310,8 @@ function viewDashboard() {
     </section>
 
     <section>
-      ${secHead(t('dash.portfolio'))}
-      <div class="grid grid-stats">${stats}</div>
+      ${secHead(t('dash.portfolio'), held ? t('dash.basisPosition') : t('dash.basisEqual'))}
+      <div class="grid grid-stats">${portfolioTiles(p)}</div>
     </section>
 
     <section>
@@ -4032,6 +4327,10 @@ function viewDashboard() {
           <th>${esc(t('f.price'))}</th>
           <th>${esc(t('f.change'))}</th>
           <th>${esc(t('f.yield'))}</th>
+          ${held ? `<th>${esc(t('pos.value'))}</th>
+          <th>${esc(t('pos.weight'))}</th>
+          <th>${esc(t('pos.pnl'))}</th>
+          <th>${esc(t('pos.yieldOnCost'))}</th>` : ''}
           <th>${esc(t('val.pePct'))}</th>
           <th>${esc(t('val.pbPct'))}</th>
           <th>${esc(t('tech.pos52'))}</th>
@@ -4634,12 +4933,43 @@ function viewScorecard() {
     <span class="dv">${Number.isFinite(d.score) ? Math.round(d.score) : dash}</span>
   </div>`).join('');
 
-  const steps = ladder ? ladder.steps.map((s, i) => `<div class="step${s.reached ? ' reached' : ''}">
+  // 录了成本价时，在阶梯上标出成本够到了哪一档。
+  //
+  // 只标「够得到的最高档」这一处：成本低于 5.5% 档的价格，必然也低于 4.5% 档
+  // 的价格，三档全标等于把同一个事实说三遍。steps 已按档位从高到低排序，
+  // 所以第一个满足的就是最严的那档。
+  //
+  // 成本是均价，无法还原每一批实际成交，因此只标位置，不声称这批已经买过。
+  const myCost = positionOf(code)?.cost ?? null;
+  const costIdx = myCost == null ? -1 : (ladder?.steps ?? []).findIndex((s) => myCost <= s.price);
+  const steps = ladder ? ladder.steps.map((s, i) => `<div class="step${s.reached ? ' reached' : ''}${i === costIdx ? ' at-cost' : ''}">
     <span class="st">${s.tier}%</span>
     <span class="sp">${fmt(s.price, 2)}</span>
     <span class="sw">${s.weight}%</span>
-    <span class="sn">${s.reached ? `✓ ${t('score.reached')}` : `↓ ${fmt(s.dropNeeded, 1)}%`}</span>
+    <span class="sn">${s.reached ? `✓ ${t('score.reached')}` : `↓ ${fmt(s.dropNeeded, 1)}%`}${i === costIdx ? ` <span class="cost-tag" title="${esc(t('score.costAtTip'))}">${esc(t('score.costAt', { v: fmt(myCost, 2) }))}</span>` : ''}</span>
   </div>`).join('') : '';
+
+  // 持仓面板：只在录了股数时出现，没录就完全不占版面
+  const pos = positionOf(code);
+  const posPanel = pos ? `<section>
+    ${secHead(t('pos.title'), t('pos.hint'))}
+    <div class="card card-pad"><div class="grid grid-stats">
+      ${statTile({ k: t('pos.shares'), v: fmt(pos.shares, 0), sub: pos.cost != null ? `${t('pos.cost')} ${fmt(pos.cost, 3)}` : t('pos.none') })}
+      ${statTile({ k: t('pos.value'), v: fmtMoney(pos.value) })}
+      ${statTile({
+        k: t('pos.pnl'), v: fmtMoney(pos.pnl, { signed: true }), cls: dirClass(pos.pnl),
+        sub: Number.isFinite(pos.pnlPct) ? fmtPctSigned(pos.pnlPct, 2) : '',
+      })}
+      ${statTile({
+        k: t('pos.yieldOnCost'), v: fmtPct(pos.yieldOnCost, 2), cls: yieldClass(pos.yieldOnCost),
+        sub: `${t('f.yieldNow')} ${fmtPct(currentYield(code), 2)}`, tip: t('pos.yieldOnCostTip'),
+      })}
+      ${statTile({
+        k: t('pos.annualIncome'), v: fmtMoney(pos.annualDividend),
+        sub: pos.annualDividend != null ? `${t('pos.afterTax')} ${fmtMoney(afterTaxYield(pos.annualDividend))}` : '',
+      })}
+    </div></div>
+  </section>` : '';
 
   const flagList = sc.flags.length
     ? sc.flags.map((f) => `<li class="fl-${f.level}"><span class="fi" aria-hidden="true">${f.level === 'critical' ? '⛔' : '⚠'}</span><span>${esc(t(f.key, f.vars))}</span></li>`).join('')
@@ -4651,7 +4981,7 @@ function viewScorecard() {
       ${stockPicker(code)}
       ${pending || ''}
       <div class="card card-pad">
-        <div class="scorecard">
+        <div class="scorecard" data-has-position="${pos ? '1' : '0'}">
           <div>
             <div class="score-hero">
               <div class="sv ${severe ? 's-trap' : scoreClass(sc.total)}">${Number.isFinite(sc.total) ? Math.round(sc.total) : dash}</div>
@@ -4668,6 +4998,8 @@ function viewScorecard() {
         </div>
       </div>
     </section>
+
+    ${posPanel}
 
     ${ladder ? `<section>
       ${secHead(t('score.ladder'), t('score.ladderTip'))}
@@ -4712,6 +5044,12 @@ function viewManage() {
     const bases = dividendBases(s.code);
     return `<div class="mg-row">
       <span class="mn"><b>${esc(stockName(s))}</b><code>${esc(s.code)}</code></span>
+      <span class="mt" data-label="${esc(t('pos.shares'))}"><input class="input" type="number" step="100" min="0"
+        value="${Number.isFinite(s.shares) ? s.shares : ''}" placeholder="—"
+        data-mg="shares" data-code="${esc(s.code)}" aria-label="${esc(t('pos.shares'))}"></span>
+      <span class="mt" data-label="${esc(t('pos.cost'))}"><input class="input" type="number" step="0.001" min="0"
+        value="${Number.isFinite(s.cost) ? s.cost : ''}" placeholder="—"
+        data-mg="cost" data-code="${esc(s.code)}" aria-label="${esc(t('pos.cost'))}"></span>
       <span class="mt" data-label="${esc(t('div.basisManual'))}"><input class="input" type="number" step="0.0001" min="0"
         value="${Number.isFinite(bases.manual) ? bases.manual : ''}"
         data-mg="dps" data-code="${esc(s.code)}" aria-label="${esc(t('f.dps'))}"></span>
@@ -4765,6 +5103,8 @@ function viewManage() {
       <div class="card card-pad">
         <div class="mg-row mg-head" style="border-bottom:1px solid var(--line);padding-bottom:var(--sp-2)">
           <span class="mn muted" style="font-size:var(--fs-xxs)">${esc(t('f.name'))}</span>
+          <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('pos.shares'))}</span>
+          <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('pos.cost'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisManual'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisFy'))}</span>
           <span class="md muted" style="font-size:var(--fs-xxs)">${esc(t('mg.tiers'))}</span>
@@ -4870,8 +5210,18 @@ async function handleViewAction(act, data) {
       try {
         const p = JSON.parse(ta.value);
         if (!Array.isArray(p.watchlist) || !p.watchlist.length) throw new Error('bad');
+        // 导入的是别人手打或旧版本导出的 JSON，股数/成本可能缺失或是字符串，
+        // 一律过一遍 posNum：非正数与非数字都当作「没录」，而不是塞个 NaN 进 State
+        const num = (v) => posNum(typeof v === 'string' ? parseFloat(v) : v);
         State.watchlist = p.watchlist.filter((s) => normalizeCode(s.code))
-          .map((s) => ({ code: normalizeCode(s.code), zh: s.zh || s.code, en: s.en || s.zh || s.code, dps: s.dps ?? null }));
+          .map((s) => ({
+            code: normalizeCode(s.code),
+            zh: s.zh || s.code,
+            en: s.en || s.zh || s.code,
+            dps: s.dps ?? null,
+            shares: num(s.shares),
+            cost: num(s.cost),
+          }));
         State.overrides = p.overrides && typeof p.overrides === 'object' ? p.overrides : {};
         State.tiers = p.tiers && typeof p.tiers === 'object' ? p.tiers : {};
         if (Array.isArray(p.ladder) && p.ladder.length) State.ladder = p.ladder;
@@ -5128,6 +5478,10 @@ function bindEvents() {
         if (stock) stock.dps = Number.isFinite(v) ? v : null;
         // 管理页改的是「这只股票的手工基准值」，不是临时覆盖，因此清掉覆盖
         setOverride(code, 'dps', null);
+      } else if (mg.dataset.mg === 'shares' || mg.dataset.mg === 'cost') {
+        // 清空输入框或填 0 都表示「没录持仓」，统一收敛成 null
+        const stock = findStock(code);
+        if (stock) stock[mg.dataset.mg] = posNum(parseFloat(mg.value));
       } else if (mg.dataset.mg === 'tiers') {
         const list = mg.value.split(/[,，\s]+/).map(parseFloat)
           .filter((x) => Number.isFinite(x) && x > 0 && x <= 30);
@@ -5202,6 +5556,13 @@ async function boot() {
   $('#footer').hidden = false;
   applyLang();
   render();
+
+  // 打开分享链接换掉了股票池，其中某些标的的持仓记录也跟着没了 —— 当场说一声。
+  // 这时 persist 还没发生，用户仍有机会用浏览器后退键回到自己的存档。
+  if (State.droppedPositions.length) {
+    const list = State.droppedPositions.map(stockName).join(t('ui.listSep'));
+    toast(t('mg.droppedPositions', { list }), true);
+  }
 
   await refreshQuotes({ silent: true });
   scheduleRefresh();

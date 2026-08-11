@@ -23,6 +23,12 @@ function viewManage() {
     const bases = dividendBases(s.code);
     return `<div class="mg-row">
       <span class="mn"><b>${esc(stockName(s))}</b><code>${esc(s.code)}</code></span>
+      <span class="mt" data-label="${esc(t('pos.shares'))}"><input class="input" type="number" step="100" min="0"
+        value="${Number.isFinite(s.shares) ? s.shares : ''}" placeholder="—"
+        data-mg="shares" data-code="${esc(s.code)}" aria-label="${esc(t('pos.shares'))}"></span>
+      <span class="mt" data-label="${esc(t('pos.cost'))}"><input class="input" type="number" step="0.001" min="0"
+        value="${Number.isFinite(s.cost) ? s.cost : ''}" placeholder="—"
+        data-mg="cost" data-code="${esc(s.code)}" aria-label="${esc(t('pos.cost'))}"></span>
       <span class="mt" data-label="${esc(t('div.basisManual'))}"><input class="input" type="number" step="0.0001" min="0"
         value="${Number.isFinite(bases.manual) ? bases.manual : ''}"
         data-mg="dps" data-code="${esc(s.code)}" aria-label="${esc(t('f.dps'))}"></span>
@@ -76,6 +82,8 @@ function viewManage() {
       <div class="card card-pad">
         <div class="mg-row mg-head" style="border-bottom:1px solid var(--line);padding-bottom:var(--sp-2)">
           <span class="mn muted" style="font-size:var(--fs-xxs)">${esc(t('f.name'))}</span>
+          <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('pos.shares'))}</span>
+          <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('pos.cost'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisManual'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisFy'))}</span>
           <span class="md muted" style="font-size:var(--fs-xxs)">${esc(t('mg.tiers'))}</span>
@@ -181,8 +189,18 @@ async function handleViewAction(act, data) {
       try {
         const p = JSON.parse(ta.value);
         if (!Array.isArray(p.watchlist) || !p.watchlist.length) throw new Error('bad');
+        // 导入的是别人手打或旧版本导出的 JSON，股数/成本可能缺失或是字符串，
+        // 一律过一遍 posNum：非正数与非数字都当作「没录」，而不是塞个 NaN 进 State
+        const num = (v) => posNum(typeof v === 'string' ? parseFloat(v) : v);
         State.watchlist = p.watchlist.filter((s) => normalizeCode(s.code))
-          .map((s) => ({ code: normalizeCode(s.code), zh: s.zh || s.code, en: s.en || s.zh || s.code, dps: s.dps ?? null }));
+          .map((s) => ({
+            code: normalizeCode(s.code),
+            zh: s.zh || s.code,
+            en: s.en || s.zh || s.code,
+            dps: s.dps ?? null,
+            shares: num(s.shares),
+            cost: num(s.cost),
+          }));
         State.overrides = p.overrides && typeof p.overrides === 'object' ? p.overrides : {};
         State.tiers = p.tiers && typeof p.tiers === 'object' ? p.tiers : {};
         if (Array.isArray(p.ladder) && p.ladder.length) State.ladder = p.ladder;

@@ -236,6 +236,10 @@ function bindEvents() {
         if (stock) stock.dps = Number.isFinite(v) ? v : null;
         // 管理页改的是「这只股票的手工基准值」，不是临时覆盖，因此清掉覆盖
         setOverride(code, 'dps', null);
+      } else if (mg.dataset.mg === 'shares' || mg.dataset.mg === 'cost') {
+        // 清空输入框或填 0 都表示「没录持仓」，统一收敛成 null
+        const stock = findStock(code);
+        if (stock) stock[mg.dataset.mg] = posNum(parseFloat(mg.value));
       } else if (mg.dataset.mg === 'tiers') {
         const list = mg.value.split(/[,，\s]+/).map(parseFloat)
           .filter((x) => Number.isFinite(x) && x > 0 && x <= 30);
@@ -310,6 +314,13 @@ async function boot() {
   $('#footer').hidden = false;
   applyLang();
   render();
+
+  // 打开分享链接换掉了股票池，其中某些标的的持仓记录也跟着没了 —— 当场说一声。
+  // 这时 persist 还没发生，用户仍有机会用浏览器后退键回到自己的存档。
+  if (State.droppedPositions.length) {
+    const list = State.droppedPositions.map(stockName).join(t('ui.listSep'));
+    toast(t('mg.droppedPositions', { list }), true);
+  }
 
   await refreshQuotes({ silent: true });
   scheduleRefresh();

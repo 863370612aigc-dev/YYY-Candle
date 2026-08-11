@@ -28,7 +28,7 @@ const NAMES = [
   'persist', 'restore', 'buildShareUrl', 'readShareHash', 'b64urlEncode', 'b64urlDecode',
   'sma', 'ema', 'macd', 'rsi', 'boll', 'atr', 'percentileOf', 'quantile', 'annualVol', 'maxDrawdown',
   'pctChange', 'streak', 'supportResistance', 'computeTechnicals',
-  'clamp', 'esc', 'dash', 'fmt', 'fmtSigned', 'fmtPct', 'fmtPctSigned', 'fmtBig', 'fmtAmount',
+  'clamp', 'esc', 'dash', 'fmt', 'fmtSigned', 'fmtPct', 'fmtPctSigned', 'fmtBig', 'fmtAmount', 'fmtMoney',
   'dirClass', 'dirArrow', 'fmtTime', 'fmtDate', 'daysFromToday',
   'DAY', 'isPending', 'fiscalYearDividend', 'ttmPaid', 'dividendBases', 'currentYield', 'targetPrice',
   'afterTaxYield', 'epsTTM', 'payoutRatio', 'consecutiveDividendYears', 'hasDividendGap', 'nextExDividend',
@@ -36,6 +36,7 @@ const NAMES = [
   'fundamentalTimeline', 'valuationSeries', 'valuationSnapshot',
   'scoreLinear', 'blend', 'scoreDividend', 'scoreValuation', 'scoreQuality', 'annualizedRoe',
   'scoreTechnical', 'scoreMomentum', 'techOf', 'scoreOf', 'scoreVerdict', 'redFlags', 'buildLadder',
+  'posNum', 'positionOf', 'hasPositions', 'sumOf', 'portfolioStats',
   'parseQuote', 'parseQuoteTime', 'parseKline', 'marketStatus', 'beijingNow', 'quoteTimestamp',
   'cacheGet', 'cacheSet', 'memCache',
   'normalizeCode',
@@ -109,6 +110,7 @@ export const DEFAULT_FILES = [
   '50-dividend.js',
   '52-valuation.js',
   '55-scoring.js',
+  '56-portfolio.js',
 ];
 
 /**
