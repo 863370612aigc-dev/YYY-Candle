@@ -72,11 +72,10 @@ function viewManage() {
     </section>
 
     <section>
-      ${secHead(State.lang === 'zh' ? '股票池' : 'Watchlist',
-        State.lang === 'zh' ? '手工派息留空则用财年实算值；档位逗号分隔' : 'Blank dividend falls back to the computed figure; tiers are comma separated')}
+      ${secHead(t('mg.pool'), t('mg.poolHint'))}
       <div class="card card-pad">
         <div class="mg-row mg-head" style="border-bottom:1px solid var(--line);padding-bottom:var(--sp-2)">
-          <span class="mn muted" style="font-size:var(--fs-xxs)">${esc(State.lang === 'zh' ? '标的' : 'Name')}</span>
+          <span class="mn muted" style="font-size:var(--fs-xxs)">${esc(t('f.name'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisManual'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisFy'))}</span>
           <span class="md muted" style="font-size:var(--fs-xxs)">${esc(t('mg.tiers'))}</span>
@@ -92,7 +91,7 @@ function viewManage() {
     </section>
 
     <section>
-      ${secHead(State.lang === 'zh' ? '分享与备份' : 'Share & backup', t('mg.shareHint'))}
+      ${secHead(t('mg.share'), t('mg.shareHint'))}
       <div class="card card-pad">
         <div class="mg-io" style="flex-direction:column;align-items:stretch;gap:var(--sp-3)">
           <div class="mg-io">

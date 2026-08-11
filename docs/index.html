@@ -1293,7 +1293,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-09 16:42:45</span>
+      <span class="build" title="build time">2026-08-11 01:57:34</span>
     </p>
   </div>
 </footer>
@@ -1398,6 +1398,9 @@ const I18N = {
     'app.title': '股票投研工作台',
     'app.subtitle': '买入性价比 · 五维透视',
 
+    /** 语言切换按钮上的角标，显示的是「当前语言」 */
+    'ui.langBadge': '中',
+
     'act.refresh': '刷新行情',
     'act.refreshing': '刷新中',
     'act.reset': '还原',
@@ -1425,6 +1428,10 @@ const I18N = {
     'nav.scorecard': '评分卡',
     'nav.manage': '管理',
 
+    'f.name': '标的',
+    'f.verdict': '结论',
+    'f.spark52': '52周',
+    'f.floatCap': '流通',
     'f.price': '实时价',
     'f.change': '涨跌幅',
     'f.dps': '每股派息',
@@ -1484,6 +1491,14 @@ const I18N = {
     'unit.year': '年',
     'unit.yi': '亿',
 
+    'chart.median': '中位',
+    'chart.now': '当前',
+    'chart.close': '收',
+    'chart.chg': '涨跌',
+    'chart.vol': '量',
+    'chart.value': '数值',
+    'chart.dailyK': '日K',
+
     'score.dividend': '股息',
     'score.valuation': '估值',
     'score.quality': '质量',
@@ -1510,6 +1525,7 @@ const I18N = {
     'verdict.na': '数据不足',
 
     'flag.title': '风险红旗',
+    'flag.tip': '会让高股息变成亏钱的具体形态',
     'flag.none': '未触发红旗',
     'flag.dprOver': '派息率 {v}，分红已超出当期盈利，不可持续',
     'flag.trap': '典型股息陷阱形态：净利同比 {p} 却挂着 {y} 股息率，高股息由业绩下滑与股价下跌被动推高',
@@ -1524,9 +1540,10 @@ const I18N = {
     'dash.signals': '今日信号',
     'dash.count': '标的数',
     'dash.avgYield': '加权股息率',
-    'dash.todayChg': '组合today涨跌',
+    'dash.todayChg': '组合今日涨跌',
     'dash.metCount': '达标标的',
     'dash.avgScore': '平均评分',
+    'dash.table': '组合速览',
     'dash.noSignal': '今日无触发信号',
     'dash.sigMet': '已达 {tier}% 股息率档位',
     'dash.sigNear': '距 {tier}% 档位仅 {pct}%',
@@ -1536,6 +1553,9 @@ const I18N = {
 
     'tech.title': '技术面',
     'tech.today': '今日行情',
+    'tech.keyMetrics': '关键指标',
+    'tech.periodReturns': '区间涨跌',
+    'tech.srTip': '摆动高低点 + 关键均线 + 整数关口聚簇，条长表示强度',
     'tech.pos52': '52周位置',
     'tech.maStack': '均线排列',
     'tech.bull': '多头排列',
@@ -1550,6 +1570,13 @@ const I18N = {
     'tech.streakDown': '连跌 {n} 日',
     'tech.volSurge': '量能比',
     'tech.signals': '量价信号',
+    'tech.sigSurge': '显著放量',
+    'tech.sigDry': '缩量',
+    'tech.sigNearHigh': '接近52周高',
+    'tech.sigNearLow': '接近52周低',
+    'tech.sigMacdUp': 'MACD 柱转正',
+    'tech.sigAboveMa20': '站上20日线',
+    'tech.sigBelowMa20': '跌破20日线',
 
     'val.title': '估值分位',
     'val.pePct': 'PE 分位',
@@ -1558,6 +1585,9 @@ const I18N = {
     'val.cheap': '低估区',
     'val.fair': '合理区',
     'val.rich': '高估区',
+    'val.bands': '分位带',
+    'val.weekly6y': '近6年周线',
+    'val.weekly6yYield': '近6年周线（按财年派息还原）',
 
     'qual.title': '基本面质量',
     'qual.roe': '年化 ROE',
@@ -1566,6 +1596,10 @@ const I18N = {
     'qual.eps': '每股收益 TTM',
     'qual.bps': '每股净资产',
     'qual.trend': '近八期趋势',
+    'qual.detail': '财务明细',
+    'qual.period': '报告期',
+    'qual.revenue': '营收',
+    'qual.profit': '净利',
 
     'mg.title': '自选股管理',
     'mg.addCode': '股票代码',
@@ -1577,6 +1611,9 @@ const I18N = {
     'mg.tiers': '档位设置',
     'mg.tiersHint': '逗号分隔，从高到低，如 6,5.5,5,4.5,4',
     'mg.ladderCfg': '建仓阶梯',
+    'mg.pool': '股票池',
+    'mg.poolHint': '手工派息留空则用财年实算值；档位逗号分隔',
+    'mg.share': '分享与备份',
     'mg.shareHint': '分享链接包含你的股票池与手工值，不含任何账户信息',
     'mg.importOk': '已导入 {n} 只股票',
     'mg.importErr': 'JSON 格式不正确',
@@ -1593,6 +1630,8 @@ const I18N = {
   en: {
     'app.title': 'Stock Workbench',
     'app.subtitle': 'Buy-value across five dimensions',
+
+    'ui.langBadge': 'EN',
 
     'act.refresh': 'Refresh',
     'act.refreshing': 'Refreshing',
@@ -1621,6 +1660,10 @@ const I18N = {
     'nav.scorecard': 'Scorecard',
     'nav.manage': 'Manage',
 
+    'f.name': 'Name',
+    'f.verdict': 'Verdict',
+    'f.spark52': '52w',
+    'f.floatCap': 'Float',
     'f.price': 'Price',
     'f.change': 'Change',
     'f.dps': 'Dividend / share',
@@ -1680,6 +1723,14 @@ const I18N = {
     'unit.year': 'y',
     'unit.yi': '00M',
 
+    'chart.median': 'Median',
+    'chart.now': 'Now',
+    'chart.close': 'Close',
+    'chart.chg': 'Chg',
+    'chart.vol': 'Vol',
+    'chart.value': 'Value',
+    'chart.dailyK': 'Daily',
+
     'score.dividend': 'Dividend',
     'score.valuation': 'Valuation',
     'score.quality': 'Quality',
@@ -1706,6 +1757,7 @@ const I18N = {
     'verdict.na': 'Insufficient data',
 
     'flag.title': 'Red flags',
+    'flag.tip': 'The shapes that turn a high yield into a loss',
     'flag.none': 'No red flags',
     'flag.dprOver': 'Payout ratio {v} — the dividend exceeds current earnings and cannot hold',
     'flag.trap': 'Classic dividend trap: net profit {p} yet a {y} yield — the high yield is being propped up by falling earnings and a falling price',
@@ -1723,6 +1775,7 @@ const I18N = {
     'dash.todayChg': 'Portfolio today',
     'dash.metCount': 'At target',
     'dash.avgScore': 'Average score',
+    'dash.table': 'Portfolio at a glance',
     'dash.noSignal': 'No signals triggered today',
     'dash.sigMet': 'Reached the {tier}% yield tier',
     'dash.sigNear': 'Only {pct}% from the {tier}% tier',
@@ -1732,6 +1785,9 @@ const I18N = {
 
     'tech.title': 'Technicals',
     'tech.today': "Today's quote",
+    'tech.keyMetrics': 'Key metrics',
+    'tech.periodReturns': 'Period returns',
+    'tech.srTip': 'Clustered swing points, key MAs and round numbers; bar length is strength',
     'tech.pos52': '52-week position',
     'tech.maStack': 'MA structure',
     'tech.bull': 'Bullish stack',
@@ -1746,6 +1802,13 @@ const I18N = {
     'tech.streakDown': '{n} down days',
     'tech.volSurge': 'Vol vs MA20',
     'tech.signals': 'Price-volume signals',
+    'tech.sigSurge': 'Volume surge',
+    'tech.sigDry': 'Volume dry-up',
+    'tech.sigNearHigh': 'Near 52w high',
+    'tech.sigNearLow': 'Near 52w low',
+    'tech.sigMacdUp': 'MACD positive',
+    'tech.sigAboveMa20': 'Above MA20',
+    'tech.sigBelowMa20': 'Below MA20',
 
     'val.title': 'Valuation percentile',
     'val.pePct': 'P/E percentile',
@@ -1754,6 +1817,9 @@ const I18N = {
     'val.cheap': 'Cheap',
     'val.fair': 'Fair',
     'val.rich': 'Rich',
+    'val.bands': 'Percentile bands',
+    'val.weekly6y': '6y weekly',
+    'val.weekly6yYield': '6y weekly (reconstructed)',
 
     'qual.title': 'Fundamental quality',
     'qual.roe': 'Annualised ROE',
@@ -1762,6 +1828,10 @@ const I18N = {
     'qual.eps': 'EPS TTM',
     'qual.bps': 'Book value / share',
     'qual.trend': 'Last eight periods',
+    'qual.detail': 'Financial detail',
+    'qual.period': 'Period',
+    'qual.revenue': 'Revenue',
+    'qual.profit': 'Net profit',
 
     'mg.title': 'Watchlist',
     'mg.addCode': 'Stock code',
@@ -1773,6 +1843,9 @@ const I18N = {
     'mg.tiers': 'Yield tiers',
     'mg.tiersHint': 'Comma separated, high to low, e.g. 6,5.5,5,4.5,4',
     'mg.ladderCfg': 'Scale-in ladder',
+    'mg.pool': 'Watchlist',
+    'mg.poolHint': 'Blank dividend falls back to the computed figure; tiers are comma separated',
+    'mg.share': 'Share & backup',
     'mg.shareHint': 'The share link carries your watchlist and manual figures — never any account information',
     'mg.importOk': 'Imported {n} stocks',
     'mg.importErr': 'Malformed JSON',
@@ -1873,8 +1946,11 @@ function restore() {
 
   const shared = readShareHash();
 
-  State.lang  = saved?.lang  ?? (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
-  if (saved?.lang) State.lang = saved.lang;
+  // 存档优先；没存过才跟随浏览器语言。
+  // 注意别写成 `saved?.lang ?? cond ? 'zh' : 'en'` —— ?? 比 ?: 结合得紧，
+  // 那样 saved.lang='en' 会先被当成真值，再一头栽进 'zh' 分支。
+  const preferZh = (navigator.language || '').toLowerCase().startsWith('zh');
+  State.lang  = saved?.lang ?? (preferZh ? 'zh' : 'en');
   State.theme = saved?.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   State.view  = saved?.view  ?? 'dashboard';
   State.basis = saved?.basis ?? 'fy';
@@ -2157,7 +2233,10 @@ function parseKline(rows) {
     high: +r[3],
     low: +r[4],
     volume: +r[5],
-  })).filter((b) => Number.isFinite(b.close));
+    // 用 > 0 而不是 Number.isFinite：空字符串 / null 经 + 转换会变成 0，
+    // isFinite(0) 为真，于是一根「0 元」的 K 线会混进均线和分位计算。
+    // 上市证券的收盘价不可能是 0，据此直接把这类残行剔掉。
+  })).filter((b) => b.close > 0);
 }
 
 /**
@@ -3534,8 +3613,8 @@ function chartBand(series, opts = {}) {
 
   // 单序列不需要图例框（标题已经指明了它是什么），分位带另附说明
   const note = `<span class="lg-item"><span class="lg-mark c-band-mark"></span>25–75%</span>
-    <span class="lg-item"><span class="lg-mark c-median-mark"></span>${State.lang === 'zh' ? '中位' : 'Median'}</span>
-    ${Number.isFinite(current) ? `<span class="lg-item"><span class="lg-mark c-now-mark"></span>${State.lang === 'zh' ? '当前' : 'Now'}</span>` : ''}`;
+    <span class="lg-item"><span class="lg-mark c-median-mark"></span>${esc(t('chart.median'))}</span>
+    ${Number.isFinite(current) ? `<span class="lg-item"><span class="lg-mark c-now-mark"></span>${esc(t('chart.now'))}</span>` : ''}`;
 
   return `<div class="chart" data-chart="${id}">
     ${title ? `<div class="chart-title">${esc(title)}</div>` : ''}
@@ -3740,15 +3819,15 @@ function mountCharts() {
           <i>${t('f.open')}</i><b>${fmt(b.open, 2)}</b>
           <i>${t('f.high')}</i><b>${fmt(b.high, 2)}</b>
           <i>${t('f.low')}</i><b>${fmt(b.low, 2)}</b>
-          <i>${State.lang === 'zh' ? '收' : 'Close'}</i><b class="${dirClass(chg)}">${fmt(b.close, 2)}</b>
-          <i>${State.lang === 'zh' ? '涨跌' : 'Chg'}</i><b class="${dirClass(chg)}">${fmtPctSigned(chg, 2)}</b>
-          <i>${State.lang === 'zh' ? '量' : 'Vol'}</i><b>${tickLabel(b.volume)}</b>
+          <i>${esc(t('chart.close'))}</i><b class="${dirClass(chg)}">${fmt(b.close, 2)}</b>
+          <i>${esc(t('chart.chg'))}</i><b class="${dirClass(chg)}">${fmtPctSigned(chg, 2)}</b>
+          <i>${esc(t('chart.vol'))}</i><b>${tickLabel(b.volume)}</b>
           ${maRows}`;
       } else {
         const p = reg.series[i];
         const v = reg.vals[i];
         uy = reg.y(v);
-        html = `<u>${p.date}</u><i>${State.lang === 'zh' ? '数值' : 'Value'}</i><b>${reg.valueFmt(v)}</b>`;
+        html = `<u>${p.date}</u><i>${esc(t('chart.value'))}</i><b>${reg.valueFmt(v)}</b>`;
       }
 
       dot.setAttribute('cx', ux2); dot.setAttribute('cy', uy);
@@ -3946,19 +4025,19 @@ function viewDashboard() {
     </section>
 
     <section>
-      ${secHead(State.lang === 'zh' ? '组合速览' : 'Portfolio at a glance')}
+      ${secHead(t('dash.table'))}
       <div class="card"><div class="tbl-wrap"><table class="tbl">
         <thead><tr>
-          <th>${esc(State.lang === 'zh' ? '标的' : 'Name')}</th>
+          <th>${esc(t('f.name'))}</th>
           <th>${esc(t('f.price'))}</th>
           <th>${esc(t('f.change'))}</th>
           <th>${esc(t('f.yield'))}</th>
           <th>${esc(t('val.pePct'))}</th>
           <th>${esc(t('val.pbPct'))}</th>
           <th>${esc(t('tech.pos52'))}</th>
-          <th>${esc(State.lang === 'zh' ? '52周' : '52w')}</th>
+          <th>${esc(t('f.spark52'))}</th>
           <th>${esc(t('score.total'))}</th>
-          <th>${esc(State.lang === 'zh' ? '结论' : 'Verdict')}</th>
+          <th>${esc(t('f.verdict'))}</th>
           <th>${esc(t('flag.title'))}</th>
         </tr></thead>
         <tbody>${rows}</tbody>
@@ -4327,36 +4406,36 @@ function viewTechnical() {
 
   // 量价信号
   const tags = [];
-  if (tech.volSurge > 1.8) tags.push({ c: 'badge-warning', s: State.lang === 'zh' ? '显著放量' : 'Volume surge' });
-  else if (tech.volSurge < 0.7) tags.push({ c: '', s: State.lang === 'zh' ? '缩量' : 'Volume dry-up' });
-  if (tech.pos52 >= 95) tags.push({ c: 'badge-critical', s: State.lang === 'zh' ? '接近52周高' : 'Near 52w high' });
-  if (tech.pos52 <= 5) tags.push({ c: 'badge-good', s: State.lang === 'zh' ? '接近52周低' : 'Near 52w low' });
+  if (tech.volSurge > 1.8) tags.push({ c: 'badge-warning', s: t('tech.sigSurge') });
+  else if (tech.volSurge < 0.7) tags.push({ c: '', s: t('tech.sigDry') });
+  if (tech.pos52 >= 95) tags.push({ c: 'badge-critical', s: t('tech.sigNearHigh') });
+  if (tech.pos52 <= 5) tags.push({ c: 'badge-good', s: t('tech.sigNearLow') });
   if (tech.bullStack) tags.push({ c: 'badge-good', s: t('tech.bull') });
   if (tech.bearStack) tags.push({ c: 'badge-serious', s: t('tech.bear') });
-  if (tech.macd.hist > 0) tags.push({ c: 'badge-good', s: State.lang === 'zh' ? 'MACD 柱转正' : 'MACD positive' });
+  if (tech.macd.hist > 0) tags.push({ c: 'badge-good', s: t('tech.sigMacdUp') });
   if (Math.abs(tech.streak) >= 3) {
     tags.push({ c: tech.streak > 0 ? 'badge-warning' : 'badge-accent',
       s: tech.streak > 0 ? t('tech.streakUp', { n: tech.streak }) : t('tech.streakDown', { n: -tech.streak }) });
   }
-  if (Number.isFinite(tech.ma[20]) && tech.price > tech.ma[20]) tags.push({ c: '', s: State.lang === 'zh' ? '站上20日线' : 'Above MA20' });
-  else if (Number.isFinite(tech.ma[20])) tags.push({ c: '', s: State.lang === 'zh' ? '跌破20日线' : 'Below MA20' });
+  if (Number.isFinite(tech.ma[20]) && tech.price > tech.ma[20]) tags.push({ c: '', s: t('tech.sigAboveMa20') });
+  else if (Number.isFinite(tech.ma[20])) tags.push({ c: '', s: t('tech.sigBelowMa20') });
 
   return `<div class="view">
     <section>
       ${secHead(t('tech.title'), stockName(stock))}
       ${stockPicker(code)}
-      <div class="card card-pad">${chartCandles(bars, { title: `${stockName(stock)} · ${State.lang === 'zh' ? '日K' : 'Daily'}`, limit: 160 })}</div>
+      <div class="card card-pad">${chartCandles(bars, { title: `${stockName(stock)} · ${t('chart.dailyK')}`, limit: 160 })}</div>
     </section>
     ${todayMetrics ? `<section>
       ${secHead(t('tech.today'))}
       <div class="card card-pad"><div class="metrics">${todayMetrics}</div></div>
     </section>` : ''}
     <section>
-      ${secHead(State.lang === 'zh' ? '关键指标' : 'Key metrics')}
+      ${secHead(t('tech.keyMetrics'))}
       <div class="card card-pad"><div class="metrics">${metrics}</div></div>
     </section>
     <section>
-      ${secHead(State.lang === 'zh' ? '区间涨跌' : 'Period returns')}
+      ${secHead(t('tech.periodReturns'))}
       <div class="card card-pad"><div class="metrics">${rets}</div></div>
     </section>
     <section>
@@ -4364,7 +4443,7 @@ function viewTechnical() {
       <div class="card card-pad"><div class="sigtags">${tags.map((x) => `<span class="badge ${x.c}">${esc(x.s)}</span>`).join('')}</div></div>
     </section>
     <section>
-      ${secHead(`${t('tech.support')} / ${t('tech.resistance')}`, State.lang === 'zh' ? '摆动高低点 + 关键均线 + 整数关口聚簇，条长表示强度' : 'Clustered swing points, key MAs and round numbers; bar length is strength')}
+      ${secHead(`${t('tech.support')} / ${t('tech.resistance')}`, t('tech.srTip'))}
       <div class="card card-pad">${levels}</div>
     </section>
   </div>`;
@@ -4401,26 +4480,26 @@ function viewValuation() {
     metric({ k: t('f.pb'), v: fmt(v.pb, 2), s: pctBadge(v.pbPct), tip: t('val.pctTip') }),
     metric({ k: t('f.yield'), v: fmtPct(y, 2), s: Number.isFinite(yPct) ? pctBadge(100 - yPct) : '', cls: yieldClass(y), tip: t('div.percentileTip', { p: Math.round(yPct ?? 0) }) }),
     metric({ k: t('div.spread'), v: fmtSigned(spread, 2) + 'pp', cls: spread > 0 ? 'down' : 'up', s: `10Y ${fmtPct(State.bondYield, 2)}` }),
-    metric({ k: t('f.mcap'), v: fmtBig(q?.totalCap), s: `${State.lang === 'zh' ? '流通' : 'Float'} ${fmtBig(q?.floatCap)}` }),
+    metric({ k: t('f.mcap'), v: fmtBig(q?.totalCap), s: `${t('f.floatCap')} ${fmtBig(q?.floatCap)}` }),
     metric({ k: t('qual.eps'), v: fmt(epsTTM(code), 3) }),
   ].join('');
 
   const charts = [];
   if (v.pbSeries) {
     charts.push(`<div class="card card-pad">${chartBand(v.pbSeries, {
-      title: `${t('f.pb')} · ${State.lang === 'zh' ? '近6年周线' : '6y weekly'}`,
+      title: `${t('f.pb')} · ${t('val.weekly6y')}`,
       current: v.pb, valueFmt: (x) => x.toFixed(2),
     })}</div>`);
   }
   if (v.peSeries) {
     charts.push(`<div class="card card-pad">${chartBand(v.peSeries, {
-      title: `${t('f.pe')} · ${State.lang === 'zh' ? '近6年周线' : '6y weekly'}`,
+      title: `${t('f.pe')} · ${t('val.weekly6y')}`,
       current: v.pe, valueFmt: (x) => x.toFixed(1),
     })}</div>`);
   }
   if (ySeries) {
     charts.push(`<div class="card card-pad">${chartBand(ySeries.map((p) => ({ date: p.date, value: p.yield })), {
-      title: `${t('f.yield')} · ${State.lang === 'zh' ? '近6年周线（按财年派息还原）' : '6y weekly (reconstructed)'}`,
+      title: `${t('f.yield')} · ${t('val.weekly6yYield')}`,
       current: y, valueFmt: (x) => x.toFixed(2) + '%',
     })}</div>`);
   }
@@ -4432,7 +4511,7 @@ function viewValuation() {
       <div class="card card-pad"><div class="metrics">${metrics}</div></div>
     </section>
     ${charts.length ? `<section>
-      ${secHead(State.lang === 'zh' ? '分位带' : 'Percentile bands', t('val.pctTip'))}
+      ${secHead(t('val.bands'), t('val.pctTip'))}
       <div class="grid grid-wide">${charts.join('')}</div>
     </section>` : `<section><div class="card card-pad"><div class="empty">${esc(t('err.noData'))}</div></div></section>`}
   </div>`;
@@ -4501,7 +4580,7 @@ function viewQuality() {
       <div class="card card-pad"><div class="metrics">${metrics}</div></div>
     </section>
     <section>
-      ${secHead(t('flag.title'), State.lang === 'zh' ? '会让高股息变成亏钱的具体形态' : 'The shapes that turn a high yield into a loss')}
+      ${secHead(t('flag.title'), t('flag.tip'))}
       <div class="card card-pad"><ul class="flaglist">${flagList}</ul></div>
     </section>
     <section>
@@ -4509,14 +4588,14 @@ function viewQuality() {
       <div class="card card-pad">${trend}</div>
     </section>
     ${finRows ? `<section>
-      ${secHead(State.lang === 'zh' ? '财务明细' : 'Financial detail')}
+      ${secHead(t('qual.detail'))}
       <div class="card"><div class="tbl-wrap"><table class="tbl">
         <thead><tr>
-          <th>${esc(State.lang === 'zh' ? '报告期' : 'Period')}</th>
+          <th>${esc(t('qual.period'))}</th>
           <th>EPS</th><th>BPS</th><th>ROE</th>
           <th>${esc(t('qual.revYoY'))}</th><th>${esc(t('qual.profitYoY'))}</th>
-          <th>${esc(State.lang === 'zh' ? '营收' : 'Revenue')}</th>
-          <th>${esc(State.lang === 'zh' ? '净利' : 'Net profit')}</th>
+          <th>${esc(t('qual.revenue'))}</th>
+          <th>${esc(t('qual.profit'))}</th>
         </tr></thead>
         <tbody>${finRows}</tbody>
       </table></div></div>
@@ -4682,11 +4761,10 @@ function viewManage() {
     </section>
 
     <section>
-      ${secHead(State.lang === 'zh' ? '股票池' : 'Watchlist',
-        State.lang === 'zh' ? '手工派息留空则用财年实算值；档位逗号分隔' : 'Blank dividend falls back to the computed figure; tiers are comma separated')}
+      ${secHead(t('mg.pool'), t('mg.poolHint'))}
       <div class="card card-pad">
         <div class="mg-row mg-head" style="border-bottom:1px solid var(--line);padding-bottom:var(--sp-2)">
-          <span class="mn muted" style="font-size:var(--fs-xxs)">${esc(State.lang === 'zh' ? '标的' : 'Name')}</span>
+          <span class="mn muted" style="font-size:var(--fs-xxs)">${esc(t('f.name'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisManual'))}</span>
           <span class="mt muted" style="font-size:var(--fs-xxs)">${esc(t('div.basisFy'))}</span>
           <span class="md muted" style="font-size:var(--fs-xxs)">${esc(t('mg.tiers'))}</span>
@@ -4702,7 +4780,7 @@ function viewManage() {
     </section>
 
     <section>
-      ${secHead(State.lang === 'zh' ? '分享与备份' : 'Share & backup', t('mg.shareHint'))}
+      ${secHead(t('mg.share'), t('mg.shareHint'))}
       <div class="card card-pad">
         <div class="mg-io" style="flex-direction:column;align-items:stretch;gap:var(--sp-3)">
           <div class="mg-io">
@@ -4839,7 +4917,7 @@ function applyLang() {
   root.lang = State.lang === 'en' ? 'en' : 'zh-CN';
   for (const n of $$('[data-i18n]')) n.textContent = t(n.dataset.i18n);
   const badge = $('#btnLang .lang-badge');
-  if (badge) badge.textContent = State.lang === 'zh' ? '中' : 'EN';
+  if (badge) badge.textContent = t('ui.langBadge');
   $('#boot .boot-text') && ($('#boot .boot-text').textContent = t('act.refreshing'));
 }
 

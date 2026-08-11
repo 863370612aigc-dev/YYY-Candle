@@ -25,7 +25,7 @@ function applyLang() {
   root.lang = State.lang === 'en' ? 'en' : 'zh-CN';
   for (const n of $$('[data-i18n]')) n.textContent = t(n.dataset.i18n);
   const badge = $('#btnLang .lang-badge');
-  if (badge) badge.textContent = State.lang === 'zh' ? '中' : 'EN';
+  if (badge) badge.textContent = t('ui.langBadge');
   $('#boot .boot-text') && ($('#boot .boot-text').textContent = t('act.refreshing'));
 }
 

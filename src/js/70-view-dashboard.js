@@ -170,19 +170,19 @@ function viewDashboard() {
     </section>
 
     <section>
-      ${secHead(State.lang === 'zh' ? '组合速览' : 'Portfolio at a glance')}
+      ${secHead(t('dash.table'))}
       <div class="card"><div class="tbl-wrap"><table class="tbl">
         <thead><tr>
-          <th>${esc(State.lang === 'zh' ? '标的' : 'Name')}</th>
+          <th>${esc(t('f.name'))}</th>
           <th>${esc(t('f.price'))}</th>
           <th>${esc(t('f.change'))}</th>
           <th>${esc(t('f.yield'))}</th>
           <th>${esc(t('val.pePct'))}</th>
           <th>${esc(t('val.pbPct'))}</th>
           <th>${esc(t('tech.pos52'))}</th>
-          <th>${esc(State.lang === 'zh' ? '52周' : '52w')}</th>
+          <th>${esc(t('f.spark52'))}</th>
           <th>${esc(t('score.total'))}</th>
-          <th>${esc(State.lang === 'zh' ? '结论' : 'Verdict')}</th>
+          <th>${esc(t('f.verdict'))}</th>
           <th>${esc(t('flag.title'))}</th>
         </tr></thead>
         <tbody>${rows}</tbody>

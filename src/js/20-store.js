@@ -67,8 +67,11 @@ function restore() {
 
   const shared = readShareHash();
 
-  State.lang  = saved?.lang  ?? (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
-  if (saved?.lang) State.lang = saved.lang;
+  // 存档优先；没存过才跟随浏览器语言。
+  // 注意别写成 `saved?.lang ?? cond ? 'zh' : 'en'` —— ?? 比 ?: 结合得紧，
+  // 那样 saved.lang='en' 会先被当成真值，再一头栽进 'zh' 分支。
+  const preferZh = (navigator.language || '').toLowerCase().startsWith('zh');
+  State.lang  = saved?.lang ?? (preferZh ? 'zh' : 'en');
   State.theme = saved?.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   State.view  = saved?.view  ?? 'dashboard';
   State.basis = saved?.basis ?? 'fy';

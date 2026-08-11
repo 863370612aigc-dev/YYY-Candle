@@ -1,0 +1,316 @@
+/**
+ * 状态持久化、分享链接、手工覆盖、代码规范化。
+ *
+ * 这一层出问题的代价是「用户的数据没了」——自选股、手工派息、自定义档位
+ * 全在这里进出。所以往返（persist→restore、build→read）都要闭环断言，
+ * 而不是只测单向。
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadApp, plain } from './harness.mjs';
+
+const FILES = ['00-config.js', '20-store.js', '76-view-manage.js'];
+const load = (env) => loadApp(FILES, env);
+
+/* ============================================================
+   持久化往返
+   ============================================================ */
+
+test('persist → restore：所有用户设置原样回来，一项不漏', () => {
+  const app = load();
+  app.restore();
+
+  Object.assign(app.State, {
+    lang: 'en',
+    theme: 'light',
+    view: 'scorecard',
+    basis: 'ttm',
+    bondYield: 2.35,
+    taxTier: 'under1m',
+    watchlist: [{ code: 'sh600795', zh: '国电电力', en: 'GD Power', dps: 0.241 }],
+    overrides: { sh600795: { price: 4.5, dps: 0.3 } },
+    tiers: { sh600795: [7, 6, 5] },
+    ladder: [{ tier: 6, weight: 60 }, { tier: 5, weight: 40 }],
+  });
+  app.persist();
+
+  // 换一份全新沙箱，只把存档搬过去——模拟真正的「关掉页面再打开」
+  const fresh = load();
+  fresh.__env.localStorage.setItem(app.APP.storeKey, app.__env.localStorage.getItem(app.APP.storeKey));
+  fresh.restore();
+
+  assert.equal(fresh.State.lang, 'en');
+  assert.equal(fresh.State.theme, 'light');
+  assert.equal(fresh.State.view, 'scorecard');
+  assert.equal(fresh.State.basis, 'ttm');
+  assert.equal(fresh.State.bondYield, 2.35);
+  assert.equal(fresh.State.taxTier, 'under1m');
+  assert.deepEqual(plain(fresh.State.watchlist), [{ code: 'sh600795', zh: '国电电力', en: 'GD Power', dps: 0.241 }]);
+  assert.deepEqual(plain(fresh.State.overrides), { sh600795: { price: 4.5, dps: 0.3 } });
+  assert.deepEqual(plain(fresh.State.tiers), { sh600795: [7, 6, 5] });
+  assert.deepEqual(plain(fresh.State.ladder), [{ tier: 6, weight: 60 }, { tier: 5, weight: 40 }]);
+});
+
+test('restore：存档里 lang 是 en 时就得还原成 en', () => {
+  // 这行历史上写成 `saved?.lang ?? cond ? 'zh' : 'en'`，?? 比 ?: 结合得紧，
+  // 于是 saved.lang='en' 会先被求值成真值再落进 'zh' 分支。
+  const app = load({ lang: 'zh-CN' });
+  app.__env.localStorage.setItem(app.APP.storeKey, JSON.stringify({ lang: 'en' }));
+  app.restore();
+  assert.equal(app.State.lang, 'en');
+});
+
+test('restore：存档优先于浏览器偏好——用户手动选过就不许再被系统覆盖', () => {
+  const app = load({ lang: 'en-US', prefersLight: true });
+  app.__env.localStorage.setItem(app.APP.storeKey, JSON.stringify({ lang: 'zh', theme: 'dark' }));
+  app.restore();
+  assert.equal(app.State.lang, 'zh');
+  assert.equal(app.State.theme, 'dark');
+});
+
+test('restore：没有存档时，语言跟浏览器、主题跟系统配色', () => {
+  const zh = load({ lang: 'zh-CN', prefersLight: false });
+  zh.restore();
+  assert.equal(zh.State.lang, 'zh');
+  assert.equal(zh.State.theme, 'dark');
+
+  const en = load({ lang: 'en-US', prefersLight: true });
+  en.restore();
+  assert.equal(en.State.lang, 'en');
+  assert.equal(en.State.theme, 'light');
+});
+
+test('restore：没有存档时装上默认自选股，且是副本——改它不许污染常量', () => {
+  const app = load();
+  app.restore();
+
+  assert.equal(app.State.watchlist.length, app.DEFAULT_WATCHLIST.length);
+  app.State.watchlist[0].dps = 99;
+  assert.notEqual(app.DEFAULT_WATCHLIST[0].dps, 99, 'DEFAULT_WATCHLIST 被就地改掉了');
+
+  // ladder 同理
+  const app2 = load();
+  app2.restore();
+  app2.State.ladder[0].weight = 99;
+  assert.notEqual(app2.DEFAULT_LADDER[0].weight, 99, 'DEFAULT_LADDER 被就地改掉了');
+});
+
+test('restore：存档损坏时退回默认，不把整个应用带崩', () => {
+  const app = load();
+  app.__env.localStorage.setItem(app.APP.storeKey, '{"watchlist": 这不是 JSON');
+  assert.doesNotThrow(() => app.restore());
+  assert.equal(app.State.watchlist.length, app.DEFAULT_WATCHLIST.length);
+});
+
+test('restore：存档里自选股是空数组时退回默认，不留一个空工作台', () => {
+  const app = load();
+  app.__env.localStorage.setItem(app.APP.storeKey, JSON.stringify({ watchlist: [], ladder: [] }));
+  app.restore();
+  assert.equal(app.State.watchlist.length, app.DEFAULT_WATCHLIST.length);
+  assert.equal(app.State.ladder.length, app.DEFAULT_LADDER.length);
+});
+
+test('persist：localStorage 写不进去（隐私模式/配额满）时静默降级，不抛错', () => {
+  const app = load();
+  app.restore();
+  app.__env.localStorage.failWrites = true;
+  assert.doesNotThrow(() => app.persist());
+});
+
+/* ============================================================
+   分享链接
+   ============================================================ */
+
+test('buildShareUrl → readShareHash：自选股、覆盖值、档位闭环往返', () => {
+  const app = load();
+  app.State.watchlist = [
+    { code: 'sh600795', zh: '国电电力', en: 'GD Power', dps: 0.241 },
+    { code: 'sz000933', zh: '神火股份', en: 'Shenhuo', dps: 1.4 },
+  ];
+  app.State.overrides = { sh600795: { price: 4.5 } };
+  app.State.tiers = { sz000933: [8, 7, 6] };
+
+  const url = app.buildShareUrl();
+  assert.ok(url.startsWith('https://example.test/index.html#s='));
+
+  app.__env.location.hash = url.slice(url.indexOf('#'));
+  const back = plain(app.readShareHash());
+
+  assert.deepEqual(back.watchlist, plain(app.State.watchlist));
+  assert.deepEqual(back.overrides, { sh600795: { price: 4.5 } });
+  assert.deepEqual(back.tiers, { sz000933: [8, 7, 6] });
+});
+
+test('分享链接里的中文名不能变成乱码——UTF-8 先编码再 base64', () => {
+  const app = load();
+  const s = '国电电力·神火股份 A+B/C=D';
+  assert.equal(app.b64urlDecode(app.b64urlEncode(s)), s);
+});
+
+test('分享链接用的是 base64url：不含 + / =，可以直接塞进 URL 的 hash', () => {
+  const app = load();
+  const encoded = app.b64urlEncode(JSON.stringify({ w: ['国电电力', '神火股份', '中国移动'] }));
+  assert.ok(!/[+/=]/.test(encoded), `编码结果里混进了 URL 不安全字符: ${encoded}`);
+  assert.match(encoded, /^[A-Za-z0-9\-_]+$/);
+});
+
+test('restore：分享链接里的自选股压过本地存档', () => {
+  const app = load();
+  app.State.watchlist = [{ code: 'sh601318', zh: '中国平安', en: 'Ping An', dps: 2.7 }];
+  app.State.tiers = { sh601318: [9, 8] };
+  const url = app.buildShareUrl();
+
+  const target = load({ hash: url.slice(url.indexOf('#')) });
+  target.__env.localStorage.setItem(target.APP.storeKey, JSON.stringify({
+    watchlist: [{ code: 'sh600036', zh: '招商银行', en: 'CMB', dps: 2.016 }],
+  }));
+  target.restore();
+
+  assert.deepEqual(plain(target.State.watchlist.map((s) => s.code)), ['sh601318']);
+  assert.deepEqual(plain(target.State.tiers), { sh601318: [9, 8] });
+});
+
+test('restore：hash 里没有分享数据时，照常读本地存档', () => {
+  const app = load({ hash: '#view=dashboard' });
+  app.__env.localStorage.setItem(app.APP.storeKey, JSON.stringify({
+    watchlist: [{ code: 'sh600036', zh: '招商银行', en: 'CMB', dps: 2.016 }],
+  }));
+  app.restore();
+  assert.deepEqual(plain(app.State.watchlist.map((s) => s.code)), ['sh600036']);
+});
+
+test('readShareHash：hash 里夹着别的参数也能取到 s=', () => {
+  const app = load();
+  const payload = app.b64urlEncode(JSON.stringify({ w: [['sh600795', '国电电力', 'GD Power', 0.241]] }));
+  app.__env.location.hash = `#tab=1&s=${payload}`;
+  assert.deepEqual(plain(app.readShareHash().watchlist), [
+    { code: 'sh600795', zh: '国电电力', en: 'GD Power', dps: 0.241 },
+  ]);
+});
+
+test('readShareHash：链接被截断或篡改时给 null，不抛错', () => {
+  const app = load();
+  for (const bad of ['', '#', '#s=', '#s=!!!!', '#s=bm90LWpzb24', '#s=eyJ4IjoxfQ']) {
+    app.__env.location.hash = bad;
+    assert.doesNotThrow(() => app.readShareHash(), `hash=${bad} 不该抛错`);
+    assert.equal(app.readShareHash(), null, `hash=${bad} 应当给 null`);
+  }
+});
+
+test('restore：分享链接坏掉时退回本地存档，而不是空工作台', () => {
+  const app = load({ hash: '#s=!!!broken!!!' });
+  app.__env.localStorage.setItem(app.APP.storeKey, JSON.stringify({
+    watchlist: [{ code: 'sh600036', zh: '招商银行', en: 'CMB', dps: 2.016 }],
+  }));
+  app.restore();
+  assert.deepEqual(plain(app.State.watchlist.map((s) => s.code)), ['sh600036']);
+});
+
+/* ============================================================
+   手工覆盖
+   ============================================================ */
+
+test('setOverride：写入后 getOverride 能读到，priceOf 优先用手工值', () => {
+  const app = load();
+  app.State.data.quotes = { sh600795: { price: 4.97 } };
+  assert.equal(app.priceOf('sh600795'), 4.97);
+
+  app.setOverride('sh600795', 'price', 4.5);
+  assert.equal(app.getOverride('sh600795', 'price'), 4.5);
+  assert.equal(app.hasOverride('sh600795', 'price'), true);
+  assert.equal(app.priceOf('sh600795'), 4.5, '手工值必须压过行情');
+});
+
+test('setOverride：清除最后一个字段后连空壳一起删掉，存档里不留垃圾', () => {
+  const app = load();
+  app.setOverride('sh600795', 'price', 4.5);
+  app.setOverride('sh600795', 'dps', 0.3);
+  app.setOverride('sh600795', 'price', null);
+  assert.deepEqual(plain(app.State.overrides), { sh600795: { dps: 0.3 } });
+
+  app.setOverride('sh600795', 'dps', null);
+  assert.deepEqual(plain(app.State.overrides), {}, '字段清空后整个条目就该消失');
+});
+
+test('setOverride：NaN / Infinity / 空值一律当作清除，不写进存档', () => {
+  const app = load();
+  for (const bad of [NaN, Infinity, -Infinity, null, undefined]) {
+    app.setOverride('sh600795', 'price', 4.5);
+    app.setOverride('sh600795', 'price', bad);
+    assert.equal(app.getOverride('sh600795', 'price'), null, `${bad} 应当清除覆盖值`);
+  }
+});
+
+test('setOverride：0 是合法的手工值，不能被当成「没填」', () => {
+  const app = load();
+  app.setOverride('sh600795', 'dps', 0);
+  assert.equal(app.getOverride('sh600795', 'dps'), 0);
+  assert.equal(app.hasOverride('sh600795', 'dps'), true);
+});
+
+test('自动刷新只写 State.data，绝不冲掉手工值', () => {
+  const app = load();
+  app.setOverride('sh600795', 'price', 4.5);
+  // 模拟一轮自动刷新
+  app.State.data.quotes.sh600795 = { price: 5.2 };
+  assert.equal(app.priceOf('sh600795'), 4.5);
+  assert.equal(app.State.data.quotes.sh600795.price, 5.2, '行情本身照常更新');
+});
+
+test('tiersOf：没配自定义档位时用默认，配了空数组也退回默认', () => {
+  const app = load();
+  assert.deepEqual(plain(app.tiersOf('sh600795')), plain(app.DEFAULT_TIERS));
+
+  app.State.tiers.sh600795 = [];
+  assert.deepEqual(plain(app.tiersOf('sh600795')), plain(app.DEFAULT_TIERS));
+
+  app.State.tiers.sh600795 = [8, 7];
+  assert.deepEqual(plain(app.tiersOf('sh600795')), [8, 7]);
+});
+
+test('focusStock：没指定聚焦标的时退到第一只，自选股为空时给 null', () => {
+  const app = load();
+  app.State.watchlist = [{ code: 'sh600795' }, { code: 'sz000933' }];
+  app.State.focus = null;
+  assert.equal(app.focusStock().code, 'sh600795');
+
+  app.State.focus = 'sz000933';
+  assert.equal(app.focusStock().code, 'sz000933');
+
+  app.State.focus = 'sh999999';  // 已经被删掉的标的
+  assert.equal(app.focusStock().code, 'sh600795', '聚焦的标的没了应当退回第一只');
+
+  app.State.watchlist = [];
+  assert.equal(app.focusStock(), null);
+});
+
+/* ============================================================
+   股票代码规范化
+   ============================================================ */
+
+test('normalizeCode：按首位数字判交易所——6/9 沪、0/2/3 深、4/8 北', () => {
+  const { normalizeCode } = load();
+  assert.equal(normalizeCode('600795'), 'sh600795');
+  assert.equal(normalizeCode('900901'), 'sh900901', '沪市 B 股');
+  assert.equal(normalizeCode('000933'), 'sz000933');
+  assert.equal(normalizeCode('200011'), 'sz200011', '深市 B 股');
+  assert.equal(normalizeCode('300750'), 'sz300750', '创业板');
+  assert.equal(normalizeCode('430047'), 'bj430047', '北交所');
+  assert.equal(normalizeCode('831010'), 'bj831010', '北交所');
+});
+
+test('normalizeCode：已经带前缀的原样保留，大小写和空格都能吃', () => {
+  const { normalizeCode } = load();
+  assert.equal(normalizeCode('sh600795'), 'sh600795');
+  assert.equal(normalizeCode('SH600795'), 'sh600795');
+  assert.equal(normalizeCode('  sz000933  '), 'sz000933');
+  assert.equal(normalizeCode('BJ430047'), 'bj430047');
+  assert.equal(normalizeCode('6 0 0 7 9 5'), 'sh600795', '粘贴时夹带的空格要能容忍');
+});
+
+test('normalizeCode：认不出来的一律给 null，绝不猜', () => {
+  const { normalizeCode } = load();
+  for (const bad of ['', '  ', null, undefined, '12345', '1234567', 'AAPL', 'sh12345', 'us600795', '600795.SH', '100000']) {
+    assert.equal(normalizeCode(bad), null, `${JSON.stringify(bad)} 应当给 null`);
+  }
+});

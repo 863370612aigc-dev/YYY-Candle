@@ -177,7 +177,10 @@ function parseKline(rows) {
     high: +r[3],
     low: +r[4],
     volume: +r[5],
-  })).filter((b) => Number.isFinite(b.close));
+    // 用 > 0 而不是 Number.isFinite：空字符串 / null 经 + 转换会变成 0，
+    // isFinite(0) 为真，于是一根「0 元」的 K 线会混进均线和分位计算。
+    // 上市证券的收盘价不可能是 0，据此直接把这类残行剔掉。
+  })).filter((b) => b.close > 0);
 }
 
 /**

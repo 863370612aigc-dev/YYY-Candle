@@ -211,8 +211,8 @@ function chartBand(series, opts = {}) {
 
   // 单序列不需要图例框（标题已经指明了它是什么），分位带另附说明
   const note = `<span class="lg-item"><span class="lg-mark c-band-mark"></span>25–75%</span>
-    <span class="lg-item"><span class="lg-mark c-median-mark"></span>${State.lang === 'zh' ? '中位' : 'Median'}</span>
-    ${Number.isFinite(current) ? `<span class="lg-item"><span class="lg-mark c-now-mark"></span>${State.lang === 'zh' ? '当前' : 'Now'}</span>` : ''}`;
+    <span class="lg-item"><span class="lg-mark c-median-mark"></span>${esc(t('chart.median'))}</span>
+    ${Number.isFinite(current) ? `<span class="lg-item"><span class="lg-mark c-now-mark"></span>${esc(t('chart.now'))}</span>` : ''}`;
 
   return `<div class="chart" data-chart="${id}">
     ${title ? `<div class="chart-title">${esc(title)}</div>` : ''}
@@ -417,15 +417,15 @@ function mountCharts() {
           <i>${t('f.open')}</i><b>${fmt(b.open, 2)}</b>
           <i>${t('f.high')}</i><b>${fmt(b.high, 2)}</b>
           <i>${t('f.low')}</i><b>${fmt(b.low, 2)}</b>
-          <i>${State.lang === 'zh' ? '收' : 'Close'}</i><b class="${dirClass(chg)}">${fmt(b.close, 2)}</b>
-          <i>${State.lang === 'zh' ? '涨跌' : 'Chg'}</i><b class="${dirClass(chg)}">${fmtPctSigned(chg, 2)}</b>
-          <i>${State.lang === 'zh' ? '量' : 'Vol'}</i><b>${tickLabel(b.volume)}</b>
+          <i>${esc(t('chart.close'))}</i><b class="${dirClass(chg)}">${fmt(b.close, 2)}</b>
+          <i>${esc(t('chart.chg'))}</i><b class="${dirClass(chg)}">${fmtPctSigned(chg, 2)}</b>
+          <i>${esc(t('chart.vol'))}</i><b>${tickLabel(b.volume)}</b>
           ${maRows}`;
       } else {
         const p = reg.series[i];
         const v = reg.vals[i];
         uy = reg.y(v);
-        html = `<u>${p.date}</u><i>${State.lang === 'zh' ? '数值' : 'Value'}</i><b>${reg.valueFmt(v)}</b>`;
+        html = `<u>${p.date}</u><i>${esc(t('chart.value'))}</i><b>${reg.valueFmt(v)}</b>`;
       }
 
       dot.setAttribute('cx', ux2); dot.setAttribute('cy', uy);
