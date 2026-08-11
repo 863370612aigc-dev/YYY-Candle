@@ -210,42 +210,66 @@ CI（`.github/workflows/ci.yml`）跑两件事：单元测试，以及校验 `do
 
 ## 部署
 
-Cloudflare Pages，接 Git 自动部署：push 到 `master` 即发布。
+同一个 GitHub 仓库接两个平台，都是 push 到 `master` 即自动发布：
 
-面板配置（**Workers & Pages → Create → Pages → Connect to Git**）：
+| 平台 | 用途 | 地址 |
+|---|---|---|
+| **腾讯云 EdgeOne Pages** | 国内主用 | `*.edgeone.app` |
+| **Cloudflare Pages** | 境外访问 / 备份 | `*.pages.dev` |
+
+两边构建配置相同：
 
 | 项 | 值 |
 |---|---|
-| Repository | `863370612aigc-dev/YYY-Candle` |
-| Production branch | `master` |
-| Framework preset | None |
-| Build command | `node build.mjs` |
-| Build output directory | `docs` |
-| Root directory | `/`（默认） |
+| 仓库 | `863370612aigc-dev/YYY-Candle` |
+| 生产分支 | `master` |
+| 框架预设 | 无 / None |
+| 构建命令 | `node build.mjs` |
+| 输出目录 | `docs` |
+| 根目录 | 留空 |
 
-Git 集成只能在面板里配 —— `wrangler pages` 没有连接仓库的子命令，
-那个 OAuth 授权要装到 GitHub 仓库上。CLI 只能做手动部署（`wrangler pages deploy docs`），
-两条路选一条就行。
+Git 集成两边都只能在各自控制台里配，CLI 做不到 —— `wrangler pages` 没有连接仓库的
+子命令，那个 OAuth 要装到 GitHub 仓库上。CLI 只能做手动部署
+（`wrangler pages deploy docs`），跟 Git 自动部署二选一。
 
-### 为什么让 Cloudflare 跑构建，而不是直接发布已提交的 docs/
+### 为什么主用 EdgeOne
 
-`docs/index.html` 是提交进仓库的，理论上把 Build command 留空、直接发布这个目录更省事。
+**不是因为国内服务器更快。** 数据请求是在访问者浏览器里发的，跟 HTML 托管在哪无关。
+真正的差别只有一个：**用户需不需要挂梯子才能打开页面。**
+
+`*.pages.dev` 在国内有 DNS 污染，必须挂梯子。而本项目三个数据源全在国内
+（腾讯行情、腾讯 K 线、东方财富），全局代理会让这些请求也跟着绕出境再回来，
+延迟明显变高甚至被数据源拒掉 —— **页面打得开和行情刷得出来是两回事**。
+
+梯子才是问题根源，EdgeOne 是唯一能把它整个拿掉的方案：域名直连、数据直连。
+（若临时只能用 Cloudflare，在代理软件里把 `*.gtimg.cn` 和 `*.eastmoney.com`
+加进直连分流规则可以缓解。）
+
+保留 Cloudflare 的理由是它零成本：产物是单个零依赖静态文件，多接一个平台
+不增加任何维护面，还能在 EdgeOne 出问题时顶上。
+
+### 为什么让平台跑构建，而不是直接发布已提交的 docs/
+
+`docs/index.html` 是提交进仓库的，理论上把构建命令留空、直接发布这个目录更省事。
 但那样存在一个真实的失效模式：**改了 `src/` 忘记重新 build，CI 会红，Pages 却照发不误**
 —— 两者是独立的，Pages 不会因为 GitHub Actions 失败而跳过部署，于是线上跑的是旧代码。
 
-让 Pages 自己跑一遍 `node build.mjs` 就没有这个缝。代价几乎为零：项目零依赖，
+让平台自己跑一遍 `node build.mjs` 就没有这个缝。代价几乎为零：项目零依赖，
 `npm install` 是空操作，构建就是一个 Node 脚本拼字符串。
 
-### 已知限制：`pages.dev` 与国内数据源
+### 域名与备案
 
-目前没有绑自有域名，线上地址是 `*.pages.dev`。这个域名在国内有 DNS 污染，需要梯子。
+目前两边都用平台默认子域名，不需要备案。以后若要绑自有域名：
+EdgeOne 指向国内节点需要备案；Cloudflare 不需要备案，但要做 CNAME 优选才能改善国内可达性。
 
-**而这会连带影响数据**：本项目三个数据源全在国内（腾讯行情、腾讯 K 线、东方财富）。
-浏览器挂全局代理打开页面时，这些请求也会跟着绕出境再回来，延迟明显变高，甚至被数据源拒掉。
-也就是说「页面打得开」和「行情刷得出来」在梯子环境下是两回事。
+### 两个地址的数据是隔开的
 
-拿到域名后绑上去 + 做 CNAME 优选才是长久方案。在那之前，国内访问建议用分流规则
-把 `*.gtimg.cn` 和 `*.eastmoney.com` 走直连。
+`localStorage` 按 origin 隔离，所以 **EdgeOne 上录的持仓在 Cloudflare 上看不到**，
+反之亦然。这不是 bug，是浏览器的存储模型。要搬数据用管理页的
+**导出 JSON → 在另一个地址导入**。
+
+同理，分享链接里的 `location.origin` 是生成时所在的那个平台，
+在 EdgeOne 生成的链接发给别人，对方打开的也是 EdgeOne。
 
 ### 部署了什么
 
@@ -253,9 +277,6 @@ Git 集成只能在面板里配 —— `wrangler pages` 没有连接仓库的子
 默认股票池只有代码和公开派息数字，持仓（股数/成本）只存在浏览器 `localStorage` 里。
 
 注意线上地址是公开的，任何拿到 URL 的人都能打开（这本来就是分享链接功能的前提）。
-
-换 origin 之后本地录的持仓不会跟过去（`localStorage` 按域名隔离），
-用管理页的**导出 JSON → 在新地址导入**搬一次。
 
 ---
 
