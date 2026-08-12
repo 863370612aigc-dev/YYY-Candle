@@ -38,7 +38,8 @@ const NAMES = [
   'scoreTechnical', 'scoreMomentum', 'techOf', 'scoreOf', 'scoreVerdict', 'redFlags', 'buildLadder',
   'posNum', 'positionOf', 'hasPositions', 'sumOf', 'portfolioStats',
   'parseQuote', 'parseQuoteTime', 'parseKline', 'marketStatus', 'beijingNow', 'quoteTimestamp',
-  'cacheGet', 'cacheSet', 'memCache', 'withRetry', 'searchStocks', 'parseSearchHit',
+  'cacheGet', 'cacheSet', 'memCache', 'withRetry',
+  'parseSearchHit', 'parseSearchHits', 'searchStocks',
   'normalizeCode',
 ];
 

@@ -62,9 +62,12 @@ function viewManage() {
       ${secHead(t('mg.title'))}
       <div class="card card-pad">
         <div class="mg-form">
-          <div class="field">
+          <div class="field mg-search">
             <label for="mgCode">${esc(t('mg.addCode'))}</label>
-            <input class="input" id="mgCode" type="text" placeholder="${esc(t('mg.addHint'))}" autocomplete="off">
+            <input class="input" id="mgCode" type="text" placeholder="${esc(t('mg.addHint'))}"
+                   autocomplete="off" role="combobox" aria-expanded="false"
+                   aria-controls="mgResults" aria-autocomplete="list">
+            <div class="mg-results" id="mgResults" role="listbox" hidden></div>
           </div>
           <div class="field">
             <label for="mgDps">${esc(t('mg.dps'))}</label>
@@ -114,10 +117,156 @@ function viewManage() {
   </div>`;
 }
 
+/* ============================================================
+   标的搜索（联想下拉）
+   ------------------------------------------------------------
+   全 A 股四千多只，要求用户记住六位代码不现实，所以输入框接了
+   名称 / 拼音 / 代码联想。
+
+   下拉必须直接写 DOM，不能走 render() —— 后者整块替换 #main.innerHTML，
+   输入框会被重建，焦点和光标位置全丢，边打字边搜索根本没法用。
+   ============================================================ */
+
+const mgSearch = { hits: [], idx: -1, seq: 0, timer: null, searched: false };
+
+function renderSearchResults() {
+  const box = $('#mgResults');
+  const input = $('#mgCode');
+  if (!box) return;
+
+  if (!mgSearch.hits.length) {
+    // 搜过了但一条都不剩，跟「还没开始搜」是两回事。
+    // 泛词（「银行」）会被 smartbox 排满 ETF，滤掉后就空了 —— 留个空白下拉
+    // 用户只会以为接口坏了，得告诉他为什么、以及换什么词能搜到。
+    if (mgSearch.searched) {
+      box.innerHTML = `<div class="mg-nohit">${esc(t('mg.noHit'))}</div>`;
+      box.hidden = false;
+      input?.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    box.hidden = true;
+    box.innerHTML = '';
+    input?.setAttribute('aria-expanded', 'false');
+    return;
+  }
+
+  box.innerHTML = mgSearch.hits.map((h, i) => {
+    const owned = !!findStock(h.code);
+    return `<button type="button" class="mg-hit${i === mgSearch.idx ? ' is-active' : ''}${owned ? ' is-owned' : ''}"
+      role="option" aria-selected="${i === mgSearch.idx}"
+      data-act="pickHit" data-code="${esc(h.code)}" data-name="${esc(h.name)}" ${owned ? 'disabled' : ''}>
+      <span class="hn">${esc(h.name)}</span>
+      <code class="hc">${esc(h.code)}</code>
+      <span class="hp">${esc(h.pinyin)}</span>
+      ${owned ? `<span class="badge">${esc(t('mg.exists'))}</span>` : ''}
+    </button>`;
+  }).join('');
+  box.hidden = false;
+  input?.setAttribute('aria-expanded', 'true');
+}
+
+function clearSearchResults() {
+  mgSearch.hits = [];
+  mgSearch.idx = -1;
+  mgSearch.searched = false;
+  renderSearchResults();
+}
+
+async function runSearch(q) {
+  // seq 防竞态：慢查询晚回来时不许覆盖新查询的结果
+  const mine = ++mgSearch.seq;
+  try {
+    const hits = await searchStocks(q, { limit: 8 });
+    if (mine !== mgSearch.seq) return;
+    mgSearch.hits = hits;
+    mgSearch.idx = hits.length ? 0 : -1;
+    mgSearch.searched = true;
+    renderSearchResults();
+  } catch (err) {
+    if (mine !== mgSearch.seq) return;
+    console.warn('[search]', err);
+    clearSearchResults();
+  }
+}
+
+/** 绑定一次，靠事件委托活过 render() —— 输入框每次重渲染都是新元素 */
+function bindSearch() {
+  document.addEventListener('input', (e) => {
+    if (e.target.id !== 'mgCode') return;
+    const q = e.target.value.trim();
+    clearTimeout(mgSearch.timer);
+    if (!q) { mgSearch.seq++; clearSearchResults(); return; }
+    // 防抖：边打字边请求会把接口打满，250ms 是「停顿一下」的手感阈值
+    mgSearch.timer = setTimeout(() => runSearch(q), 250);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.id !== 'mgCode') return;
+    const n = mgSearch.hits.length;
+    if (e.key === 'Escape') { clearSearchResults(); return; }
+    if (!n) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      mgSearch.idx = (mgSearch.idx + (e.key === 'ArrowDown' ? 1 : n - 1)) % n;
+      renderSearchResults();
+    } else if (e.key === 'Enter' && mgSearch.idx >= 0) {
+      // 选中了联想项就用它；没选中则退回「直接输代码」的老路径
+      e.preventDefault();
+      const hit = mgSearch.hits[mgSearch.idx];
+      if (!findStock(hit.code)) addStock(hit.code);
+    }
+  });
+
+  // 点别处收起下拉
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.mg-search')) clearSearchResults();
+  });
+}
+
+/**
+ * 加一只标的进自选股。搜索联想和「直接输代码」两条路都走这里。
+ * 名称一律以行情接口返回的为准，不用搜索结果里的 —— 后者可能是简称。
+ */
+async function addStock(code) {
+  if (!code) { toast(t('err.badCode'), true); return; }
+  if (findStock(code)) { toast(t('mg.exists'), true); return; }
+
+  const dpsRaw = parseFloat($('#mgDps')?.value);
+  const btn = $('[data-act="add"]');
+  btn?.setAttribute('disabled', '');
+  try {
+    const q = await validateCode(code);
+    if (!q) throw new Error('no data');
+    State.watchlist.push({
+      code, zh: q.name, en: q.name,
+      dps: Number.isFinite(dpsRaw) ? dpsRaw : null,
+    });
+    State.data.quotes[code] = q;
+    persist();
+    toast(t('mg.added', { name: q.name }));
+    if ($('#mgCode')) $('#mgCode').value = '';
+    if ($('#mgDps')) $('#mgDps').value = '';
+    clearSearchResults();
+    render();
+    // 新增标的的分红/财报要重新批量拉一次
+    refreshFundamentals();
+  } catch {
+    toast(t('err.badCode'), true);
+  } finally {
+    btn?.removeAttribute('disabled');
+  }
+}
+
 /* ------------------------------ 视图内动作 ------------------------------ */
 
 async function handleViewAction(act, data) {
   switch (act) {
+    case 'toggleHistory': {
+      State.divHistory[data.code] = !State.divHistory[data.code];
+      render();
+      break;
+    }
+
     case 'focus': {
       State.focus = data.code;
       // 从驾驶舱点标的名 → 直接跳到评分卡（最完整的单只标的视图）
@@ -126,31 +275,13 @@ async function handleViewAction(act, data) {
       break;
     }
 
-    case 'add': {
-      const code = normalizeCode($('#mgCode')?.value);
-      if (!code) { toast(t('err.badCode'), true); return; }
-      if (findStock(code)) { toast(t('mg.exists'), true); return; }
-      const dpsRaw = parseFloat($('#mgDps')?.value);
-      const btn = $('[data-act="add"]');
-      btn?.setAttribute('disabled', '');
-      try {
-        const q = await validateCode(code);
-        if (!q) throw new Error('no data');
-        State.watchlist.push({ code, zh: q.name, en: q.name, dps: Number.isFinite(dpsRaw) ? dpsRaw : null });
-        State.data.quotes[code] = q;
-        persist();
-        toast(t('mg.added', { name: q.name }));
-        $('#mgCode').value = ''; $('#mgDps').value = '';
-        render();
-        // 新增标的的分红/财报要重新批量拉一次
-        refreshFundamentals();
-      } catch {
-        toast(t('err.badCode'), true);
-      } finally {
-        btn?.removeAttribute('disabled');
-      }
+    case 'pickHit':
+      await addStock(data.code);
       break;
-    }
+
+    case 'add':
+      await addStock(normalizeCode($('#mgCode')?.value));
+      break;
 
     case 'del': {
       State.watchlist = State.watchlist.filter((s) => s.code !== data.code);

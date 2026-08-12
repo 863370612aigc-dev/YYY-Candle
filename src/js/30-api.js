@@ -363,25 +363,14 @@ function parseSearchHit(raw) {
 }
 
 /**
- * 按名称 / 全拼 / 简拼 / 代码搜索标的。
- *
- * 全 A 股四千多只，要求用户记住六位代码是不现实的 —— 这个接口让
- * 「茅台」「maotai」「mt」「600519」都能落到 sh600519。
- *
- * 返回 GBK 编码的 `v_hint="a~b~c^d~e~f"`：`^` 分隔记录，`~` 分隔字段。
- * 接口本身也返回港股美股 ETF 指数，这里只放行 A 股（见 SEARCHABLE_TYPES）。
+ * 解析 smartbox 的 hint 串：`^` 分隔记录，`~` 分隔字段。
+ * 纯函数，所有过滤规则都在这里，测试直接打它。
  */
-async function searchStocks(query, { limit = 10 } = {}) {
-  const q = String(query || '').trim();
-  if (!q) return [];
-
-  const text = await httpGet(`${CFG.searchHost}/s3/?t=all&q=${encodeURIComponent(q)}`, { as: 'gbk' });
-  const m = text.match(/v_hint="([^"]*)"/);
-  if (!m || !m[1]) return [];
-
+function parseSearchHits(hint, limit = 10) {
+  if (!hint) return [];
   const out = [];
   const seen = new Set();
-  for (const raw of m[1].split('^')) {
+  for (const raw of String(hint).split('^')) {
     const hit = parseSearchHit(raw);
     if (!hit || seen.has(hit.code)) continue;
     seen.add(hit.code);
@@ -389,4 +378,48 @@ async function searchStocks(query, { limit = 10 } = {}) {
     if (out.length >= limit) break;
   }
   return out;
+}
+
+/**
+ * 取 smartbox 的联想结果。
+ *
+ * 用 <script> 而不是 fetch：这个端点**不返回 Access-Control-Allow-Origin**
+ * （行情端点 qt.gtimg.cn 返回，容易想当然），fetch 会被 CORS 直接挡死。
+ * 而它的响应体正好是一句 `v_hint="..."` 的全局赋值，script 标签不受同源策略
+ * 约束，加载即执行，读 window.v_hint 就拿到了。
+ *
+ * charset 必须显式声明 gbk，否则中文名会变成乱码。
+ */
+function fetchSearchHint(q, timeout = 6000) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    let done = false;
+    const finish = (fn, arg) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      s.remove();
+      fn(arg);
+    };
+    const timer = setTimeout(() => finish(reject, new Error('search timeout')), timeout);
+
+    s.charset = 'gbk';
+    s.src = `${CFG.searchHost}/s3/?t=all&q=${encodeURIComponent(q)}`;
+    // onload 在脚本执行之后触发，此时 v_hint 已被赋值
+    s.onload = () => finish(resolve, window.v_hint || '');
+    s.onerror = () => finish(reject, new Error('search failed'));
+    document.head.appendChild(s);
+  });
+}
+
+/**
+ * 按名称 / 全拼 / 简拼 / 代码搜索标的。
+ *
+ * 全 A 股四千多只，要求用户记住六位代码是不现实的 —— 这让
+ * 「茅台」「maotai」「mt」「600519」都能落到 sh600519。
+ */
+async function searchStocks(query, { limit = 10 } = {}) {
+  const q = String(query || '').trim();
+  if (!q) return [];
+  return parseSearchHits(await fetchSearchHint(q), limit);
 }

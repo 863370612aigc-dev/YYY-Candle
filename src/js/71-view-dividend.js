@@ -164,6 +164,7 @@ function renderDividendCard(stock) {
     <div class="dcard-meta">${meta.join('')}</div>
     ${diverge}
     ${renderLadder(code, dps, price, y)}
+    ${renderDividendHistory(code)}
 
     <div class="dcard-edit">
       <div class="field">
@@ -186,6 +187,67 @@ function renderDividendCard(stock) {
         : ''}
     </div>
   </article>`;
+}
+
+/**
+ * 分红历史 + 除息倒计时。
+ *
+ * 这些数据一直都拿到手了（fetchDividends 取的是全历史，含尚未除息的预案），
+ * 但此前只用来算合计，明细从没露过面 —— 而「下一笔什么时候到账、过去几年
+ * 分得稳不稳」恰恰是股息投资者每天要查的东西，本来就该在这儿看到。
+ *
+ * 默认折叠：一屏十几只票，全展开会把档位阶梯挤下去。
+ */
+function renderDividendHistory(code) {
+  const recs = (State.data.dividends[code] || []).filter((r) => r.dps > 0);
+  if (!recs.length) return '';
+
+  const open = State.divHistory[code] === true;
+  const next = nextExDividend(code);
+
+  /* —— 下次除息 —— */
+  let countdown;
+  if (!next) {
+    countdown = `<span class="muted">${esc(t('div.noPlan'))}</span>`;
+  } else {
+    // 预案往往只有公告日、还没定除息日，这时只能说「已公告待实施」
+    const days = next.exDate ? daysFromToday(next.exDate) : null;
+    const when = days == null ? esc(t('div.pending'))
+      : days >= 0 ? esc(t('div.exIn', { n: days }))
+      : esc(t('div.exPassed'));
+    countdown = `<b>+${fmt(next.dps, 4)}</b> · ${when}${
+      next.progress ? ` <span class="muted">${esc(next.progress)}</span>` : ''}`;
+  }
+
+  /* —— 历史明细：按除息日倒序，最近的在上 —— */
+  const rows = recs.slice(0, open ? 40 : 0).map((r) => {
+    const done = !!r.exDate;
+    return `<tr>
+      <td class="mono">${esc(r.reportDate || dash)}</td>
+      <td class="mono"><b>${fmt(r.dps, 4)}</b></td>
+      <td class="mono">${esc(r.exDate || dash)}</td>
+      <td><span class="badge ${done ? 'badge-good' : 'badge-accent'}">${
+        esc(t(done ? 'div.implemented' : 'div.pending'))}</span></td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="dhist${open ? ' is-open' : ''}">
+    <div class="dhist-head">
+      <span class="dhist-next"><span class="k">${esc(t('div.nextEx'))}</span>${countdown}</span>
+      <button class="btn btn-sm" data-act="toggleHistory" data-code="${esc(code)}"
+              aria-expanded="${open}">${esc(t(open ? 'act.collapse' : 'act.expand'))} · ${
+        esc(t('div.history'))} (${recs.length})</button>
+    </div>
+    ${open ? `<div class="tbl-wrap"><table class="tbl tbl-sm">
+      <thead><tr>
+        <th>${esc(t('qual.period'))}</th>
+        <th>${esc(t('f.dps'))}</th>
+        <th>${esc(t('div.exDate'))}</th>
+        <th>${esc(t('f.verdict'))}</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>` : ''}
+  </div>`;
 }
 
 /**

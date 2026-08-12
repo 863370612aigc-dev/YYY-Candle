@@ -77,8 +77,11 @@ function render() {
     renderStaleBanner();
     const view = VIEWS.find((v) => v.id === State.view) || VIEWS[0];
     const main = $('#main');
-    const keepScroll = main.dataset.view === view.id ? window.scrollY : 0;
-    main.dataset.view = view.id;
+    // 属性名不能用 data-view：导航按钮也是 [data-view]，而点击处理器靠
+    // closest('[data-view]') 认导航。#main 一旦带上同名属性，它就成了
+    // 所有子元素的最近匹配，main 里每一次点击都会被当成「切模块」吞掉。
+    const keepScroll = main.dataset.currentView === view.id ? window.scrollY : 0;
+    main.dataset.currentView = view.id;
     try {
       main.innerHTML = view.render();
     } catch (err) {
@@ -207,7 +210,8 @@ function bindEvents() {
   $('#btnRefresh').addEventListener('click', () => refreshQuotes());
 
   document.addEventListener('click', (e) => {
-    const nav = e.target.closest('[data-view]');
+    // 限定到 button：导航项都是按钮，容器元素不该被误认成导航
+    const nav = e.target.closest('button[data-view]');
     if (nav) { go(nav.dataset.view); return; }
 
     const basis = e.target.closest('[data-basis]');
@@ -316,6 +320,7 @@ async function boot() {
   applyTheme();
   applyLang();
   bindEvents();
+  bindSearch();
 
   $('#boot').hidden = true;
   $('#topbar').hidden = false;

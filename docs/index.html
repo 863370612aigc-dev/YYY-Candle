@@ -853,6 +853,19 @@ svg { display: block; }
   .basis-bar { padding: var(--sp-3) var(--sp-4); }
 }
 
+/* —— 分红历史 / 除息倒计时 —— */
+.dhist { margin-top: var(--sp-4); border-top: 1px solid var(--line-2); padding-top: var(--sp-3); }
+.dhist-head {
+  display: flex; align-items: center; gap: var(--sp-3);
+  flex-wrap: wrap; justify-content: space-between;
+}
+.dhist-next { font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.dhist-next .k { color: var(--ink-3); margin-right: 6px; font-size: var(--fs-xs); }
+.dhist .tbl-wrap { margin-top: var(--sp-3); max-height: 268px; overflow: auto; }
+/* 紧凑表格：一张卡里塞十几行分红记录，用默认行高会把卡片撑得很长 */
+.tbl-sm th, .tbl-sm td { padding: 5px 10px; font-size: var(--fs-xs); }
+.tbl-sm thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+
 
 /* ==================================================================
    50-charts.css
@@ -1259,6 +1272,31 @@ svg { display: block; }
   .dim { grid-template-columns: 50px 1fr 34px; }
 }
 
+/* —— 标的搜索联想 —— */
+.mg-search { position: relative; width: 260px; }
+.mg-results {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
+  max-height: 300px; overflow: auto;
+  background: var(--surface); border-radius: var(--r-md);
+  box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(0,0,0,.28);
+  padding: 4px;
+}
+.mg-hit {
+  display: grid; grid-template-columns: 1fr auto auto; gap: var(--sp-2);
+  align-items: center; width: 100%; text-align: left;
+  padding: 7px 9px; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--ink); cursor: pointer;
+  font-size: var(--fs-sm);
+}
+.mg-hit:hover:not(:disabled), .mg-hit.is-active { background: var(--accent-wash); }
+.mg-hit .hn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mg-hit .hc { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-3); }
+.mg-hit .hp { font-size: var(--fs-xxs); color: var(--ink-3); text-transform: uppercase; }
+/* 已在自选股里的仍然显示，但不可点——比直接隐藏更好，
+   否则用户搜不到会以为是接口没返回 */
+.mg-hit.is-owned { opacity: .5; cursor: default; }
+.mg-nohit { padding: 10px 11px; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.6; }
+
 </style>
 </head>
 <body>
@@ -1307,7 +1345,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-12 03:53:53</span>
+      <span class="build" title="build time">2026-08-12 06:09:46</span>
     </p>
   </div>
 </footer>
@@ -1495,6 +1533,7 @@ const I18N = {
     'div.dprTip': '每股派息 ÷ 每股收益。超过 100% 意味着分红超出当期盈利，不可持续。',
     'div.years': '连续分红',
     'div.nextEx': '下次除息',
+    'div.exDate': '除息日',
     'div.exIn': '还有 {n} 天',
     'div.exPassed': '已除息',
     'div.noPlan': '暂无待实施方案',
@@ -1650,12 +1689,13 @@ const I18N = {
     'pos.hint': '填了股数，组合统计就从等权切换到市值加权；成本价用于算盈亏与成本股息率。留空表示只观察不持有。',
 
     'mg.title': '自选股管理',
-    'mg.addCode': '股票代码',
-    'mg.addHint': '如 sh601088 或 601088、000651',
+    'mg.addCode': '搜索股票',
+    'mg.addHint': '输入名称、拼音或代码，如 茅台 / maotai / mt / 600519',
     'mg.dps': '每股派息（可留空自动取）',
     'mg.checking': '校验中…',
     'mg.added': '已添加 {name}',
     'mg.exists': '该股票已在列表中',
+    'mg.noHit': '没找到可用的 A 股个股。本工具的股息模型建立在 A 股分红惯例上，ETF / 指数 / 港美股暂不支持。试试完整名称（招商银行）或 6 位代码（600036）。',
     'mg.tiers': '档位设置',
     'mg.tiersHint': '逗号分隔，从高到低，如 6,5.5,5,4.5,4',
     'mg.ladderCfg': '建仓阶梯',
@@ -1759,6 +1799,7 @@ const I18N = {
     'div.dprTip': 'Dividend per share ÷ earnings per share. Above 100% means the payout exceeds current earnings and is not sustainable.',
     'div.years': 'Consecutive years',
     'div.nextEx': 'Next ex-date',
+    'div.exDate': 'Ex-date',
     'div.exIn': 'in {n} days',
     'div.exPassed': 'passed',
     'div.noPlan': 'No pending plan',
@@ -1913,12 +1954,13 @@ const I18N = {
     'pos.hint': 'Enter a share count and portfolio stats switch from equal weight to market-value weighting. Cost per share drives P/L and yield on cost. Leave blank to watch without holding.',
 
     'mg.title': 'Watchlist',
-    'mg.addCode': 'Stock code',
-    'mg.addHint': 'e.g. sh601088, 601088, 000651',
+    'mg.addCode': 'Search stocks',
+    'mg.addHint': 'Name, pinyin or code — e.g. 茅台 / maotai / mt / 600519',
     'mg.dps': 'Dividend / share (blank = auto)',
     'mg.checking': 'Checking…',
     'mg.added': 'Added {name}',
     'mg.exists': 'Already in the list',
+    'mg.noHit': 'No matching A-share found. The dividend model is built on A-share conventions, so ETFs, indices and HK/US listings are not supported yet. Try a full name or the 6-digit code.',
     'mg.tiers': 'Yield tiers',
     'mg.tiersHint': 'Comma separated, high to low, e.g. 6,5.5,5,4.5,4',
     'mg.ladderCfg': 'Scale-in ladder',
@@ -1993,6 +2035,8 @@ const State = {
 
   /** 当前聚焦的标的（技术/估值/质量/评分卡为单只标的视图） */
   focus: null,
+  /** 股息卡里哪些标的展开了分红历史。纯界面状态，不持久化 */
+  divHistory: {},
 
   /** 运行时 */
   lastQuoteAt: 0,
@@ -2528,25 +2572,14 @@ function parseSearchHit(raw) {
 }
 
 /**
- * 按名称 / 全拼 / 简拼 / 代码搜索标的。
- *
- * 全 A 股四千多只，要求用户记住六位代码是不现实的 —— 这个接口让
- * 「茅台」「maotai」「mt」「600519」都能落到 sh600519。
- *
- * 返回 GBK 编码的 `v_hint="a~b~c^d~e~f"`：`^` 分隔记录，`~` 分隔字段。
- * 接口本身也返回港股美股 ETF 指数，这里只放行 A 股（见 SEARCHABLE_TYPES）。
+ * 解析 smartbox 的 hint 串：`^` 分隔记录，`~` 分隔字段。
+ * 纯函数，所有过滤规则都在这里，测试直接打它。
  */
-async function searchStocks(query, { limit = 10 } = {}) {
-  const q = String(query || '').trim();
-  if (!q) return [];
-
-  const text = await httpGet(`${CFG.searchHost}/s3/?t=all&q=${encodeURIComponent(q)}`, { as: 'gbk' });
-  const m = text.match(/v_hint="([^"]*)"/);
-  if (!m || !m[1]) return [];
-
+function parseSearchHits(hint, limit = 10) {
+  if (!hint) return [];
   const out = [];
   const seen = new Set();
-  for (const raw of m[1].split('^')) {
+  for (const raw of String(hint).split('^')) {
     const hit = parseSearchHit(raw);
     if (!hit || seen.has(hit.code)) continue;
     seen.add(hit.code);
@@ -2554,6 +2587,50 @@ async function searchStocks(query, { limit = 10 } = {}) {
     if (out.length >= limit) break;
   }
   return out;
+}
+
+/**
+ * 取 smartbox 的联想结果。
+ *
+ * 用 <script> 而不是 fetch：这个端点**不返回 Access-Control-Allow-Origin**
+ * （行情端点 qt.gtimg.cn 返回，容易想当然），fetch 会被 CORS 直接挡死。
+ * 而它的响应体正好是一句 `v_hint="..."` 的全局赋值，script 标签不受同源策略
+ * 约束，加载即执行，读 window.v_hint 就拿到了。
+ *
+ * charset 必须显式声明 gbk，否则中文名会变成乱码。
+ */
+function fetchSearchHint(q, timeout = 6000) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    let done = false;
+    const finish = (fn, arg) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      s.remove();
+      fn(arg);
+    };
+    const timer = setTimeout(() => finish(reject, new Error('search timeout')), timeout);
+
+    s.charset = 'gbk';
+    s.src = `${CFG.searchHost}/s3/?t=all&q=${encodeURIComponent(q)}`;
+    // onload 在脚本执行之后触发，此时 v_hint 已被赋值
+    s.onload = () => finish(resolve, window.v_hint || '');
+    s.onerror = () => finish(reject, new Error('search failed'));
+    document.head.appendChild(s);
+  });
+}
+
+/**
+ * 按名称 / 全拼 / 简拼 / 代码搜索标的。
+ *
+ * 全 A 股四千多只，要求用户记住六位代码是不现实的 —— 这让
+ * 「茅台」「maotai」「mt」「600519」都能落到 sh600519。
+ */
+async function searchStocks(query, { limit = 10 } = {}) {
+  const q = String(query || '').trim();
+  if (!q) return [];
+  return parseSearchHits(await fetchSearchHint(q), limit);
 }
 
 
@@ -4594,6 +4671,7 @@ function renderDividendCard(stock) {
     <div class="dcard-meta">${meta.join('')}</div>
     ${diverge}
     ${renderLadder(code, dps, price, y)}
+    ${renderDividendHistory(code)}
 
     <div class="dcard-edit">
       <div class="field">
@@ -4616,6 +4694,67 @@ function renderDividendCard(stock) {
         : ''}
     </div>
   </article>`;
+}
+
+/**
+ * 分红历史 + 除息倒计时。
+ *
+ * 这些数据一直都拿到手了（fetchDividends 取的是全历史，含尚未除息的预案），
+ * 但此前只用来算合计，明细从没露过面 —— 而「下一笔什么时候到账、过去几年
+ * 分得稳不稳」恰恰是股息投资者每天要查的东西，本来就该在这儿看到。
+ *
+ * 默认折叠：一屏十几只票，全展开会把档位阶梯挤下去。
+ */
+function renderDividendHistory(code) {
+  const recs = (State.data.dividends[code] || []).filter((r) => r.dps > 0);
+  if (!recs.length) return '';
+
+  const open = State.divHistory[code] === true;
+  const next = nextExDividend(code);
+
+  /* —— 下次除息 —— */
+  let countdown;
+  if (!next) {
+    countdown = `<span class="muted">${esc(t('div.noPlan'))}</span>`;
+  } else {
+    // 预案往往只有公告日、还没定除息日，这时只能说「已公告待实施」
+    const days = next.exDate ? daysFromToday(next.exDate) : null;
+    const when = days == null ? esc(t('div.pending'))
+      : days >= 0 ? esc(t('div.exIn', { n: days }))
+      : esc(t('div.exPassed'));
+    countdown = `<b>+${fmt(next.dps, 4)}</b> · ${when}${
+      next.progress ? ` <span class="muted">${esc(next.progress)}</span>` : ''}`;
+  }
+
+  /* —— 历史明细：按除息日倒序，最近的在上 —— */
+  const rows = recs.slice(0, open ? 40 : 0).map((r) => {
+    const done = !!r.exDate;
+    return `<tr>
+      <td class="mono">${esc(r.reportDate || dash)}</td>
+      <td class="mono"><b>${fmt(r.dps, 4)}</b></td>
+      <td class="mono">${esc(r.exDate || dash)}</td>
+      <td><span class="badge ${done ? 'badge-good' : 'badge-accent'}">${
+        esc(t(done ? 'div.implemented' : 'div.pending'))}</span></td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="dhist${open ? ' is-open' : ''}">
+    <div class="dhist-head">
+      <span class="dhist-next"><span class="k">${esc(t('div.nextEx'))}</span>${countdown}</span>
+      <button class="btn btn-sm" data-act="toggleHistory" data-code="${esc(code)}"
+              aria-expanded="${open}">${esc(t(open ? 'act.collapse' : 'act.expand'))} · ${
+        esc(t('div.history'))} (${recs.length})</button>
+    </div>
+    ${open ? `<div class="tbl-wrap"><table class="tbl tbl-sm">
+      <thead><tr>
+        <th>${esc(t('qual.period'))}</th>
+        <th>${esc(t('f.dps'))}</th>
+        <th>${esc(t('div.exDate'))}</th>
+        <th>${esc(t('f.verdict'))}</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>` : ''}
+  </div>`;
 }
 
 /**
@@ -5162,9 +5301,12 @@ function viewManage() {
       ${secHead(t('mg.title'))}
       <div class="card card-pad">
         <div class="mg-form">
-          <div class="field">
+          <div class="field mg-search">
             <label for="mgCode">${esc(t('mg.addCode'))}</label>
-            <input class="input" id="mgCode" type="text" placeholder="${esc(t('mg.addHint'))}" autocomplete="off">
+            <input class="input" id="mgCode" type="text" placeholder="${esc(t('mg.addHint'))}"
+                   autocomplete="off" role="combobox" aria-expanded="false"
+                   aria-controls="mgResults" aria-autocomplete="list">
+            <div class="mg-results" id="mgResults" role="listbox" hidden></div>
           </div>
           <div class="field">
             <label for="mgDps">${esc(t('mg.dps'))}</label>
@@ -5214,10 +5356,156 @@ function viewManage() {
   </div>`;
 }
 
+/* ============================================================
+   标的搜索（联想下拉）
+   ------------------------------------------------------------
+   全 A 股四千多只，要求用户记住六位代码不现实，所以输入框接了
+   名称 / 拼音 / 代码联想。
+
+   下拉必须直接写 DOM，不能走 render() —— 后者整块替换 #main.innerHTML，
+   输入框会被重建，焦点和光标位置全丢，边打字边搜索根本没法用。
+   ============================================================ */
+
+const mgSearch = { hits: [], idx: -1, seq: 0, timer: null, searched: false };
+
+function renderSearchResults() {
+  const box = $('#mgResults');
+  const input = $('#mgCode');
+  if (!box) return;
+
+  if (!mgSearch.hits.length) {
+    // 搜过了但一条都不剩，跟「还没开始搜」是两回事。
+    // 泛词（「银行」）会被 smartbox 排满 ETF，滤掉后就空了 —— 留个空白下拉
+    // 用户只会以为接口坏了，得告诉他为什么、以及换什么词能搜到。
+    if (mgSearch.searched) {
+      box.innerHTML = `<div class="mg-nohit">${esc(t('mg.noHit'))}</div>`;
+      box.hidden = false;
+      input?.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    box.hidden = true;
+    box.innerHTML = '';
+    input?.setAttribute('aria-expanded', 'false');
+    return;
+  }
+
+  box.innerHTML = mgSearch.hits.map((h, i) => {
+    const owned = !!findStock(h.code);
+    return `<button type="button" class="mg-hit${i === mgSearch.idx ? ' is-active' : ''}${owned ? ' is-owned' : ''}"
+      role="option" aria-selected="${i === mgSearch.idx}"
+      data-act="pickHit" data-code="${esc(h.code)}" data-name="${esc(h.name)}" ${owned ? 'disabled' : ''}>
+      <span class="hn">${esc(h.name)}</span>
+      <code class="hc">${esc(h.code)}</code>
+      <span class="hp">${esc(h.pinyin)}</span>
+      ${owned ? `<span class="badge">${esc(t('mg.exists'))}</span>` : ''}
+    </button>`;
+  }).join('');
+  box.hidden = false;
+  input?.setAttribute('aria-expanded', 'true');
+}
+
+function clearSearchResults() {
+  mgSearch.hits = [];
+  mgSearch.idx = -1;
+  mgSearch.searched = false;
+  renderSearchResults();
+}
+
+async function runSearch(q) {
+  // seq 防竞态：慢查询晚回来时不许覆盖新查询的结果
+  const mine = ++mgSearch.seq;
+  try {
+    const hits = await searchStocks(q, { limit: 8 });
+    if (mine !== mgSearch.seq) return;
+    mgSearch.hits = hits;
+    mgSearch.idx = hits.length ? 0 : -1;
+    mgSearch.searched = true;
+    renderSearchResults();
+  } catch (err) {
+    if (mine !== mgSearch.seq) return;
+    console.warn('[search]', err);
+    clearSearchResults();
+  }
+}
+
+/** 绑定一次，靠事件委托活过 render() —— 输入框每次重渲染都是新元素 */
+function bindSearch() {
+  document.addEventListener('input', (e) => {
+    if (e.target.id !== 'mgCode') return;
+    const q = e.target.value.trim();
+    clearTimeout(mgSearch.timer);
+    if (!q) { mgSearch.seq++; clearSearchResults(); return; }
+    // 防抖：边打字边请求会把接口打满，250ms 是「停顿一下」的手感阈值
+    mgSearch.timer = setTimeout(() => runSearch(q), 250);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.id !== 'mgCode') return;
+    const n = mgSearch.hits.length;
+    if (e.key === 'Escape') { clearSearchResults(); return; }
+    if (!n) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      mgSearch.idx = (mgSearch.idx + (e.key === 'ArrowDown' ? 1 : n - 1)) % n;
+      renderSearchResults();
+    } else if (e.key === 'Enter' && mgSearch.idx >= 0) {
+      // 选中了联想项就用它；没选中则退回「直接输代码」的老路径
+      e.preventDefault();
+      const hit = mgSearch.hits[mgSearch.idx];
+      if (!findStock(hit.code)) addStock(hit.code);
+    }
+  });
+
+  // 点别处收起下拉
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.mg-search')) clearSearchResults();
+  });
+}
+
+/**
+ * 加一只标的进自选股。搜索联想和「直接输代码」两条路都走这里。
+ * 名称一律以行情接口返回的为准，不用搜索结果里的 —— 后者可能是简称。
+ */
+async function addStock(code) {
+  if (!code) { toast(t('err.badCode'), true); return; }
+  if (findStock(code)) { toast(t('mg.exists'), true); return; }
+
+  const dpsRaw = parseFloat($('#mgDps')?.value);
+  const btn = $('[data-act="add"]');
+  btn?.setAttribute('disabled', '');
+  try {
+    const q = await validateCode(code);
+    if (!q) throw new Error('no data');
+    State.watchlist.push({
+      code, zh: q.name, en: q.name,
+      dps: Number.isFinite(dpsRaw) ? dpsRaw : null,
+    });
+    State.data.quotes[code] = q;
+    persist();
+    toast(t('mg.added', { name: q.name }));
+    if ($('#mgCode')) $('#mgCode').value = '';
+    if ($('#mgDps')) $('#mgDps').value = '';
+    clearSearchResults();
+    render();
+    // 新增标的的分红/财报要重新批量拉一次
+    refreshFundamentals();
+  } catch {
+    toast(t('err.badCode'), true);
+  } finally {
+    btn?.removeAttribute('disabled');
+  }
+}
+
 /* ------------------------------ 视图内动作 ------------------------------ */
 
 async function handleViewAction(act, data) {
   switch (act) {
+    case 'toggleHistory': {
+      State.divHistory[data.code] = !State.divHistory[data.code];
+      render();
+      break;
+    }
+
     case 'focus': {
       State.focus = data.code;
       // 从驾驶舱点标的名 → 直接跳到评分卡（最完整的单只标的视图）
@@ -5226,31 +5514,13 @@ async function handleViewAction(act, data) {
       break;
     }
 
-    case 'add': {
-      const code = normalizeCode($('#mgCode')?.value);
-      if (!code) { toast(t('err.badCode'), true); return; }
-      if (findStock(code)) { toast(t('mg.exists'), true); return; }
-      const dpsRaw = parseFloat($('#mgDps')?.value);
-      const btn = $('[data-act="add"]');
-      btn?.setAttribute('disabled', '');
-      try {
-        const q = await validateCode(code);
-        if (!q) throw new Error('no data');
-        State.watchlist.push({ code, zh: q.name, en: q.name, dps: Number.isFinite(dpsRaw) ? dpsRaw : null });
-        State.data.quotes[code] = q;
-        persist();
-        toast(t('mg.added', { name: q.name }));
-        $('#mgCode').value = ''; $('#mgDps').value = '';
-        render();
-        // 新增标的的分红/财报要重新批量拉一次
-        refreshFundamentals();
-      } catch {
-        toast(t('err.badCode'), true);
-      } finally {
-        btn?.removeAttribute('disabled');
-      }
+    case 'pickHit':
+      await addStock(data.code);
       break;
-    }
+
+    case 'add':
+      await addStock(normalizeCode($('#mgCode')?.value));
+      break;
 
     case 'del': {
       State.watchlist = State.watchlist.filter((s) => s.code !== data.code);
@@ -5398,8 +5668,11 @@ function render() {
     renderStaleBanner();
     const view = VIEWS.find((v) => v.id === State.view) || VIEWS[0];
     const main = $('#main');
-    const keepScroll = main.dataset.view === view.id ? window.scrollY : 0;
-    main.dataset.view = view.id;
+    // 属性名不能用 data-view：导航按钮也是 [data-view]，而点击处理器靠
+    // closest('[data-view]') 认导航。#main 一旦带上同名属性，它就成了
+    // 所有子元素的最近匹配，main 里每一次点击都会被当成「切模块」吞掉。
+    const keepScroll = main.dataset.currentView === view.id ? window.scrollY : 0;
+    main.dataset.currentView = view.id;
     try {
       main.innerHTML = view.render();
     } catch (err) {
@@ -5528,7 +5801,8 @@ function bindEvents() {
   $('#btnRefresh').addEventListener('click', () => refreshQuotes());
 
   document.addEventListener('click', (e) => {
-    const nav = e.target.closest('[data-view]');
+    // 限定到 button：导航项都是按钮，容器元素不该被误认成导航
+    const nav = e.target.closest('button[data-view]');
     if (nav) { go(nav.dataset.view); return; }
 
     const basis = e.target.closest('[data-basis]');
@@ -5637,6 +5911,7 @@ async function boot() {
   applyTheme();
   applyLang();
   bindEvents();
+  bindSearch();
 
   $('#boot').hidden = true;
   $('#topbar').hidden = false;
