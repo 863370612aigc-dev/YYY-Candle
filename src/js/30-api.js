@@ -27,6 +27,22 @@ async function httpGet(url, { as = 'text', timeout = CFG.fetchTimeoutMs } = {}) 
   }
 }
 
+/**
+ * 失败重试一次。
+ *
+ * 冷启动时首个请求要付 DNS 解析 + TLS 握手的代价，实测能超过 fetchTimeoutMs
+ * 被 AbortController 掐断；而连接一旦建好，重试通常 1~2 秒就回来。
+ * 只重试一次：真正不可用的接口不该被反复捶打，用户也不该干等两轮超时。
+ */
+async function withRetry(fn, label) {
+  try {
+    return await fn();
+  } catch (err) {
+    console.warn(`[${label}] 首次请求失败，重试一次`, err);
+    return fn();
+  }
+}
+
 /* ------------------------------ 缓存 ------------------------------ */
 
 const memCache = new Map();

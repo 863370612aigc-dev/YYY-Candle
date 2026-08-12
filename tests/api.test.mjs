@@ -283,6 +283,39 @@ test('quoteTimestamp：自选股没有时间戳时退到指数上取', () => {
 });
 
 /* ============================================================
+   重试
+   ============================================================ */
+
+test('withRetry：一次成功就不重试', async () => {
+  const { withRetry } = load();
+  let calls = 0;
+  const v = await withRetry(() => { calls++; return Promise.resolve('ok'); }, 'x');
+  assert.equal(v, 'ok');
+  assert.equal(calls, 1);
+});
+
+test('withRetry：首次失败后重试一次并返回第二次的结果', async () => {
+  const { withRetry } = load();
+  let calls = 0;
+  const v = await withRetry(() => {
+    calls++;
+    return calls === 1 ? Promise.reject(new Error('冷启动超时')) : Promise.resolve('第二次');
+  }, 'x');
+  assert.equal(v, '第二次');
+  assert.equal(calls, 2);
+});
+
+test('withRetry：只重试一次——接口真的不可用时不许反复捶打', async () => {
+  const { withRetry } = load();
+  let calls = 0;
+  await assert.rejects(
+    () => withRetry(() => { calls++; return Promise.reject(new Error('挂了')); }, 'x'),
+    /挂了/,
+  );
+  assert.equal(calls, 2, '总共只应该调用两次');
+});
+
+/* ============================================================
    缓存
    ============================================================ */
 

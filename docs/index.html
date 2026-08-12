@@ -1307,7 +1307,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-11 02:54:21</span>
+      <span class="build" title="build time">2026-08-12 02:49:05</span>
     </p>
   </div>
 </footer>
@@ -2187,6 +2187,22 @@ async function httpGet(url, { as = 'text', timeout = CFG.fetchTimeoutMs } = {}) 
     return await res.text();
   } finally {
     clearTimeout(timer);
+  }
+}
+
+/**
+ * 失败重试一次。
+ *
+ * 冷启动时首个请求要付 DNS 解析 + TLS 握手的代价，实测能超过 fetchTimeoutMs
+ * 被 AbortController 掐断；而连接一旦建好，重试通常 1~2 秒就回来。
+ * 只重试一次：真正不可用的接口不该被反复捶打，用户也不该干等两轮超时。
+ */
+async function withRetry(fn, label) {
+  try {
+    return await fn();
+  } catch (err) {
+    console.warn(`[${label}] 首次请求失败，重试一次`, err);
+    return fn();
   }
 }
 
@@ -5370,16 +5386,25 @@ async function refreshQuotes({ silent = false } = {}) {
   }
 }
 
-/** 分红与财报：日内基本不变，缓存 12 小时 */
+/**
+ * 分红与财报：日内基本不变，缓存 12 小时。
+ *
+ * 串行拉，不并发。两者都是打东财的重查询（财报那条 12 列 × pageSize 400），
+ * 并发时会互相拖慢——实测在全新 origin 首次访问时，财报必被 12 秒超时掐掉，
+ * 而分红总能成功。后果比超时本身更糟：质量维度整个缺失，评分被 blend()
+ * 重新归一化后虚高（实测 58 → 69），界面上却看不出任何异常。
+ */
 async function refreshFundamentals() {
   const codes = State.watchlist.map((s) => s.code);
   if (!codes.length) return;
-  const [div, fin] = await Promise.allSettled([fetchDividends(codes), fetchFinancials(codes)]);
-  if (div.status === 'fulfilled') Object.assign(State.data.dividends, div.value);
-  else console.warn('[dividends]', div.reason);
-  if (fin.status === 'fulfilled') Object.assign(State.data.financials, fin.value);
-  else console.warn('[financials]', fin.reason);
-  render();
+  for (const [key, fetcher] of [['dividends', fetchDividends], ['financials', fetchFinancials]]) {
+    try {
+      Object.assign(State.data[key], await withRetry(() => fetcher(codes), key));
+    } catch (err) {
+      console.warn(`[${key}]`, err);
+    }
+    render();   // 拿到一份就刷一次，不等两份都齐
+  }
 }
 
 /**

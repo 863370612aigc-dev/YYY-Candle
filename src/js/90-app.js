@@ -128,16 +128,25 @@ async function refreshQuotes({ silent = false } = {}) {
   }
 }
 
-/** 分红与财报：日内基本不变，缓存 12 小时 */
+/**
+ * 分红与财报：日内基本不变，缓存 12 小时。
+ *
+ * 串行拉，不并发。两者都是打东财的重查询（财报那条 12 列 × pageSize 400），
+ * 并发时会互相拖慢——实测在全新 origin 首次访问时，财报必被 12 秒超时掐掉，
+ * 而分红总能成功。后果比超时本身更糟：质量维度整个缺失，评分被 blend()
+ * 重新归一化后虚高（实测 58 → 69），界面上却看不出任何异常。
+ */
 async function refreshFundamentals() {
   const codes = State.watchlist.map((s) => s.code);
   if (!codes.length) return;
-  const [div, fin] = await Promise.allSettled([fetchDividends(codes), fetchFinancials(codes)]);
-  if (div.status === 'fulfilled') Object.assign(State.data.dividends, div.value);
-  else console.warn('[dividends]', div.reason);
-  if (fin.status === 'fulfilled') Object.assign(State.data.financials, fin.value);
-  else console.warn('[financials]', fin.reason);
-  render();
+  for (const [key, fetcher] of [['dividends', fetchDividends], ['financials', fetchFinancials]]) {
+    try {
+      Object.assign(State.data[key], await withRetry(() => fetcher(codes), key));
+    } catch (err) {
+      console.warn(`[${key}]`, err);
+    }
+    render();   // 拿到一份就刷一次，不等两份都齐
+  }
 }
 
 /**
