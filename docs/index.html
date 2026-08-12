@@ -1307,7 +1307,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-12 02:49:05</span>
+      <span class="build" title="build time">2026-08-12 03:53:53</span>
     </p>
   </div>
 </footer>
@@ -1388,6 +1388,8 @@ const CFG = {
   /** 行情主机降级链 */
   quoteHosts: ['https://qt.gtimg.cn', 'https://web.sqt.gtimg.cn', 'https://sqt.gtimg.cn'],
   klineHost: 'https://web.ifzq.gtimg.cn',
+  /** 标的搜索（按名称/拼音/代码联想） */
+  searchHost: 'https://smartbox.gtimg.cn',
   emHost: 'https://datacenter-web.eastmoney.com',
   fetchTimeoutMs: 12000,
   /** 手工派息与接口实算偏差超过该比例即告警 */
@@ -2491,6 +2493,67 @@ async function fetchFinancials(codes) {
 async function validateCode(code) {
   const q = await fetchQuotes([code]);
   return q[code] || null;
+}
+
+/* ------------------------------ 标的搜索 ------------------------------ */
+
+/**
+ * 腾讯 smartbox 返回的类型码。只放行本工具真正能算的品种：
+ * 股息工作台建立在 A 股的分红惯例、财年归集与差别化个税之上，
+ * ETF / 指数 / 债券套不上这套模型，让它们出现在搜索结果里
+ * 只会让用户加进来之后看到一片破折号。
+ */
+const SEARCHABLE_TYPES = { 'GP-A': 'a' };
+
+/**
+ * 还原 \uXXXX 转义。
+ *
+ * smartbox 跟腾讯其他几个接口不一样：响应体是**纯 ASCII**，中文名以字面
+ * 反斜杠-u 转义传输（实测字节流里就是 92 117，即 `\` `u`）。所以这里必须
+ * 自己还原，否则拿到的是 "贵州茅台" 这串字面量而不是「贵州茅台」。
+ * 不用 JSON.parse / eval —— 那是把上游返回的字符串当代码执行。
+ */
+const unescapeU = (s) =>
+  String(s).replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+
+/** smartbox 一条记录：市场~代码~名称~拼音~类型 */
+function parseSearchHit(raw) {
+  const f = raw.split('~');
+  if (f.length < 5) return null;
+  const [market, code, name, pinyin, type] = f;
+  const kind = SEARCHABLE_TYPES[type];
+  if (!kind) return null;
+  if (!/^(sh|sz|bj)$/.test(market) || !/^\d{6}$/.test(code)) return null;
+  return { code: market + code, plain: code, name: unescapeU(name), pinyin, type, kind };
+}
+
+/**
+ * 按名称 / 全拼 / 简拼 / 代码搜索标的。
+ *
+ * 全 A 股四千多只，要求用户记住六位代码是不现实的 —— 这个接口让
+ * 「茅台」「maotai」「mt」「600519」都能落到 sh600519。
+ *
+ * 返回 GBK 编码的 `v_hint="a~b~c^d~e~f"`：`^` 分隔记录，`~` 分隔字段。
+ * 接口本身也返回港股美股 ETF 指数，这里只放行 A 股（见 SEARCHABLE_TYPES）。
+ */
+async function searchStocks(query, { limit = 10 } = {}) {
+  const q = String(query || '').trim();
+  if (!q) return [];
+
+  const text = await httpGet(`${CFG.searchHost}/s3/?t=all&q=${encodeURIComponent(q)}`, { as: 'gbk' });
+  const m = text.match(/v_hint="([^"]*)"/);
+  if (!m || !m[1]) return [];
+
+  const out = [];
+  const seen = new Set();
+  for (const raw of m[1].split('^')) {
+    const hit = parseSearchHit(raw);
+    if (!hit || seen.has(hit.code)) continue;
+    seen.add(hit.code);
+    out.push(hit);
+    if (out.length >= limit) break;
+  }
+  return out;
 }
 
 

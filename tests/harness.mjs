@@ -38,7 +38,7 @@ const NAMES = [
   'scoreTechnical', 'scoreMomentum', 'techOf', 'scoreOf', 'scoreVerdict', 'redFlags', 'buildLadder',
   'posNum', 'positionOf', 'hasPositions', 'sumOf', 'portfolioStats',
   'parseQuote', 'parseQuoteTime', 'parseKline', 'marketStatus', 'beijingNow', 'quoteTimestamp',
-  'cacheGet', 'cacheSet', 'memCache', 'withRetry',
+  'cacheGet', 'cacheSet', 'memCache', 'withRetry', 'searchStocks', 'parseSearchHit',
   'normalizeCode',
 ];
 
@@ -85,7 +85,7 @@ function makeBrowserEnv({ hash = '', lang = 'zh-CN', prefersLight = false } = {}
     pathname: '/index.html',
     hash,
   };
-  return {
+  const env = {
     localStorage,
     location,
     navigator: { language: lang },
@@ -97,9 +97,25 @@ function makeBrowserEnv({ hash = '', lang = 'zh-CN', prefersLight = false } = {}
     }),
     btoa, atob, TextEncoder, TextDecoder, URLSearchParams, AbortController,
     setTimeout, clearTimeout, setInterval, clearInterval,
-    // 单元测试不许出网。真发起请求就当场炸，而不是静默挂起到超时。
-    fetch: () => { throw new Error('单元测试中不应发起网络请求'); },
+
+    /**
+     * 单元测试不许出网。真发起请求就当场炸，而不是静默挂起到超时。
+     * 要桩掉某次请求，改 fetchImpl 而不是 fetch —— 沙箱在创建时就把
+     * env 的属性浅拷贝进去了，替换 fetch 本身影响不到沙箱里的那份引用，
+     * 这里留一层固定的转发壳子，让替换点始终生效。
+     */
+    fetchImpl: () => { throw new Error('单元测试中不应发起网络请求'); },
+    fetch: (...args) => env.fetchImpl(...args),
+
+    /** 让接下来的 httpGet 拿到一段 GBK 文本（腾讯几个接口都是 GBK） */
+    stubGbk(body) {
+      env.fetchImpl = () => ({
+        ok: true,
+        arrayBuffer: async () => new TextEncoder().encode(body).buffer,
+      });
+    },
   };
+  return env;
 }
 
 export const DEFAULT_FILES = [

@@ -47,7 +47,7 @@ console.log(`  JS  ${js.length} 个文件: ${js.map((f) => f.name).join(', ')}`)
 // 护栏：单文件产物不得引用任何外部资源
 const external = [...html.matchAll(/(?:src|href)\s*=\s*["'](https?:)?\/\/[^"']+/gi)]
   .map((m) => m[0])
-  .filter((s) => !s.includes('qt.gtimg.cn') && !s.includes('ifzq.gtimg.cn') && !s.includes('eastmoney.com'));
+  .filter((s) => !s.includes('gtimg.cn') && !s.includes('eastmoney.com'));
 if (external.length) {
   console.error('✗ 检测到外部资源引用（单文件产物必须自包含）:');
   external.forEach((s) => console.error('   ' + s));

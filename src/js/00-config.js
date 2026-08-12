@@ -67,6 +67,8 @@ const CFG = {
   /** 行情主机降级链 */
   quoteHosts: ['https://qt.gtimg.cn', 'https://web.sqt.gtimg.cn', 'https://sqt.gtimg.cn'],
   klineHost: 'https://web.ifzq.gtimg.cn',
+  /** 标的搜索（按名称/拼音/代码联想） */
+  searchHost: 'https://smartbox.gtimg.cn',
   emHost: 'https://datacenter-web.eastmoney.com',
   fetchTimeoutMs: 12000,
   /** 手工派息与接口实算偏差超过该比例即告警 */

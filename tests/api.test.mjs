@@ -283,6 +283,120 @@ test('quoteTimestamp：自选股没有时间戳时退到指数上取', () => {
 });
 
 /* ============================================================
+   标的搜索
+   ============================================================ */
+
+/**
+ * 让 httpGet 返回一段预设的 smartbox 响应。
+ *
+ * 夹具一律用 String.raw：smartbox 传的是**字面**反斜杠-u 转义，
+ * 写成普通字符串的话 JavaScript 自己就把 贵 解析成「贵」了，
+ * 于是测的是「已经解好的中文」，反而盖住了 unescapeU 有没有生效。
+ */
+const withSearchResponse = (app, hintBody) => app.__env.stubGbk(`v_hint="${hintBody}"`);
+
+/**
+ * 把中文名转成 smartbox 真实传输的形态：每个非 ASCII 字符写成
+ * 反斜杠 + u + 四位十六进制。这里生成而不是手写，是因为手写的
+ * 转义序列会先被 JavaScript 自己解掉，测出来的就不是真实响应了。
+ */
+const escName = (s) => [...s]
+  .map((c) => (c.charCodeAt(0) < 128 ? c : '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')))
+  .join('');
+
+/** 造一条 smartbox 记录：市场~代码~名称~拼音~类型 */
+const hit = (market, code, name, pinyin, type = 'GP-A') =>
+  `${market}~${code}~${escName(name)}~${pinyin}~${type}`;
+
+test('searchStocks：中文名 / 全拼 / 简拼 / 代码都能落到同一只票', async () => {
+  const app = load();
+  withSearchResponse(app, hit('sh', '600519', '贵州茅台', 'gzmt'));
+
+  for (const q of ['贵州茅台', 'maotai', 'mt', '600519']) {
+    const hits = await app.searchStocks(q);
+    assert.equal(hits.length, 1, `输入「${q}」应当有结果`);
+    assert.equal(hits[0].code, 'sh600519');
+    assert.equal(hits[0].name, '贵州茅台', 'Unicode 转义必须还原成中文，否则界面上是一串转义符');
+    assert.equal(hits[0].pinyin, 'gzmt');
+  }
+});
+
+test('searchStocks：只放行 A 股——ETF / 指数 / 美股不该混进来', async () => {
+  const app = load();
+  // 「mt」的真实返回：A股 + 美股 + 指数混在一起
+  withSearchResponse(app, [
+    hit('sh', '600519', '贵州茅台', 'gzmt'),
+    hit('us', 'mat.oq', '美泰', 'mt', 'GP'),
+    hit('us', 'mt.n', '安赛乐米塔尔', 'aslmte', 'GP'),
+    hit('sh', '000820', '煤炭指数', 'mtzs', 'ZS'),
+    hit('sz', '399990', '煤炭等权', 'mtdq', 'ZS'),
+    hit('sh', '601677', '明泰铝业', 'mtly'),
+    hit('sh', '515220', '煤炭ETF', 'mtetf', 'ETF'),
+  ].join('^'));
+
+  const hits = await app.searchStocks('mt');
+  assert.deepEqual(plain(hits.map((h) => h.code)), ['sh600519', 'sh601677']);
+  // 股息工作台建立在 A 股分红惯例上，其他品种加进来只会显示一片破折号
+  assert.ok(hits.every((h) => h.type === 'GP-A'));
+});
+
+test('searchStocks：结果去重并受 limit 限制', async () => {
+  const app = load();
+  withSearchResponse(app, [
+    hit('sh', '600519', '贵州茅台', 'gzmt'),
+    hit('sh', '600519', '贵州茅台', 'gzmt'),   // 重复
+    hit('sh', '601677', '明泰铝业', 'mtly'),
+    hit('sz', '000651', '格力电器', 'gldq'),
+  ].join('^'));
+
+  assert.equal((await app.searchStocks('x')).length, 3, '重复的应当被去掉');
+  assert.equal((await app.searchStocks('x', { limit: 2 })).length, 2);
+});
+
+test('searchStocks：空查询直接返回空数组，不打接口', async () => {
+  const app = load();
+  let called = false;
+  app.__env.fetchImpl = () => { called = true; throw new Error('不该被调用'); };
+
+  for (const q of ['', '   ', null, undefined]) {
+    assert.deepEqual(plain(await app.searchStocks(q)), []);
+  }
+  assert.equal(called, false);
+});
+
+test('searchStocks：接口返回空 hint 或格式异常时给空数组，不抛错', async () => {
+  const app = load();
+  for (const body of ['', 'sh~600519', '~~~~', 'garbage']) {
+    withSearchResponse(app, body);
+    assert.deepEqual(plain(await app.searchStocks('x')), [], `body=${body}`);
+  }
+});
+
+test('searchStocks：代码位数不对的记录直接丢掉，不让脏数据进自选股', async () => {
+  const app = load();
+  withSearchResponse(app, [
+    hit('sh', '60051', '位数不足', 'x'),
+    hit('sh', '6005199', '位数超了', 'x'),
+    hit('xx', '600519', '市场前缀非法', 'x'),
+    hit('sz', '000651', '格力电器', 'gldq'),
+  ].join('^'));
+
+  const hits = await app.searchStocks('x');
+  assert.deepEqual(plain(hits.map((h) => h.code)), ['sz000651']);
+});
+
+test('searchStocks：返回的 code 能直接喂给 normalizeCode 而不被改写', async () => {
+  const app = loadApp(['00-config.js', '20-store.js', '30-api.js', '76-view-manage.js']);
+  app.__env.stubGbk(
+    'v_hint="sh~600519~贵州茅台~gzmt~GP-A^sz~000651~格力电器~glbq~GP-A^bj~430047~诺思兰德~nsld~GP-A"',
+  );
+
+  for (const h of await app.searchStocks('x')) {
+    assert.equal(app.normalizeCode(h.code), h.code, `${h.code} 应当已经是规范形式`);
+  }
+});
+
+/* ============================================================
    重试
    ============================================================ */
 
