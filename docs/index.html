@@ -1272,30 +1272,155 @@ svg { display: block; }
   .dim { grid-template-columns: 50px 1fr 34px; }
 }
 
-/* —— 标的搜索联想 —— */
-.mg-search { position: relative; width: 260px; }
-.mg-results {
-  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
-  max-height: 300px; overflow: auto;
-  background: var(--surface); border-radius: var(--r-md);
-  box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(0,0,0,.28);
+/* ============================================================
+   标的搜索
+   ------------------------------------------------------------
+   两处复用：股息页的即时测算（is-big）与管理页的加入自选。
+   下拉是绝对定位的浮层，容器必须 position:relative + 足够的 z-index，
+   否则会被下方卡片的 box-shadow 叠上来。
+   ============================================================ */
+/* .card 默认 overflow:hidden（卡片圆角要裁掉内部方角），
+   而下拉是卡片内的绝对定位浮层 —— 不解开这一层，下拉会被齐着卡片下沿切掉 */
+.lookup-bar, .mg-form-card { overflow: visible; }
+
+.stk-search { position: relative; width: 260px; }
+.stk-search.is-big { width: 100%; max-width: 520px; }
+.sr-label {
+  display: block; margin-bottom: 4px;
+  font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .02em;
+}
+.sr-field { position: relative; display: flex; align-items: center; }
+.sr-input { padding-left: 28px; padding-right: 30px; }
+.stk-search.is-big .sr-input {
+  padding-top: 9px; padding-bottom: 9px; padding-left: 34px;
+  font-size: var(--fs-md); border-radius: var(--r-md);
+}
+.sr-ico {
+  position: absolute; left: 9px; z-index: 1;
+  font-size: 15px; line-height: 1; color: var(--ink-3); pointer-events: none;
+}
+.stk-search.is-big .sr-ico { left: 12px; font-size: 17px; }
+.sr-clear {
+  position: absolute; right: 4px; width: 22px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: var(--r-sm); background: transparent;
+  color: var(--ink-3); font-size: 17px; line-height: 1; cursor: pointer;
+}
+.sr-clear:hover { color: var(--ink); background: var(--line-2); }
+/* 忙碌指示器压在清除按钮左边，两者不会同时抢同一个位置 */
+.sr-busy {
+  position: absolute; right: 30px; width: 12px; height: 12px;
+  border-radius: 50%; border: 2px solid var(--line-strong);
+  border-top-color: var(--accent); animation: spin .7s linear infinite;
+}
+.stk-search.is-big .sr-busy { right: 34px; }
+
+.sr-panel {
+  position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 60;
+  max-height: 340px; overflow: auto;
+  background: var(--overlay); border-radius: var(--r-md);
+  /* 用 shadow-3 而不是写死的 rgba：浅色面上一层深黑投影会糊成一团脏灰 */
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-3);
   padding: 4px;
 }
-.mg-hit {
-  display: grid; grid-template-columns: 1fr auto auto; gap: var(--sp-2);
+.sr-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 9px 4px; font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.sr-mini {
+  border: 0; background: transparent; color: var(--ink-3);
+  font-size: var(--fs-xxs); cursor: pointer; text-transform: none;
+}
+.sr-mini:hover { color: var(--accent); }
+.sr-hit {
+  display: grid; grid-template-columns: 1fr auto auto auto; gap: var(--sp-2);
   align-items: center; width: 100%; text-align: left;
-  padding: 7px 9px; border: 0; border-radius: var(--r-sm);
+  padding: 8px 9px; border: 0; border-radius: var(--r-sm);
   background: transparent; color: var(--ink); cursor: pointer;
   font-size: var(--fs-sm);
 }
-.mg-hit:hover:not(:disabled), .mg-hit.is-active { background: var(--accent-wash); }
-.mg-hit .hn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mg-hit .hc { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-3); }
-.mg-hit .hp { font-size: var(--fs-xxs); color: var(--ink-3); text-transform: uppercase; }
-/* 已在自选股里的仍然显示，但不可点——比直接隐藏更好，
+.sr-hit:hover:not(:disabled), .sr-hit.is-active { background: var(--accent-wash); }
+.sr-hit .hn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-hit .hc { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-3); }
+.sr-hit .hp { font-size: var(--fs-xxs); color: var(--ink-3); text-transform: uppercase; }
+/* 已在自选股里的仍然列出，加入自选模式下不可点——比直接隐藏好，
    否则用户搜不到会以为是接口没返回 */
-.mg-hit.is-owned { opacity: .5; cursor: default; }
-.mg-nohit { padding: 10px 11px; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.6; }
+.sr-hit.is-owned { opacity: .5; cursor: default; }
+.sr-nohit, .sr-msg {
+  padding: 10px 11px; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.6;
+}
+.sr-msg { display: flex; align-items: center; gap: var(--sp-2); }
+.sr-msg-err { color: var(--st-warning); }
+.sr-foot {
+  padding: 6px 9px 4px; margin-top: 2px; border-top: 1px solid var(--line-2);
+  font-size: var(--fs-xxs); color: var(--ink-3);
+}
+/* 三点等待动画。比转圈更安静，适合放在文字旁边 */
+.sr-dots { display: inline-flex; gap: 3px; }
+.sr-dots i {
+  width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3);
+  animation: srDot 1s var(--ease) infinite;
+}
+.sr-dots i:nth-child(2) { animation-delay: .15s; }
+.sr-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes srDot { 50% { opacity: .25; transform: translateY(-2px); } }
+
+/* ============================ 即时测算 ============================ */
+.lookup { display: flex; flex-direction: column; gap: var(--sp-4); }
+.lookup-bar { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; }
+.lookup-idle { display: flex; flex-direction: column; gap: var(--sp-3); }
+.lookup-idle p {
+  font-size: var(--fs-sm); color: var(--ink-3); line-height: 1.7; margin: 0;
+  max-width: 76ch;
+}
+.lookup-recent { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.lookup-recent .k {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.chip {
+  padding: 4px 10px; border-radius: var(--r-pill);
+  background: var(--raised); color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-xs); cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.chip:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* 即时测算的卡片不是自选股，用一条强调色左边框把它跟下面的池子分开 */
+.dcard-preview { box-shadow: var(--shadow-2), 0 0 0 1px var(--line); }
+.dcard-preview::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: var(--accent);
+}
+.dcard-preview { position: relative; }
+.lookup-err {
+  display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+  padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--st-warning) 10%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-warning) 30%, transparent);
+  font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.6;
+}
+.lookup-err .ic { color: var(--st-warning); }
+.lookup-err .spacer { flex: 1; }
+.dcard-loading {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  padding: var(--sp-4); font-size: var(--fs-xs); color: var(--ink-3);
+}
+/* 骨架条：数据在路上时先占住卡片高度，避免结果到货时页面整体跳动 */
+.sk-rows { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); }
+.sk-rows i {
+  height: 10px; border-radius: var(--r-pill); background: var(--raised);
+  animation: pulse 1.4s var(--ease) infinite;
+}
+.sk-rows i:nth-child(2) { width: 72%; }
+.sk-rows i:nth-child(3) { width: 45%; }
+
+@media (max-width: 720px) {
+  .stk-search, .stk-search.is-big { width: 100%; max-width: none; }
+  .sr-panel { max-height: 60vh; }
+}
 
 </style>
 </head>
@@ -1345,7 +1470,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-12 06:09:46</span>
+      <span class="build" title="build time">2026-08-13 01:03:12</span>
     </p>
   </div>
 </footer>
@@ -1426,9 +1551,31 @@ const CFG = {
   /** 行情主机降级链 */
   quoteHosts: ['https://qt.gtimg.cn', 'https://web.sqt.gtimg.cn', 'https://sqt.gtimg.cn'],
   klineHost: 'https://web.ifzq.gtimg.cn',
-  /** 标的搜索（按名称/拼音/代码联想） */
+  /**
+   * 标的搜索用两个互补的联想源，见 searchStocks()：
+   *   腾讯 smartbox  认拼音（maotai / mt），中文行业词几乎只回 ETF
+   *   东财 suggest   认中文名与行业词（「银行」→ 招商银行…），完全不认拼音
+   * token 是东财自家网页写死在前端的公开值，跟着接口一起走。
+   */
   searchHost: 'https://smartbox.gtimg.cn',
+  emSearchHost: 'https://searchapi.eastmoney.com',
+  emSearchToken: 'D43BF722C8E33BDC906FB84D85E326E8',
+  searchTimeoutMs: 6000,
   emHost: 'https://datacenter-web.eastmoney.com',
+  /**
+   * 东财数据中心单次请求的返回行数上限。
+   * 实测服务端硬顶 500：pageSize 填 1500 也只回 500 行，且**不报错**——
+   * count 字段照实写 1190，data 里静默少了 690 行。谁也不会去比对这两个数，
+   * 于是历史被悄悄砍掉一截，分位、连续派息年数全部算错。
+   * 因此按「单只股票的最大行数」反推每批能放多少只代码。
+   */
+  em: {
+    maxRows: 500,
+    /** 单只票分红全历史实测 26~28 条（招行 26 / 平安银行 28），留一倍余量 */
+    dividendChunk: 8,
+    /** 单只票季报实测 101~102 条（1998 年至今），4 只即 ~408 行 */
+    financialChunk: 4,
+  },
   fetchTimeoutMs: 12000,
   /** 手工派息与接口实算偏差超过该比例即告警 */
   dpsDivergePct: 5,
@@ -1437,6 +1584,10 @@ const CFG = {
   /** K 线请求根数 */
   klineDays: 660,
   klineWeeks: 300,
+  /** 搜索联想：防抖间隔与最多保留的历史查询数 */
+  searchDebounceMs: 220,
+  searchLimit: 8,
+  recentMax: 8,
 };
 
 
@@ -1468,6 +1619,7 @@ const I18N = {
     'act.copyOk': '已复制到剪贴板',
     'act.expand': '展开',
     'act.collapse': '收起',
+    'act.close': '关闭',
 
     'mkt.open': '交易中',
     'mkt.lunch': '午间休市',
@@ -1688,6 +1840,28 @@ const I18N = {
     'pos.none': '未录入持仓',
     'pos.hint': '填了股数，组合统计就从等权切换到市值加权；成本价用于算盈亏与成本股息率。留空表示只观察不持有。',
 
+    /* —— 搜索与即时测算 —— */
+    'sr.title': '即时测算',
+    'sr.subtitle': '输进一个代码就出股息率，不必先加进自选股。全 A 股五千余只都能查。',
+    'sr.label': '搜索标的',
+    'sr.hint': '代码 / 名称 / 拼音，如 600519、茅台、maotai、mt',
+    'sr.idle': '按 / 键或点这里，输入 6 位代码、中文名或拼音首字母，选中即算股息率、税后收益、派息率与各档目标买入价。',
+    'sr.searching': '搜索中…',
+    'sr.loading': '正在取分红与财报…',
+    'sr.results': '搜索结果',
+    'sr.tip': '↑↓ 选择 · 回车确认 · Esc 收起',
+    'sr.recent': '最近查过',
+    'sr.forget': '清空记录',
+    'sr.clear': '清空输入',
+    'sr.owned': '已在自选',
+    'sr.adopt': '加入自选',
+    'sr.retry': '重试',
+    'sr.noHit': '没找到可用的 A 股个股。本工具的股息模型建立在 A 股分红惯例上，ETF / 指数 / 港美股暂不支持。试试完整名称（招商银行）或 6 位代码（600036）。',
+    'sr.failed': '联想接口没响应，可能被网络或插件拦截了。直接输入 6 位代码同样可以查，例如 600519。',
+    'sr.lookupFail': '查不到这只标的。请确认是 A 股 6 位代码：沪市 6 开头、深市 0 / 3 开头、北交所 4 / 8 开头。',
+    'sr.divFail': '分红数据没取到，股息率暂时算不出来 —— 这不代表该标的不分红。稍后重试一次。',
+    'sr.noDividend': '这只标的查不到任何分红记录，股息率无从谈起。不分红的票不适合用本工具评估。',
+
     'mg.title': '自选股管理',
     'mg.addCode': '搜索股票',
     'mg.addHint': '输入名称、拼音或代码，如 茅台 / maotai / mt / 600519',
@@ -1695,7 +1869,6 @@ const I18N = {
     'mg.checking': '校验中…',
     'mg.added': '已添加 {name}',
     'mg.exists': '该股票已在列表中',
-    'mg.noHit': '没找到可用的 A 股个股。本工具的股息模型建立在 A 股分红惯例上，ETF / 指数 / 港美股暂不支持。试试完整名称（招商银行）或 6 位代码（600036）。',
     'mg.tiers': '档位设置',
     'mg.tiersHint': '逗号分隔，从高到低，如 6,5.5,5,4.5,4',
     'mg.ladderCfg': '建仓阶梯',
@@ -1734,6 +1907,7 @@ const I18N = {
     'act.copyOk': 'Copied to clipboard',
     'act.expand': 'Expand',
     'act.collapse': 'Collapse',
+    'act.close': 'Close',
 
     'mkt.open': 'Market open',
     'mkt.lunch': 'Lunch break',
@@ -1953,6 +2127,28 @@ const I18N = {
     'pos.none': 'No position entered',
     'pos.hint': 'Enter a share count and portfolio stats switch from equal weight to market-value weighting. Cost per share drives P/L and yield on cost. Leave blank to watch without holding.',
 
+    /* —— Search & instant lookup —— */
+    'sr.title': 'Instant lookup',
+    'sr.subtitle': 'Type a code, get the yield — no need to add it to the watchlist first. Every A-share is searchable.',
+    'sr.label': 'Search stocks',
+    'sr.hint': 'Code / name / pinyin — e.g. 600519, 茅台, maotai, mt',
+    'sr.idle': 'Press / or click here, then type a 6-digit code, a Chinese name or its pinyin initials. Picking one computes the yield, after-tax return, payout ratio and target buy price for every tier.',
+    'sr.searching': 'Searching…',
+    'sr.loading': 'Fetching dividends and financials…',
+    'sr.results': 'Search results',
+    'sr.tip': '↑↓ to move · Enter to pick · Esc to close',
+    'sr.recent': 'Recent',
+    'sr.forget': 'Clear history',
+    'sr.clear': 'Clear input',
+    'sr.owned': 'In watchlist',
+    'sr.adopt': 'Add to watchlist',
+    'sr.retry': 'Retry',
+    'sr.noHit': 'No matching A-share found. The dividend model is built on A-share conventions, so ETFs, indices and HK/US listings are not supported yet. Try a full name or the 6-digit code.',
+    'sr.failed': 'The suggestion endpoint did not respond — a network filter or browser extension may be blocking it. Typing the 6-digit code directly still works, e.g. 600519.',
+    'sr.lookupFail': 'No such listing. Check the 6-digit A-share code: Shanghai starts with 6, Shenzhen with 0 / 3, Beijing with 4 / 8.',
+    'sr.divFail': 'Dividend data could not be fetched, so no yield can be computed — this does not mean the stock pays nothing. Try again shortly.',
+    'sr.noDividend': 'No dividend record found for this listing, so there is no yield to speak of. A non-paying stock is outside what this tool evaluates.',
+
     'mg.title': 'Watchlist',
     'mg.addCode': 'Search stocks',
     'mg.addHint': 'Name, pinyin or code — e.g. 茅台 / maotai / mt / 600519',
@@ -1960,7 +2156,6 @@ const I18N = {
     'mg.checking': 'Checking…',
     'mg.added': 'Added {name}',
     'mg.exists': 'Already in the list',
-    'mg.noHit': 'No matching A-share found. The dividend model is built on A-share conventions, so ETFs, indices and HK/US listings are not supported yet. Try a full name or the 6-digit code.',
     'mg.tiers': 'Yield tiers',
     'mg.tiersHint': 'Comma separated, high to low, e.g. 6,5.5,5,4.5,4',
     'mg.ladderCfg': 'Scale-in ladder',
@@ -2038,6 +2233,14 @@ const State = {
   /** 股息卡里哪些标的展开了分红历史。纯界面状态，不持久化 */
   divHistory: {},
 
+  /**
+   * 即时测算：不进自选股，输入代码就算股息率。
+   * { code, name, phase: 'quote'|'dividend'|'ready'|'error', error }
+   */
+  lookup: null,
+  /** 最近查过的标的 [{ code, name }]，持久化，方便回看 */
+  recent: [],
+
   /** 运行时 */
   lastQuoteAt: 0,
   quoteFailed: false,
@@ -2062,6 +2265,7 @@ function persist() {
       overrides: State.overrides,
       tiers: State.tiers,
       ladder: State.ladder,
+      recent: State.recent,
     }));
   } catch { /* 隐私模式下 localStorage 不可用，忽略即可 */ }
 }
@@ -2085,6 +2289,11 @@ function restore() {
   State.ladder = saved?.ladder?.length ? saved.ladder : DEFAULT_LADDER.map((x) => ({ ...x }));
   State.tiers = saved?.tiers ?? {};
   State.overrides = saved?.overrides ?? {};
+  // 旧存档没有 recent 字段；条目形状也可能被手改过，进 State 前先筛一遍
+  State.recent = (Array.isArray(saved?.recent) ? saved.recent : [])
+    .filter((r) => r && typeof r.code === 'string')
+    .slice(0, CFG.recentMax)
+    .map((r) => ({ code: r.code, name: String(r.name || r.code) }));
 
   // 分享链接里的股票池优先于本地存档
   if (shared?.watchlist?.length) {
@@ -2272,8 +2481,32 @@ function cacheGet(key, ttl) {
 function cacheSet(key, val) {
   const rec = { at: Date.now(), val };
   memCache.set(key, rec);
-  try { localStorage.setItem('cache:' + key, JSON.stringify(rec)); }
-  catch { /* 配额满时仅保留内存缓存 */ }
+  const raw = JSON.stringify(rec);
+  try {
+    localStorage.setItem('cache:' + key, raw);
+  } catch {
+    // 配额满。以前这里直接吞掉——于是从此刻起**所有**写入都失败，
+    // 缓存静默退化成纯内存，每次刷新页面都要重拉一遍全部历史数据。
+    // 逐只标的缓存之后（查得越多键越多）这天迟早会到，所以先清一半最旧的再试。
+    pruneCache();
+    try { localStorage.setItem('cache:' + key, raw); } catch { /* 仍然写不进就只留内存 */ }
+  }
+}
+
+/** 按写入时间清掉最旧的一半 cache: 条目；用户的存档（storeKey）不在此列 */
+function pruneCache() {
+  const items = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('cache:')) continue;
+      let at = 0;
+      try { at = JSON.parse(localStorage.getItem(k))?.at || 0; } catch { /* 损坏的条目当最旧处理 */ }
+      items.push([k, at]);
+    }
+    items.sort((a, b) => a[1] - b[1]);
+    for (const [k] of items.slice(0, Math.ceil(items.length / 2))) localStorage.removeItem(k);
+  } catch { /* 隐私模式下 localStorage 整个不可用 */ }
 }
 
 /* ------------------------------ 交易时段 ------------------------------ */
@@ -2433,6 +2666,37 @@ async function fetchKline(code, period = 'day') {
 
 const codeOf = (c) => c.replace(/^(sh|sz|bj)/i, '');
 
+/**
+ * 把用户输入的代码规范化成 shXXXXXX / szXXXXXX / bjXXXXXX。
+ *
+ * 放在数据层而不是管理页：搜索、即时测算、导入 JSON 三处都要用它，
+ * 而它本身只关心「这串数字属于哪个交易所」，跟界面无关。
+ */
+function normalizeCode(raw) {
+  const s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
+  if (!s) return null;
+  if (/^(sh|sz|bj)\d{6}$/.test(s)) return s;
+  const m = s.match(/^(\d{6})$/);
+  if (!m) return null;
+  const n = m[1];
+  // 6 开头沪市（含 688 科创板），900 开头沪B；
+  // 0/2/3 开头深市；4/8 开头北交所老代码段，92 开头是北交所新代码段。
+  //
+  // 92 必须排在 9 前面：北交所 2023 年把 430/83x 段陆续换成了 920xxx，
+  // 光看首位当成沪市，拼出来的 sh920047 在行情接口上查无此票
+  // ——而 bj920047 是有的（诺思兰德）。
+  // 其余（1 开头的深市 ETF、5 开头的沪市 ETF/基金）一律不认：
+  // 本工具只算 A 股个股，让它们进来只会看到一片破折号。
+  if (/^92/.test(n)) return 'bj' + n;
+  if (/^(6|9)/.test(n)) return 'sh' + n;
+  if (/^(0|2|3)/.test(n)) return 'sz' + n;
+  if (/^(4|8)/.test(n)) return 'bj' + n;
+  return null;
+}
+
+/** 东财「返回数据为空」的业务码。空结果不是错误，见 emReport 里的说明 */
+const EM_EMPTY = 9201;
+
 async function emReport(reportName, columns, filter, { pageSize = 200, sort = '', sortType = -1 } = {}) {
   const p = new URLSearchParams({
     reportName,
@@ -2445,92 +2709,151 @@ async function emReport(reportName, columns, filter, { pageSize = 200, sort = ''
   });
   if (sort) { p.set('sortColumns', sort); p.set('sortTypes', String(sortType)); }
   const json = await httpGet(`${CFG.emHost}/api/data/v1/get?${p}`, { as: 'json' });
+  // 「一行都没有」被上游当成失败报回来：success=false, code=9201, message="返回数据为空"。
+  // 这不是故障，是一个合法答案 —— 从没分过红的票、刚上市还没出过财报的票都会走到这里。
+  // 当成错误处理的后果是反的：界面会说「分红数据没取到，稍后重试」，
+  // 而用户读到的意思是「这只票的分红查不出来」，跟「这只票不分红」正好相反；
+  // 批量取数那边还会因此认定整批失败、不写缓存，于是每次打开页面都白跑一趟。
+  // 认 code 而不是认那句中文：9201 是空结果，9501 是报表名写错，两者不能混。
+  if (json?.code === EM_EMPTY) return [];
   if (json?.success === false) throw new Error(json.message || 'eastmoney error');
   return json?.result?.data ?? [];
 }
 
 const inList = (codes) => `(SECURITY_CODE in (${codes.map((c) => `"${codeOf(c)}"`).join(',')}))`;
 
-/** 分红送配全历史（含尚未除息的预案） */
-async function fetchDividends(codes) {
-  if (!codes.length) return {};
-  const key = 'div:' + codes.map(codeOf).sort().join(',');
-  const hit = cacheGet(key, CFG.ttl.dividend);
-  if (hit) return hit;
-
-  const rows = await emReport(
-    'RPT_SHAREBONUS_DET',
-    'SECURITY_CODE,SECURITY_NAME_ABBR,PRETAX_BONUS_RMB,EX_DIVIDEND_DATE,REPORT_DATE,PLAN_NOTICE_DATE,ASSIGN_PROGRESS,IMPL_PLAN_PROFILE,BASIC_EPS',
-    inList(codes),
-    { pageSize: 400, sort: 'PLAN_NOTICE_DATE', sortType: -1 },
-  );
-
+/**
+ * 东财报表的通用取数：**逐只缓存 + 按行数上限分批**。
+ *
+ * 两件事必须一起做，缺一个都会出错：
+ *
+ * 1. 逐只缓存。以前缓存键是整串代码拼起来的（`div:600036,600690,…`），
+ *    自选股一变键就变，命中率归零——加一只票要把全部十几只重拉一遍，
+ *    而「输入代码即时测算」会让这种情况变成每查一只发生一次。
+ *    改成一只一个键，加票只拉新票，查过的票永远是命中。
+ *
+ * 2. 按 CFG.em.maxRows 反推每批代码数。服务端 500 行硬顶且不报错
+ *    （见 CFG.em 注释），一批塞太多只会静默丢历史。
+ *
+ * 单批失败不影响其他批：拿到多少算多少，没拿到的不写缓存，下次自然重试。
+ * 全军覆没才抛错，让调用方能显示「接口失败」而不是「这些票都没分红」。
+ */
+async function fetchEmByCode(codes, { ns, ttl, chunkSize, run }) {
   const out = {};
-  for (const c of codes) out[c] = [];
-  const byPlain = {};
-  for (const c of codes) byPlain[codeOf(c)] = c;
+  const missing = [];
+  for (const c of codes) {
+    const hit = cacheGet(`${ns}:${codeOf(c)}`, ttl);
+    if (hit) out[c] = hit;
+    else missing.push(c);
+  }
+  if (!missing.length) return out;
 
+  let lastErr = null;
+  let okBatches = 0;
+  for (let i = 0; i < missing.length; i += chunkSize) {
+    const chunk = missing.slice(i, i + chunkSize);
+    try {
+      const grouped = await run(chunk);
+      for (const c of chunk) {
+        out[c] = grouped[c] || [];
+        cacheSet(`${ns}:${codeOf(c)}`, out[c]);
+      }
+      okBatches++;
+    } catch (err) {
+      lastErr = err;
+      console.warn(`[${ns}] 批次失败`, chunk, err);
+    }
+  }
+  if (lastErr && !okBatches) throw lastErr;
+  return out;
+}
+
+/** 把报表行按证券代码归位到完整代码（sh600036）下 */
+function groupByCode(rows, codes, mapRow) {
+  const out = {};
+  const byPlain = {};
+  for (const c of codes) { out[c] = []; byPlain[codeOf(c)] = c; }
   for (const r of rows) {
     const full = byPlain[r.SECURITY_CODE];
     if (!full) continue;
-    out[full].push({
-      dps: (r.PRETAX_BONUS_RMB ?? 0) / 10,          // 「10派X元」→ 每股
-      exDate: r.EX_DIVIDEND_DATE ? r.EX_DIVIDEND_DATE.slice(0, 10) : null,
-      reportDate: r.REPORT_DATE ? r.REPORT_DATE.slice(0, 10) : null,
-      noticeDate: r.PLAN_NOTICE_DATE ? r.PLAN_NOTICE_DATE.slice(0, 10) : null,
-      progress: r.ASSIGN_PROGRESS || '',
-      profile: r.IMPL_PLAN_PROFILE || '',
-      eps: r.BASIC_EPS ?? null,
-      name: r.SECURITY_NAME_ABBR || '',
-    });
+    out[full].push(mapRow(r));
   }
-  for (const c of codes) {
-    out[c].sort((a, b) => (b.exDate || b.noticeDate || '').localeCompare(a.exDate || a.noticeDate || ''));
-  }
-  cacheSet(key, out);
   return out;
+}
+
+/** 行数贴到上限就说明可能被截断——静默少数据是这一层最贵的故障 */
+function warnIfTruncated(label, rows, codes) {
+  if (rows.length >= CFG.em.maxRows) {
+    console.warn(`[${label}] 返回 ${rows.length} 行已达上限，历史可能被截断:`, codes.join(','));
+  }
+}
+
+/** 分红送配全历史（含尚未除息的预案） */
+async function fetchDividends(codes) {
+  if (!codes.length) return {};
+  return fetchEmByCode(codes, {
+    ns: 'div1',
+    ttl: CFG.ttl.dividend,
+    chunkSize: CFG.em.dividendChunk,
+    run: async (chunk) => {
+      const rows = await emReport(
+        'RPT_SHAREBONUS_DET',
+        'SECURITY_CODE,SECURITY_NAME_ABBR,PRETAX_BONUS_RMB,EX_DIVIDEND_DATE,REPORT_DATE,PLAN_NOTICE_DATE,ASSIGN_PROGRESS,IMPL_PLAN_PROFILE,BASIC_EPS',
+        inList(chunk),
+        { pageSize: CFG.em.maxRows, sort: 'PLAN_NOTICE_DATE', sortType: -1 },
+      );
+      warnIfTruncated('dividends', rows, chunk);
+      const out = groupByCode(rows, chunk, (r) => ({
+        dps: (r.PRETAX_BONUS_RMB ?? 0) / 10,          // 「10派X元」→ 每股
+        exDate: r.EX_DIVIDEND_DATE ? r.EX_DIVIDEND_DATE.slice(0, 10) : null,
+        reportDate: r.REPORT_DATE ? r.REPORT_DATE.slice(0, 10) : null,
+        noticeDate: r.PLAN_NOTICE_DATE ? r.PLAN_NOTICE_DATE.slice(0, 10) : null,
+        progress: r.ASSIGN_PROGRESS || '',
+        profile: r.IMPL_PLAN_PROFILE || '',
+        eps: r.BASIC_EPS ?? null,
+        name: r.SECURITY_NAME_ABBR || '',
+      }));
+      for (const c of chunk) {
+        out[c].sort((a, b) => (b.exDate || b.noticeDate || '').localeCompare(a.exDate || a.noticeDate || ''));
+      }
+      return out;
+    },
+  });
 }
 
 /** 业绩报表（EPS / BPS / ROE / 营收同比 / 净利同比） */
 async function fetchFinancials(codes) {
   if (!codes.length) return {};
-  const key = 'fin:' + codes.map(codeOf).sort().join(',');
-  const hit = cacheGet(key, CFG.ttl.financial);
-  if (hit) return hit;
-
-  const rows = await emReport(
-    'RPT_LICO_FN_CPD',
-    'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
-    inList(codes),
-    { pageSize: 400, sort: 'REPORTDATE', sortType: -1 },
-  );
-
-  const out = {};
-  for (const c of codes) out[c] = [];
-  const byPlain = {};
-  for (const c of codes) byPlain[codeOf(c)] = c;
-
-  for (const r of rows) {
-    const full = byPlain[r.SECURITY_CODE];
-    if (!full) continue;
-    out[full].push({
-      date: r.REPORTDATE ? r.REPORTDATE.slice(0, 10) : null,
-      // 公告日 —— 算历史 PE/PB 分位时必须用它做时点对齐，
-      // 否则会把还没披露的财报用在更早的股价上（前视偏差）
-      noticeDate: r.NOTICE_DATE ? r.NOTICE_DATE.slice(0, 10) : null,
-      q: r.QDATE || '',
-      eps: r.BASIC_EPS ?? null,          // 当期累计每股收益
-      bps: r.BPS ?? null,
-      roe: r.WEIGHTAVG_ROE ?? null,      // 加权 ROE（累计）
-      revYoY: r.YSTZ ?? null,            // 营收同比 %
-      profitYoY: r.SJLTZ ?? null,        // 净利同比 %
-      revenue: r.TOTAL_OPERATE_INCOME ?? null,
-      profit: r.PARENT_NETPROFIT ?? null,
-    });
-  }
-  for (const c of codes) out[c].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  cacheSet(key, out);
-  return out;
+  return fetchEmByCode(codes, {
+    ns: 'fin1',
+    ttl: CFG.ttl.financial,
+    chunkSize: CFG.em.financialChunk,
+    run: async (chunk) => {
+      const rows = await emReport(
+        'RPT_LICO_FN_CPD',
+        'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
+        inList(chunk),
+        { pageSize: CFG.em.maxRows, sort: 'REPORTDATE', sortType: -1 },
+      );
+      warnIfTruncated('financials', rows, chunk);
+      const out = groupByCode(rows, chunk, (r) => ({
+        date: r.REPORTDATE ? r.REPORTDATE.slice(0, 10) : null,
+        // 公告日 —— 算历史 PE/PB 分位时必须用它做时点对齐，
+        // 否则会把还没披露的财报用在更早的股价上（前视偏差）
+        noticeDate: r.NOTICE_DATE ? r.NOTICE_DATE.slice(0, 10) : null,
+        q: r.QDATE || '',
+        eps: r.BASIC_EPS ?? null,          // 当期累计每股收益
+        bps: r.BPS ?? null,
+        roe: r.WEIGHTAVG_ROE ?? null,      // 加权 ROE（累计）
+        revYoY: r.YSTZ ?? null,            // 营收同比 %
+        profitYoY: r.SJLTZ ?? null,        // 净利同比 %
+        revenue: r.TOTAL_OPERATE_INCOME ?? null,
+        profit: r.PARENT_NETPROFIT ?? null,
+      }));
+      for (const c of chunk) out[c].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      return out;
+    },
+  });
 }
 
 /** 校验一个代码是否有效（用于「添加股票」） */
@@ -2590,16 +2913,14 @@ function parseSearchHits(hint, limit = 10) {
 }
 
 /**
- * 取 smartbox 的联想结果。
+ * 注入一个 <script> 并等它跑完。
  *
- * 用 <script> 而不是 fetch：这个端点**不返回 Access-Control-Allow-Origin**
- * （行情端点 qt.gtimg.cn 返回，容易想当然），fetch 会被 CORS 直接挡死。
- * 而它的响应体正好是一句 `v_hint="..."` 的全局赋值，script 标签不受同源策略
- * 约束，加载即执行，读 window.v_hint 就拿到了。
- *
- * charset 必须显式声明 gbk，否则中文名会变成乱码。
+ * 两个联想端点都**不返回 Access-Control-Allow-Origin**（行情端点
+ * qt.gtimg.cn 返回，很容易想当然），fetch 会被 CORS 直接挡死。
+ * 而 script 标签不受同源策略约束，加载即执行 —— 响应体本身就是
+ * 一句全局赋值或一次函数调用，跑完读结果即可。
  */
-function fetchSearchHint(q, timeout = 6000) {
+function loadScript(src, { charset = '', timeout = CFG.searchTimeoutMs } = {}) {
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
     let done = false;
@@ -2610,27 +2931,128 @@ function fetchSearchHint(q, timeout = 6000) {
       s.remove();
       fn(arg);
     };
-    const timer = setTimeout(() => finish(reject, new Error('search timeout')), timeout);
-
-    s.charset = 'gbk';
-    s.src = `${CFG.searchHost}/s3/?t=all&q=${encodeURIComponent(q)}`;
-    // onload 在脚本执行之后触发，此时 v_hint 已被赋值
-    s.onload = () => finish(resolve, window.v_hint || '');
-    s.onerror = () => finish(reject, new Error('search failed'));
+    const timer = setTimeout(() => finish(reject, new Error('script timeout')), timeout);
+    if (charset) s.charset = charset;   // smartbox 是 GBK，不声明中文名会变乱码
+    s.src = src;
+    s.onload = () => finish(resolve, null);
+    s.onerror = () => finish(reject, new Error('script failed'));
     document.head.appendChild(s);
   });
 }
 
+/** 腾讯 smartbox：响应体是一句 `v_hint="…"`，脚本跑完读全局变量 */
+async function fetchSearchHint(q, timeout = CFG.searchTimeoutMs) {
+  await loadScript(`${CFG.searchHost}/s3/?t=all&q=${encodeURIComponent(q)}`, { charset: 'gbk', timeout });
+  // onload 在脚本执行之后触发，此时 v_hint 已被赋值
+  return window.v_hint || '';
+}
+
+/* ------------------------------ 东财联想 ------------------------------ */
+
+let emSuggestSeq = 0;
+
 /**
- * 按名称 / 全拼 / 简拼 / 代码搜索标的。
+ * 东财 suggest：JSONP（?cb=函数名），响应体是一次函数调用。
+ * 每次用一个新的回调名，避免并发查询互相覆盖；无论成败都把它清掉，
+ * 否则慢查询晚到时会往 window 上留一堆再也不会被调用的函数。
+ */
+function fetchEmSuggest(q, timeout = CFG.searchTimeoutMs) {
+  const cb = '__emSuggest' + (++emSuggestSeq);
+  const url = `${CFG.emSearchHost}/api/suggest/get?input=${encodeURIComponent(q)}`
+    + `&type=14&token=${CFG.emSearchToken}&count=10&cb=${cb}`;
+
+  return new Promise((resolve, reject) => {
+    let payload;
+    let called = false;
+    window[cb] = (json) => { called = true; payload = json; };
+    loadScript(url, { timeout })
+      .then(() => (called ? resolve(payload) : reject(new Error('em suggest: no callback'))))
+      .catch(reject)
+      .finally(() => { delete window[cb]; });
+  });
+}
+
+/**
+ * 东财 suggest 的一条记录 → 我们的代码。
  *
- * 全 A 股四千多只，要求用户记住六位代码是不现实的 —— 这让
- * 「茅台」「maotai」「mt」「600519」都能落到 sh600519。
+ * 只放行 A 股个股：Classify 为 AStock（沪A / 深A），外加北交所
+ * ——后者 Classify 是 NEEQ，得靠 SecurityTypeName 区分「京A」（可交易）
+ * 和「三板」（新三板，本工具不支持）。板块、指数、基金、港股、美股
+ * 全部在此止步。
+ */
+function emSuggestCode(r) {
+  const ok = r?.Classify === 'AStock' || r?.SecurityTypeName === '京A';
+  return ok ? normalizeCode(r.Code) : null;
+}
+
+function parseEmSuggest(json, limit = 10) {
+  const rows = json?.QuotationCodeTable?.Data;
+  if (!Array.isArray(rows)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const r of rows) {
+    const code = emSuggestCode(r);
+    if (!code || seen.has(code)) continue;
+    seen.add(code);
+    out.push({
+      code,
+      plain: codeOf(code),
+      name: String(r.Name || ''),
+      pinyin: String(r.PinYin || '').toLowerCase(),
+      type: 'GP-A',
+      kind: 'a',
+    });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+/**
+ * 按名称 / 行业词 / 全拼 / 简拼 / 代码搜索标的。
+ *
+ * 全 A 股五千余只，要求用户记住六位代码是不现实的 —— 这让
+ * 「贵州茅台」「茅台」「maotai」「mt」「600519」都能落到 sh600519，
+ * 「银行」能列出一串银行股。
+ *
+ * 三层，逐层兜底：
+ *
+ * 1. 两个联想源并发问。它们的强项正好互补，实测：
+ *      「银行」 smartbox 十条全是 ETF，过滤完一条不剩；东财给出浦发、
+ *               华夏、民生、招商…
+ *      「maotai」东财一条不认（它不做拼音）；smartbox 精确命中贵州茅台
+ *    所以不是主备关系，而是合并去重，东财的排前面（中文相关性更好）。
+ * 2. 两边都空，但输入本身是合法代码 → 直接问行情接口，能报价就是真票。
+ *    这条路专治「联想被拦截」：两个端点都靠注入 <script> 取数，广告插件
+ *    屏蔽域名或公司网络掐断，onerror 就直接触发了。用户明明知道代码，
+ *    不该被联想接口的死活挡在门外。
+ * 3. 还是没有 → 空数组，界面上给出「换个词试试」的说明。
  */
 async function searchStocks(query, { limit = 10 } = {}) {
   const q = String(query || '').trim();
   if (!q) return [];
-  return parseSearchHits(await fetchSearchHint(q), limit);
+
+  const quiet = (label) => (err) => { console.warn(`[search:${label}]`, err); return []; };
+  const [em, tx] = await Promise.all([
+    fetchEmSuggest(q).then((json) => parseEmSuggest(json, limit)).catch(quiet('em')),
+    fetchSearchHint(q).then((hint) => parseSearchHits(hint, limit)).catch(quiet('smartbox')),
+  ]);
+
+  const merged = [];
+  const seen = new Set();
+  for (const h of [...em, ...tx]) {
+    if (seen.has(h.code)) continue;
+    seen.add(h.code);
+    merged.push(h);
+    if (merged.length >= limit) break;
+  }
+  if (merged.length) return merged;
+
+  const code = normalizeCode(q);
+  if (!code) return [];
+  const quotes = await fetchQuotes([code]);
+  const hit = quotes[code];
+  if (!hit) return [];
+  return [{ code, plain: codeOf(code), name: hit.name, pinyin: '', type: 'GP-A', kind: 'a', direct: true }];
 }
 
 
@@ -4581,7 +5003,11 @@ function renderLadder(code, dps, price, y) {
   </div>`;
 }
 
-function renderDividendCard(stock) {
+/**
+ * @param stock  自选股条目，或即时测算临时拼出来的 { code, zh, en }
+ * @param opts.preview  即时测算模式：卡片带「加入自选 / 关闭」而不是只有还原
+ */
+function renderDividendCard(stock, { preview = false } = {}) {
   const code = stock.code;
   const q = State.data.quotes[code];
   const price = priceOf(code);
@@ -4649,12 +5075,15 @@ function renderDividendCard(stock) {
       }))}</span>
     </div>` : '';
 
-  return `<article class="card dcard" data-code="${esc(code)}">
+  const owned = !!findStock(code);
+
+  return `<article class="card dcard${preview ? ' dcard-preview' : ''}" data-code="${esc(code)}">
     <div class="dcard-top">
       <div class="dcard-id">
         <div class="dcard-name">
           <b>${esc(stockName(stock))}</b>
           <code>${esc(code)}</code>
+          ${preview && owned ? `<span class="badge badge-good">${esc(t('sr.owned'))}</span>` : ''}
           ${priceManual || dpsManual ? `<span class="badge badge-manual">${esc(t('div.basisManual'))}</span>` : ''}
         </div>
         <div class="dcard-px">
@@ -4692,8 +5121,89 @@ function renderDividendCard(stock) {
       ${(priceManual || dpsManual)
         ? `<button class="btn btn-sm" data-act="reset" data-code="${esc(code)}">${esc(t('act.reset'))}</button>`
         : ''}
+      ${preview ? `
+        ${owned ? '' : `<button class="btn btn-sm btn-primary" data-act="adoptLookup">${esc(t('sr.adopt'))}</button>`}
+        <button class="btn btn-sm" data-act="closeLookup">${esc(t('act.close'))}</button>` : ''}
     </div>
   </article>`;
+}
+
+/* ============================================================
+   即时测算
+   ------------------------------------------------------------
+   客户要的核心动作只有一个：输进一个代码，立刻看到股息率。
+   全 A 股五千余只，绝大多数不该也不会进自选股 —— 问完就走的查询
+   不能要求先「添加」再「查看」再「删除」。
+
+   这一段就是那条最短路径：搜索框 → 选中 → 完整股息卡。
+   卡片本体复用 renderDividendCard，所以自选股里能看到的东西
+   （派息构成、税后、分位、派息率、档位目标价、分红历史）
+   在这里一样不少。
+   ============================================================ */
+
+/** 数据还在路上时先把卡片的骨架立起来，避免搜完一片空白 */
+function lookupSkeleton(lk) {
+  return `<article class="card dcard dcard-preview is-loading">
+    <div class="dcard-top">
+      <div class="dcard-id">
+        <div class="dcard-name"><b>${esc(lk.name || lk.code)}</b><code>${esc(lk.code)}</code></div>
+        <div class="dcard-px"><span class="px muted">${dash}</span></div>
+      </div>
+      <div class="dcard-yield">
+        <div class="y y-lo">${dash}<span style="font-size:.44em">%</span></div>
+        <div class="lbl">${esc(t('f.yieldNow'))}</div>
+      </div>
+    </div>
+    <div class="sk-rows"><i></i><i></i><i></i></div>
+    <div class="dcard-loading"><span class="sr-dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(t('sr.loading'))}</div>
+  </article>`;
+}
+
+function renderLookup() {
+  const lk = State.lookup;
+
+  let body;
+  if (!lk) {
+    // 空态不是废话：它要回答「这个框能干什么」和「我上次查的那只呢」
+    const chips = State.recent.length
+      ? `<div class="lookup-recent"><span class="k">${esc(t('sr.recent'))}</span>${
+        State.recent.map((r) => `<button type="button" class="chip" data-act="lookup"
+          data-code="${esc(r.code)}" data-name="${esc(r.name)}">${esc(r.name || r.code)}</button>`).join('')
+      }</div>`
+      : '';
+    body = `<div class="lookup-idle">
+      <p>${esc(t('sr.idle'))}</p>
+      ${chips}
+    </div>`;
+  } else if (lk.phase === 'error') {
+    body = `<div class="lookup-err">
+      <span class="ic" aria-hidden="true">⚠</span>
+      <span><b>${esc(lk.name || lk.code)}</b> · ${esc(t(lk.error || 'sr.lookupFail'))}</span>
+      <span class="spacer"></span>
+      <button class="btn btn-sm" data-act="lookup" data-code="${esc(lk.code)}"
+              data-name="${esc(lk.name)}">${esc(t('sr.retry'))}</button>
+      <button class="btn btn-sm" data-act="closeLookup">${esc(t('act.close'))}</button>
+    </div>`;
+  } else if (lk.phase === 'quote') {
+    body = lookupSkeleton(lk);
+  } else {
+    const stock = findStock(lk.code) || { code: lk.code, zh: lk.name, en: lk.name };
+    // 行情到了、分红没到：股息率一定是空的，必须说明原因，
+    // 否则用户会把「没取到数据」读成「这只票不分红」——结论正好相反
+    const warn = lk.error
+      ? `<div class="diverge"><span class="ic" aria-hidden="true">⚠</span><span>${esc(t(lk.error))}</span></div>`
+      : (State.data.dividends[lk.code]?.some((r) => r.dps > 0) ? '' :
+        `<div class="diverge"><span class="ic" aria-hidden="true">ⓘ</span><span>${esc(t('sr.noDividend'))}</span></div>`);
+    body = warn + renderDividendCard(stock, { preview: true });
+  }
+
+  return `<section class="lookup">
+    ${secHead(t('sr.title'), t('sr.subtitle'))}
+    <div class="card card-pad lookup-bar">
+      ${renderSearchBox({ mode: 'look', hint: t('sr.hint'), big: true })}
+    </div>
+    ${body}
+  </section>`;
 }
 
 /**
@@ -4804,9 +5314,12 @@ function viewDividend() {
     </div>
   </div>`;
 
-  const cards = State.watchlist.map(renderDividendCard).join('');
+  // 显式包一层，别写成 .map(renderDividendCard) —— map 会把下标塞进
+  // 第二个参数（选项对象）的位置，今后往里加一个默认为真的开关就会出事
+  const cards = State.watchlist.map((s) => renderDividendCard(s)).join('');
 
   return `<div class="view">
+    ${renderLookup()}
     <section>
       ${secHead(t('div.title'), t('div.hint'))}
       ${bar}
@@ -5241,20 +5754,7 @@ function viewScorecard() {
    模块 7 · 自选股管理
    ============================================================ */
 
-/** 把用户输入的代码规范化成 shXXXXXX / szXXXXXX / bjXXXXXX */
-function normalizeCode(raw) {
-  const s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
-  if (!s) return null;
-  if (/^(sh|sz|bj)\d{6}$/.test(s)) return s;
-  const m = s.match(/^(\d{6})$/);
-  if (!m) return null;
-  const n = m[1];
-  // 6/9 开头沪市，0/2/3 开头深市，4/8 开头北交所
-  if (/^(6|9)/.test(n)) return 'sh' + n;
-  if (/^(0|2|3)/.test(n)) return 'sz' + n;
-  if (/^(4|8)/.test(n)) return 'bj' + n;
-  return null;
-}
+/* normalizeCode 已挪到 30-api.js —— 搜索、即时测算、导入 JSON 都要用它 */
 
 function viewManage() {
   const rows = State.watchlist.map((s) => {
@@ -5263,16 +5763,20 @@ function viewManage() {
     return `<div class="mg-row">
       <span class="mn"><b>${esc(stockName(s))}</b><code>${esc(s.code)}</code></span>
       <span class="mt" data-label="${esc(t('pos.shares'))}"><input class="input" type="number" step="100" min="0"
+        id="mg-shares-${esc(s.code)}"
         value="${Number.isFinite(s.shares) ? s.shares : ''}" placeholder="—"
         data-mg="shares" data-code="${esc(s.code)}" aria-label="${esc(t('pos.shares'))}"></span>
       <span class="mt" data-label="${esc(t('pos.cost'))}"><input class="input" type="number" step="0.001" min="0"
+        id="mg-cost-${esc(s.code)}"
         value="${Number.isFinite(s.cost) ? s.cost : ''}" placeholder="—"
         data-mg="cost" data-code="${esc(s.code)}" aria-label="${esc(t('pos.cost'))}"></span>
       <span class="mt" data-label="${esc(t('div.basisManual'))}"><input class="input" type="number" step="0.0001" min="0"
+        id="mg-dps-${esc(s.code)}"
         value="${Number.isFinite(bases.manual) ? bases.manual : ''}"
         data-mg="dps" data-code="${esc(s.code)}" aria-label="${esc(t('f.dps'))}"></span>
       <span class="mt muted mono" data-label="${esc(t('div.basisFy'))}" style="font-size:var(--fs-xs)">${fmt(bases.fy, 4)}</span>
       <span class="md" data-label="${esc(t('mg.tiers'))}"><input class="input" type="text"
+        id="mg-tiers-${esc(s.code)}"
         value="${esc(tiers)}" data-mg="tiers" data-code="${esc(s.code)}"
         aria-label="${esc(t('mg.tiers'))}" placeholder="${esc(t('mg.tiersHint'))}"></span>
       <button class="btn btn-sm btn-danger" data-act="del" data-code="${esc(s.code)}">${esc(t('act.remove'))}</button>
@@ -5283,9 +5787,9 @@ function viewManage() {
     <div class="mg-row" style="grid-template-columns:1fr 96px 96px auto">
       <span class="mn"><b>${esc(t('score.batch'))} ${i + 1}</b></span>
       <span><input class="input" type="number" step="0.1" min="0.5" max="20" value="${s.tier}"
-        data-ld="tier" data-idx="${i}" aria-label="${esc(t('f.yield'))}"></span>
+        id="ld-tier-${i}" data-ld="tier" data-idx="${i}" aria-label="${esc(t('f.yield'))}"></span>
       <span><input class="input" type="number" step="5" min="0" max="100" value="${s.weight}"
-        data-ld="weight" data-idx="${i}" aria-label="${esc(t('score.weight'))}"></span>
+        id="ld-weight-${i}" data-ld="weight" data-idx="${i}" aria-label="${esc(t('score.weight'))}"></span>
       <span class="muted" style="font-size:var(--fs-xs)">${esc(t('score.weight'))} %</span>
     </div>`).join('');
 
@@ -5299,15 +5803,9 @@ function viewManage() {
   return `<div class="view">
     <section>
       ${secHead(t('mg.title'))}
-      <div class="card card-pad">
+      <div class="card card-pad mg-form-card">
         <div class="mg-form">
-          <div class="field mg-search">
-            <label for="mgCode">${esc(t('mg.addCode'))}</label>
-            <input class="input" id="mgCode" type="text" placeholder="${esc(t('mg.addHint'))}"
-                   autocomplete="off" role="combobox" aria-expanded="false"
-                   aria-controls="mgResults" aria-autocomplete="list">
-            <div class="mg-results" id="mgResults" role="listbox" hidden></div>
-          </div>
+          ${renderSearchBox({ mode: 'add', label: t('mg.addCode'), hint: t('mg.addHint') })}
           <div class="field">
             <label for="mgDps">${esc(t('mg.dps'))}</label>
             <input class="input" id="mgDps" type="number" step="0.0001" min="0" placeholder="auto">
@@ -5356,125 +5854,25 @@ function viewManage() {
   </div>`;
 }
 
-/* ============================================================
-   标的搜索（联想下拉）
-   ------------------------------------------------------------
-   全 A 股四千多只，要求用户记住六位代码不现实，所以输入框接了
-   名称 / 拼音 / 代码联想。
-
-   下拉必须直接写 DOM，不能走 render() —— 后者整块替换 #main.innerHTML，
-   输入框会被重建，焦点和光标位置全丢，边打字边搜索根本没法用。
-   ============================================================ */
-
-const mgSearch = { hits: [], idx: -1, seq: 0, timer: null, searched: false };
-
-function renderSearchResults() {
-  const box = $('#mgResults');
-  const input = $('#mgCode');
-  if (!box) return;
-
-  if (!mgSearch.hits.length) {
-    // 搜过了但一条都不剩，跟「还没开始搜」是两回事。
-    // 泛词（「银行」）会被 smartbox 排满 ETF，滤掉后就空了 —— 留个空白下拉
-    // 用户只会以为接口坏了，得告诉他为什么、以及换什么词能搜到。
-    if (mgSearch.searched) {
-      box.innerHTML = `<div class="mg-nohit">${esc(t('mg.noHit'))}</div>`;
-      box.hidden = false;
-      input?.setAttribute('aria-expanded', 'true');
-      return;
-    }
-    box.hidden = true;
-    box.innerHTML = '';
-    input?.setAttribute('aria-expanded', 'false');
-    return;
-  }
-
-  box.innerHTML = mgSearch.hits.map((h, i) => {
-    const owned = !!findStock(h.code);
-    return `<button type="button" class="mg-hit${i === mgSearch.idx ? ' is-active' : ''}${owned ? ' is-owned' : ''}"
-      role="option" aria-selected="${i === mgSearch.idx}"
-      data-act="pickHit" data-code="${esc(h.code)}" data-name="${esc(h.name)}" ${owned ? 'disabled' : ''}>
-      <span class="hn">${esc(h.name)}</span>
-      <code class="hc">${esc(h.code)}</code>
-      <span class="hp">${esc(h.pinyin)}</span>
-      ${owned ? `<span class="badge">${esc(t('mg.exists'))}</span>` : ''}
-    </button>`;
-  }).join('');
-  box.hidden = false;
-  input?.setAttribute('aria-expanded', 'true');
-}
-
-function clearSearchResults() {
-  mgSearch.hits = [];
-  mgSearch.idx = -1;
-  mgSearch.searched = false;
-  renderSearchResults();
-}
-
-async function runSearch(q) {
-  // seq 防竞态：慢查询晚回来时不许覆盖新查询的结果
-  const mine = ++mgSearch.seq;
-  try {
-    const hits = await searchStocks(q, { limit: 8 });
-    if (mine !== mgSearch.seq) return;
-    mgSearch.hits = hits;
-    mgSearch.idx = hits.length ? 0 : -1;
-    mgSearch.searched = true;
-    renderSearchResults();
-  } catch (err) {
-    if (mine !== mgSearch.seq) return;
-    console.warn('[search]', err);
-    clearSearchResults();
-  }
-}
-
-/** 绑定一次，靠事件委托活过 render() —— 输入框每次重渲染都是新元素 */
-function bindSearch() {
-  document.addEventListener('input', (e) => {
-    if (e.target.id !== 'mgCode') return;
-    const q = e.target.value.trim();
-    clearTimeout(mgSearch.timer);
-    if (!q) { mgSearch.seq++; clearSearchResults(); return; }
-    // 防抖：边打字边请求会把接口打满，250ms 是「停顿一下」的手感阈值
-    mgSearch.timer = setTimeout(() => runSearch(q), 250);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.target.id !== 'mgCode') return;
-    const n = mgSearch.hits.length;
-    if (e.key === 'Escape') { clearSearchResults(); return; }
-    if (!n) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      mgSearch.idx = (mgSearch.idx + (e.key === 'ArrowDown' ? 1 : n - 1)) % n;
-      renderSearchResults();
-    } else if (e.key === 'Enter' && mgSearch.idx >= 0) {
-      // 选中了联想项就用它；没选中则退回「直接输代码」的老路径
-      e.preventDefault();
-      const hit = mgSearch.hits[mgSearch.idx];
-      if (!findStock(hit.code)) addStock(hit.code);
-    }
-  });
-
-  // 点别处收起下拉
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.mg-search')) clearSearchResults();
-  });
-}
-
 /**
- * 加一只标的进自选股。搜索联想和「直接输代码」两条路都走这里。
- * 名称一律以行情接口返回的为准，不用搜索结果里的 —— 后者可能是简称。
+ * 加一只标的进自选股。搜索联想、直接输代码、即时测算里的「加入自选」
+ * 三条路都走这里。名称一律以行情接口返回的为准，不用搜索结果里的
+ * —— 后者可能是带空格的简称。
+ *
+ * 新标的的分红、财报、日线、周线全部只拉这一只（数据层按代码分别缓存），
+ * 而不是把整个自选股重拉一遍。即时测算过来的票通常连行情带分红都已在
+ * 缓存里，加进来是瞬间的事。
  */
-async function addStock(code) {
-  if (!code) { toast(t('err.badCode'), true); return; }
-  if (findStock(code)) { toast(t('mg.exists'), true); return; }
+async function addStock(code, { silentLoad = false } = {}) {
+  if (!code) { toast(t('err.badCode'), true); return false; }
+  if (findStock(code)) { toast(t('mg.exists'), true); return false; }
 
   const dpsRaw = parseFloat($('#mgDps')?.value);
   const btn = $('[data-act="add"]');
   btn?.setAttribute('disabled', '');
   try {
-    const q = await validateCode(code);
+    // 即时测算刚查过的票行情已在手上，不必再问一次接口
+    const q = State.data.quotes[code] || await validateCode(code);
     if (!q) throw new Error('no data');
     State.watchlist.push({
       code, zh: q.name, en: q.name,
@@ -5482,15 +5880,18 @@ async function addStock(code) {
     });
     State.data.quotes[code] = q;
     persist();
-    toast(t('mg.added', { name: q.name }));
-    if ($('#mgCode')) $('#mgCode').value = '';
+    if (!silentLoad) toast(t('mg.added', { name: q.name }));
     if ($('#mgDps')) $('#mgDps').value = '';
-    clearSearchResults();
     render();
-    // 新增标的的分红/财报要重新批量拉一次
-    refreshFundamentals();
+
+    refreshFundamentals([code]);
+    // 周线供股息率历史分位，日线供技术面与评分。以前这两样只在启动时拉，
+    // 中途加进来的票要刷新页面才有分位和技术面。
+    loadKlines([code], 'week').then(() => loadKlines([code], 'day'));
+    return true;
   } catch {
     toast(t('err.badCode'), true);
+    return false;
   } finally {
     btn?.removeAttribute('disabled');
   }
@@ -5514,12 +5915,22 @@ async function handleViewAction(act, data) {
       break;
     }
 
-    case 'pickHit':
-      await addStock(data.code);
+    // 「添加」按钮：等同于在搜索框里回车 —— 选中了联想项就用它，
+    // 没选中而输入本身是合法代码就直接加。两条路都在 submitSearch 里。
+    case 'add':
+      submitSearch();
       break;
 
-    case 'add':
-      await addStock(normalizeCode($('#mgCode')?.value));
+    case 'lookup':
+      await openLookup(data.code, data.name || '');
+      break;
+
+    case 'closeLookup':
+      closeLookup();
+      break;
+
+    case 'adoptLookup':
+      await adoptLookup();
       break;
 
     case 'del': {
@@ -5583,6 +5994,419 @@ async function handleViewAction(act, data) {
       break;
     }
   }
+}
+
+
+/* ==================================================================
+   77-search.js
+   ================================================================== */
+/* ============================================================
+   标的搜索 + 即时测算
+   ------------------------------------------------------------
+   全 A 股五千余只，让用户记住六位代码是不现实的，把票一只只加进
+   自选股才能看到股息率同样不现实 —— 大多数时候用户只想问一句
+   「这只票现在股息率多少」，问完就走。
+
+   于是这里做两件事：
+
+     1. 一个搜索框，名称 / 全拼 / 简拼 / 代码都能落到标的上；
+     2. 选中即算 —— 不进自选股，直接在股息页顶部长出一张完整的
+        股息卡（派息构成、税后、分位、派息率、档位目标价、分红历史），
+        看完可以「加入自选」，也可以直接关掉。
+
+   两个入口共用这一套组件，靠输入框上的 data-search-mode 区分落点：
+     look  即时测算（股息页）
+     add   直接加入自选股（管理页）
+
+   界面上的两个硬约束，都是被真实故障逼出来的：
+
+   · 下拉必须直接写 DOM，不能走 render()。后者整块替换 #main.innerHTML，
+     输入框会被重建，焦点与光标全丢，边打字边搜索根本没法用。
+   · 但 render() 仍会因为别的原因发生 —— 交易时段每 15 秒刷一次行情就
+     调一次。所以每次渲染后必须由 mountSearch() 把输入框的值、光标、
+     焦点和下拉状态原样装回去，否则用户打字打到一半就被行情刷新吞掉。
+   ============================================================ */
+
+const SEARCH_ID = 'stkSearch';
+const RESULTS_ID = 'stkResults';
+
+const Search = {
+  q: '',
+  /** 当前下拉里的条目：搜索结果或最近查过 */
+  hits: [],
+  /** 键盘高亮项下标，-1 表示没有选中 */
+  idx: -1,
+  /** 竞态令牌：慢查询晚回来时不许覆盖新查询的结果 */
+  seq: 0,
+  timer: null,
+  /** idle（未搜索/展示最近） | loading | done | error */
+  status: 'idle',
+  mode: 'look',
+  focused: false,
+  caret: 0,
+};
+
+/* ------------------------------ 结构 ------------------------------ */
+
+/**
+ * 搜索框。同一时刻页面上只会有一个（两个视图不会同时渲染），
+ * 所以用固定 id，事件全部委托到 document，跨 render() 存活。
+ */
+function renderSearchBox({ mode = 'look', label = '', hint = '', big = false } = {}) {
+  return `<div class="stk-search${big ? ' is-big' : ''}" data-search-root>
+    ${label ? `<label class="sr-label" for="${SEARCH_ID}">${esc(label)}</label>` : ''}
+    <div class="sr-field">
+      <span class="sr-ico" aria-hidden="true">⌕</span>
+      <input class="input sr-input" id="${SEARCH_ID}" type="text"
+             placeholder="${esc(hint)}" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="false" aria-controls="${RESULTS_ID}"
+             aria-autocomplete="list" aria-label="${esc(label || t('sr.label'))}"
+             data-search-mode="${esc(mode)}">
+      <span class="sr-busy" aria-hidden="true" hidden></span>
+      <button class="sr-clear" type="button" data-search-clear hidden
+              aria-label="${esc(t('sr.clear'))}" title="${esc(t('sr.clear'))}">×</button>
+    </div>
+    <div class="sr-panel" id="${RESULTS_ID}" role="listbox"
+         aria-label="${esc(t('sr.results'))}" hidden></div>
+  </div>`;
+}
+
+/** 一条候选。已在自选股里的仍然列出但不可选，比直接隐藏好 —— 否则用户会以为没搜到 */
+function hitRow(h, i) {
+  const owned = !!findStock(h.code);
+  const dead = owned && Search.mode === 'add';
+  return `<button type="button" class="sr-hit${i === Search.idx ? ' is-active' : ''}${dead ? ' is-owned' : ''}"
+    role="option" aria-selected="${i === Search.idx}" tabindex="-1"
+    data-hit-idx="${i}" ${dead ? 'disabled' : ''}>
+    <span class="hn">${esc(h.name || h.code)}</span>
+    <code class="hc">${esc(h.code)}</code>
+    ${h.pinyin ? `<span class="hp">${esc(h.pinyin)}</span>` : '<span class="hp"></span>'}
+    ${owned ? `<span class="badge">${esc(t('sr.owned'))}</span>` : ''}
+  </button>`;
+}
+
+function searchPanelHtml() {
+  if (Search.status === 'loading' && !Search.hits.length) {
+    return `<div class="sr-msg"><span class="sr-dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(t('sr.searching'))}</div>`;
+  }
+  if (Search.status === 'error') {
+    return `<div class="sr-msg sr-msg-err">${esc(t('sr.failed'))}</div>`;
+  }
+  if (Search.hits.length) {
+    const head = Search.status === 'idle'
+      ? `<div class="sr-head"><span>${esc(t('sr.recent'))}</span>
+           <button type="button" class="sr-mini" data-search-forget>${esc(t('sr.forget'))}</button></div>`
+      : '';
+    return head + Search.hits.map(hitRow).join('') +
+      `<div class="sr-foot">${esc(t('sr.tip'))}</div>`;
+  }
+  // 搜过了但一条都不剩，跟「还没开始搜」是两回事。泛词（「银行」）会被
+  // smartbox 排满 ETF，滤掉后就空了 —— 留个空白下拉用户只会以为接口坏了。
+  if (Search.status === 'done') return `<div class="sr-nohit">${esc(t('sr.noHit'))}</div>`;
+  return '';
+}
+
+/** 只重画下拉，不碰输入框本身 */
+function renderSearchPanel() {
+  const box = $('#' + RESULTS_ID);
+  const input = $('#' + SEARCH_ID);
+  if (!box) return;
+  const html = searchPanelHtml();
+  box.innerHTML = html;
+  box.hidden = !html;
+  input?.setAttribute('aria-expanded', html ? 'true' : 'false');
+  if (input) {
+    $('.sr-busy', input.parentNode).hidden = Search.status !== 'loading';
+    $('.sr-clear', input.parentNode).hidden = !Search.q;
+  }
+  // 键盘翻到视野外的条目要跟着滚
+  const active = $('.sr-hit.is-active', box);
+  if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
+}
+
+/** 收起下拉并丢弃在途查询 */
+function resetSearch({ keepQuery = false } = {}) {
+  Search.seq++;
+  clearTimeout(Search.timer);
+  Search.hits = [];
+  Search.idx = -1;
+  Search.status = 'idle';
+  if (!keepQuery) {
+    Search.q = '';
+    const input = $('#' + SEARCH_ID);
+    if (input) input.value = '';
+  }
+  renderSearchPanel();
+}
+
+/** 输入框为空时展示最近查过的标的，一键回看 */
+function showRecent() {
+  Search.hits = State.recent.map((r) => ({ ...r, recent: true }));
+  Search.idx = -1;
+  Search.status = 'idle';
+  renderSearchPanel();
+}
+
+/* ------------------------------ 取数 ------------------------------ */
+
+async function runSearch(q) {
+  const mine = ++Search.seq;
+  Search.status = 'loading';
+  renderSearchPanel();
+  try {
+    const hits = await searchStocks(q, { limit: CFG.searchLimit });
+    if (mine !== Search.seq) return;
+    Search.hits = hits;
+    Search.idx = hits.length ? 0 : -1;
+    Search.status = 'done';
+  } catch (err) {
+    if (mine !== Search.seq) return;
+    console.warn('[search]', err);
+    Search.hits = [];
+    Search.idx = -1;
+    Search.status = 'error';
+  }
+  renderSearchPanel();
+}
+
+/* ------------------------------ 选中 ------------------------------ */
+
+function pickSearchHit(hit) {
+  if (!hit?.code) return;
+  if (Search.mode === 'add') {
+    if (findStock(hit.code)) { toast(t('mg.exists'), true); return; }
+    resetSearch();
+    addStock(hit.code);
+    return;
+  }
+  resetSearch();
+  openLookup(hit.code, hit.name);
+}
+
+/**
+ * 没在下拉里选中任何一条就回车 —— 例如用户把代码整串打完直接敲回车，
+ * 联想还没回来。只要输入本身是个合法代码就直接走，不让用户等。
+ */
+function submitSearch() {
+  if (Search.idx >= 0 && Search.hits[Search.idx]) { pickSearchHit(Search.hits[Search.idx]); return; }
+  const code = normalizeCode(Search.q);
+  if (code) { pickSearchHit({ code, name: '' }); return; }
+  if (Search.q.trim()) toast(t('sr.noHit'), true);
+}
+
+function addRecent(code, name) {
+  if (!code) return;
+  State.recent = [{ code, name: name || code }, ...State.recent.filter((r) => r.code !== code)]
+    .slice(0, CFG.recentMax);
+  persist();
+}
+
+/* ------------------------------ 即时测算 ------------------------------ */
+
+let lookupSeq = 0;
+
+/**
+ * 查一只票的股息率。分三步落地，每步到货就重渲染一次：
+ *   行情 → 有价格，卡片先立起来
+ *   分红 → 有派息，股息率出数（主结果）
+ *   财报 / 周线 → 派息率与历史分位，锦上添花，晚到不挡主结果
+ *
+ * 全部串成一个 await 链会把「主结果」压在最慢的那一环后面 ——
+ * 实测东财财报接口单只票 1.6 秒，比分红慢一倍。
+ */
+async function openLookup(code, name = '') {
+  if (!code) return;
+  State.lookup = { code, name: name || code, phase: 'quote', error: null };
+  State.view = 'dividend';
+  addRecent(code, name);
+  persist();
+  render();
+  await loadLookup(code);
+}
+
+async function loadLookup(code) {
+  const mine = ++lookupSeq;
+  // 用户在数据回来之前又查了别的票 / 关掉了卡片 —— 旧结果一律不许落地
+  const stale = () => mine !== lookupSeq || State.lookup?.code !== code;
+
+  try {
+    const quotes = await withRetry(() => fetchQuotes([code]), 'lookup-quote');
+    if (stale()) return;
+    const q = quotes[code];
+    if (!q) throw new Error('no quote');
+    State.data.quotes[code] = q;
+    State.lookup.name = q.name || State.lookup.name;
+    State.lookup.phase = 'dividend';
+    addRecent(code, State.lookup.name);   // 用行情返回的正式简称覆盖联想里的名字
+    render();
+  } catch (err) {
+    if (stale()) return;
+    console.warn('[lookup]', code, err);
+    State.lookup.phase = 'error';
+    State.lookup.error = 'sr.lookupFail';
+    render();
+    return;
+  }
+
+  try {
+    Object.assign(State.data.dividends, await withRetry(() => fetchDividends([code]), 'lookup-div'));
+    if (stale()) return;
+    State.lookup.error = null;
+  } catch (err) {
+    if (stale()) return;
+    console.warn('[lookup-div]', code, err);
+    // 行情有了、分红没有：卡片照样立着，但必须说清楚股息率为什么是空的，
+    // 否则用户会以为「这只票不分红」——那是完全相反的结论。
+    State.lookup.error = 'sr.divFail';
+  }
+  State.lookup.phase = 'ready';
+  render();
+
+  fetchFinancials([code])
+    .then((fin) => {
+      if (stale()) return;
+      Object.assign(State.data.financials, fin);
+      render();
+    })
+    .catch((err) => console.warn('[lookup-fin]', code, err));
+
+  // 周线用来还原历史股息率序列，算当前分位
+  loadKlines([code], 'week');
+}
+
+function closeLookup() {
+  const code = State.lookup?.code;
+  lookupSeq++;                       // 在途请求作废
+  State.lookup = null;
+  // 即时测算时手改过的价格/派息随卡片一起丢掉 —— 这只票不在自选股里，
+  // 留着就是 localStorage 里一条谁也看不见、却会影响下次查询的孤儿覆盖值
+  if (code && !findStock(code)) {
+    delete State.overrides[code];
+    delete State.divHistory[code];
+  }
+  persist();
+  render();
+}
+
+/** 即时测算的票加进自选股：数据都在手上了，加完不必重拉 */
+async function adoptLookup() {
+  const code = State.lookup?.code;
+  if (!code) return;
+  await addStock(code, { silentLoad: true });
+  State.lookup = null;
+  render();
+}
+
+/* ------------------------------ 事件 ------------------------------ */
+
+/**
+ * 渲染**前**记下焦点是不是在搜索框里。
+ *
+ * 不能靠 focusout 事件判断：innerHTML 被替换时 Chrome 会在节点还挂在树上的
+ * 时候就派发一次 focusout，看起来和用户主动离开一模一样（isConnected 仍为 true，
+ * 拦不住）。于是每次行情刷新都把「用户正在输入」误判成「用户走了」，
+ * 焦点再也装不回去——实测就是这么丢的。
+ *
+ * 改成渲染前直接问 document.activeElement，没有歧义。
+ * 框还没渲染出来时（例如刚按 / 从别的模块切过来）保留调用方的意图不动。
+ */
+function captureSearchFocus() {
+  const input = $('#' + SEARCH_ID);
+  if (!input) return;
+  Search.focused = document.activeElement === input;
+  if (Search.focused) Search.caret = input.selectionStart ?? Search.caret;
+}
+
+/** 渲染后把输入框恢复原样 —— 值、光标、焦点、下拉，一样都不能少 */
+function mountSearch() {
+  const input = $('#' + SEARCH_ID);
+  if (!input) return;
+  Search.mode = input.dataset.searchMode || 'look';
+  if (input.value !== Search.q) input.value = Search.q;
+  if (Search.focused) {
+    input.focus();
+    try { input.setSelectionRange(Search.caret, Search.caret); } catch { /* 个别浏览器不支持 */ }
+  }
+  renderSearchPanel();
+}
+
+/** 把焦点送进搜索框；当前视图没有搜索框就先切到股息页 */
+function focusSearch() {
+  Search.focused = true;
+  const input = $('#' + SEARCH_ID);
+  if (input) { input.focus(); input.select(); return; }
+  State.view = 'dividend';
+  persist();
+  render();          // 渲染后 mountSearch() 会按 Search.focused 对焦
+}
+
+/** 绑定一次，靠事件委托活过 render() —— 输入框每次重渲染都是新元素 */
+function bindSearch() {
+  document.addEventListener('input', (e) => {
+    if (e.target.id !== SEARCH_ID) return;
+    Search.q = e.target.value;
+    Search.caret = e.target.selectionStart ?? Search.q.length;
+    clearTimeout(Search.timer);
+    const q = Search.q.trim();
+    if (!q) { Search.seq++; Search.status = 'idle'; showRecent(); return; }
+    // 防抖：边打字边请求会把接口打满，220ms 是「停顿一下」的手感阈值
+    Search.timer = setTimeout(() => runSearch(q), CFG.searchDebounceMs);
+    renderSearchPanel();               // 先把清除按钮亮出来
+  });
+
+  document.addEventListener('keydown', (e) => {
+    // 全局 `/` 唤起搜索。输入框里打斜杠是正常输入，不能抢
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable) {
+        e.preventDefault();
+        focusSearch();
+        return;
+      }
+    }
+    if (e.target.id !== SEARCH_ID) return;
+
+    if (e.key === 'Escape') { resetSearch(); e.target.blur(); return; }
+    if (e.key === 'Enter') { e.preventDefault(); submitSearch(); return; }
+
+    const n = Search.hits.length;
+    if (!n || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    e.preventDefault();
+    // idx 为 -1 时按下箭头应落到第 0 条：先归一到 0 再位移
+    const base = Search.idx < 0 ? (e.key === 'ArrowDown' ? -1 : 0) : Search.idx;
+    Search.idx = ((base + (e.key === 'ArrowDown' ? 1 : n - 1)) % n + n) % n;
+    renderSearchPanel();
+  });
+
+  document.addEventListener('click', (e) => {
+    const hit = e.target.closest('[data-hit-idx]');
+    if (hit) { pickSearchHit(Search.hits[+hit.dataset.hitIdx]); return; }
+
+    if (e.target.closest('[data-search-clear]')) {
+      resetSearch();
+      const input = $('#' + SEARCH_ID);
+      if (input) { input.focus(); showRecent(); }
+      return;
+    }
+
+    if (e.target.closest('[data-search-forget]')) {
+      State.recent = [];
+      persist();
+      resetSearch({ keepQuery: true });
+      return;
+    }
+
+    // 点别处收起下拉
+    if (!e.target.closest('[data-search-root]')) resetSearch({ keepQuery: true });
+  });
+
+  // 失焦不在这里处理：见 captureSearchFocus() —— focusout 分不清
+  // 「用户离开」和「render() 把输入框拆了」
+  document.addEventListener('focusin', (e) => {
+    if (e.target.id !== SEARCH_ID) return;
+    Search.focused = true;
+    if (!Search.q.trim()) showRecent();
+  });
 }
 
 
@@ -5673,6 +6497,9 @@ function render() {
     // 所有子元素的最近匹配，main 里每一次点击都会被当成「切模块」吞掉。
     const keepScroll = main.dataset.currentView === view.id ? window.scrollY : 0;
     main.dataset.currentView = view.id;
+    // 必须赶在 innerHTML 被替换之前问 —— 元素一没，焦点信息也就没了
+    captureSearchFocus();
+    const typing = captureTyping();
     try {
       main.innerHTML = view.render();
     } catch (err) {
@@ -5680,14 +6507,46 @@ function render() {
       main.innerHTML = `<div class="empty"><b>${esc(t('err.noData'))}</b><span>${esc(String(err && err.message || err))}</span></div>`;
     }
     if (keepScroll) window.scrollTo(0, keepScroll);
+    restoreTyping(typing);
     afterRender();
   }, 0);
 }
 
-/** 渲染后需要实测几何的部分 */
+/**
+ * 正在编辑的输入框：连值带光标一起接管过重渲染。
+ *
+ * 手工派息、实时价、档位、股数、成本价这些输入框只在 change（失焦或回车）
+ * 时才写进 State —— 这是对的，边打字边重算会让页面抖成一团。但代价是：
+ * 交易时段每 15 秒一次的行情刷新会整块换掉 #main，正在输入、还没提交的
+ * 那半截值连同焦点一起没了。用户打「4.9」打到一半，眼看着输入框跳回旧值。
+ *
+ * 所以渲染前把它记下来，渲染后原样放回去。只认 #main 里带 id 的输入框
+ * ——重渲染后要靠 id 找回同一个框；搜索框有自己的一套（Search.q 才是它的
+ * 真值来源，还要连下拉一起恢复），不在这里重复处理。
+ */
+function captureTyping() {
+  const a = document.activeElement;
+  if (!a || a.id === SEARCH_ID || !a.id || !a.matches?.('#main input, #main textarea')) return null;
+  return { id: a.id, value: a.value, start: a.selectionStart, end: a.selectionEnd };
+}
+
+function restoreTyping(snap) {
+  if (!snap) return;
+  const node = document.getElementById(snap.id);
+  if (!node) return;
+  node.value = snap.value;
+  node.focus();
+  // number 型输入框在部分浏览器上不支持选区操作，拿不到就算了
+  try { node.setSelectionRange(snap.start, snap.end); } catch { /* 忽略 */ }
+}
+
+/** 渲染后需要实测几何、或需要把 DOM 状态装回去的部分 */
 function afterRender() {
   mountCharts();
   mountLadders();
+  // #main.innerHTML 被整块换掉，搜索框是全新元素：值、光标、焦点、下拉
+  // 都要重新装回去，否则交易时段每 15 秒一次的行情刷新会打断用户输入
+  mountSearch();
 }
 
 function go(viewId) {
@@ -5701,6 +6560,9 @@ function go(viewId) {
 
 async function refreshQuotes({ silent = false } = {}) {
   const codes = [...State.watchlist.map((s) => s.code), ...INDICES.map((i) => i.code)];
+  // 即时测算的票不在自选股里，但它的卡片就摆在屏幕上 —— 不带上它，
+  // 那张卡的价格会一直停在查询那一刻，股息率跟着一起僵住
+  if (State.lookup?.code && !codes.includes(State.lookup.code)) codes.push(State.lookup.code);
   const btn = $('#btnRefresh');
   if (!silent) btn?.classList.add('is-busy');
   try {
@@ -5730,8 +6592,7 @@ async function refreshQuotes({ silent = false } = {}) {
  * 而分红总能成功。后果比超时本身更糟：质量维度整个缺失，评分被 blend()
  * 重新归一化后虚高（实测 58 → 69），界面上却看不出任何异常。
  */
-async function refreshFundamentals() {
-  const codes = State.watchlist.map((s) => s.code);
+async function refreshFundamentals(codes = State.watchlist.map((s) => s.code)) {
   if (!codes.length) return;
   for (const [key, fetcher] of [['dividends', fetchDividends], ['financials', fetchFinancials]]) {
     try {

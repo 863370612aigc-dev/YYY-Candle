@@ -67,9 +67,31 @@ const CFG = {
   /** 行情主机降级链 */
   quoteHosts: ['https://qt.gtimg.cn', 'https://web.sqt.gtimg.cn', 'https://sqt.gtimg.cn'],
   klineHost: 'https://web.ifzq.gtimg.cn',
-  /** 标的搜索（按名称/拼音/代码联想） */
+  /**
+   * 标的搜索用两个互补的联想源，见 searchStocks()：
+   *   腾讯 smartbox  认拼音（maotai / mt），中文行业词几乎只回 ETF
+   *   东财 suggest   认中文名与行业词（「银行」→ 招商银行…），完全不认拼音
+   * token 是东财自家网页写死在前端的公开值，跟着接口一起走。
+   */
   searchHost: 'https://smartbox.gtimg.cn',
+  emSearchHost: 'https://searchapi.eastmoney.com',
+  emSearchToken: 'D43BF722C8E33BDC906FB84D85E326E8',
+  searchTimeoutMs: 6000,
   emHost: 'https://datacenter-web.eastmoney.com',
+  /**
+   * 东财数据中心单次请求的返回行数上限。
+   * 实测服务端硬顶 500：pageSize 填 1500 也只回 500 行，且**不报错**——
+   * count 字段照实写 1190，data 里静默少了 690 行。谁也不会去比对这两个数，
+   * 于是历史被悄悄砍掉一截，分位、连续派息年数全部算错。
+   * 因此按「单只股票的最大行数」反推每批能放多少只代码。
+   */
+  em: {
+    maxRows: 500,
+    /** 单只票分红全历史实测 26~28 条（招行 26 / 平安银行 28），留一倍余量 */
+    dividendChunk: 8,
+    /** 单只票季报实测 101~102 条（1998 年至今），4 只即 ~408 行 */
+    financialChunk: 4,
+  },
   fetchTimeoutMs: 12000,
   /** 手工派息与接口实算偏差超过该比例即告警 */
   dpsDivergePct: 5,
@@ -78,4 +100,8 @@ const CFG = {
   /** K 线请求根数 */
   klineDays: 660,
   klineWeeks: 300,
+  /** 搜索联想：防抖间隔与最多保留的历史查询数 */
+  searchDebounceMs: 220,
+  searchLimit: 8,
+  recentMax: 8,
 };

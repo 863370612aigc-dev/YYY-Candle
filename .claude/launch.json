@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8099", "--directory", "docs"],
       "port": 8099
+    },
+    {
+      "name": "workbench-alt",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8100", "--directory", "docs"],
+      "port": 8100
     }
   ]
 }

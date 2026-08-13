@@ -250,27 +250,152 @@
   .dim { grid-template-columns: 50px 1fr 34px; }
 }
 
-/* —— 标的搜索联想 —— */
-.mg-search { position: relative; width: 260px; }
-.mg-results {
-  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
-  max-height: 300px; overflow: auto;
-  background: var(--surface); border-radius: var(--r-md);
-  box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(0,0,0,.28);
+/* ============================================================
+   标的搜索
+   ------------------------------------------------------------
+   两处复用：股息页的即时测算（is-big）与管理页的加入自选。
+   下拉是绝对定位的浮层，容器必须 position:relative + 足够的 z-index，
+   否则会被下方卡片的 box-shadow 叠上来。
+   ============================================================ */
+/* .card 默认 overflow:hidden（卡片圆角要裁掉内部方角），
+   而下拉是卡片内的绝对定位浮层 —— 不解开这一层，下拉会被齐着卡片下沿切掉 */
+.lookup-bar, .mg-form-card { overflow: visible; }
+
+.stk-search { position: relative; width: 260px; }
+.stk-search.is-big { width: 100%; max-width: 520px; }
+.sr-label {
+  display: block; margin-bottom: 4px;
+  font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .02em;
+}
+.sr-field { position: relative; display: flex; align-items: center; }
+.sr-input { padding-left: 28px; padding-right: 30px; }
+.stk-search.is-big .sr-input {
+  padding-top: 9px; padding-bottom: 9px; padding-left: 34px;
+  font-size: var(--fs-md); border-radius: var(--r-md);
+}
+.sr-ico {
+  position: absolute; left: 9px; z-index: 1;
+  font-size: 15px; line-height: 1; color: var(--ink-3); pointer-events: none;
+}
+.stk-search.is-big .sr-ico { left: 12px; font-size: 17px; }
+.sr-clear {
+  position: absolute; right: 4px; width: 22px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: var(--r-sm); background: transparent;
+  color: var(--ink-3); font-size: 17px; line-height: 1; cursor: pointer;
+}
+.sr-clear:hover { color: var(--ink); background: var(--line-2); }
+/* 忙碌指示器压在清除按钮左边，两者不会同时抢同一个位置 */
+.sr-busy {
+  position: absolute; right: 30px; width: 12px; height: 12px;
+  border-radius: 50%; border: 2px solid var(--line-strong);
+  border-top-color: var(--accent); animation: spin .7s linear infinite;
+}
+.stk-search.is-big .sr-busy { right: 34px; }
+
+.sr-panel {
+  position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 60;
+  max-height: 340px; overflow: auto;
+  background: var(--overlay); border-radius: var(--r-md);
+  /* 用 shadow-3 而不是写死的 rgba：浅色面上一层深黑投影会糊成一团脏灰 */
+  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-3);
   padding: 4px;
 }
-.mg-hit {
-  display: grid; grid-template-columns: 1fr auto auto; gap: var(--sp-2);
+.sr-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 9px 4px; font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.sr-mini {
+  border: 0; background: transparent; color: var(--ink-3);
+  font-size: var(--fs-xxs); cursor: pointer; text-transform: none;
+}
+.sr-mini:hover { color: var(--accent); }
+.sr-hit {
+  display: grid; grid-template-columns: 1fr auto auto auto; gap: var(--sp-2);
   align-items: center; width: 100%; text-align: left;
-  padding: 7px 9px; border: 0; border-radius: var(--r-sm);
+  padding: 8px 9px; border: 0; border-radius: var(--r-sm);
   background: transparent; color: var(--ink); cursor: pointer;
   font-size: var(--fs-sm);
 }
-.mg-hit:hover:not(:disabled), .mg-hit.is-active { background: var(--accent-wash); }
-.mg-hit .hn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mg-hit .hc { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-3); }
-.mg-hit .hp { font-size: var(--fs-xxs); color: var(--ink-3); text-transform: uppercase; }
-/* 已在自选股里的仍然显示，但不可点——比直接隐藏更好，
+.sr-hit:hover:not(:disabled), .sr-hit.is-active { background: var(--accent-wash); }
+.sr-hit .hn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-hit .hc { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-3); }
+.sr-hit .hp { font-size: var(--fs-xxs); color: var(--ink-3); text-transform: uppercase; }
+/* 已在自选股里的仍然列出，加入自选模式下不可点——比直接隐藏好，
    否则用户搜不到会以为是接口没返回 */
-.mg-hit.is-owned { opacity: .5; cursor: default; }
-.mg-nohit { padding: 10px 11px; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.6; }
+.sr-hit.is-owned { opacity: .5; cursor: default; }
+.sr-nohit, .sr-msg {
+  padding: 10px 11px; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.6;
+}
+.sr-msg { display: flex; align-items: center; gap: var(--sp-2); }
+.sr-msg-err { color: var(--st-warning); }
+.sr-foot {
+  padding: 6px 9px 4px; margin-top: 2px; border-top: 1px solid var(--line-2);
+  font-size: var(--fs-xxs); color: var(--ink-3);
+}
+/* 三点等待动画。比转圈更安静，适合放在文字旁边 */
+.sr-dots { display: inline-flex; gap: 3px; }
+.sr-dots i {
+  width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3);
+  animation: srDot 1s var(--ease) infinite;
+}
+.sr-dots i:nth-child(2) { animation-delay: .15s; }
+.sr-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes srDot { 50% { opacity: .25; transform: translateY(-2px); } }
+
+/* ============================ 即时测算 ============================ */
+.lookup { display: flex; flex-direction: column; gap: var(--sp-4); }
+.lookup-bar { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; }
+.lookup-idle { display: flex; flex-direction: column; gap: var(--sp-3); }
+.lookup-idle p {
+  font-size: var(--fs-sm); color: var(--ink-3); line-height: 1.7; margin: 0;
+  max-width: 76ch;
+}
+.lookup-recent { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.lookup-recent .k {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.chip {
+  padding: 4px 10px; border-radius: var(--r-pill);
+  background: var(--raised); color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-xs); cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.chip:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* 即时测算的卡片不是自选股，用一条强调色左边框把它跟下面的池子分开 */
+.dcard-preview { box-shadow: var(--shadow-2), 0 0 0 1px var(--line); }
+.dcard-preview::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: var(--accent);
+}
+.dcard-preview { position: relative; }
+.lookup-err {
+  display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+  padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--st-warning) 10%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-warning) 30%, transparent);
+  font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.6;
+}
+.lookup-err .ic { color: var(--st-warning); }
+.lookup-err .spacer { flex: 1; }
+.dcard-loading {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  padding: var(--sp-4); font-size: var(--fs-xs); color: var(--ink-3);
+}
+/* 骨架条：数据在路上时先占住卡片高度，避免结果到货时页面整体跳动 */
+.sk-rows { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); }
+.sk-rows i {
+  height: 10px; border-radius: var(--r-pill); background: var(--raised);
+  animation: pulse 1.4s var(--ease) infinite;
+}
+.sk-rows i:nth-child(2) { width: 72%; }
+.sk-rows i:nth-child(3) { width: 45%; }
+
+@media (max-width: 720px) {
+  .stk-search, .stk-search.is-big { width: 100%; max-width: none; }
+  .sr-panel { max-height: 60vh; }
+}

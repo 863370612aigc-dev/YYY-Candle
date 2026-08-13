@@ -9,7 +9,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadApp, plain } from './harness.mjs';
 
-const FILES = ['00-config.js', '20-store.js', '76-view-manage.js'];
+/* normalizeCode 住在数据层（30-api.js）：搜索、即时测算、导入 JSON 共用它 */
+const FILES = ['00-config.js', '20-store.js', '30-api.js', '76-view-manage.js'];
 const load = (env) => loadApp(FILES, env);
 
 /* ============================================================
@@ -313,4 +314,49 @@ test('normalizeCode：认不出来的一律给 null，绝不猜', () => {
   for (const bad of ['', '  ', null, undefined, '12345', '1234567', 'AAPL', 'sh12345', 'us600795', '600795.SH', '100000']) {
     assert.equal(normalizeCode(bad), null, `${JSON.stringify(bad)} 应当给 null`);
   }
+});
+
+/* ============================================================
+   最近查过的标的
+   ------------------------------------------------------------
+   即时测算是「问完就走」的动作，标的不会进自选股。所以这份记录是
+   用户回看上一只票的唯一入口，必须跟着存档走。
+   ============================================================ */
+
+test('recent：跟着存档往返，形状不对的条目在 restore 时被剔掉', () => {
+  const app = load();
+  app.restore();
+  app.State.recent = [{ code: 'sh600519', name: '贵州茅台' }, { code: 'sz000651', name: '格力电器' }];
+  app.persist();
+
+  const b = load();
+  b.__env.localStorage.setItem(b.APP.storeKey, app.__env.localStorage.getItem(app.APP.storeKey));
+  b.restore();
+  assert.deepEqual(plain(b.State.recent), [
+    { code: 'sh600519', name: '贵州茅台' },
+    { code: 'sz000651', name: '格力电器' },
+  ]);
+
+  // 手改过的存档：缺 code 的条目直接丢，缺 name 的用代码兜底
+  const c = load();
+  c.__env.localStorage.setItem(c.APP.storeKey, JSON.stringify({
+    recent: [{ name: '没有代码' }, { code: 'sh600036' }, null, 'garbage'],
+  }));
+  c.restore();
+  assert.deepEqual(plain(c.State.recent), [{ code: 'sh600036', name: 'sh600036' }]);
+});
+
+test('recent：旧存档没有这个字段时给空数组，不是 undefined', () => {
+  const app = load();
+  app.__env.localStorage.setItem(app.APP.storeKey, JSON.stringify({ watchlist: [] }));
+  app.restore();
+  assert.deepEqual(plain(app.State.recent), []);
+});
+
+test('recent：restore 时截到上限，手改的存档塞不进一份无限长的历史', () => {
+  const app = load();
+  const many = Array.from({ length: 50 }, (_, i) => ({ code: 'sh6000' + String(i).padStart(2, '0'), name: 'x' }));
+  app.__env.localStorage.setItem(app.APP.storeKey, JSON.stringify({ recent: many }));
+  app.restore();
+  assert.equal(app.State.recent.length, app.CFG.recentMax);
 });

@@ -38,9 +38,10 @@ const NAMES = [
   'scoreTechnical', 'scoreMomentum', 'techOf', 'scoreOf', 'scoreVerdict', 'redFlags', 'buildLadder',
   'posNum', 'positionOf', 'hasPositions', 'sumOf', 'portfolioStats',
   'parseQuote', 'parseQuoteTime', 'parseKline', 'marketStatus', 'beijingNow', 'quoteTimestamp',
-  'cacheGet', 'cacheSet', 'memCache', 'withRetry',
-  'parseSearchHit', 'parseSearchHits', 'searchStocks',
-  'normalizeCode',
+  'cacheGet', 'cacheSet', 'memCache', 'withRetry', 'pruneCache',
+  'parseSearchHit', 'parseSearchHits', 'searchStocks', 'parseEmSuggest', 'emSuggestCode',
+  'normalizeCode', 'codeOf', 'fetchQuotes', 'fetchDividends', 'fetchFinancials',
+  'fetchEmByCode', 'groupByCode', 'validateCode',
 ];
 
 /**
@@ -115,6 +116,22 @@ function makeBrowserEnv({ hash = '', lang = 'zh-CN', prefersLight = false } = {}
         arrayBuffer: async () => new TextEncoder().encode(body).buffer,
       });
     },
+
+    /**
+     * 让接下来的 httpGet 拿到 JSON（东财数据中心）。
+     * reply 收到请求 URL，返回要序列化的对象；同时把每次调用记进 calls，
+     * 用来断言「发了几次请求、每次带了哪些代码」——分批逻辑全靠这个验。
+     */
+    stubJson(reply) {
+      env.calls = [];
+      env.fetchImpl = (url) => {
+        env.calls.push(String(url));
+        const body = reply(String(url), env.calls.length);
+        if (body instanceof Error) throw body;
+        return { ok: true, text: async () => JSON.stringify(body) };
+      };
+    },
+    calls: [],
   };
   return env;
 }

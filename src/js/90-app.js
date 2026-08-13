@@ -82,6 +82,9 @@ function render() {
     // 所有子元素的最近匹配，main 里每一次点击都会被当成「切模块」吞掉。
     const keepScroll = main.dataset.currentView === view.id ? window.scrollY : 0;
     main.dataset.currentView = view.id;
+    // 必须赶在 innerHTML 被替换之前问 —— 元素一没，焦点信息也就没了
+    captureSearchFocus();
+    const typing = captureTyping();
     try {
       main.innerHTML = view.render();
     } catch (err) {
@@ -89,14 +92,46 @@ function render() {
       main.innerHTML = `<div class="empty"><b>${esc(t('err.noData'))}</b><span>${esc(String(err && err.message || err))}</span></div>`;
     }
     if (keepScroll) window.scrollTo(0, keepScroll);
+    restoreTyping(typing);
     afterRender();
   }, 0);
 }
 
-/** 渲染后需要实测几何的部分 */
+/**
+ * 正在编辑的输入框：连值带光标一起接管过重渲染。
+ *
+ * 手工派息、实时价、档位、股数、成本价这些输入框只在 change（失焦或回车）
+ * 时才写进 State —— 这是对的，边打字边重算会让页面抖成一团。但代价是：
+ * 交易时段每 15 秒一次的行情刷新会整块换掉 #main，正在输入、还没提交的
+ * 那半截值连同焦点一起没了。用户打「4.9」打到一半，眼看着输入框跳回旧值。
+ *
+ * 所以渲染前把它记下来，渲染后原样放回去。只认 #main 里带 id 的输入框
+ * ——重渲染后要靠 id 找回同一个框；搜索框有自己的一套（Search.q 才是它的
+ * 真值来源，还要连下拉一起恢复），不在这里重复处理。
+ */
+function captureTyping() {
+  const a = document.activeElement;
+  if (!a || a.id === SEARCH_ID || !a.id || !a.matches?.('#main input, #main textarea')) return null;
+  return { id: a.id, value: a.value, start: a.selectionStart, end: a.selectionEnd };
+}
+
+function restoreTyping(snap) {
+  if (!snap) return;
+  const node = document.getElementById(snap.id);
+  if (!node) return;
+  node.value = snap.value;
+  node.focus();
+  // number 型输入框在部分浏览器上不支持选区操作，拿不到就算了
+  try { node.setSelectionRange(snap.start, snap.end); } catch { /* 忽略 */ }
+}
+
+/** 渲染后需要实测几何、或需要把 DOM 状态装回去的部分 */
 function afterRender() {
   mountCharts();
   mountLadders();
+  // #main.innerHTML 被整块换掉，搜索框是全新元素：值、光标、焦点、下拉
+  // 都要重新装回去，否则交易时段每 15 秒一次的行情刷新会打断用户输入
+  mountSearch();
 }
 
 function go(viewId) {
@@ -110,6 +145,9 @@ function go(viewId) {
 
 async function refreshQuotes({ silent = false } = {}) {
   const codes = [...State.watchlist.map((s) => s.code), ...INDICES.map((i) => i.code)];
+  // 即时测算的票不在自选股里，但它的卡片就摆在屏幕上 —— 不带上它，
+  // 那张卡的价格会一直停在查询那一刻，股息率跟着一起僵住
+  if (State.lookup?.code && !codes.includes(State.lookup.code)) codes.push(State.lookup.code);
   const btn = $('#btnRefresh');
   if (!silent) btn?.classList.add('is-busy');
   try {
@@ -139,8 +177,7 @@ async function refreshQuotes({ silent = false } = {}) {
  * 而分红总能成功。后果比超时本身更糟：质量维度整个缺失，评分被 blend()
  * 重新归一化后虚高（实测 58 → 69），界面上却看不出任何异常。
  */
-async function refreshFundamentals() {
-  const codes = State.watchlist.map((s) => s.code);
+async function refreshFundamentals(codes = State.watchlist.map((s) => s.code)) {
   if (!codes.length) return;
   for (const [key, fetcher] of [['dividends', fetchDividends], ['financials', fetchFinancials]]) {
     try {

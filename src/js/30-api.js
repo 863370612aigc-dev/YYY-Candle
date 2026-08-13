@@ -63,8 +63,32 @@ function cacheGet(key, ttl) {
 function cacheSet(key, val) {
   const rec = { at: Date.now(), val };
   memCache.set(key, rec);
-  try { localStorage.setItem('cache:' + key, JSON.stringify(rec)); }
-  catch { /* 配额满时仅保留内存缓存 */ }
+  const raw = JSON.stringify(rec);
+  try {
+    localStorage.setItem('cache:' + key, raw);
+  } catch {
+    // 配额满。以前这里直接吞掉——于是从此刻起**所有**写入都失败，
+    // 缓存静默退化成纯内存，每次刷新页面都要重拉一遍全部历史数据。
+    // 逐只标的缓存之后（查得越多键越多）这天迟早会到，所以先清一半最旧的再试。
+    pruneCache();
+    try { localStorage.setItem('cache:' + key, raw); } catch { /* 仍然写不进就只留内存 */ }
+  }
+}
+
+/** 按写入时间清掉最旧的一半 cache: 条目；用户的存档（storeKey）不在此列 */
+function pruneCache() {
+  const items = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('cache:')) continue;
+      let at = 0;
+      try { at = JSON.parse(localStorage.getItem(k))?.at || 0; } catch { /* 损坏的条目当最旧处理 */ }
+      items.push([k, at]);
+    }
+    items.sort((a, b) => a[1] - b[1]);
+    for (const [k] of items.slice(0, Math.ceil(items.length / 2))) localStorage.removeItem(k);
+  } catch { /* 隐私模式下 localStorage 整个不可用 */ }
 }
 
 /* ------------------------------ 交易时段 ------------------------------ */
@@ -224,6 +248,37 @@ async function fetchKline(code, period = 'day') {
 
 const codeOf = (c) => c.replace(/^(sh|sz|bj)/i, '');
 
+/**
+ * 把用户输入的代码规范化成 shXXXXXX / szXXXXXX / bjXXXXXX。
+ *
+ * 放在数据层而不是管理页：搜索、即时测算、导入 JSON 三处都要用它，
+ * 而它本身只关心「这串数字属于哪个交易所」，跟界面无关。
+ */
+function normalizeCode(raw) {
+  const s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
+  if (!s) return null;
+  if (/^(sh|sz|bj)\d{6}$/.test(s)) return s;
+  const m = s.match(/^(\d{6})$/);
+  if (!m) return null;
+  const n = m[1];
+  // 6 开头沪市（含 688 科创板），900 开头沪B；
+  // 0/2/3 开头深市；4/8 开头北交所老代码段，92 开头是北交所新代码段。
+  //
+  // 92 必须排在 9 前面：北交所 2023 年把 430/83x 段陆续换成了 920xxx，
+  // 光看首位当成沪市，拼出来的 sh920047 在行情接口上查无此票
+  // ——而 bj920047 是有的（诺思兰德）。
+  // 其余（1 开头的深市 ETF、5 开头的沪市 ETF/基金）一律不认：
+  // 本工具只算 A 股个股，让它们进来只会看到一片破折号。
+  if (/^92/.test(n)) return 'bj' + n;
+  if (/^(6|9)/.test(n)) return 'sh' + n;
+  if (/^(0|2|3)/.test(n)) return 'sz' + n;
+  if (/^(4|8)/.test(n)) return 'bj' + n;
+  return null;
+}
+
+/** 东财「返回数据为空」的业务码。空结果不是错误，见 emReport 里的说明 */
+const EM_EMPTY = 9201;
+
 async function emReport(reportName, columns, filter, { pageSize = 200, sort = '', sortType = -1 } = {}) {
   const p = new URLSearchParams({
     reportName,
@@ -236,92 +291,151 @@ async function emReport(reportName, columns, filter, { pageSize = 200, sort = ''
   });
   if (sort) { p.set('sortColumns', sort); p.set('sortTypes', String(sortType)); }
   const json = await httpGet(`${CFG.emHost}/api/data/v1/get?${p}`, { as: 'json' });
+  // 「一行都没有」被上游当成失败报回来：success=false, code=9201, message="返回数据为空"。
+  // 这不是故障，是一个合法答案 —— 从没分过红的票、刚上市还没出过财报的票都会走到这里。
+  // 当成错误处理的后果是反的：界面会说「分红数据没取到，稍后重试」，
+  // 而用户读到的意思是「这只票的分红查不出来」，跟「这只票不分红」正好相反；
+  // 批量取数那边还会因此认定整批失败、不写缓存，于是每次打开页面都白跑一趟。
+  // 认 code 而不是认那句中文：9201 是空结果，9501 是报表名写错，两者不能混。
+  if (json?.code === EM_EMPTY) return [];
   if (json?.success === false) throw new Error(json.message || 'eastmoney error');
   return json?.result?.data ?? [];
 }
 
 const inList = (codes) => `(SECURITY_CODE in (${codes.map((c) => `"${codeOf(c)}"`).join(',')}))`;
 
-/** 分红送配全历史（含尚未除息的预案） */
-async function fetchDividends(codes) {
-  if (!codes.length) return {};
-  const key = 'div:' + codes.map(codeOf).sort().join(',');
-  const hit = cacheGet(key, CFG.ttl.dividend);
-  if (hit) return hit;
-
-  const rows = await emReport(
-    'RPT_SHAREBONUS_DET',
-    'SECURITY_CODE,SECURITY_NAME_ABBR,PRETAX_BONUS_RMB,EX_DIVIDEND_DATE,REPORT_DATE,PLAN_NOTICE_DATE,ASSIGN_PROGRESS,IMPL_PLAN_PROFILE,BASIC_EPS',
-    inList(codes),
-    { pageSize: 400, sort: 'PLAN_NOTICE_DATE', sortType: -1 },
-  );
-
+/**
+ * 东财报表的通用取数：**逐只缓存 + 按行数上限分批**。
+ *
+ * 两件事必须一起做，缺一个都会出错：
+ *
+ * 1. 逐只缓存。以前缓存键是整串代码拼起来的（`div:600036,600690,…`），
+ *    自选股一变键就变，命中率归零——加一只票要把全部十几只重拉一遍，
+ *    而「输入代码即时测算」会让这种情况变成每查一只发生一次。
+ *    改成一只一个键，加票只拉新票，查过的票永远是命中。
+ *
+ * 2. 按 CFG.em.maxRows 反推每批代码数。服务端 500 行硬顶且不报错
+ *    （见 CFG.em 注释），一批塞太多只会静默丢历史。
+ *
+ * 单批失败不影响其他批：拿到多少算多少，没拿到的不写缓存，下次自然重试。
+ * 全军覆没才抛错，让调用方能显示「接口失败」而不是「这些票都没分红」。
+ */
+async function fetchEmByCode(codes, { ns, ttl, chunkSize, run }) {
   const out = {};
-  for (const c of codes) out[c] = [];
-  const byPlain = {};
-  for (const c of codes) byPlain[codeOf(c)] = c;
+  const missing = [];
+  for (const c of codes) {
+    const hit = cacheGet(`${ns}:${codeOf(c)}`, ttl);
+    if (hit) out[c] = hit;
+    else missing.push(c);
+  }
+  if (!missing.length) return out;
 
+  let lastErr = null;
+  let okBatches = 0;
+  for (let i = 0; i < missing.length; i += chunkSize) {
+    const chunk = missing.slice(i, i + chunkSize);
+    try {
+      const grouped = await run(chunk);
+      for (const c of chunk) {
+        out[c] = grouped[c] || [];
+        cacheSet(`${ns}:${codeOf(c)}`, out[c]);
+      }
+      okBatches++;
+    } catch (err) {
+      lastErr = err;
+      console.warn(`[${ns}] 批次失败`, chunk, err);
+    }
+  }
+  if (lastErr && !okBatches) throw lastErr;
+  return out;
+}
+
+/** 把报表行按证券代码归位到完整代码（sh600036）下 */
+function groupByCode(rows, codes, mapRow) {
+  const out = {};
+  const byPlain = {};
+  for (const c of codes) { out[c] = []; byPlain[codeOf(c)] = c; }
   for (const r of rows) {
     const full = byPlain[r.SECURITY_CODE];
     if (!full) continue;
-    out[full].push({
-      dps: (r.PRETAX_BONUS_RMB ?? 0) / 10,          // 「10派X元」→ 每股
-      exDate: r.EX_DIVIDEND_DATE ? r.EX_DIVIDEND_DATE.slice(0, 10) : null,
-      reportDate: r.REPORT_DATE ? r.REPORT_DATE.slice(0, 10) : null,
-      noticeDate: r.PLAN_NOTICE_DATE ? r.PLAN_NOTICE_DATE.slice(0, 10) : null,
-      progress: r.ASSIGN_PROGRESS || '',
-      profile: r.IMPL_PLAN_PROFILE || '',
-      eps: r.BASIC_EPS ?? null,
-      name: r.SECURITY_NAME_ABBR || '',
-    });
+    out[full].push(mapRow(r));
   }
-  for (const c of codes) {
-    out[c].sort((a, b) => (b.exDate || b.noticeDate || '').localeCompare(a.exDate || a.noticeDate || ''));
-  }
-  cacheSet(key, out);
   return out;
+}
+
+/** 行数贴到上限就说明可能被截断——静默少数据是这一层最贵的故障 */
+function warnIfTruncated(label, rows, codes) {
+  if (rows.length >= CFG.em.maxRows) {
+    console.warn(`[${label}] 返回 ${rows.length} 行已达上限，历史可能被截断:`, codes.join(','));
+  }
+}
+
+/** 分红送配全历史（含尚未除息的预案） */
+async function fetchDividends(codes) {
+  if (!codes.length) return {};
+  return fetchEmByCode(codes, {
+    ns: 'div1',
+    ttl: CFG.ttl.dividend,
+    chunkSize: CFG.em.dividendChunk,
+    run: async (chunk) => {
+      const rows = await emReport(
+        'RPT_SHAREBONUS_DET',
+        'SECURITY_CODE,SECURITY_NAME_ABBR,PRETAX_BONUS_RMB,EX_DIVIDEND_DATE,REPORT_DATE,PLAN_NOTICE_DATE,ASSIGN_PROGRESS,IMPL_PLAN_PROFILE,BASIC_EPS',
+        inList(chunk),
+        { pageSize: CFG.em.maxRows, sort: 'PLAN_NOTICE_DATE', sortType: -1 },
+      );
+      warnIfTruncated('dividends', rows, chunk);
+      const out = groupByCode(rows, chunk, (r) => ({
+        dps: (r.PRETAX_BONUS_RMB ?? 0) / 10,          // 「10派X元」→ 每股
+        exDate: r.EX_DIVIDEND_DATE ? r.EX_DIVIDEND_DATE.slice(0, 10) : null,
+        reportDate: r.REPORT_DATE ? r.REPORT_DATE.slice(0, 10) : null,
+        noticeDate: r.PLAN_NOTICE_DATE ? r.PLAN_NOTICE_DATE.slice(0, 10) : null,
+        progress: r.ASSIGN_PROGRESS || '',
+        profile: r.IMPL_PLAN_PROFILE || '',
+        eps: r.BASIC_EPS ?? null,
+        name: r.SECURITY_NAME_ABBR || '',
+      }));
+      for (const c of chunk) {
+        out[c].sort((a, b) => (b.exDate || b.noticeDate || '').localeCompare(a.exDate || a.noticeDate || ''));
+      }
+      return out;
+    },
+  });
 }
 
 /** 业绩报表（EPS / BPS / ROE / 营收同比 / 净利同比） */
 async function fetchFinancials(codes) {
   if (!codes.length) return {};
-  const key = 'fin:' + codes.map(codeOf).sort().join(',');
-  const hit = cacheGet(key, CFG.ttl.financial);
-  if (hit) return hit;
-
-  const rows = await emReport(
-    'RPT_LICO_FN_CPD',
-    'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
-    inList(codes),
-    { pageSize: 400, sort: 'REPORTDATE', sortType: -1 },
-  );
-
-  const out = {};
-  for (const c of codes) out[c] = [];
-  const byPlain = {};
-  for (const c of codes) byPlain[codeOf(c)] = c;
-
-  for (const r of rows) {
-    const full = byPlain[r.SECURITY_CODE];
-    if (!full) continue;
-    out[full].push({
-      date: r.REPORTDATE ? r.REPORTDATE.slice(0, 10) : null,
-      // 公告日 —— 算历史 PE/PB 分位时必须用它做时点对齐，
-      // 否则会把还没披露的财报用在更早的股价上（前视偏差）
-      noticeDate: r.NOTICE_DATE ? r.NOTICE_DATE.slice(0, 10) : null,
-      q: r.QDATE || '',
-      eps: r.BASIC_EPS ?? null,          // 当期累计每股收益
-      bps: r.BPS ?? null,
-      roe: r.WEIGHTAVG_ROE ?? null,      // 加权 ROE（累计）
-      revYoY: r.YSTZ ?? null,            // 营收同比 %
-      profitYoY: r.SJLTZ ?? null,        // 净利同比 %
-      revenue: r.TOTAL_OPERATE_INCOME ?? null,
-      profit: r.PARENT_NETPROFIT ?? null,
-    });
-  }
-  for (const c of codes) out[c].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  cacheSet(key, out);
-  return out;
+  return fetchEmByCode(codes, {
+    ns: 'fin1',
+    ttl: CFG.ttl.financial,
+    chunkSize: CFG.em.financialChunk,
+    run: async (chunk) => {
+      const rows = await emReport(
+        'RPT_LICO_FN_CPD',
+        'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
+        inList(chunk),
+        { pageSize: CFG.em.maxRows, sort: 'REPORTDATE', sortType: -1 },
+      );
+      warnIfTruncated('financials', rows, chunk);
+      const out = groupByCode(rows, chunk, (r) => ({
+        date: r.REPORTDATE ? r.REPORTDATE.slice(0, 10) : null,
+        // 公告日 —— 算历史 PE/PB 分位时必须用它做时点对齐，
+        // 否则会把还没披露的财报用在更早的股价上（前视偏差）
+        noticeDate: r.NOTICE_DATE ? r.NOTICE_DATE.slice(0, 10) : null,
+        q: r.QDATE || '',
+        eps: r.BASIC_EPS ?? null,          // 当期累计每股收益
+        bps: r.BPS ?? null,
+        roe: r.WEIGHTAVG_ROE ?? null,      // 加权 ROE（累计）
+        revYoY: r.YSTZ ?? null,            // 营收同比 %
+        profitYoY: r.SJLTZ ?? null,        // 净利同比 %
+        revenue: r.TOTAL_OPERATE_INCOME ?? null,
+        profit: r.PARENT_NETPROFIT ?? null,
+      }));
+      for (const c of chunk) out[c].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      return out;
+    },
+  });
 }
 
 /** 校验一个代码是否有效（用于「添加股票」） */
@@ -381,16 +495,14 @@ function parseSearchHits(hint, limit = 10) {
 }
 
 /**
- * 取 smartbox 的联想结果。
+ * 注入一个 <script> 并等它跑完。
  *
- * 用 <script> 而不是 fetch：这个端点**不返回 Access-Control-Allow-Origin**
- * （行情端点 qt.gtimg.cn 返回，容易想当然），fetch 会被 CORS 直接挡死。
- * 而它的响应体正好是一句 `v_hint="..."` 的全局赋值，script 标签不受同源策略
- * 约束，加载即执行，读 window.v_hint 就拿到了。
- *
- * charset 必须显式声明 gbk，否则中文名会变成乱码。
+ * 两个联想端点都**不返回 Access-Control-Allow-Origin**（行情端点
+ * qt.gtimg.cn 返回，很容易想当然），fetch 会被 CORS 直接挡死。
+ * 而 script 标签不受同源策略约束，加载即执行 —— 响应体本身就是
+ * 一句全局赋值或一次函数调用，跑完读结果即可。
  */
-function fetchSearchHint(q, timeout = 6000) {
+function loadScript(src, { charset = '', timeout = CFG.searchTimeoutMs } = {}) {
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
     let done = false;
@@ -401,25 +513,126 @@ function fetchSearchHint(q, timeout = 6000) {
       s.remove();
       fn(arg);
     };
-    const timer = setTimeout(() => finish(reject, new Error('search timeout')), timeout);
-
-    s.charset = 'gbk';
-    s.src = `${CFG.searchHost}/s3/?t=all&q=${encodeURIComponent(q)}`;
-    // onload 在脚本执行之后触发，此时 v_hint 已被赋值
-    s.onload = () => finish(resolve, window.v_hint || '');
-    s.onerror = () => finish(reject, new Error('search failed'));
+    const timer = setTimeout(() => finish(reject, new Error('script timeout')), timeout);
+    if (charset) s.charset = charset;   // smartbox 是 GBK，不声明中文名会变乱码
+    s.src = src;
+    s.onload = () => finish(resolve, null);
+    s.onerror = () => finish(reject, new Error('script failed'));
     document.head.appendChild(s);
   });
 }
 
+/** 腾讯 smartbox：响应体是一句 `v_hint="…"`，脚本跑完读全局变量 */
+async function fetchSearchHint(q, timeout = CFG.searchTimeoutMs) {
+  await loadScript(`${CFG.searchHost}/s3/?t=all&q=${encodeURIComponent(q)}`, { charset: 'gbk', timeout });
+  // onload 在脚本执行之后触发，此时 v_hint 已被赋值
+  return window.v_hint || '';
+}
+
+/* ------------------------------ 东财联想 ------------------------------ */
+
+let emSuggestSeq = 0;
+
 /**
- * 按名称 / 全拼 / 简拼 / 代码搜索标的。
+ * 东财 suggest：JSONP（?cb=函数名），响应体是一次函数调用。
+ * 每次用一个新的回调名，避免并发查询互相覆盖；无论成败都把它清掉，
+ * 否则慢查询晚到时会往 window 上留一堆再也不会被调用的函数。
+ */
+function fetchEmSuggest(q, timeout = CFG.searchTimeoutMs) {
+  const cb = '__emSuggest' + (++emSuggestSeq);
+  const url = `${CFG.emSearchHost}/api/suggest/get?input=${encodeURIComponent(q)}`
+    + `&type=14&token=${CFG.emSearchToken}&count=10&cb=${cb}`;
+
+  return new Promise((resolve, reject) => {
+    let payload;
+    let called = false;
+    window[cb] = (json) => { called = true; payload = json; };
+    loadScript(url, { timeout })
+      .then(() => (called ? resolve(payload) : reject(new Error('em suggest: no callback'))))
+      .catch(reject)
+      .finally(() => { delete window[cb]; });
+  });
+}
+
+/**
+ * 东财 suggest 的一条记录 → 我们的代码。
  *
- * 全 A 股四千多只，要求用户记住六位代码是不现实的 —— 这让
- * 「茅台」「maotai」「mt」「600519」都能落到 sh600519。
+ * 只放行 A 股个股：Classify 为 AStock（沪A / 深A），外加北交所
+ * ——后者 Classify 是 NEEQ，得靠 SecurityTypeName 区分「京A」（可交易）
+ * 和「三板」（新三板，本工具不支持）。板块、指数、基金、港股、美股
+ * 全部在此止步。
+ */
+function emSuggestCode(r) {
+  const ok = r?.Classify === 'AStock' || r?.SecurityTypeName === '京A';
+  return ok ? normalizeCode(r.Code) : null;
+}
+
+function parseEmSuggest(json, limit = 10) {
+  const rows = json?.QuotationCodeTable?.Data;
+  if (!Array.isArray(rows)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const r of rows) {
+    const code = emSuggestCode(r);
+    if (!code || seen.has(code)) continue;
+    seen.add(code);
+    out.push({
+      code,
+      plain: codeOf(code),
+      name: String(r.Name || ''),
+      pinyin: String(r.PinYin || '').toLowerCase(),
+      type: 'GP-A',
+      kind: 'a',
+    });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+/**
+ * 按名称 / 行业词 / 全拼 / 简拼 / 代码搜索标的。
+ *
+ * 全 A 股五千余只，要求用户记住六位代码是不现实的 —— 这让
+ * 「贵州茅台」「茅台」「maotai」「mt」「600519」都能落到 sh600519，
+ * 「银行」能列出一串银行股。
+ *
+ * 三层，逐层兜底：
+ *
+ * 1. 两个联想源并发问。它们的强项正好互补，实测：
+ *      「银行」 smartbox 十条全是 ETF，过滤完一条不剩；东财给出浦发、
+ *               华夏、民生、招商…
+ *      「maotai」东财一条不认（它不做拼音）；smartbox 精确命中贵州茅台
+ *    所以不是主备关系，而是合并去重，东财的排前面（中文相关性更好）。
+ * 2. 两边都空，但输入本身是合法代码 → 直接问行情接口，能报价就是真票。
+ *    这条路专治「联想被拦截」：两个端点都靠注入 <script> 取数，广告插件
+ *    屏蔽域名或公司网络掐断，onerror 就直接触发了。用户明明知道代码，
+ *    不该被联想接口的死活挡在门外。
+ * 3. 还是没有 → 空数组，界面上给出「换个词试试」的说明。
  */
 async function searchStocks(query, { limit = 10 } = {}) {
   const q = String(query || '').trim();
   if (!q) return [];
-  return parseSearchHits(await fetchSearchHint(q), limit);
+
+  const quiet = (label) => (err) => { console.warn(`[search:${label}]`, err); return []; };
+  const [em, tx] = await Promise.all([
+    fetchEmSuggest(q).then((json) => parseEmSuggest(json, limit)).catch(quiet('em')),
+    fetchSearchHint(q).then((hint) => parseSearchHits(hint, limit)).catch(quiet('smartbox')),
+  ]);
+
+  const merged = [];
+  const seen = new Set();
+  for (const h of [...em, ...tx]) {
+    if (seen.has(h.code)) continue;
+    seen.add(h.code);
+    merged.push(h);
+    if (merged.length >= limit) break;
+  }
+  if (merged.length) return merged;
+
+  const code = normalizeCode(q);
+  if (!code) return [];
+  const quotes = await fetchQuotes([code]);
+  const hit = quotes[code];
+  if (!hit) return [];
+  return [{ code, plain: codeOf(code), name: hit.name, pinyin: '', type: 'GP-A', kind: 'a', direct: true }];
 }

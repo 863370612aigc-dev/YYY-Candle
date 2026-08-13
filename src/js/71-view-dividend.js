@@ -74,7 +74,11 @@ function renderLadder(code, dps, price, y) {
   </div>`;
 }
 
-function renderDividendCard(stock) {
+/**
+ * @param stock  自选股条目，或即时测算临时拼出来的 { code, zh, en }
+ * @param opts.preview  即时测算模式：卡片带「加入自选 / 关闭」而不是只有还原
+ */
+function renderDividendCard(stock, { preview = false } = {}) {
   const code = stock.code;
   const q = State.data.quotes[code];
   const price = priceOf(code);
@@ -142,12 +146,15 @@ function renderDividendCard(stock) {
       }))}</span>
     </div>` : '';
 
-  return `<article class="card dcard" data-code="${esc(code)}">
+  const owned = !!findStock(code);
+
+  return `<article class="card dcard${preview ? ' dcard-preview' : ''}" data-code="${esc(code)}">
     <div class="dcard-top">
       <div class="dcard-id">
         <div class="dcard-name">
           <b>${esc(stockName(stock))}</b>
           <code>${esc(code)}</code>
+          ${preview && owned ? `<span class="badge badge-good">${esc(t('sr.owned'))}</span>` : ''}
           ${priceManual || dpsManual ? `<span class="badge badge-manual">${esc(t('div.basisManual'))}</span>` : ''}
         </div>
         <div class="dcard-px">
@@ -185,8 +192,89 @@ function renderDividendCard(stock) {
       ${(priceManual || dpsManual)
         ? `<button class="btn btn-sm" data-act="reset" data-code="${esc(code)}">${esc(t('act.reset'))}</button>`
         : ''}
+      ${preview ? `
+        ${owned ? '' : `<button class="btn btn-sm btn-primary" data-act="adoptLookup">${esc(t('sr.adopt'))}</button>`}
+        <button class="btn btn-sm" data-act="closeLookup">${esc(t('act.close'))}</button>` : ''}
     </div>
   </article>`;
+}
+
+/* ============================================================
+   即时测算
+   ------------------------------------------------------------
+   客户要的核心动作只有一个：输进一个代码，立刻看到股息率。
+   全 A 股五千余只，绝大多数不该也不会进自选股 —— 问完就走的查询
+   不能要求先「添加」再「查看」再「删除」。
+
+   这一段就是那条最短路径：搜索框 → 选中 → 完整股息卡。
+   卡片本体复用 renderDividendCard，所以自选股里能看到的东西
+   （派息构成、税后、分位、派息率、档位目标价、分红历史）
+   在这里一样不少。
+   ============================================================ */
+
+/** 数据还在路上时先把卡片的骨架立起来，避免搜完一片空白 */
+function lookupSkeleton(lk) {
+  return `<article class="card dcard dcard-preview is-loading">
+    <div class="dcard-top">
+      <div class="dcard-id">
+        <div class="dcard-name"><b>${esc(lk.name || lk.code)}</b><code>${esc(lk.code)}</code></div>
+        <div class="dcard-px"><span class="px muted">${dash}</span></div>
+      </div>
+      <div class="dcard-yield">
+        <div class="y y-lo">${dash}<span style="font-size:.44em">%</span></div>
+        <div class="lbl">${esc(t('f.yieldNow'))}</div>
+      </div>
+    </div>
+    <div class="sk-rows"><i></i><i></i><i></i></div>
+    <div class="dcard-loading"><span class="sr-dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(t('sr.loading'))}</div>
+  </article>`;
+}
+
+function renderLookup() {
+  const lk = State.lookup;
+
+  let body;
+  if (!lk) {
+    // 空态不是废话：它要回答「这个框能干什么」和「我上次查的那只呢」
+    const chips = State.recent.length
+      ? `<div class="lookup-recent"><span class="k">${esc(t('sr.recent'))}</span>${
+        State.recent.map((r) => `<button type="button" class="chip" data-act="lookup"
+          data-code="${esc(r.code)}" data-name="${esc(r.name)}">${esc(r.name || r.code)}</button>`).join('')
+      }</div>`
+      : '';
+    body = `<div class="lookup-idle">
+      <p>${esc(t('sr.idle'))}</p>
+      ${chips}
+    </div>`;
+  } else if (lk.phase === 'error') {
+    body = `<div class="lookup-err">
+      <span class="ic" aria-hidden="true">⚠</span>
+      <span><b>${esc(lk.name || lk.code)}</b> · ${esc(t(lk.error || 'sr.lookupFail'))}</span>
+      <span class="spacer"></span>
+      <button class="btn btn-sm" data-act="lookup" data-code="${esc(lk.code)}"
+              data-name="${esc(lk.name)}">${esc(t('sr.retry'))}</button>
+      <button class="btn btn-sm" data-act="closeLookup">${esc(t('act.close'))}</button>
+    </div>`;
+  } else if (lk.phase === 'quote') {
+    body = lookupSkeleton(lk);
+  } else {
+    const stock = findStock(lk.code) || { code: lk.code, zh: lk.name, en: lk.name };
+    // 行情到了、分红没到：股息率一定是空的，必须说明原因，
+    // 否则用户会把「没取到数据」读成「这只票不分红」——结论正好相反
+    const warn = lk.error
+      ? `<div class="diverge"><span class="ic" aria-hidden="true">⚠</span><span>${esc(t(lk.error))}</span></div>`
+      : (State.data.dividends[lk.code]?.some((r) => r.dps > 0) ? '' :
+        `<div class="diverge"><span class="ic" aria-hidden="true">ⓘ</span><span>${esc(t('sr.noDividend'))}</span></div>`);
+    body = warn + renderDividendCard(stock, { preview: true });
+  }
+
+  return `<section class="lookup">
+    ${secHead(t('sr.title'), t('sr.subtitle'))}
+    <div class="card card-pad lookup-bar">
+      ${renderSearchBox({ mode: 'look', hint: t('sr.hint'), big: true })}
+    </div>
+    ${body}
+  </section>`;
 }
 
 /**
@@ -297,9 +385,12 @@ function viewDividend() {
     </div>
   </div>`;
 
-  const cards = State.watchlist.map(renderDividendCard).join('');
+  // 显式包一层，别写成 .map(renderDividendCard) —— map 会把下标塞进
+  // 第二个参数（选项对象）的位置，今后往里加一个默认为真的开关就会出事
+  const cards = State.watchlist.map((s) => renderDividendCard(s)).join('');
 
   return `<div class="view">
+    ${renderLookup()}
     <section>
       ${secHead(t('div.title'), t('div.hint'))}
       ${bar}

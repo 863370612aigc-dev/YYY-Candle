@@ -464,3 +464,288 @@ test('cacheGet：内存缓存丢失后能从 localStorage 恢复（刷新页面�
   app.memCache.clear();  // 模拟页面刷新：内存没了，localStorage 还在
   assert.deepEqual(plain(app.cacheGet('k', 60_000)), { a: 1 });
 });
+
+/* ============================================================
+   东财报表：逐只缓存 + 按行数上限分批
+   ------------------------------------------------------------
+   这一节钉的是一个**静默**故障：东财单次请求最多回 500 行，超了不报错，
+   count 字段照实写、data 里少一截。实测 12 只票的财报总行数 1190，
+   而旧实现一次性 pageSize=400 全要 —— 于是 790 行历史凭空消失，
+   PE/PB 分位与连续派息年数跟着算错，界面上一点异常都看不出来。
+
+   分批数由「单只票的最大行数」反推（见 CFG.em 注释）：
+     分红 每只 ~28 行 → 8 只一批
+     财报 每只 ~102 行 → 4 只一批
+   ============================================================ */
+
+/** 从请求 URL 里读出这一批问了哪些代码 */
+const codesInUrl = (url) => [...decodeURIComponent(url).matchAll(/"(\d{6})"/g)].map((m) => m[1]);
+
+/** 每个被问到的代码回一行，便于断言归位是否正确 */
+function emStub(app, { rowsPerCode = 1, fail = () => false } = {}) {
+  app.__env.stubJson((url, n) => {
+    if (fail(codesInUrl(url), n)) return new Error('boom');
+    const data = [];
+    for (const c of codesInUrl(url)) {
+      for (let i = 0; i < rowsPerCode; i++) {
+        data.push({
+          SECURITY_CODE: c,
+          SECURITY_NAME_ABBR: '票' + c,
+          PRETAX_BONUS_RMB: 3.5,
+          EX_DIVIDEND_DATE: `2025-06-1${i} 00:00:00`,
+          REPORT_DATE: '2024-12-31 00:00:00',
+          PLAN_NOTICE_DATE: '2025-04-01 00:00:00',
+          ASSIGN_PROGRESS: '实施方案',
+          REPORTDATE: `2024-12-3${i} 00:00:00`,
+          BASIC_EPS: 1.2,
+        });
+      }
+    }
+    return { result: { data } };
+  });
+}
+
+const codes = (n) => Array.from({ length: n }, (_, i) => 'sh6000' + String(i).padStart(2, '0'));
+
+test('fetchDividends：按 CFG.em.dividendChunk 分批，每批 pageSize 顶到行数上限', async () => {
+  const app = load();
+  emStub(app);
+  await app.fetchDividends(codes(12));
+
+  const { calls } = app.__env;
+  assert.equal(calls.length, 2, '12 只票按 8 只一批应当发两次请求');
+  assert.deepEqual(calls.map((u) => codesInUrl(u).length), [8, 4]);
+  for (const u of calls) {
+    assert.match(u, new RegExp(`pageSize=${app.CFG.em.maxRows}`), 'pageSize 必须顶到上限');
+  }
+});
+
+test('fetchFinancials：财报每只票行数多得多，分批更细', async () => {
+  const app = load();
+  emStub(app);
+  await app.fetchFinancials(codes(12));
+
+  assert.equal(app.__env.calls.length, 3, '12 只票按 4 只一批应当发三次请求');
+  assert.deepEqual(app.__env.calls.map((u) => codesInUrl(u).length), [4, 4, 4]);
+});
+
+test('分批后每批的行数不会撞上 500 行截断线', () => {
+  const app = load();
+  // 实测单只票的最大行数（分红 28 / 财报 102），留足余量后仍须小于上限
+  assert.ok(app.CFG.em.dividendChunk * 40 <= app.CFG.em.maxRows, '分红分批太大');
+  assert.ok(app.CFG.em.financialChunk * 120 <= app.CFG.em.maxRows, '财报分批太大');
+});
+
+test('fetchDividends：逐只缓存——再取时只拉没缓存过的那一只', async () => {
+  const app = load();
+  app.setNow(1_000_000);
+  emStub(app);
+
+  await app.fetchDividends(['sh600036', 'sh600690']);
+  assert.equal(app.__env.calls.length, 1);
+
+  // 加一只票：旧的两只必须走缓存，只有新的那只上网。
+  // 旧实现的缓存键是整串代码拼起来的，加一只就全部重拉。
+  app.__env.calls.length = 0;
+  const out = await app.fetchDividends(['sh600036', 'sh600690', 'sz000651']);
+  assert.equal(app.__env.calls.length, 1, '应当只发一次请求');
+  assert.deepEqual(codesInUrl(app.__env.calls[0]), ['000651'], '而且只问新加的那一只');
+  assert.deepEqual(Object.keys(out).sort(), ['sh600036', 'sh600690', 'sz000651'], '三只都要有数据');
+});
+
+test('fetchDividends：缓存过期后重新上网', async () => {
+  const app = load();
+  app.setNow(1_000_000);
+  emStub(app);
+  await app.fetchDividends(['sh600036']);
+
+  app.__env.calls.length = 0;
+  app.setNow(1_000_000 + app.CFG.ttl.dividend + 1);
+  await app.fetchDividends(['sh600036']);
+  assert.equal(app.__env.calls.length, 1);
+});
+
+test('fetchDividends：一批失败不拖垮其他批，失败的票也不会被写进缓存', async () => {
+  const app = load();
+  app.setNow(1_000_000);
+  // 第二批（第 9~12 只）失败
+  emStub(app, { fail: (_c, n) => n === 2 });
+
+  const out = await app.fetchDividends(codes(12));
+  assert.equal(Object.keys(out).length, 8, '成功的八只要照常返回');
+  assert.equal(out['sh600008'], undefined, '失败那批不该凭空多出空数组');
+
+  // 失败的票没写缓存，所以下一次会重试；成功的票不会
+  app.__env.calls.length = 0;
+  emStub(app);
+  await app.fetchDividends(codes(12));
+  assert.deepEqual(app.__env.calls.map((u) => codesInUrl(u).length), [4], '只重试失败的那四只');
+});
+
+test('fetchDividends：全部批次都失败才抛错——调用方要能区分「接口挂了」和「这些票不分红」', async () => {
+  const app = load();
+  emStub(app, { fail: () => true });
+  await assert.rejects(() => app.fetchDividends(codes(12)));
+});
+
+test('fetchDividends：10 派 X 元换算成每股派息，字段按代码归位', async () => {
+  const app = load();
+  emStub(app);
+  const out = await app.fetchDividends(['sh600036', 'sz000651']);
+  assert.equal(out['sh600036'][0].dps, 0.35, 'PRETAX_BONUS_RMB 3.5 → 每股 0.35');
+  assert.equal(out['sh600036'][0].exDate, '2025-06-10');
+  assert.equal(out['sz000651'].length, 1);
+});
+
+test('fetchDividends：空代码列表不发请求', async () => {
+  const app = load();
+  emStub(app);
+  assert.deepEqual(plain(await app.fetchDividends([])), {});
+  assert.equal(app.__env.calls.length, 0);
+});
+
+/* ============================================================
+   搜索降级：联想接口不可用时按代码直查
+   ------------------------------------------------------------
+   fetchSearchHint 靠注入 <script> 取数，沙箱里没有 document，
+   这里正好模拟「广告插件/公司网络屏蔽了 gtimg.cn」的真实故障：
+   联想彻底不可用，但用户知道代码时仍然必须能查到票。
+   ============================================================ */
+
+test('searchStocks：联想挂了但输入是合法代码时，改问行情接口并带回正式简称', async () => {
+  const app = load();
+  // 替身把响应体按 UTF-8 编码、源码按 GBK 解码，中文过不去这一层，
+  // 名字用 ASCII 写（真实响应是 GBK 中文，编解码本身另有用例覆盖）
+  app.__env.stubGbk('v_sh600519="1~MOUTAI~600519~1348.82~1346.50~1346.50~30327~15850~14477~' +
+    Array.from({ length: 45 }, (_, i) => 'x' + i).join('~') + '";');
+  const hits = plain(await app.searchStocks('600519'));
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].code, 'sh600519');
+  assert.equal(hits[0].name, 'MOUTAI', '名称以行情接口为准');
+  assert.equal(hits[0].direct, true, '标记成直查结果，界面上可以区别对待');
+});
+
+test('searchStocks：联想挂了且输入不是代码时给空数组，不去瞎猜', async () => {
+  const app = load();
+  const hits = plain(await app.searchStocks('茅台'));
+  assert.deepEqual(hits, []);
+});
+
+test('searchStocks：代码合法但行情查无此票时给空数组', async () => {
+  const app = load();
+  app.__env.stubGbk('v_sh600519="";');
+  assert.deepEqual(plain(await app.searchStocks('600519')), []);
+});
+
+/* ============================================================
+   缓存清理
+   ============================================================ */
+
+test('pruneCache：配额满时清掉最旧的一半 cache: 条目，用户存档不动', () => {
+  const app = load();
+  for (let i = 0; i < 10; i++) {
+    app.setNow(1_000_000 + i * 1000);
+    app.cacheSet('k' + i, { i });
+  }
+  app.__env.localStorage.setItem(app.APP.storeKey, '{"watchlist":[]}');
+
+  app.pruneCache();
+
+  const left = [];
+  for (let i = 0; i < 10; i++) if (app.__env.localStorage.getItem('cache:k' + i)) left.push(i);
+  assert.deepEqual(left, [5, 6, 7, 8, 9], '留下的应当是最新的五条');
+  assert.ok(app.__env.localStorage.getItem(app.APP.storeKey), '用户存档不在清理范围内');
+});
+
+/* ============================================================
+   东财联想（中文名 / 行业词）
+   ------------------------------------------------------------
+   加这个源是因为 smartbox 有个致命短板：中文行业词几乎只回 ETF。
+   实测「银行」十条全是银行 ETF，按 A 股过滤完一条不剩 —— 而用户
+   想要的是招商银行、浦发银行。东财这条正好补上，两者合并去重。
+   ============================================================ */
+
+/** 东财 suggest 的一条记录（字段名照抄真实响应） */
+const emRow = (Code, Name, PinYin, Classify = 'AStock', SecurityTypeName = '沪A') =>
+  ({ Code, Name, PinYin, Classify, SecurityTypeName });
+
+const emJson = (...rows) => ({ QuotationCodeTable: { Data: rows } });
+
+test('parseEmSuggest：取出代码、中文名与拼音，代码带上交易所前缀', () => {
+  const { parseEmSuggest } = load();
+  const hits = plain(parseEmSuggest(emJson(
+    emRow('600036', '招商银行', 'ZSYH'),
+    emRow('000001', '平安银行', 'PAYH', 'AStock', '深A'),
+  )));
+  assert.deepEqual(hits.map((h) => [h.code, h.name, h.pinyin]), [
+    ['sh600036', '招商银行', 'zsyh'],
+    ['sz000001', '平安银行', 'payh'],
+  ]);
+});
+
+test('parseEmSuggest：板块、指数、基金、港美股一律挡在门外', () => {
+  const { parseEmSuggest } = load();
+  const hits = plain(parseEmSuggest(emJson(
+    emRow('BK0475', '银行Ⅱ', 'YH2', 'BK', '板块'),
+    emRow('014269', '嘉实北交所精选', 'JS', 'OTCFUND', '基金'),
+    emRow('03690', '美团-W', 'MT', 'HK', '港股'),
+    emRow('MAT', '美泰', 'MT', 'UsStock', '美股'),
+    emRow('600036', '招商银行', 'ZSYH'),
+  )));
+  assert.deepEqual(hits.map((h) => h.code), ['sh600036']);
+});
+
+test('parseEmSuggest：北交所（京A）放行，新三板不放行——前者能交易，后者本工具算不了', () => {
+  const { parseEmSuggest } = load();
+  const hits = plain(parseEmSuggest(emJson(
+    emRow('920047', '诺思兰德', 'NSLD', 'NEEQ', '京A'),
+    emRow('835688', '平安环保', 'PAHB', 'NEEQ', '三板'),
+  )));
+  assert.deepEqual(hits.map((h) => h.code), ['bj920047']);
+});
+
+test('parseEmSuggest：响应不是预期形状时给空数组，不抛错', () => {
+  const { parseEmSuggest } = load();
+  for (const bad of [null, undefined, {}, { QuotationCodeTable: {} }, { QuotationCodeTable: { Data: 'x' } }]) {
+    assert.deepEqual(plain(parseEmSuggest(bad)), [], JSON.stringify(bad));
+  }
+});
+
+test('parseEmSuggest：去重并受 limit 限制', () => {
+  const { parseEmSuggest } = load();
+  const hits = plain(parseEmSuggest(emJson(
+    emRow('600036', '招商银行', 'ZSYH'),
+    emRow('600036', '招商银行', 'ZSYH'),
+    emRow('600000', '浦发银行', 'PFYH'),
+    emRow('600015', '华夏银行', 'HXYH'),
+  ), 2));
+  assert.deepEqual(hits.map((h) => h.code), ['sh600036', 'sh600000']);
+});
+
+test('normalizeCode：92 开头是北交所新代码段，不能按首位 9 判成沪市', () => {
+  const { normalizeCode } = load();
+  // 北交所 2023 年起把 430/83x 段换成 920xxx。判成 sh920047 的话，
+  // 行情接口查无此票；bj920047 才是诺思兰德。
+  assert.equal(normalizeCode('920047'), 'bj920047');
+  assert.equal(normalizeCode('900901'), 'sh900901', '900 开头仍是沪B，不能被 92 规则误伤');
+});
+
+test('emReport：上游把「一行都没有」报成 success:false，那是合法答案不是故障', async () => {
+  const app = load();
+  // 从没分过红的票、刚上市还没出财报的票都会拿到这个响应
+  app.__env.stubJson(() => ({ version: null, result: null, success: false, message: '返回数据为空', code: 9201 }));
+
+  const out = plain(await app.fetchDividends(['sh600002']));
+  assert.deepEqual(out, { sh600002: [] }, '应当是「这只票没有分红记录」，不是抛错');
+
+  // 而且要写进缓存：否则每次打开页面都为一只查不出东西的票白跑一趟
+  app.__env.calls.length = 0;
+  await app.fetchDividends(['sh600002']);
+  assert.equal(app.__env.calls.length, 0, '第二次应当命中缓存');
+});
+
+test('emReport：真正的接口错误照旧抛出，不能跟空结果混为一谈', async () => {
+  const app = load();
+  app.__env.stubJson(() => ({ result: null, success: false, message: '报表配置不存在', code: 9501 }));
+  await assert.rejects(() => app.fetchDividends(['sh600036']), /报表配置不存在/);
+});

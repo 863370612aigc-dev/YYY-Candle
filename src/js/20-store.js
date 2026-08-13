@@ -37,6 +37,14 @@ const State = {
   /** 股息卡里哪些标的展开了分红历史。纯界面状态，不持久化 */
   divHistory: {},
 
+  /**
+   * 即时测算：不进自选股，输入代码就算股息率。
+   * { code, name, phase: 'quote'|'dividend'|'ready'|'error', error }
+   */
+  lookup: null,
+  /** 最近查过的标的 [{ code, name }]，持久化，方便回看 */
+  recent: [],
+
   /** 运行时 */
   lastQuoteAt: 0,
   quoteFailed: false,
@@ -61,6 +69,7 @@ function persist() {
       overrides: State.overrides,
       tiers: State.tiers,
       ladder: State.ladder,
+      recent: State.recent,
     }));
   } catch { /* 隐私模式下 localStorage 不可用，忽略即可 */ }
 }
@@ -84,6 +93,11 @@ function restore() {
   State.ladder = saved?.ladder?.length ? saved.ladder : DEFAULT_LADDER.map((x) => ({ ...x }));
   State.tiers = saved?.tiers ?? {};
   State.overrides = saved?.overrides ?? {};
+  // 旧存档没有 recent 字段；条目形状也可能被手改过，进 State 前先筛一遍
+  State.recent = (Array.isArray(saved?.recent) ? saved.recent : [])
+    .filter((r) => r && typeof r.code === 'string')
+    .slice(0, CFG.recentMax)
+    .map((r) => ({ code: r.code, name: String(r.name || r.code) }));
 
   // 分享链接里的股票池优先于本地存档
   if (shared?.watchlist?.length) {
