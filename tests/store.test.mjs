@@ -360,3 +360,36 @@ test('recent：restore 时截到上限，手改的存档塞不进一份无限长
   app.restore();
   assert.equal(app.State.recent.length, app.CFG.recentMax);
 });
+
+/* ============================================================
+   编辑提交的时机
+   ------------------------------------------------------------
+   界面上所有手工输入框都是「离开时才写入」，不边打字边重算。
+   而交易时段每 15 秒的行情刷新会整块重建 #main —— 拆掉一个正在编辑的
+   输入框时，浏览器会派发 change 和 focusout，跟用户主动离开长得一模一样。
+   实测代价：在「实时价」里打到一半的 45.03（本想输 4.5）被当成提交，
+   这只票从此按 45.03 计价。
+
+   事件时序没法在这一层重放（沙箱没有 DOM），这里钉住的是它依赖的另一半：
+   写入函数本身必须是幂等的，重复提交同一个值不产生副作用。
+   ============================================================ */
+
+test('setOverride：重复写同一个值不产生副作用——提交路径允许被触发多次', () => {
+  const app = load();
+  app.restore();
+  app.setOverride('sh600795', 'price', 4.5);
+  const first = JSON.stringify(plain(app.State.overrides));
+  app.setOverride('sh600795', 'price', 4.5);
+  assert.equal(JSON.stringify(plain(app.State.overrides)), first);
+});
+
+test('setOverride：空值/NaN 清掉这一项，清空后连壳都不留', () => {
+  const app = load();
+  app.restore();
+  app.setOverride('sh600795', 'price', 4.5);
+  app.setOverride('sh600795', 'dps', 0.3);
+  app.setOverride('sh600795', 'price', null);
+  assert.deepEqual(plain(app.State.overrides.sh600795), { dps: 0.3 });
+  app.setOverride('sh600795', 'dps', NaN);
+  assert.equal(app.State.overrides.sh600795, undefined, '最后一项被清掉后不该留一个空对象');
+});

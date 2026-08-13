@@ -85,7 +85,10 @@ function ttmPaid(records, atMs = Date.now()) {
 function dividendBases(code) {
   const recs = State.data.dividends[code] || [];
   const stock = findStock(code);
-  const manual = getOverride(code, 'dps') ?? stock?.dps ?? null;
+  /** 卡片上手输的，只针对这一只标的 */
+  const override = getOverride(code, 'dps');
+  /** 「手工」口径的值：手输优先，否则用管理页填的基准值 */
+  const manual = override ?? stock?.dps ?? null;
 
   const fyGroup = fiscalYearDividend(code);
   const fy = fyGroup ? fyGroup.sum : null;
@@ -94,8 +97,22 @@ function dividendBases(code) {
   const pick = { fy, ttm, manual }[State.basis];
   // 选中口径没数据时退回手工值，页面永远有可算的数
   const ok = Number.isFinite(pick) && pick > 0;
-  const active = ok ? pick : (manual ?? null);
-  const activeBasis = ok ? State.basis : 'manual';
+  let active = ok ? pick : (manual ?? null);
+  let activeBasis = ok ? State.basis : 'manual';
+
+  // 手输的覆盖值永远压过口径选择。
+  //
+  // 这是跟旁边那个「实时价」输入框对齐 —— priceOf() 里手工价一直是无条件
+  // 优先的。两个框长在一起、写法一模一样，行为却不一样的话，用户输进去的
+  // 数看起来就像被吞了：以前在「财年」口径下手输 0.5，框会自己跳回财年算出的
+  // 0.241，股息率纹丝不动，却又冒出「M」标和「还原」按钮说手工值已生效。
+  //
+  // stock.dps 不在此列：那是管理页填的基准值，不是此刻的临时测算，
+  // 只在选中「手工」口径时才生效。
+  if (Number.isFinite(override) && override > 0) {
+    active = override;
+    activeBasis = 'manual';
+  }
 
   // 以财年口径为基准判偏差 —— 它是接口能证实的、最接近投资者语义的口径
   let diverge = null;
@@ -104,7 +121,7 @@ function dividendBases(code) {
     if (Math.abs(pct) >= CFG.dpsDivergePct) diverge = { pct, manual, auto: fy };
   }
 
-  return { fy, fyGroup, ttm, manual, active, activeBasis, diverge, records: recs };
+  return { fy, fyGroup, ttm, manual, override, active, activeBasis, diverge, records: recs };
 }
 
 /** 当前股息率（%） */

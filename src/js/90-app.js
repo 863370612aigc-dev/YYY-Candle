@@ -63,6 +63,12 @@ function renderStaleBanner() {
 
 let renderQueued = false;
 /**
+ * innerHTML 被替换的那一瞬间为真。
+ * 拆掉一个带焦点的输入框时浏览器会派发 focusout，跟用户主动离开长得一模一样
+ * ——提交逻辑必须能把这两者分开，否则打了一半的内容会被当成提交。
+ */
+let renderingNow = false;
+/**
  * 合并同一轮内的多次 render 调用。
  * 用 setTimeout 而非 requestAnimationFrame —— 后台标签页不合成帧，
  * rAF 回调可能永远不触发，页面会停在空白骨架上。
@@ -85,11 +91,14 @@ function render() {
     // 必须赶在 innerHTML 被替换之前问 —— 元素一没，焦点信息也就没了
     captureSearchFocus();
     const typing = captureTyping();
+    renderingNow = true;
     try {
       main.innerHTML = view.render();
     } catch (err) {
       console.error('[render]', err);
       main.innerHTML = `<div class="empty"><b>${esc(t('err.noData'))}</b><span>${esc(String(err && err.message || err))}</span></div>`;
+    } finally {
+      renderingNow = false;
     }
     if (keepScroll) window.scrollTo(0, keepScroll);
     restoreTyping(typing);
@@ -261,9 +270,34 @@ function bindEvents() {
     if (act) { handleAction(act.dataset.act, act.dataset, e); return; }
   });
 
-  // 手工编辑：change 事件（失焦或回车）才写入，避免边打字边重算
-  document.addEventListener('change', (e) => {
-    const inp = e.target.closest('[data-edit]');
+  // 导入框是唯一一个「内容由用户提供、而非由 State 生成」的文本框：
+  // 逐字记下来，否则下一次行情刷新会拿导出值把它盖掉
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'mgJson') mgJsonDraft = e.target.value;
+  });
+
+  /**
+   * 手工编辑一律在「离开输入框」时才写入，避免边打字边重算。
+   *
+   * change 和 focusout 两个事件都接，因为光靠 change 会漏一种情况：
+   * 交易时段的行情刷新会整块重建 #main，restoreTyping 能把用户输了一半的
+   * 文本放回去，却放不回浏览器内部那个「用户改过」的脏标记 —— 于是新节点
+   * 在浏览器眼里是「程序填的值」，失焦时根本不派发 change。
+   * 用户看着框里是自己输的数，一按回车却毫无反应。
+   *
+   * focusout 兜住这一种。重复触发无害：写进去的值跟 State 里已有的一样时，
+   * 那次 render 什么也不会变。
+   */
+  // 两个事件都要挡住「渲染拆节点」那一下：浏览器拆掉一个正在编辑的输入框时，
+  // change 和 focusout 都会派发，跟用户主动离开长得一模一样。
+  // 实测代价很具体：在「实时价」里打到一半的 45.03（本想输 4.5），
+  // 撞上一次行情刷新就被当成提交，这只票的价格从此按 45.03 算。
+  const onCommit = (e) => { if (!renderingNow) commitEdit(e); };
+  document.addEventListener('change', onCommit);
+  document.addEventListener('focusout', onCommit);
+
+  function commitEdit(e) {
+    const inp = e.target.closest?.('[data-edit]');
     if (inp) {
       const v = parseFloat(inp.value);
       setOverride(inp.dataset.code, inp.dataset.edit, Number.isFinite(v) ? v : null);
@@ -313,7 +347,7 @@ function bindEvents() {
       }
       return;
     }
-  });
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur();

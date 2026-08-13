@@ -1470,7 +1470,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-13 01:03:12</span>
+      <span class="build" title="build time">2026-08-13 01:37:23</span>
     </p>
   </div>
 </footer>
@@ -3585,7 +3585,10 @@ function ttmPaid(records, atMs = Date.now()) {
 function dividendBases(code) {
   const recs = State.data.dividends[code] || [];
   const stock = findStock(code);
-  const manual = getOverride(code, 'dps') ?? stock?.dps ?? null;
+  /** 卡片上手输的，只针对这一只标的 */
+  const override = getOverride(code, 'dps');
+  /** 「手工」口径的值：手输优先，否则用管理页填的基准值 */
+  const manual = override ?? stock?.dps ?? null;
 
   const fyGroup = fiscalYearDividend(code);
   const fy = fyGroup ? fyGroup.sum : null;
@@ -3594,8 +3597,22 @@ function dividendBases(code) {
   const pick = { fy, ttm, manual }[State.basis];
   // 选中口径没数据时退回手工值，页面永远有可算的数
   const ok = Number.isFinite(pick) && pick > 0;
-  const active = ok ? pick : (manual ?? null);
-  const activeBasis = ok ? State.basis : 'manual';
+  let active = ok ? pick : (manual ?? null);
+  let activeBasis = ok ? State.basis : 'manual';
+
+  // 手输的覆盖值永远压过口径选择。
+  //
+  // 这是跟旁边那个「实时价」输入框对齐 —— priceOf() 里手工价一直是无条件
+  // 优先的。两个框长在一起、写法一模一样，行为却不一样的话，用户输进去的
+  // 数看起来就像被吞了：以前在「财年」口径下手输 0.5，框会自己跳回财年算出的
+  // 0.241，股息率纹丝不动，却又冒出「M」标和「还原」按钮说手工值已生效。
+  //
+  // stock.dps 不在此列：那是管理页填的基准值，不是此刻的临时测算，
+  // 只在选中「手工」口径时才生效。
+  if (Number.isFinite(override) && override > 0) {
+    active = override;
+    activeBasis = 'manual';
+  }
 
   // 以财年口径为基准判偏差 —— 它是接口能证实的、最接近投资者语义的口径
   let diverge = null;
@@ -3604,7 +3621,7 @@ function dividendBases(code) {
     if (Math.abs(pct) >= CFG.dpsDivergePct) diverge = { pct, manual, auto: fy };
   }
 
-  return { fy, fyGroup, ttm, manual, active, activeBasis, diverge, records: recs };
+  return { fy, fyGroup, ttm, manual, override, active, activeBasis, diverge, records: recs };
 }
 
 /** 当前股息率（%） */
@@ -5756,6 +5773,16 @@ function viewScorecard() {
 
 /* normalizeCode 已挪到 30-api.js —— 搜索、即时测算、导入 JSON 都要用它 */
 
+/**
+ * 用户在导入框里粘过、改过的内容。
+ *
+ * 那个 textarea 平时显示的是「当前设置导出成 JSON」，每次渲染都按 State 重新
+ * 生成一遍 —— 而交易时段每 15 秒刷一次行情就渲染一次。于是粘贴完一段备份、
+ * 还没来得及点「导入」，内容就被导出值冲掉了，且毫无提示。
+ * 存住草稿，导入成功或重新导出时再清掉。
+ */
+let mgJsonDraft = null;
+
 function viewManage() {
   const rows = State.watchlist.map((s) => {
     const tiers = tiersOf(s.code).join(',');
@@ -5847,7 +5874,7 @@ function viewManage() {
             <button class="btn" data-act="copyJson">${esc(t('act.export'))}</button>
             <button class="btn" data-act="importJson">${esc(t('act.import'))}</button>
           </div>
-          <textarea id="mgJson" spellcheck="false" aria-label="JSON">${esc(exportJson)}</textarea>
+          <textarea id="mgJson" spellcheck="false" aria-label="JSON">${esc(mgJsonDraft ?? exportJson)}</textarea>
         </div>
       </div>
     </section>
@@ -5952,11 +5979,21 @@ async function handleViewAction(act, data) {
     case 'share': {
       const url = buildShareUrl();
       try { await navigator.clipboard.writeText(url); toast(t('act.copyOk')); }
-      catch { const ta = $('#mgJson'); if (ta) { ta.value = url; ta.select(); } toast(url.slice(0, 60) + '…'); }
+      catch {
+        // 剪贴板不可用（非 HTTPS、或用户拒了权限）时把链接放进文本框让用户自己复制。
+        // 存成草稿，否则下一次行情刷新就把它冲掉了 —— 那正是这条兜底路径存在的场景
+        const ta = $('#mgJson');
+        if (ta) { mgJsonDraft = url; ta.value = url; ta.select(); }
+        toast(url.slice(0, 60) + '…');
+      }
       break;
     }
 
     case 'copyJson': {
+      // 「导出」= 我要当前设置。草稿作废，文本框回到 State 的实时快照
+      mgJsonDraft = null;
+      render();
+      await new Promise((r) => setTimeout(r, 0));
       const ta = $('#mgJson');
       if (!ta) return;
       try { await navigator.clipboard.writeText(ta.value); toast(t('act.copyOk')); }
@@ -5986,9 +6023,11 @@ async function handleViewAction(act, data) {
         State.tiers = p.tiers && typeof p.tiers === 'object' ? p.tiers : {};
         if (Array.isArray(p.ladder) && p.ladder.length) State.ladder = p.ladder;
         persist();
+        mgJsonDraft = null;                 // 导进去了，文本框回到实时快照
         toast(t('mg.importOk', { n: State.watchlist.length }));
         render(); refreshQuotes({ silent: true }); refreshFundamentals();
       } catch {
+        // 草稿留着，用户才好在原文上改错再导一次
         toast(t('mg.importErr'), true);
       }
       break;
@@ -6478,6 +6517,12 @@ function renderStaleBanner() {
 
 let renderQueued = false;
 /**
+ * innerHTML 被替换的那一瞬间为真。
+ * 拆掉一个带焦点的输入框时浏览器会派发 focusout，跟用户主动离开长得一模一样
+ * ——提交逻辑必须能把这两者分开，否则打了一半的内容会被当成提交。
+ */
+let renderingNow = false;
+/**
  * 合并同一轮内的多次 render 调用。
  * 用 setTimeout 而非 requestAnimationFrame —— 后台标签页不合成帧，
  * rAF 回调可能永远不触发，页面会停在空白骨架上。
@@ -6500,11 +6545,14 @@ function render() {
     // 必须赶在 innerHTML 被替换之前问 —— 元素一没，焦点信息也就没了
     captureSearchFocus();
     const typing = captureTyping();
+    renderingNow = true;
     try {
       main.innerHTML = view.render();
     } catch (err) {
       console.error('[render]', err);
       main.innerHTML = `<div class="empty"><b>${esc(t('err.noData'))}</b><span>${esc(String(err && err.message || err))}</span></div>`;
+    } finally {
+      renderingNow = false;
     }
     if (keepScroll) window.scrollTo(0, keepScroll);
     restoreTyping(typing);
@@ -6676,9 +6724,34 @@ function bindEvents() {
     if (act) { handleAction(act.dataset.act, act.dataset, e); return; }
   });
 
-  // 手工编辑：change 事件（失焦或回车）才写入，避免边打字边重算
-  document.addEventListener('change', (e) => {
-    const inp = e.target.closest('[data-edit]');
+  // 导入框是唯一一个「内容由用户提供、而非由 State 生成」的文本框：
+  // 逐字记下来，否则下一次行情刷新会拿导出值把它盖掉
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'mgJson') mgJsonDraft = e.target.value;
+  });
+
+  /**
+   * 手工编辑一律在「离开输入框」时才写入，避免边打字边重算。
+   *
+   * change 和 focusout 两个事件都接，因为光靠 change 会漏一种情况：
+   * 交易时段的行情刷新会整块重建 #main，restoreTyping 能把用户输了一半的
+   * 文本放回去，却放不回浏览器内部那个「用户改过」的脏标记 —— 于是新节点
+   * 在浏览器眼里是「程序填的值」，失焦时根本不派发 change。
+   * 用户看着框里是自己输的数，一按回车却毫无反应。
+   *
+   * focusout 兜住这一种。重复触发无害：写进去的值跟 State 里已有的一样时，
+   * 那次 render 什么也不会变。
+   */
+  // 两个事件都要挡住「渲染拆节点」那一下：浏览器拆掉一个正在编辑的输入框时，
+  // change 和 focusout 都会派发，跟用户主动离开长得一模一样。
+  // 实测代价很具体：在「实时价」里打到一半的 45.03（本想输 4.5），
+  // 撞上一次行情刷新就被当成提交，这只票的价格从此按 45.03 算。
+  const onCommit = (e) => { if (!renderingNow) commitEdit(e); };
+  document.addEventListener('change', onCommit);
+  document.addEventListener('focusout', onCommit);
+
+  function commitEdit(e) {
+    const inp = e.target.closest?.('[data-edit]');
     if (inp) {
       const v = parseFloat(inp.value);
       setOverride(inp.dataset.code, inp.dataset.edit, Number.isFinite(v) ? v : null);
@@ -6728,7 +6801,7 @@ function bindEvents() {
       }
       return;
     }
-  });
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur();

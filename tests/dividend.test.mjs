@@ -124,3 +124,56 @@ test('consecutiveDividendYears：从最近一年往前数连续有分红的年�
   ];
   assert.equal(consecutiveDividendYears('x'), 3);
 });
+
+/* ============================================================
+   手输覆盖值与口径的优先级
+   ------------------------------------------------------------
+   卡片上「每股派息」和「实时价」是并排的两个输入框，写法一模一样。
+   实时价手输即生效（priceOf 无条件优先），派息却曾经要另外把口径切成
+   「手工」才算数 —— 用户看到的是：输了个数，框自己跳回原值，股息率不动，
+   却又冒出「M」标说手工值已生效。两个框行为必须一致。
+   ============================================================ */
+
+test('dividendBases：卡片上手输的派息压过口径选择，跟旁边的手工价一个规矩', () => {
+  const app = loadApp();
+  app.State.watchlist = [{ code: 'sh600795', zh: '国电电力', en: 'GD', dps: 0.241 }];
+  app.State.data.dividends.sh600795 = [
+    { dps: 0.1410, exDate: '2026-06-10', reportDate: '2025-12-31', noticeDate: '2026-04-01', progress: '实施方案' },
+    { dps: 0.1000, exDate: '2025-09-10', reportDate: '2025-06-30', noticeDate: '2025-08-01', progress: '实施方案' },
+  ];
+
+  app.State.basis = 'fy';
+  assert.equal(app.dividendBases('sh600795').active.toFixed(4), '0.2410', '没手输时照常用财年口径');
+
+  app.setOverride('sh600795', 'dps', 0.5);
+  const b = app.dividendBases('sh600795');
+  assert.equal(b.active, 0.5, '手输值必须立刻生效，不必先去切口径');
+  assert.equal(b.activeBasis, 'manual', '生效口径要如实报手工，否则卡片会拿财年构成去解释一个手工数');
+  assert.equal(b.fy.toFixed(4), '0.2410', '财年口径本身不受影响，偏差告警还要用它');
+});
+
+test('dividendBases：管理页填的基准值不算「手输」，只在选中手工口径时生效', () => {
+  const app = loadApp();
+  // stock.dps 是管理页/默认名单里的基准值（客户朋友给的原始数字，含人为预估），
+  // 它不该压过接口实算——那正是股息陷阱的入口
+  app.State.watchlist = [{ code: 'sz000933', zh: '神火股份', en: 'Shenhuo', dps: 1.4 }];
+  app.State.data.dividends.sz000933 = [
+    { dps: 0.80, exDate: '2026-06-10', reportDate: '2025-12-31', noticeDate: '2026-04-01', progress: '实施方案' },
+  ];
+
+  app.State.basis = 'fy';
+  assert.equal(app.dividendBases('sz000933').active, 0.8, '财年口径下用实算值，不是 1.4');
+  app.State.basis = 'manual';
+  assert.equal(app.dividendBases('sz000933').active, 1.4, '选中手工口径才用基准值');
+});
+
+test('dividendBases：手输 0 或负数不算数，退回口径值——否则股息率会变成 0 或负', () => {
+  const app = loadApp();
+  app.State.watchlist = [{ code: 'sh600795', zh: '国电电力', en: 'GD', dps: null }];
+  app.State.data.dividends.sh600795 = [
+    { dps: 0.241, exDate: '2026-06-10', reportDate: '2025-12-31', noticeDate: '2026-04-01', progress: '实施方案' },
+  ];
+  app.State.basis = 'fy';
+  app.setOverride('sh600795', 'dps', 0);
+  assert.equal(app.dividendBases('sh600795').active, 0.241);
+});

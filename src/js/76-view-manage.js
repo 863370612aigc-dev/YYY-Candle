@@ -4,6 +4,16 @@
 
 /* normalizeCode 已挪到 30-api.js —— 搜索、即时测算、导入 JSON 都要用它 */
 
+/**
+ * 用户在导入框里粘过、改过的内容。
+ *
+ * 那个 textarea 平时显示的是「当前设置导出成 JSON」，每次渲染都按 State 重新
+ * 生成一遍 —— 而交易时段每 15 秒刷一次行情就渲染一次。于是粘贴完一段备份、
+ * 还没来得及点「导入」，内容就被导出值冲掉了，且毫无提示。
+ * 存住草稿，导入成功或重新导出时再清掉。
+ */
+let mgJsonDraft = null;
+
 function viewManage() {
   const rows = State.watchlist.map((s) => {
     const tiers = tiersOf(s.code).join(',');
@@ -95,7 +105,7 @@ function viewManage() {
             <button class="btn" data-act="copyJson">${esc(t('act.export'))}</button>
             <button class="btn" data-act="importJson">${esc(t('act.import'))}</button>
           </div>
-          <textarea id="mgJson" spellcheck="false" aria-label="JSON">${esc(exportJson)}</textarea>
+          <textarea id="mgJson" spellcheck="false" aria-label="JSON">${esc(mgJsonDraft ?? exportJson)}</textarea>
         </div>
       </div>
     </section>
@@ -200,11 +210,21 @@ async function handleViewAction(act, data) {
     case 'share': {
       const url = buildShareUrl();
       try { await navigator.clipboard.writeText(url); toast(t('act.copyOk')); }
-      catch { const ta = $('#mgJson'); if (ta) { ta.value = url; ta.select(); } toast(url.slice(0, 60) + '…'); }
+      catch {
+        // 剪贴板不可用（非 HTTPS、或用户拒了权限）时把链接放进文本框让用户自己复制。
+        // 存成草稿，否则下一次行情刷新就把它冲掉了 —— 那正是这条兜底路径存在的场景
+        const ta = $('#mgJson');
+        if (ta) { mgJsonDraft = url; ta.value = url; ta.select(); }
+        toast(url.slice(0, 60) + '…');
+      }
       break;
     }
 
     case 'copyJson': {
+      // 「导出」= 我要当前设置。草稿作废，文本框回到 State 的实时快照
+      mgJsonDraft = null;
+      render();
+      await new Promise((r) => setTimeout(r, 0));
       const ta = $('#mgJson');
       if (!ta) return;
       try { await navigator.clipboard.writeText(ta.value); toast(t('act.copyOk')); }
@@ -234,9 +254,11 @@ async function handleViewAction(act, data) {
         State.tiers = p.tiers && typeof p.tiers === 'object' ? p.tiers : {};
         if (Array.isArray(p.ladder) && p.ladder.length) State.ladder = p.ladder;
         persist();
+        mgJsonDraft = null;                 // 导进去了，文本框回到实时快照
         toast(t('mg.importOk', { n: State.watchlist.length }));
         render(); refreshQuotes({ silent: true }); refreshFundamentals();
       } catch {
+        // 草稿留着，用户才好在原文上改错再导一次
         toast(t('mg.importErr'), true);
       }
       break;
