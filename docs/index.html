@@ -6,7 +6,9 @@
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="A股投研工作台 · 股息率 / 估值 / 技术 / 质量 五维买入性价比">
 <title>股票投研工作台 · Stock Workbench</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<!-- 站标与顶栏 Logo 同一个图形：三根逐级抬高的 K 线，既是烛身也是股息档位阶梯。
+     标签页上只有 16px，所以这里不带描边、不带细节，只留能认出来的轮廓。 -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%234c8dff'/><stop offset='1' stop-color='%2300bfa0'/></linearGradient></defs><rect width='28' height='28' rx='8' fill='url(%23g)'/><g fill='%23fff'><rect x='5.5' y='15' width='4' height='7' rx='1.2'/><rect x='12' y='11' width='4' height='11' rx='1.2'/><rect x='18.5' y='7' width='4' height='15' rx='1.2'/></g></svg>">
 <style>
 
 /* ==================================================================
@@ -196,6 +198,43 @@
   }
 }
 
+/* ============================================================
+   毛玻璃
+   ------------------------------------------------------------
+   只有「真的有内容从下面穿过」的面才配 backdrop-filter：顶栏、下拉浮层、
+   吐司。玻璃在这三处是有信息量的 —— 它让用户看得见自己盖住了什么。
+
+   **卡片保持实色**，这是量出来的结论，不是省事。
+   卡片上最弱的一档文字（--ink-3，10.5px 的标签）对 --surface 只有 4.00:1，
+   本来就贴着线。卡片一旦半透，底下那层氛围光会把它顶起来：
+       半透 92% + 氛围 22%  →  3.93:1
+       半透 94% + 氛围 16%  →  3.96:1
+   差值肉眼看不出来，但方向是错的 —— 为了一点装饰去压一个已经不达标的
+   可读性数字，不划算。氛围光照样有：它落在卡片之间的缝隙、顶栏和浮层
+   背后，那本来就是它该出现的地方，而且一分钱对比度都不花。
+   ============================================================ */
+:root {
+  --glass:        color-mix(in srgb, var(--plane) 78%, transparent);
+  --glass-panel:  color-mix(in srgb, var(--overlay) 86%, transparent);
+  --glass-blur:   blur(16px) saturate(1.5);
+  /* 氛围光。两团极淡的色斑，是「玻璃」这个效果唯一的信息来源——
+     纯平底色上做毛玻璃，看不出任何区别 */
+  --ambient-1:    color-mix(in srgb, var(--accent) 16%, transparent);
+  --ambient-2:    color-mix(in srgb, var(--met) 11%, transparent);
+}
+
+/* 系统层面要求减少透明（macOS/iOS 辅助功能里的「降低透明度」）时全部退回实色。
+   这不是可选的美化项：有人开这个开关是因为半透文字会让他读不下去。 */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--plane);
+    --glass-panel: var(--overlay);
+    --glass-blur: none;
+    --ambient-1: transparent;
+    --ambient-2: transparent;
+  }
+}
+
 
 /* ==================================================================
    10-base.css
@@ -213,7 +252,14 @@ body {
   font-size: var(--fs-md);
   line-height: 1.5;
   color: var(--ink);
+  /* 三层氛围光：左上一团品牌蓝、右下一团达标绿、再垫一层原来的浅色渐变。
+     它们本身几乎看不见（透明度都在 15~22%，再被 62% 处渐隐掉），
+     存在的意义是给上面那几层毛玻璃一点可模糊的东西 —— 纯平底色上
+     backdrop-filter 是完全看不出来的。fixed 让它们不跟着滚，
+     视觉上像一块固定的背光板，而不是跟着内容跑的贴纸。 */
   background:
+    radial-gradient(1100px 620px at 8% -10%, var(--ambient-1), transparent 60%),
+    radial-gradient(900px 560px at 96% 108%, var(--ambient-2), transparent 62%),
     radial-gradient(1200px 600px at 12% -8%, var(--accent-wash), transparent 62%),
     var(--plane);
   background-attachment: fixed;
@@ -308,9 +354,9 @@ svg { display: block; }
 /* ============================ 顶栏 ============================ */
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  background: color-mix(in srgb, var(--plane) 88%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner {
@@ -321,16 +367,18 @@ svg { display: block; }
 }
 
 .brand { display: flex; align-items: center; gap: var(--sp-3); flex: none; }
+/* Logo：三根逐级抬高的 K 线 —— 既是烛身，也是股息档位阶梯。
+   内联 SVG，跟着主题令牌换色，不引入任何外部资源。 */
 .brand-mark {
-  width: 26px; height: 26px; border-radius: 7px; flex: none;
-  background: linear-gradient(140deg, var(--accent), var(--met));
-  box-shadow: 0 0 0 1px var(--line), 0 3px 10px var(--accent-wash);
-  position: relative;
+  width: 27px; height: 27px; flex: none;
+  border-radius: 8px;                       /* 让投影贴合圆角，不是方的一圈 */
+  box-shadow: 0 3px 12px var(--accent-wash);
 }
-.brand-mark::after {
-  content: ""; position: absolute; inset: 6px 5px;
-  border-left: 1.5px solid rgba(255,255,255,.92);
-  border-bottom: 1.5px solid rgba(255,255,255,.92);
+.brand-mark .g0 { stop-color: var(--accent); }
+.brand-mark .g1 { stop-color: var(--met); }
+.brand-mark .bm-body { fill: #fff; opacity: .96; }
+.brand-mark .bm-wick {
+  stroke: #fff; stroke-width: 1.5; stroke-linecap: round; opacity: .85; fill: none;
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text b { font-size: var(--fs-md); font-weight: 650; letter-spacing: -.01em; }
@@ -509,6 +557,8 @@ svg { display: block; }
 
 /* ============================ 卡片 ============================ */
 .card {
+  /* 实色，不半透也不模糊 —— 理由是量出来的，见 00-tokens.css 里「毛玻璃」那节。
+     氛围光落在卡片之间的缝隙里，不从卡片底下顶上来动正文对比度。 */
   background: var(--surface);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-1), 0 0 0 1px var(--line);
@@ -621,7 +671,9 @@ svg { display: block; }
 }
 .toast {
   padding: 8px 15px; border-radius: var(--r-pill);
-  background: var(--overlay); color: var(--ink);
+  background: var(--glass-panel); color: var(--ink);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-3), 0 0 0 1px var(--line);
   font-size: var(--fs-sm); white-space: nowrap;
   animation: toastIn var(--dur-mid) var(--ease);
@@ -1318,7 +1370,11 @@ svg { display: block; }
 .sr-panel {
   position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 60;
   max-height: 340px; overflow: auto;
-  background: var(--overlay); border-radius: var(--r-md);
+  /* 下拉是唯一一个「底下真的压着内容」的浮层 —— 毛玻璃在这里不是装饰，
+     它让用户看得见自己盖住了什么，不至于以为页面被整块换掉了 */
+  background: var(--glass-panel); border-radius: var(--r-md);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   /* 用 shadow-3 而不是写死的 rgba：浅色面上一层深黑投影会糊成一团脏灰 */
   box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-3);
   padding: 4px;
@@ -1431,7 +1487,26 @@ svg { display: block; }
 <header class="topbar" id="topbar" hidden>
   <div class="topbar-inner">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
+      <!-- 渐变止点用 CSS 类给色（stop-color 走 var()），跟随主题令牌一起变 -->
+      <svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop class="g0" offset="0"/>
+            <stop class="g1" offset="1"/>
+          </linearGradient>
+        </defs>
+        <rect width="28" height="28" rx="8" fill="url(#brandGrad)"/>
+        <g class="bm-body">
+          <rect x="5.5" y="15" width="4" height="7" rx="1.2"/>
+          <rect x="12" y="11" width="4" height="11" rx="1.2"/>
+          <rect x="18.5" y="7" width="4" height="15" rx="1.2"/>
+        </g>
+        <g class="bm-wick">
+          <path d="M7.5 12.2v2.8M7.5 22v2.2"/>
+          <path d="M14 8.2v2.8M14 22v2.2"/>
+          <path d="M20.5 4.4v2.6M20.5 22v2.2"/>
+        </g>
+      </svg>
       <span class="brand-text">
         <b data-i18n="app.title">股票投研工作台</b>
         <i data-i18n="app.subtitle">买入性价比 · 五维透视</i>
@@ -1470,7 +1545,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-13 01:37:23</span>
+      <span class="build" title="build time">2026-08-13 01:44:18</span>
     </p>
   </div>
 </footer>

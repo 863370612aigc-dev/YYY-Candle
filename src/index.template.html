@@ -6,7 +6,9 @@
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="A股投研工作台 · 股息率 / 估值 / 技术 / 质量 五维买入性价比">
 <title>股票投研工作台 · Stock Workbench</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<!-- 站标与顶栏 Logo 同一个图形：三根逐级抬高的 K 线，既是烛身也是股息档位阶梯。
+     标签页上只有 16px，所以这里不带描边、不带细节，只留能认出来的轮廓。 -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%234c8dff'/><stop offset='1' stop-color='%2300bfa0'/></linearGradient></defs><rect width='28' height='28' rx='8' fill='url(%23g)'/><g fill='%23fff'><rect x='5.5' y='15' width='4' height='7' rx='1.2'/><rect x='12' y='11' width='4' height='11' rx='1.2'/><rect x='18.5' y='7' width='4' height='15' rx='1.2'/></g></svg>">
 <style>
 <!--INJECT:CSS-->
 </style>
@@ -18,7 +20,26 @@
 <header class="topbar" id="topbar" hidden>
   <div class="topbar-inner">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
+      <!-- 渐变止点用 CSS 类给色（stop-color 走 var()），跟随主题令牌一起变 -->
+      <svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop class="g0" offset="0"/>
+            <stop class="g1" offset="1"/>
+          </linearGradient>
+        </defs>
+        <rect width="28" height="28" rx="8" fill="url(#brandGrad)"/>
+        <g class="bm-body">
+          <rect x="5.5" y="15" width="4" height="7" rx="1.2"/>
+          <rect x="12" y="11" width="4" height="11" rx="1.2"/>
+          <rect x="18.5" y="7" width="4" height="15" rx="1.2"/>
+        </g>
+        <g class="bm-wick">
+          <path d="M7.5 12.2v2.8M7.5 22v2.2"/>
+          <path d="M14 8.2v2.8M14 22v2.2"/>
+          <path d="M20.5 4.4v2.6M20.5 22v2.2"/>
+        </g>
+      </svg>
       <span class="brand-text">
         <b data-i18n="app.title">股票投研工作台</b>
         <i data-i18n="app.subtitle">买入性价比 · 五维透视</i>

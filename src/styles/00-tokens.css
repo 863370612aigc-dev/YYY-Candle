@@ -181,3 +181,40 @@
     --scrim: rgba(16,23,37,.4);
   }
 }
+
+/* ============================================================
+   毛玻璃
+   ------------------------------------------------------------
+   只有「真的有内容从下面穿过」的面才配 backdrop-filter：顶栏、下拉浮层、
+   吐司。玻璃在这三处是有信息量的 —— 它让用户看得见自己盖住了什么。
+
+   **卡片保持实色**，这是量出来的结论，不是省事。
+   卡片上最弱的一档文字（--ink-3，10.5px 的标签）对 --surface 只有 4.00:1，
+   本来就贴着线。卡片一旦半透，底下那层氛围光会把它顶起来：
+       半透 92% + 氛围 22%  →  3.93:1
+       半透 94% + 氛围 16%  →  3.96:1
+   差值肉眼看不出来，但方向是错的 —— 为了一点装饰去压一个已经不达标的
+   可读性数字，不划算。氛围光照样有：它落在卡片之间的缝隙、顶栏和浮层
+   背后，那本来就是它该出现的地方，而且一分钱对比度都不花。
+   ============================================================ */
+:root {
+  --glass:        color-mix(in srgb, var(--plane) 78%, transparent);
+  --glass-panel:  color-mix(in srgb, var(--overlay) 86%, transparent);
+  --glass-blur:   blur(16px) saturate(1.5);
+  /* 氛围光。两团极淡的色斑，是「玻璃」这个效果唯一的信息来源——
+     纯平底色上做毛玻璃，看不出任何区别 */
+  --ambient-1:    color-mix(in srgb, var(--accent) 16%, transparent);
+  --ambient-2:    color-mix(in srgb, var(--met) 11%, transparent);
+}
+
+/* 系统层面要求减少透明（macOS/iOS 辅助功能里的「降低透明度」）时全部退回实色。
+   这不是可选的美化项：有人开这个开关是因为半透文字会让他读不下去。 */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--plane);
+    --glass-panel: var(--overlay);
+    --glass-blur: none;
+    --ambient-1: transparent;
+    --ambient-2: transparent;
+  }
+}

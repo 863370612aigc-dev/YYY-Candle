@@ -46,6 +46,8 @@
 
 /* ============================ 卡片 ============================ */
 .card {
+  /* 实色，不半透也不模糊 —— 理由是量出来的，见 00-tokens.css 里「毛玻璃」那节。
+     氛围光落在卡片之间的缝隙里，不从卡片底下顶上来动正文对比度。 */
   background: var(--surface);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-1), 0 0 0 1px var(--line);
@@ -158,7 +160,9 @@
 }
 .toast {
   padding: 8px 15px; border-radius: var(--r-pill);
-  background: var(--overlay); color: var(--ink);
+  background: var(--glass-panel); color: var(--ink);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-3), 0 0 0 1px var(--line);
   font-size: var(--fs-sm); white-space: nowrap;
   animation: toastIn var(--dur-mid) var(--ease);

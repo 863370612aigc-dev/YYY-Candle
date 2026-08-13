@@ -296,7 +296,11 @@
 .sr-panel {
   position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 60;
   max-height: 340px; overflow: auto;
-  background: var(--overlay); border-radius: var(--r-md);
+  /* 下拉是唯一一个「底下真的压着内容」的浮层 —— 毛玻璃在这里不是装饰，
+     它让用户看得见自己盖住了什么，不至于以为页面被整块换掉了 */
+  background: var(--glass-panel); border-radius: var(--r-md);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   /* 用 shadow-3 而不是写死的 rgba：浅色面上一层深黑投影会糊成一团脏灰 */
   box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-3);
   padding: 4px;

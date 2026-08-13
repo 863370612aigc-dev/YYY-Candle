@@ -11,7 +11,14 @@ body {
   font-size: var(--fs-md);
   line-height: 1.5;
   color: var(--ink);
+  /* 三层氛围光：左上一团品牌蓝、右下一团达标绿、再垫一层原来的浅色渐变。
+     它们本身几乎看不见（透明度都在 15~22%，再被 62% 处渐隐掉），
+     存在的意义是给上面那几层毛玻璃一点可模糊的东西 —— 纯平底色上
+     backdrop-filter 是完全看不出来的。fixed 让它们不跟着滚，
+     视觉上像一块固定的背光板，而不是跟着内容跑的贴纸。 */
   background:
+    radial-gradient(1100px 620px at 8% -10%, var(--ambient-1), transparent 60%),
+    radial-gradient(900px 560px at 96% 108%, var(--ambient-2), transparent 62%),
     radial-gradient(1200px 600px at 12% -8%, var(--accent-wash), transparent 62%),
     var(--plane);
   background-attachment: fixed;
