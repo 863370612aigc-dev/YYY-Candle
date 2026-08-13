@@ -1593,7 +1593,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-13 01:51:00</span>
+      <span class="build" title="build time">2026-08-13 01:57:50</span>
     </p>
   </div>
 </footer>
@@ -1835,11 +1835,7 @@ const I18N = {
     'div.implemented': '已实施',
     'div.pending': '待实施',
 
-    'unit.yuan': '元',
-    'unit.pct': '%',
-    'unit.day': '天',
     'unit.year': '年',
-    'unit.yi': '亿',
 
     'chart.median': '中位',
     'chart.now': '当前',
@@ -1865,7 +1861,6 @@ const I18N = {
     'score.avgYield': '摊平后股息率',
     'score.filled': '已触发',
     'score.reached': '已到价',
-    'score.waiting': '待回落',
     'score.costAt': '成本 {v}',
     'score.costAtTip': '你的持仓成本够得到的最高档：成本价低于该档目标价。成本是均价，无法还原每批实际成交，所以这里只标位置，不代表这一批已经买过。',
 
@@ -1914,7 +1909,7 @@ const I18N = {
     'dash.sigMet': '已达 {tier}% 股息率档位',
     'dash.sigNear': '距 {tier}% 档位仅 {pct}%',
     'dash.sigTop': '评分 {v} 分，组合内领先',
-    'dash.sigFlag': '触发风险红旗',
+    'dash.sigFlag': '风险红旗 {n} 项',
     'dash.sigEx': '{n} 天内公布的分红方案待除息',
 
     'tech.title': '技术面',
@@ -2141,11 +2136,7 @@ const I18N = {
     'div.implemented': 'Paid',
     'div.pending': 'Declared',
 
-    'unit.yuan': 'CNY',
-    'unit.pct': '%',
-    'unit.day': 'd',
     'unit.year': 'y',
-    'unit.yi': '00M',
 
     'chart.median': 'Median',
     'chart.now': 'Now',
@@ -2171,7 +2162,6 @@ const I18N = {
     'score.avgYield': 'Yield at blended cost',
     'score.filled': 'Triggered',
     'score.reached': 'At price',
-    'score.waiting': 'Awaiting drop',
     'score.costAt': 'cost {v}',
     'score.costAtTip': 'The tightest tranche your cost clears — your cost per share sits below its target price. Cost is an average and cannot reconstruct individual fills, so this marks position only; it does not claim the tranche was bought.',
 
@@ -2220,7 +2210,7 @@ const I18N = {
     'dash.sigMet': 'Reached the {tier}% yield tier',
     'dash.sigNear': 'Only {pct}% from the {tier}% tier',
     'dash.sigTop': 'Score {v} — leads the portfolio',
-    'dash.sigFlag': 'Red flag triggered',
+    'dash.sigFlag': 'Risk flags raised: {n}',
     'dash.sigEx': 'Declared dividend awaiting ex-date ({n}d since notice)',
 
     'tech.title': 'Technicals',
@@ -5014,10 +5004,19 @@ function todaySignals() {
     const { active: dps } = dividendBases(code);
     const sc = scoreOf(code);
 
+    // 致命红旗逐条点名 —— 它们直接指向「这笔钱可能亏掉」的具体形态
     for (const f of sc.flags) {
       if (f.level === 'critical') {
         sigs.push({ rank: 0, code, stock, level: 'critical', text: t(f.key, f.vars) });
       }
+    }
+    // 其余等级（净利下滑、分红断档、被动高股息、ROE 偏低…）以前只在评分卡里，
+    // 驾驶舱一个字都不提 —— 一只票可以一边攒着三条警告，一边在「今日信号」
+    // 里静悄悄。逐条列会把信号区淹掉，所以这里只报一个数，点进去看明细。
+    const minor = sc.flags.filter((f) => f.level !== 'critical');
+    if (minor.length) {
+      const worst = minor.some((f) => f.level === 'serious') ? 'serious' : 'warning';
+      sigs.push({ rank: 3, code, stock, level: worst, text: t('dash.sigFlag', { n: minor.length }) });
     }
 
     if (Number.isFinite(y)) {
@@ -5038,14 +5037,14 @@ function todaySignals() {
     }
 
     if (topCodes.has(code) && Number.isFinite(sc.total) && sc.total >= 60) {
-      sigs.push({ rank: 3, code, stock, level: 'accent', text: t('dash.sigTop', { v: Math.round(sc.total) }) });
+      sigs.push({ rank: 4, code, stock, level: 'accent', text: t('dash.sigTop', { v: Math.round(sc.total) }) });
     }
 
     const next = nextExDividend(code);
     if (next?.noticeDate) {
       const days = -daysFromToday(next.noticeDate);
       if (days >= 0 && days <= 120) {
-        sigs.push({ rank: 4, code, stock, level: '', text: t('dash.sigEx', { n: days }) });
+        sigs.push({ rank: 5, code, stock, level: '', text: t('dash.sigEx', { n: days }) });
       }
     }
   }
@@ -6227,8 +6226,11 @@ async function addStock(code, { silentLoad = false } = {}) {
   if (findStock(code)) { toast(t('mg.exists'), true); return false; }
 
   const dpsRaw = parseFloat($('#mgDps')?.value);
+  // 校验要打一次行情接口，实测一秒上下。只把按钮置灰的话，用户不知道是
+  // 「点了没反应」还是「正在办」—— 把文案也换掉，等待就有了解释
   const btn = $('[data-act="add"]');
-  btn?.setAttribute('disabled', '');
+  const btnLabel = btn?.textContent;
+  if (btn) { btn.setAttribute('disabled', ''); btn.textContent = t('mg.checking'); }
   try {
     // 即时测算刚查过的票行情已在手上，不必再问一次接口
     const q = State.data.quotes[code] || await validateCode(code);
@@ -6252,7 +6254,8 @@ async function addStock(code, { silentLoad = false } = {}) {
     toast(t('err.badCode'), true);
     return false;
   } finally {
-    btn?.removeAttribute('disabled');
+    // 成功那一路已经 render() 过，这个按钮多半已经不在了；还在就恢复原样
+    if (btn?.isConnected) { btn.removeAttribute('disabled'); btn.textContent = btnLabel; }
   }
 }
 

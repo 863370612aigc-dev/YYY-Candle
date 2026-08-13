@@ -139,3 +139,21 @@ test('中文词条里不许残留 today / value 这类未翻译的英文单词',
     .map(([k, v]) => `${k}: ${v}`);
   assert.deepEqual(bad, [], `中文词条里混进了未翻译的英文:\n${bad.join('\n')}`);
 });
+
+test('没有没人用的词条——死词条会攒着，攒到没人敢删', () => {
+  // 上一轮盘点攒下 7 条：4 个单位词（英文分支用的是另一套量级体系 T/B/M，
+  // 换个词根本表达不了，删）、1 个「待回落」（未到价那行本来就显示「↓12.3%」，
+  // 再挂个词是纯噪音，删）、2 个是真缺功能（驾驶舱不报非致命红旗、
+  // 添加按钮不显示校验中，补上了）。
+  // 判断「删还是补」需要人来做，但「有没有攒」应该由这条断言来管。
+  const { I18N } = load();
+  const src = readdirSync(JS_DIR)
+    .filter((f) => f.endsWith('.js') && f !== '10-i18n.js')
+    .map((f) => readFileSync(join(JS_DIR, f), 'utf8'))
+    .join('\n') + readFileSync(resolve(ROOT, 'src/index.template.html'), 'utf8');
+
+  // 只要 key 的字面量在源码里出现过就算用到——三元、当参数传、
+  // 拼进对象都算，不然误报会多到没人看
+  const dead = Object.keys(I18N.zh).filter((k) => !src.includes(`'${k}'`) && !src.includes(`"${k}"`));
+  assert.deepEqual(dead, [], `以下词条没有任何地方引用，请判断是删掉还是补上对应功能:\n${dead.join('\n')}`);
+});

@@ -82,10 +82,19 @@ function todaySignals() {
     const { active: dps } = dividendBases(code);
     const sc = scoreOf(code);
 
+    // 致命红旗逐条点名 —— 它们直接指向「这笔钱可能亏掉」的具体形态
     for (const f of sc.flags) {
       if (f.level === 'critical') {
         sigs.push({ rank: 0, code, stock, level: 'critical', text: t(f.key, f.vars) });
       }
+    }
+    // 其余等级（净利下滑、分红断档、被动高股息、ROE 偏低…）以前只在评分卡里，
+    // 驾驶舱一个字都不提 —— 一只票可以一边攒着三条警告，一边在「今日信号」
+    // 里静悄悄。逐条列会把信号区淹掉，所以这里只报一个数，点进去看明细。
+    const minor = sc.flags.filter((f) => f.level !== 'critical');
+    if (minor.length) {
+      const worst = minor.some((f) => f.level === 'serious') ? 'serious' : 'warning';
+      sigs.push({ rank: 3, code, stock, level: worst, text: t('dash.sigFlag', { n: minor.length }) });
     }
 
     if (Number.isFinite(y)) {
@@ -106,14 +115,14 @@ function todaySignals() {
     }
 
     if (topCodes.has(code) && Number.isFinite(sc.total) && sc.total >= 60) {
-      sigs.push({ rank: 3, code, stock, level: 'accent', text: t('dash.sigTop', { v: Math.round(sc.total) }) });
+      sigs.push({ rank: 4, code, stock, level: 'accent', text: t('dash.sigTop', { v: Math.round(sc.total) }) });
     }
 
     const next = nextExDividend(code);
     if (next?.noticeDate) {
       const days = -daysFromToday(next.noticeDate);
       if (days >= 0 && days <= 120) {
-        sigs.push({ rank: 4, code, stock, level: '', text: t('dash.sigEx', { n: days }) });
+        sigs.push({ rank: 5, code, stock, level: '', text: t('dash.sigEx', { n: days }) });
       }
     }
   }

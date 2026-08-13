@@ -116,11 +116,7 @@ const I18N = {
     'div.implemented': '已实施',
     'div.pending': '待实施',
 
-    'unit.yuan': '元',
-    'unit.pct': '%',
-    'unit.day': '天',
     'unit.year': '年',
-    'unit.yi': '亿',
 
     'chart.median': '中位',
     'chart.now': '当前',
@@ -146,7 +142,6 @@ const I18N = {
     'score.avgYield': '摊平后股息率',
     'score.filled': '已触发',
     'score.reached': '已到价',
-    'score.waiting': '待回落',
     'score.costAt': '成本 {v}',
     'score.costAtTip': '你的持仓成本够得到的最高档：成本价低于该档目标价。成本是均价，无法还原每批实际成交，所以这里只标位置，不代表这一批已经买过。',
 
@@ -195,7 +190,7 @@ const I18N = {
     'dash.sigMet': '已达 {tier}% 股息率档位',
     'dash.sigNear': '距 {tier}% 档位仅 {pct}%',
     'dash.sigTop': '评分 {v} 分，组合内领先',
-    'dash.sigFlag': '触发风险红旗',
+    'dash.sigFlag': '风险红旗 {n} 项',
     'dash.sigEx': '{n} 天内公布的分红方案待除息',
 
     'tech.title': '技术面',
@@ -422,11 +417,7 @@ const I18N = {
     'div.implemented': 'Paid',
     'div.pending': 'Declared',
 
-    'unit.yuan': 'CNY',
-    'unit.pct': '%',
-    'unit.day': 'd',
     'unit.year': 'y',
-    'unit.yi': '00M',
 
     'chart.median': 'Median',
     'chart.now': 'Now',
@@ -452,7 +443,6 @@ const I18N = {
     'score.avgYield': 'Yield at blended cost',
     'score.filled': 'Triggered',
     'score.reached': 'At price',
-    'score.waiting': 'Awaiting drop',
     'score.costAt': 'cost {v}',
     'score.costAtTip': 'The tightest tranche your cost clears — your cost per share sits below its target price. Cost is an average and cannot reconstruct individual fills, so this marks position only; it does not claim the tranche was bought.',
 
@@ -501,7 +491,7 @@ const I18N = {
     'dash.sigMet': 'Reached the {tier}% yield tier',
     'dash.sigNear': 'Only {pct}% from the {tier}% tier',
     'dash.sigTop': 'Score {v} — leads the portfolio',
-    'dash.sigFlag': 'Red flag triggered',
+    'dash.sigFlag': 'Risk flags raised: {n}',
     'dash.sigEx': 'Declared dividend awaiting ex-date ({n}d since notice)',
 
     'tech.title': 'Technicals',

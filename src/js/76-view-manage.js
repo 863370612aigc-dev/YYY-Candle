@@ -126,8 +126,11 @@ async function addStock(code, { silentLoad = false } = {}) {
   if (findStock(code)) { toast(t('mg.exists'), true); return false; }
 
   const dpsRaw = parseFloat($('#mgDps')?.value);
+  // 校验要打一次行情接口，实测一秒上下。只把按钮置灰的话，用户不知道是
+  // 「点了没反应」还是「正在办」—— 把文案也换掉，等待就有了解释
   const btn = $('[data-act="add"]');
-  btn?.setAttribute('disabled', '');
+  const btnLabel = btn?.textContent;
+  if (btn) { btn.setAttribute('disabled', ''); btn.textContent = t('mg.checking'); }
   try {
     // 即时测算刚查过的票行情已在手上，不必再问一次接口
     const q = State.data.quotes[code] || await validateCode(code);
@@ -151,7 +154,8 @@ async function addStock(code, { silentLoad = false } = {}) {
     toast(t('err.badCode'), true);
     return false;
   } finally {
-    btn?.removeAttribute('disabled');
+    // 成功那一路已经 render() 过，这个按钮多半已经不在了；还在就恢复原样
+    if (btn?.isConnected) { btn.removeAttribute('disabled'); btn.textContent = btnLabel; }
   }
 }
 
