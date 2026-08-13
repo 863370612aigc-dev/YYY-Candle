@@ -187,6 +187,25 @@ async function handleViewAction(act, data) {
       closeLookup();
       break;
 
+    // 点当前生效的那一项 = 反向；点别的 = 换过去，并用它自己合理的默认方向
+    case 'divSort': {
+      const def = divSortDef(data.sort);
+      if (State.divSort === def.id) State.divSortDir = -State.divSortDir;
+      else { State.divSort = def.id; State.divSortDir = def.dir; }
+      persist(); render();
+      break;
+    }
+
+    case 'divFilter':
+      State.divFilter = data.filter;
+      persist(); render();
+      break;
+
+    case 'divDense':
+      State.divDense = !State.divDense;
+      persist(); render();
+      break;
+
     case 'adoptLookup':
       await adoptLookup();
       break;

@@ -32,6 +32,7 @@ const NAMES = [
   'dirClass', 'dirArrow', 'fmtTime', 'fmtDate', 'daysFromToday',
   'DAY', 'isPending', 'fiscalYearDividend', 'ttmPaid', 'dividendBases', 'currentYield', 'targetPrice',
   'afterTaxYield', 'epsTTM', 'payoutRatio', 'consecutiveDividendYears', 'hasDividendGap', 'nextExDividend',
+  'gapToNextTier', 'meetsAnyTier',
   'historicalYieldSeries', 'yieldPercentile', 'yieldSpread',
   'fundamentalTimeline', 'valuationSeries', 'valuationSnapshot',
   'scoreLinear', 'blend', 'scoreDividend', 'scoreValuation', 'scoreQuality', 'annualizedRoe',

@@ -918,6 +918,54 @@ svg { display: block; }
 .tbl-sm th, .tbl-sm td { padding: 5px 10px; font-size: var(--fs-xs); }
 .tbl-sm thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
 
+/* ============================================================
+   排列工具条（排序 / 筛选 / 紧凑）
+   ------------------------------------------------------------
+   贴顶：十几只票要滑很久，控件跟着滚上去等于没有。
+   顶栏本身是 56px 的 sticky，这里的 top 必须接在它下面，
+   否则两条会叠在一起互相盖住。
+   ============================================================ */
+.div-toolbar {
+  position: sticky; top: var(--topbar-h); z-index: 30;
+  display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-1);
+}
+.div-toolbar .lab { font-size: var(--fs-xxs); color: var(--ink-3); white-space: nowrap; }
+.div-toolbar .spacer { flex: 1; }
+.div-toolbar .arrow { font-size: 8px; margin-left: 3px; opacity: .8; }
+.div-count {
+  font-size: var(--fs-xs); color: var(--ink-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* 紧凑视图：一只票一行 */
+.tbl-dense { font-size: var(--fs-sm); }
+.tbl-dense th, .tbl-dense td { padding: 8px 10px; }
+.tbl-dense .dn-name { text-align: left; }
+.tbl-dense tbody tr:hover { background: var(--line-2); }
+.tbl-dense .dn-name code {
+  display: block; font-family: var(--font-mono);
+  font-size: var(--fs-xxs); color: var(--ink-3);
+}
+/* 名字是可点的（跳评分卡），但整行做成按钮会把表格语义毁掉 */
+.linkish {
+  color: var(--ink); font-weight: 600; text-align: left;
+  border-bottom: 1px dotted var(--line-strong);
+}
+.linkish:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+@media (max-width: 720px) {
+  /* 窄屏上贴顶的工具条会吃掉半屏 —— 让它跟着滚走，把屏幕还给数据 */
+  .div-toolbar { position: static; }
+  .div-toolbar .seg { flex-wrap: wrap; }
+}
+
 
 /* ==================================================================
    50-charts.css
@@ -1545,7 +1593,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-13 01:44:18</span>
+      <span class="build" title="build time">2026-08-13 01:51:00</span>
     </p>
   </div>
 </footer>
@@ -1766,6 +1814,24 @@ const I18N = {
     'div.noPlan': '暂无待实施方案',
     'div.spread': '股息-国债利差',
     'div.history': '分红历史',
+
+    /* —— 排列：排序 / 筛选 / 紧凑 —— */
+    'div.sort': '排序',
+    'div.sortCustom': '自选顺序',
+    'div.sortYield': '股息率',
+    'div.sortPct': '历史分位',
+    'div.sortGap': '距下一档',
+    'div.sortDpr': '派息率',
+    'div.filter': '筛选',
+    'div.filterAll': '全部',
+    'div.filterMet': '已达标',
+    'div.filterHeld': '持仓中',
+    'div.viewDense': '紧凑视图',
+    'div.viewCards': '卡片视图',
+    'div.countMet': '{met}/{total} 已达标',
+    'div.countShown': '显示 {n} 只',
+    'div.topTier': '已达最高档',
+    'div.emptyFilter': '没有标的符合当前筛选条件',
     'div.implemented': '已实施',
     'div.pending': '待实施',
 
@@ -2054,6 +2120,24 @@ const I18N = {
     'div.noPlan': 'No pending plan',
     'div.spread': 'Yield vs 10Y bond',
     'div.history': 'Dividend history',
+
+    /* —— Sort / filter / density —— */
+    'div.sort': 'Sort',
+    'div.sortCustom': 'Watchlist order',
+    'div.sortYield': 'Yield',
+    'div.sortPct': 'Yield percentile',
+    'div.sortGap': 'To next tier',
+    'div.sortDpr': 'Payout ratio',
+    'div.filter': 'Filter',
+    'div.filterAll': 'All',
+    'div.filterMet': 'Tier met',
+    'div.filterHeld': 'Held',
+    'div.viewDense': 'Compact view',
+    'div.viewCards': 'Card view',
+    'div.countMet': '{met}/{total} meet a tier',
+    'div.countShown': '{n} shown',
+    'div.topTier': 'Top tier met',
+    'div.emptyFilter': 'No stock matches the current filter',
     'div.implemented': 'Paid',
     'div.pending': 'Declared',
 
@@ -2287,6 +2371,16 @@ const State = {
   bondYield: CFG.bondYield,
   taxTier: 'over1y',
 
+  /* —— 股息页的排列方式。十几只票开始，「翻到底找一遍」就不是可行的读法了 —— */
+  /** 'custom'（自选顺序）| 'yield' | 'pct' | 'gap' | 'dpr' */
+  divSort: 'custom',
+  /** 1 = 升序，-1 = 降序。每种排序有自己合理的默认方向，见 DIV_SORTS */
+  divSortDir: -1,
+  /** 'all' | 'met'（至少踩到一档）| 'held'（有持仓） */
+  divFilter: 'all',
+  /** 紧凑视图：一只票一行，一屏看得下几十只 */
+  divDense: false,
+
   watchlist: [],
   /** { [code]: { price?: number, dps?: number } } —— 仅存用户手输值 */
   overrides: {},
@@ -2336,6 +2430,10 @@ function persist() {
       basis: State.basis,
       bondYield: State.bondYield,
       taxTier: State.taxTier,
+      divSort: State.divSort,
+      divSortDir: State.divSortDir,
+      divFilter: State.divFilter,
+      divDense: State.divDense,
       watchlist: State.watchlist,
       overrides: State.overrides,
       tiers: State.tiers,
@@ -2361,6 +2459,10 @@ function restore() {
   State.basis = saved?.basis ?? 'fy';
   State.bondYield = saved?.bondYield ?? CFG.bondYield;
   State.taxTier = saved?.taxTier ?? 'over1y';
+  State.divSort = saved?.divSort ?? 'custom';
+  State.divSortDir = saved?.divSortDir === 1 ? 1 : -1;
+  State.divFilter = saved?.divFilter ?? 'all';
+  State.divDense = saved?.divDense === true;
   State.ladder = saved?.ladder?.length ? saved.ladder : DEFAULT_LADDER.map((x) => ({ ...x }));
   State.tiers = saved?.tiers ?? {};
   State.overrides = saved?.overrides ?? {};
@@ -3711,6 +3813,32 @@ function currentYield(code) {
 function targetPrice(dps, tierPct) {
   if (!dps || !tierPct) return null;
   return dps / (tierPct / 100);
+}
+
+/**
+ * 距下一档还要跌多少（%）。
+ *
+ * 「下一档」是比当前股息率高的那些档位里最低的一个 —— 也就是用户实际会
+ * 等的那个价位。已经超过最高档时给 0（没有更高的可等了），股息率算不出来
+ * 时给 null，二者不能混：0 是「已达最高」，null 是「不知道」。
+ */
+function gapToNextTier(code) {
+  const y = currentYield(code);
+  if (!Number.isFinite(y)) return null;
+  const next = [...tiersOf(code)].sort((a, b) => a - b).find((tier) => tier > y);
+  if (next == null) return 0;
+  const price = priceOf(code);
+  const target = targetPrice(dividendBases(code).active, next);
+  if (!price || !target) return null;
+  return ((price - target) / price) * 100;
+}
+
+/** 至少踩到最低一档 —— 界面上「已达标」筛选就是按这个口径 */
+function meetsAnyTier(code) {
+  const y = currentYield(code);
+  if (!Number.isFinite(y)) return false;
+  const tiers = tiersOf(code);
+  return y >= Math.min(...tiers) - 1e-9;
 }
 
 /** 税后股息率 */
@@ -5382,6 +5510,125 @@ function mountLadders() {
   }
 }
 
+/* ============================================================
+   排列：排序 / 筛选 / 紧凑
+   ------------------------------------------------------------
+   十二只票就要滑很久，加到几十只时「一张张翻过去找」根本不是可行的读法。
+   这三件事各自回答一个具体问题：
+     排序 —— 现在哪只最便宜？（股息率 / 相对自身历史的分位）
+     筛选 —— 哪些已经能买了？（至少踩到一档）
+     紧凑 —— 我要一眼扫完全部，不看档位阶梯。
+   ============================================================ */
+
+/**
+ * 每种排序自带一个「合理的默认方向」：股息率当然是高的在前，
+ * 而距下一档是差得少的在前，派息率是低的在前（低 = 分红更可持续）。
+ * 用户点第二下才反向。
+ */
+const DIV_SORTS = [
+  { id: 'custom', key: 'div.sortCustom', dir: 1,  value: null },
+  { id: 'yield',  key: 'div.sortYield',  dir: -1, value: (c) => currentYield(c) },
+  { id: 'pct',    key: 'div.sortPct',    dir: -1, value: (c) => yieldPercentile(c) },
+  { id: 'gap',    key: 'div.sortGap',    dir: 1,  value: (c) => gapToNextTier(c) },
+  { id: 'dpr',    key: 'div.sortDpr',    dir: 1,  value: (c) => payoutRatio(c) },
+];
+
+const divSortDef = (id = State.divSort) => DIV_SORTS.find((s) => s.id === id) || DIV_SORTS[0];
+
+/** 按当前排序/筛选取要显示的标的 */
+function dividendRows() {
+  const filters = {
+    all: () => true,
+    met: (s) => meetsAnyTier(s.code),
+    held: (s) => Number.isFinite(s.shares) && s.shares > 0,
+  };
+  const rows = State.watchlist.filter(filters[State.divFilter] || filters.all);
+
+  const def = divSortDef();
+  if (!def.value) return rows;
+  const dir = State.divSortDir;
+  // 取不到值的排在最后，无论升降序 —— 一堆破折号顶在最前面没有任何意义
+  return rows.slice().sort((a, b) => {
+    const [x, y] = [def.value(a.code), def.value(b.code)];
+    const [xn, yn] = [!Number.isFinite(x), !Number.isFinite(y)];
+    if (xn || yn) return xn && yn ? 0 : (xn ? 1 : -1);
+    return (x - y) * dir;
+  });
+}
+
+/** 紧凑视图：一只票一行，不画档位阶梯 */
+function renderDenseTable(rows) {
+  const body = rows.map((s) => {
+    const code = s.code;
+    const q = State.data.quotes[code];
+    const y = currentYield(code);
+    const gap = gapToNextTier(code);
+    const pct = yieldPercentile(code);
+    const met = meetsAnyTier(code);
+    return `<tr>
+      <td class="dn-name">
+        <button type="button" class="linkish" data-act="focus" data-code="${esc(code)}">${esc(stockName(s))}</button>
+        <code>${esc(code)}</code>
+      </td>
+      <td class="mono">${fmt(priceOf(code), 2)}</td>
+      <td>${deltaHtml(q?.changePct)}</td>
+      <td class="mono"><b class="${met ? 'down' : ''}">${fmtPct(y)}</b></td>
+      <td class="mono">${fmtPct(afterTaxYield(y))}</td>
+      <td class="mono">${Number.isFinite(pct) ? Math.round(pct) + '%' : dash}</td>
+      <td class="mono">${fmt(dividendBases(code).active, 4)}</td>
+      <td class="mono">${Number.isFinite(payoutRatio(code)) ? fmtPct(payoutRatio(code), 0) : dash}</td>
+      <td class="mono">${
+        gap === 0 ? `<span class="badge badge-good">${esc(t('div.topTier'))}</span>`
+        : Number.isFinite(gap) ? `↓${fmt(gap, 1)}%` : dash}</td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="card tbl-wrap"><table class="tbl tbl-dense">
+    <thead><tr>
+      <th class="dn-name">${esc(t('f.name'))}</th>
+      <th>${esc(t('f.price'))}</th>
+      <th>${esc(t('dash.todayChg'))}</th>
+      <th>${esc(t('f.yieldNow'))}</th>
+      <th>${esc(t('div.afterTax'))}</th>
+      <th>${esc(t('div.percentile'))}</th>
+      <th>${esc(t('f.dps'))}</th>
+      <th>${esc(t('div.dpr'))}</th>
+      <th>${esc(t('div.sortGap'))}</th>
+    </tr></thead>
+    <tbody>${body}</tbody>
+  </table></div>`;
+}
+
+function renderDivToolbar(shown, total) {
+  const metCount = State.watchlist.filter((s) => meetsAnyTier(s.code)).length;
+
+  const sortBtn = (s) => {
+    const on = State.divSort === s.id;
+    // 方向箭头只画在当前生效的那一项上 —— 五个箭头一起亮，用户读不出哪个在起作用
+    const arrow = on && s.value ? `<span class="arrow" aria-hidden="true">${State.divSortDir === -1 ? '▼' : '▲'}</span>` : '';
+    return `<button type="button" data-act="divSort" data-sort="${s.id}" aria-pressed="${on}">${esc(t(s.key))}${arrow}</button>`;
+  };
+  const filterBtn = (id, key) => `<button type="button" data-act="divFilter" data-filter="${id}"
+      aria-pressed="${State.divFilter === id}">${esc(t(key))}</button>`;
+
+  return `<div class="div-toolbar">
+    <span class="lab">${esc(t('div.sort'))}</span>
+    <div class="seg">${DIV_SORTS.map(sortBtn).join('')}</div>
+    <span class="lab">${esc(t('div.filter'))}</span>
+    <div class="seg">
+      ${filterBtn('all', 'div.filterAll')}
+      ${filterBtn('met', 'div.filterMet')}
+      ${filterBtn('held', 'div.filterHeld')}
+    </div>
+    <span class="spacer"></span>
+    <span class="div-count">${esc(t('div.countMet', { met: metCount, total }))}${
+      shown !== total ? ` · ${esc(t('div.countShown', { n: shown }))}` : ''}</span>
+    <button type="button" class="btn btn-sm" data-act="divDense" aria-pressed="${State.divDense}">
+      ${esc(t(State.divDense ? 'div.viewCards' : 'div.viewDense'))}
+    </button>
+  </div>`;
+}
+
 function viewDividend() {
   const basisBtn = (id, key, tip) => `<button type="button" data-basis="${id}"
       aria-pressed="${State.basis === id}" title="${esc(t(tip))}">${esc(t(key))}</button>`;
@@ -5406,16 +5653,26 @@ function viewDividend() {
     </div>
   </div>`;
 
-  // 显式包一层，别写成 .map(renderDividendCard) —— map 会把下标塞进
-  // 第二个参数（选项对象）的位置，今后往里加一个默认为真的开关就会出事
-  const cards = State.watchlist.map((s) => renderDividendCard(s)).join('');
+  const rows = dividendRows();
+  let body;
+  if (!rows.length) {
+    body = `<div class="empty"><b>${esc(t('div.emptyFilter'))}</b>
+      <button class="btn btn-sm" data-act="divFilter" data-filter="all">${esc(t('div.filterAll'))}</button></div>`;
+  } else if (State.divDense) {
+    body = renderDenseTable(rows);
+  } else {
+    // 显式包一层，别写成 .map(renderDividendCard) —— map 会把下标塞进
+    // 第二个参数（选项对象）的位置，今后往里加一个默认为真的开关就会出事
+    body = `<div class="grid grid-cards">${rows.map((s) => renderDividendCard(s)).join('')}</div>`;
+  }
 
   return `<div class="view">
     ${renderLookup()}
     <section>
       ${secHead(t('div.title'), t('div.hint'))}
       ${bar}
-      <div class="grid grid-cards">${cards}</div>
+      ${renderDivToolbar(rows.length, State.watchlist.length)}
+      ${body}
     </section>
   </div>`;
 }
@@ -6029,6 +6286,25 @@ async function handleViewAction(act, data) {
 
     case 'closeLookup':
       closeLookup();
+      break;
+
+    // 点当前生效的那一项 = 反向；点别的 = 换过去，并用它自己合理的默认方向
+    case 'divSort': {
+      const def = divSortDef(data.sort);
+      if (State.divSort === def.id) State.divSortDir = -State.divSortDir;
+      else { State.divSort = def.id; State.divSortDir = def.dir; }
+      persist(); render();
+      break;
+    }
+
+    case 'divFilter':
+      State.divFilter = data.filter;
+      persist(); render();
+      break;
+
+    case 'divDense':
+      State.divDense = !State.divDense;
+      persist(); render();
       break;
 
     case 'adoptLookup':

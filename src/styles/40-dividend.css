@@ -213,3 +213,51 @@
 /* 紧凑表格：一张卡里塞十几行分红记录，用默认行高会把卡片撑得很长 */
 .tbl-sm th, .tbl-sm td { padding: 5px 10px; font-size: var(--fs-xs); }
 .tbl-sm thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+
+/* ============================================================
+   排列工具条（排序 / 筛选 / 紧凑）
+   ------------------------------------------------------------
+   贴顶：十几只票要滑很久，控件跟着滚上去等于没有。
+   顶栏本身是 56px 的 sticky，这里的 top 必须接在它下面，
+   否则两条会叠在一起互相盖住。
+   ============================================================ */
+.div-toolbar {
+  position: sticky; top: var(--topbar-h); z-index: 30;
+  display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-1);
+}
+.div-toolbar .lab { font-size: var(--fs-xxs); color: var(--ink-3); white-space: nowrap; }
+.div-toolbar .spacer { flex: 1; }
+.div-toolbar .arrow { font-size: 8px; margin-left: 3px; opacity: .8; }
+.div-count {
+  font-size: var(--fs-xs); color: var(--ink-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* 紧凑视图：一只票一行 */
+.tbl-dense { font-size: var(--fs-sm); }
+.tbl-dense th, .tbl-dense td { padding: 8px 10px; }
+.tbl-dense .dn-name { text-align: left; }
+.tbl-dense tbody tr:hover { background: var(--line-2); }
+.tbl-dense .dn-name code {
+  display: block; font-family: var(--font-mono);
+  font-size: var(--fs-xxs); color: var(--ink-3);
+}
+/* 名字是可点的（跳评分卡），但整行做成按钮会把表格语义毁掉 */
+.linkish {
+  color: var(--ink); font-weight: 600; text-align: left;
+  border-bottom: 1px dotted var(--line-strong);
+}
+.linkish:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+@media (max-width: 720px) {
+  /* 窄屏上贴顶的工具条会吃掉半屏 —— 让它跟着滚走，把屏幕还给数据 */
+  .div-toolbar { position: static; }
+  .div-toolbar .seg { flex-wrap: wrap; }
+}

@@ -361,6 +361,125 @@ function mountLadders() {
   }
 }
 
+/* ============================================================
+   排列：排序 / 筛选 / 紧凑
+   ------------------------------------------------------------
+   十二只票就要滑很久，加到几十只时「一张张翻过去找」根本不是可行的读法。
+   这三件事各自回答一个具体问题：
+     排序 —— 现在哪只最便宜？（股息率 / 相对自身历史的分位）
+     筛选 —— 哪些已经能买了？（至少踩到一档）
+     紧凑 —— 我要一眼扫完全部，不看档位阶梯。
+   ============================================================ */
+
+/**
+ * 每种排序自带一个「合理的默认方向」：股息率当然是高的在前，
+ * 而距下一档是差得少的在前，派息率是低的在前（低 = 分红更可持续）。
+ * 用户点第二下才反向。
+ */
+const DIV_SORTS = [
+  { id: 'custom', key: 'div.sortCustom', dir: 1,  value: null },
+  { id: 'yield',  key: 'div.sortYield',  dir: -1, value: (c) => currentYield(c) },
+  { id: 'pct',    key: 'div.sortPct',    dir: -1, value: (c) => yieldPercentile(c) },
+  { id: 'gap',    key: 'div.sortGap',    dir: 1,  value: (c) => gapToNextTier(c) },
+  { id: 'dpr',    key: 'div.sortDpr',    dir: 1,  value: (c) => payoutRatio(c) },
+];
+
+const divSortDef = (id = State.divSort) => DIV_SORTS.find((s) => s.id === id) || DIV_SORTS[0];
+
+/** 按当前排序/筛选取要显示的标的 */
+function dividendRows() {
+  const filters = {
+    all: () => true,
+    met: (s) => meetsAnyTier(s.code),
+    held: (s) => Number.isFinite(s.shares) && s.shares > 0,
+  };
+  const rows = State.watchlist.filter(filters[State.divFilter] || filters.all);
+
+  const def = divSortDef();
+  if (!def.value) return rows;
+  const dir = State.divSortDir;
+  // 取不到值的排在最后，无论升降序 —— 一堆破折号顶在最前面没有任何意义
+  return rows.slice().sort((a, b) => {
+    const [x, y] = [def.value(a.code), def.value(b.code)];
+    const [xn, yn] = [!Number.isFinite(x), !Number.isFinite(y)];
+    if (xn || yn) return xn && yn ? 0 : (xn ? 1 : -1);
+    return (x - y) * dir;
+  });
+}
+
+/** 紧凑视图：一只票一行，不画档位阶梯 */
+function renderDenseTable(rows) {
+  const body = rows.map((s) => {
+    const code = s.code;
+    const q = State.data.quotes[code];
+    const y = currentYield(code);
+    const gap = gapToNextTier(code);
+    const pct = yieldPercentile(code);
+    const met = meetsAnyTier(code);
+    return `<tr>
+      <td class="dn-name">
+        <button type="button" class="linkish" data-act="focus" data-code="${esc(code)}">${esc(stockName(s))}</button>
+        <code>${esc(code)}</code>
+      </td>
+      <td class="mono">${fmt(priceOf(code), 2)}</td>
+      <td>${deltaHtml(q?.changePct)}</td>
+      <td class="mono"><b class="${met ? 'down' : ''}">${fmtPct(y)}</b></td>
+      <td class="mono">${fmtPct(afterTaxYield(y))}</td>
+      <td class="mono">${Number.isFinite(pct) ? Math.round(pct) + '%' : dash}</td>
+      <td class="mono">${fmt(dividendBases(code).active, 4)}</td>
+      <td class="mono">${Number.isFinite(payoutRatio(code)) ? fmtPct(payoutRatio(code), 0) : dash}</td>
+      <td class="mono">${
+        gap === 0 ? `<span class="badge badge-good">${esc(t('div.topTier'))}</span>`
+        : Number.isFinite(gap) ? `↓${fmt(gap, 1)}%` : dash}</td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="card tbl-wrap"><table class="tbl tbl-dense">
+    <thead><tr>
+      <th class="dn-name">${esc(t('f.name'))}</th>
+      <th>${esc(t('f.price'))}</th>
+      <th>${esc(t('dash.todayChg'))}</th>
+      <th>${esc(t('f.yieldNow'))}</th>
+      <th>${esc(t('div.afterTax'))}</th>
+      <th>${esc(t('div.percentile'))}</th>
+      <th>${esc(t('f.dps'))}</th>
+      <th>${esc(t('div.dpr'))}</th>
+      <th>${esc(t('div.sortGap'))}</th>
+    </tr></thead>
+    <tbody>${body}</tbody>
+  </table></div>`;
+}
+
+function renderDivToolbar(shown, total) {
+  const metCount = State.watchlist.filter((s) => meetsAnyTier(s.code)).length;
+
+  const sortBtn = (s) => {
+    const on = State.divSort === s.id;
+    // 方向箭头只画在当前生效的那一项上 —— 五个箭头一起亮，用户读不出哪个在起作用
+    const arrow = on && s.value ? `<span class="arrow" aria-hidden="true">${State.divSortDir === -1 ? '▼' : '▲'}</span>` : '';
+    return `<button type="button" data-act="divSort" data-sort="${s.id}" aria-pressed="${on}">${esc(t(s.key))}${arrow}</button>`;
+  };
+  const filterBtn = (id, key) => `<button type="button" data-act="divFilter" data-filter="${id}"
+      aria-pressed="${State.divFilter === id}">${esc(t(key))}</button>`;
+
+  return `<div class="div-toolbar">
+    <span class="lab">${esc(t('div.sort'))}</span>
+    <div class="seg">${DIV_SORTS.map(sortBtn).join('')}</div>
+    <span class="lab">${esc(t('div.filter'))}</span>
+    <div class="seg">
+      ${filterBtn('all', 'div.filterAll')}
+      ${filterBtn('met', 'div.filterMet')}
+      ${filterBtn('held', 'div.filterHeld')}
+    </div>
+    <span class="spacer"></span>
+    <span class="div-count">${esc(t('div.countMet', { met: metCount, total }))}${
+      shown !== total ? ` · ${esc(t('div.countShown', { n: shown }))}` : ''}</span>
+    <button type="button" class="btn btn-sm" data-act="divDense" aria-pressed="${State.divDense}">
+      ${esc(t(State.divDense ? 'div.viewCards' : 'div.viewDense'))}
+    </button>
+  </div>`;
+}
+
 function viewDividend() {
   const basisBtn = (id, key, tip) => `<button type="button" data-basis="${id}"
       aria-pressed="${State.basis === id}" title="${esc(t(tip))}">${esc(t(key))}</button>`;
@@ -385,16 +504,26 @@ function viewDividend() {
     </div>
   </div>`;
 
-  // 显式包一层，别写成 .map(renderDividendCard) —— map 会把下标塞进
-  // 第二个参数（选项对象）的位置，今后往里加一个默认为真的开关就会出事
-  const cards = State.watchlist.map((s) => renderDividendCard(s)).join('');
+  const rows = dividendRows();
+  let body;
+  if (!rows.length) {
+    body = `<div class="empty"><b>${esc(t('div.emptyFilter'))}</b>
+      <button class="btn btn-sm" data-act="divFilter" data-filter="all">${esc(t('div.filterAll'))}</button></div>`;
+  } else if (State.divDense) {
+    body = renderDenseTable(rows);
+  } else {
+    // 显式包一层，别写成 .map(renderDividendCard) —— map 会把下标塞进
+    // 第二个参数（选项对象）的位置，今后往里加一个默认为真的开关就会出事
+    body = `<div class="grid grid-cards">${rows.map((s) => renderDividendCard(s)).join('')}</div>`;
+  }
 
   return `<div class="view">
     ${renderLookup()}
     <section>
       ${secHead(t('div.title'), t('div.hint'))}
       ${bar}
-      <div class="grid grid-cards">${cards}</div>
+      ${renderDivToolbar(rows.length, State.watchlist.length)}
+      ${body}
     </section>
   </div>`;
 }

@@ -177,3 +177,63 @@ test('dividendBases：手输 0 或负数不算数，退回口径值——否则�
   app.setOverride('sh600795', 'dps', 0);
   assert.equal(app.dividendBases('sh600795').active, 0.241);
 });
+
+/* ============================================================
+   距下一档 / 是否达标
+   ------------------------------------------------------------
+   股息页的排序与筛选都建在这两个函数上，它们错了就是「排出来的顺序
+   看着像那么回事，其实是错的」——比接口报错难发现得多。
+   ============================================================ */
+
+/** 造一只票：给定价格与财年派息，档位用默认的 6/5.5/5/4.5/4 */
+function stub(app, code, price, dps) {
+  app.State.watchlist.push({ code, zh: code, en: code, dps: null });
+  app.State.data.quotes[code] = { code, price };
+  app.State.data.dividends[code] = [
+    { dps, exDate: '2026-06-10', reportDate: '2025-12-31', noticeDate: '2026-04-01', progress: '实施方案' },
+  ];
+}
+
+test('gapToNextTier：下一档是「比当前股息率高的那些档里最低的一个」', () => {
+  const app = loadApp();
+  app.State.watchlist = [];
+  app.State.basis = 'fy';
+  // 派息 0.5、价格 10 → 股息率 5%。比 5% 高的档位有 5.5 和 6，下一档是 5.5
+  stub(app, 'sh600001', 10, 0.5);
+  const gap = app.gapToNextTier('sh600001');
+  // 5.5% 对应目标价 0.5/0.055 = 9.0909，从 10 跌到它要 -9.09%
+  assert.equal(gap.toFixed(2), '9.09');
+});
+
+test('gapToNextTier：已经超过最高档给 0，算不出来给 null——两者不能混', () => {
+  const app = loadApp();
+  app.State.watchlist = [];
+  app.State.basis = 'fy';
+  stub(app, 'sh600002', 5, 0.5);            // 股息率 10%，高过最高档 6%
+  assert.equal(app.gapToNextTier('sh600002'), 0, '0 = 没有更高的档可等了');
+
+  app.State.watchlist.push({ code: 'sh600003', zh: 'x', en: 'x', dps: null });
+  assert.equal(app.gapToNextTier('sh600003'), null, 'null = 不知道');
+});
+
+test('meetsAnyTier：踩到最低一档就算达标，差一点点不算', () => {
+  const app = loadApp();
+  app.State.watchlist = [];
+  app.State.basis = 'fy';
+  stub(app, 'sh600004', 10, 0.4);      // 正好 4.0%，等于最低档
+  stub(app, 'sh600005', 10, 0.399);    // 3.99%
+  stub(app, 'sh600006', 10, 0.6);      // 6%
+  assert.equal(app.meetsAnyTier('sh600004'), true, '等于最低档算达标');
+  assert.equal(app.meetsAnyTier('sh600005'), false);
+  assert.equal(app.meetsAnyTier('sh600006'), true);
+  assert.equal(app.meetsAnyTier('sh999999'), false, '没有数据的不算达标');
+});
+
+test('meetsAnyTier：跟着这只票自己的档位走，不是写死的 4%', () => {
+  const app = loadApp();
+  app.State.watchlist = [];
+  app.State.basis = 'fy';
+  stub(app, 'sh600007', 10, 0.45);            // 4.5%
+  app.State.tiers['sh600007'] = [9, 8, 7];    // 自定义档位，最低 7%
+  assert.equal(app.meetsAnyTier('sh600007'), false, '4.5% 够不着自定义的最低档 7%');
+});

@@ -138,6 +138,32 @@ function targetPrice(dps, tierPct) {
   return dps / (tierPct / 100);
 }
 
+/**
+ * 距下一档还要跌多少（%）。
+ *
+ * 「下一档」是比当前股息率高的那些档位里最低的一个 —— 也就是用户实际会
+ * 等的那个价位。已经超过最高档时给 0（没有更高的可等了），股息率算不出来
+ * 时给 null，二者不能混：0 是「已达最高」，null 是「不知道」。
+ */
+function gapToNextTier(code) {
+  const y = currentYield(code);
+  if (!Number.isFinite(y)) return null;
+  const next = [...tiersOf(code)].sort((a, b) => a - b).find((tier) => tier > y);
+  if (next == null) return 0;
+  const price = priceOf(code);
+  const target = targetPrice(dividendBases(code).active, next);
+  if (!price || !target) return null;
+  return ((price - target) / price) * 100;
+}
+
+/** 至少踩到最低一档 —— 界面上「已达标」筛选就是按这个口径 */
+function meetsAnyTier(code) {
+  const y = currentYield(code);
+  if (!Number.isFinite(y)) return false;
+  const tiers = tiersOf(code);
+  return y >= Math.min(...tiers) - 1e-9;
+}
+
 /** 税后股息率 */
 function afterTaxYield(grossPct, tierId = State.taxTier) {
   const tier = TAX_TIERS.find((x) => x.id === tierId) || TAX_TIERS[0];

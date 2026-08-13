@@ -16,6 +16,16 @@ const State = {
   bondYield: CFG.bondYield,
   taxTier: 'over1y',
 
+  /* —— 股息页的排列方式。十几只票开始，「翻到底找一遍」就不是可行的读法了 —— */
+  /** 'custom'（自选顺序）| 'yield' | 'pct' | 'gap' | 'dpr' */
+  divSort: 'custom',
+  /** 1 = 升序，-1 = 降序。每种排序有自己合理的默认方向，见 DIV_SORTS */
+  divSortDir: -1,
+  /** 'all' | 'met'（至少踩到一档）| 'held'（有持仓） */
+  divFilter: 'all',
+  /** 紧凑视图：一只票一行，一屏看得下几十只 */
+  divDense: false,
+
   watchlist: [],
   /** { [code]: { price?: number, dps?: number } } —— 仅存用户手输值 */
   overrides: {},
@@ -65,6 +75,10 @@ function persist() {
       basis: State.basis,
       bondYield: State.bondYield,
       taxTier: State.taxTier,
+      divSort: State.divSort,
+      divSortDir: State.divSortDir,
+      divFilter: State.divFilter,
+      divDense: State.divDense,
       watchlist: State.watchlist,
       overrides: State.overrides,
       tiers: State.tiers,
@@ -90,6 +104,10 @@ function restore() {
   State.basis = saved?.basis ?? 'fy';
   State.bondYield = saved?.bondYield ?? CFG.bondYield;
   State.taxTier = saved?.taxTier ?? 'over1y';
+  State.divSort = saved?.divSort ?? 'custom';
+  State.divSortDir = saved?.divSortDir === 1 ? 1 : -1;
+  State.divFilter = saved?.divFilter ?? 'all';
+  State.divDense = saved?.divDense === true;
   State.ladder = saved?.ladder?.length ? saved.ladder : DEFAULT_LADDER.map((x) => ({ ...x }));
   State.tiers = saved?.tiers ?? {};
   State.overrides = saved?.overrides ?? {};
