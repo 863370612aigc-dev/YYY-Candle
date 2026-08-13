@@ -104,7 +104,7 @@ test('parseQuote：未核验的索引不得混进结果——字段集合是封�
 
   assert.deepEqual(Object.keys(q).sort(), [
     'amount', 'amplitude', 'avgPrice', 'change', 'changePct', 'code', 'floatCap',
-    'high', 'limitDown', 'limitUp', 'low', 'name', 'open', 'pb', 'pe', 'prevClose',
+    'high', 'limitDown', 'limitUp', 'low', 'market', 'name', 'open', 'pb', 'pe', 'prevClose',
     'price', 'time', 'totalCap', 'turnover', 'volRatio', 'volume',
   ]);
   // 哨兵值一个都不许出现（说明没有读到未核验的索引）

@@ -311,7 +311,9 @@ test('normalizeCode：已经带前缀的原样保留，大小写和空格都能�
 
 test('normalizeCode：认不出来的一律给 null，绝不猜', () => {
   const { normalizeCode } = load();
-  for (const bad of ['', '  ', null, undefined, '12345', '1234567', 'AAPL', 'sh12345', 'us600795', '600795.SH', '100000']) {
+  // 注意 '12345' 不在这里：接入港股后 3~5 位数字一律当港股代码（见 hk.test.mjs）。
+  // 这条边界是有意让出去的 —— 港股 5 位、A 股 6 位，位数本身就是市场标识。
+  for (const bad of ['', '  ', null, undefined, '12', '1234567', 'AAPL', 'sh12345', 'us600795', '600795.SH', '100000']) {
     assert.equal(normalizeCode(bad), null, `${JSON.stringify(bad)} 应当给 null`);
   }
 });

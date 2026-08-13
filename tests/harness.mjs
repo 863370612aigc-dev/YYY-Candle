@@ -41,6 +41,7 @@ const NAMES = [
   'parseQuote', 'parseQuoteTime', 'parseKline', 'marketStatus', 'beijingNow', 'quoteTimestamp',
   'cacheGet', 'cacheSet', 'memCache', 'withRetry', 'pruneCache',
   'parseSearchHit', 'parseSearchHits', 'searchStocks', 'parseEmSuggest', 'emSuggestCode',
+  'parseQuoteHk', 'parseHkQuoteTime', 'marketOf', 'parseHkDividend', 'hkReportDate', 'fetchHkDividends',
   'normalizeCode', 'codeOf', 'fetchQuotes', 'fetchDividends', 'fetchFinancials',
   'fetchEmByCode', 'groupByCode', 'validateCode',
 ];

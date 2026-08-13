@@ -1593,7 +1593,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-13 01:57:50</span>
+      <span class="build" title="build time">2026-08-13 02:10:01</span>
     </p>
   </div>
 </footer>
@@ -1685,6 +1685,8 @@ const CFG = {
   emSearchToken: 'D43BF722C8E33BDC906FB84D85E326E8',
   searchTimeoutMs: 6000,
   emHost: 'https://datacenter-web.eastmoney.com',
+  /** 港股 F10 在另一个主机与路径下，报表名与字段也是另一套 */
+  emHkHost: 'https://datacenter.eastmoney.com',
   /**
    * 东财数据中心单次请求的返回行数上限。
    * 实测服务端硬顶 500：pageSize 填 1500 也只回 500 行，且**不报错**——
@@ -2740,6 +2742,7 @@ function parseQuote(code, f) {
   if (price == null) return null;
   return {
     code,
+    market: 'a',
     name: f[1],
     price,
     prevClose: num(f[4]),
@@ -2764,6 +2767,58 @@ function parseQuote(code, f) {
   };
 }
 
+/**
+ * 港股行情。同一个端点，但**返回的是另一套排布**（78 段），
+ * 拿 A 股那份索引去读会安静地读出一堆错数字，索引依据 docs/FIELD_MAP.md
+ * 的港股一节，同样只用交叉验证过的位置。
+ *
+ * 三个单位陷阱，都跟 A 股相反，写死在这里换算好，不让上层去记：
+ *   成交量  港股是「股」，A 股是「手」（=100 股）→ 除以 100 统一成手
+ *   成交额  港股是「元」，A 股是「万元」        → 除以 1e4 统一成万
+ *   时间    港股是 "2026/08/13 09:46:08"，A 股是 14 位数字
+ */
+function parseQuoteHk(code, f) {
+  if (!f || f.length < 60) return null;
+  const price = num(f[3]);
+  if (price == null) return null;
+  return {
+    code,
+    market: 'hk',
+    name: f[1],
+    nameEn: f[46] || '',
+    price,
+    prevClose: num(f[4]),
+    open: num(f[5]),
+    change: num(f[31]),
+    changePct: num(f[32]),
+    high: num(f[33]),
+    low: num(f[34]),
+    volume: num(f[36]) != null ? num(f[36]) / 100 : null,   // 股 → 手
+    amount: num(f[37]) != null ? num(f[37]) / 1e4 : null,   // 元 → 万元
+    pe: num(f[39]),
+    amplitude: num(f[43]),
+    floatCap: num(f[44]),      // 亿港元
+    totalCap: num(f[45]),      // 亿港元
+    pb: num(f[58]),
+    /** 交易所自算的股息率（%）。我们自己也会算一份，这个用来交叉校验 */
+    vendorYield: num(f[47]),
+    high52: num(f[48]),
+    low52: num(f[49]),
+    time: parseHkQuoteTime(f[30]),
+  };
+}
+
+/** "2026/08/13 09:46:08" → epoch ms（按香港时间解释，与北京同为 UTC+8） */
+function parseHkQuoteTime(s) {
+  const m = String(s || '').match(/^(\d{4})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2}):(\d{2})$/);
+  if (!m) return 0;
+  const [, y, mo, d, h, mi, se] = m.map(Number);
+  return Date.UTC(y, mo - 1, d, h, mi, se) - 8 * 3600000;
+}
+
+/** 代码属于哪个市场。前缀是唯一依据，别去猜数字段位。 */
+const marketOf = (code) => (/^hk/i.test(code) ? 'hk' : 'a');
+
 /** 批量拉行情。失败时抛错，由调用方决定是否保留旧数据。 */
 async function fetchQuotes(codes) {
   if (!codes.length) return {};
@@ -2783,7 +2838,8 @@ async function fetchQuotes(codes) {
     for (const line of text.split(';')) {
       const m = line.match(/v_(\w+)="([^"]*)"/);
       if (!m) continue;
-      const q = parseQuote(m[1], m[2].split('~'));
+      const fields = m[2].split('~');
+      const q = marketOf(m[1]) === 'hk' ? parseQuoteHk(m[1], fields) : parseQuote(m[1], fields);
       if (q) out[m[1]] = q;
     }
   }
@@ -2831,7 +2887,9 @@ async function fetchKline(code, period = 'day') {
 
 /* ------------------------------ 东方财富数据中心 ------------------------------ */
 
-const codeOf = (c) => c.replace(/^(sh|sz|bj)/i, '');
+/** 去掉市场前缀，留下交易所原始代码。hk 也要剥 —— 漏掉它的话
+    港股 filter 会拼成 SECUCODE="hk00700.HK"，接口安静地回一个空结果 */
+const codeOf = (c) => c.replace(/^(sh|sz|bj|hk)/i, '');
 
 /**
  * 把用户输入的代码规范化成 shXXXXXX / szXXXXXX / bjXXXXXX。
@@ -2843,6 +2901,14 @@ function normalizeCode(raw) {
   const s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
   if (!s) return null;
   if (/^(sh|sz|bj)\d{6}$/.test(s)) return s;
+  if (/^hk\d{5}$/.test(s)) return s;
+
+  // 港股是 5 位，A 股是 6 位，位数本身就能分开两个市场，不会互相误伤。
+  // 3~5 位一律补零到 5 位当港股：「700」「0700」「00700」都是腾讯，
+  // 用户不会去数前面该打几个零。1~2 位不认 —— 那更像是还没打完。
+  const hk = s.match(/^(\d{3,5})$/);
+  if (hk) return 'hk' + hk[1].padStart(5, '0');
+
   const m = s.match(/^(\d{6})$/);
   if (!m) return null;
   const n = m[1];
@@ -2984,6 +3050,117 @@ async function fetchDividends(codes) {
         out[c].sort((a, b) => (b.exDate || b.noticeDate || '').localeCompare(a.exDate || a.noticeDate || ''));
       }
       return out;
+    },
+  });
+}
+
+/* ------------------------------ 港股分红 ------------------------------ */
+
+/**
+ * 港股分红金额埋在一句中文里，不像 A 股有 PRETAX_BONUS_RMB 这样的数字字段。
+ * 实测 10 只票 256 条记录，句式有 30 种变体，两个陷阱必须绕开：
+ *
+ * 1. **汇率子句里也有「港币」**
+ *      每股派人民币0.2365元(汇率港币1.00元:人民币0.81419元)(相当于港币0.2904元)
+ *    直接找「港币 + 数字」会抓到汇率里的 1.00。所以必须锚定
+ *    「相当于 / 相等于 / 相等於」，不认「汇率」。
+ *
+ * 2. **分拆派股也带港币折算值**
+ *      特殊说明:每10股分派1股美团B类普通股股份(相当于每股派18.13港元)
+ *    腾讯这一条折合 18.13 港元，是它常规年度派息（5.3）的三倍多。
+ *    当成现金分红会让股息率虚高几倍 —— 而虚高的股息率正是股息陷阱的入口。
+ *    判据是「有没有『每股派<币种>N』这个现金子句」，没有就整行不算。
+ *
+ * 返回港币金额：H 股用人民币宣派，但接口自带港币折算值，
+ * 所以这里不需要汇率源 —— 用交易所给的折算值，比我们自己取汇率更权威。
+ */
+const HK_CCY = { 港币: 'HKD', 人民币: 'CNY', 美元: 'USD', 英镑: 'GBP' };
+
+function parseHkDividend(explain) {
+  const s = String(explain || '');
+  // 现金子句。没有它就不是现金分红（分拆派股、送股、预留股份都在此止步）
+  const cash = s.match(/每股派\s*(港币|人民币|美元|英镑)\s*([\d.]+)/);
+  if (!cash) return null;
+  const amount = parseFloat(cash[2]);
+  if (!(amount > 0)) return null;
+  const currency = HK_CCY[cash[1]];
+  if (currency === 'HKD') return { hkd: amount, amount, currency };
+
+  // 非港币宣派 → 取接口给的港币折算值。两种写法都要认：
+  //   相当于港币0.19441元 / 相当于港币股0.1834元 / 相当于港币0.0735,汇率…
+  //   相等於每股0.3149港元
+  const conv = s.match(/(?:相当于|相等于|相等於)[^)（]*?港币?股?\s*([\d.]+)/)
+            || s.match(/(?:相当于|相等于|相等於)[^)（]*?([\d.]+)\s*港元/);
+  const hkd = conv ? parseFloat(conv[1]) : null;
+  return { hkd: hkd > 0 ? hkd : null, amount, currency };
+}
+
+/**
+ * 期间 → 报告期日期，好让港股沿用 A 股那套「按财年归集」的算法。
+ * 「特别分配」没有年份，也不该计入财年经常性派息 —— 它按定义就是一次性的，
+ * 算进去等于拿一笔不会再有的钱去推算明年的股息率。单独标出来，只在历史里露面。
+ */
+function hkReportDate(period) {
+  const s = String(period || '');
+  if (/特别/.test(s)) return { reportDate: null, special: true };
+  const y = (s.match(/^(\d{4})/) || [])[1];
+  if (!y) return { reportDate: null, special: false };
+  const mmdd = /末期|四季/.test(s) ? '12-31'
+    : /中期|二季/.test(s) ? '06-30'
+    : /一季/.test(s) ? '03-31'
+    : /三季/.test(s) ? '09-30'
+    : null;
+  return { reportDate: mmdd ? `${y}-${mmdd}` : null, special: false };
+}
+
+async function fetchHkDividends(codes) {
+  if (!codes.length) return {};
+  return fetchEmByCode(codes, {
+    ns: 'hkdiv1',
+    ttl: CFG.ttl.dividend,
+    // 港股 F10 一次只认一只票（filter 是 SECUCODE 等值匹配，不是 in 列表）
+    chunkSize: 1,
+    run: async (chunk) => {
+      const code = chunk[0];
+      const p = new URLSearchParams({
+        reportName: 'RPT_HKF10_INFO_DIVIDEND',
+        columns: 'ALL',
+        pageSize: '80',
+        pageNumber: '1',
+        filter: `(SECUCODE="${codeOf(code)}.HK")`,
+        sortColumns: 'EX_DIVIDEND_DATE',
+        sortTypes: '-1',
+        source: 'F10',
+        client: 'PC',
+      });
+      const json = await httpGet(`${CFG.emHkHost}/securities/api/data/v1/get?${p}`, { as: 'json' });
+      if (json?.code === EM_EMPTY) return { [code]: [] };
+      if (json?.success === false) throw new Error(json.message || 'eastmoney hk error');
+
+      const rows = json?.result?.data ?? [];
+      const out = [];
+      for (const r of rows) {
+        const cash = parseHkDividend(r.PLAN_EXPLAIN);
+        if (!cash) continue;
+        const { reportDate, special } = hkReportDate(r.ASSIGN_PERIOD);
+        out.push({
+          dps: cash.hkd ?? 0,          // 统一用港币计价，与行情同币种
+          declared: cash.amount,       // 宣派原值
+          currency: cash.currency,
+          exDate: r.EX_DIVIDEND_DATE ? r.EX_DIVIDEND_DATE.slice(0, 10) : null,
+          // 特别分配没有财年归属，reportDate 留空 —— 财年归集会自动跳过它
+          reportDate: special ? null : reportDate,
+          noticeDate: r.NOTICE_DATE ? r.NOTICE_DATE.slice(0, 10) : null,
+          period: r.ASSIGN_PERIOD || '',
+          special,
+          // 这个源里每一条都是「实施分配」，没有预案 —— 港股拿不到「已公告待除息」，
+          // 这是与 A 股口径的实质差异，界面上要说清楚
+          progress: r.ASSIGN_PROGRESS || '',
+          profile: r.PLAN_EXPLAIN || '',
+        });
+      }
+      out.sort((a, b) => (b.exDate || '').localeCompare(a.exDate || ''));
+      return { [code]: out };
     },
   });
 }

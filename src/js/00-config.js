@@ -78,6 +78,8 @@ const CFG = {
   emSearchToken: 'D43BF722C8E33BDC906FB84D85E326E8',
   searchTimeoutMs: 6000,
   emHost: 'https://datacenter-web.eastmoney.com',
+  /** 港股 F10 在另一个主机与路径下，报表名与字段也是另一套 */
+  emHkHost: 'https://datacenter.eastmoney.com',
   /**
    * 东财数据中心单次请求的返回行数上限。
    * 实测服务端硬顶 500：pageSize 填 1500 也只回 500 行，且**不报错**——
