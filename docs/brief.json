@@ -1,0 +1,292 @@
+{
+  "date": "2026-08-13",
+  "generatedAt": "2026-08-13T12:15:01+08:00",
+  "title": "AI产业链盘前情报",
+  "headline": "隔夜美股科技集体走强（纳指+0.54%、费半+2.49%）；A股AI链上一交易日偏暖（AI50均值+1.96%）；资金面主力资金净流入 247.2亿；今日盘前重点跟踪人形机器人、存储、算力/智算中心方向的消息催化。",
+  "sections": [
+    {
+      "id": "briefing",
+      "title": "盘前导读",
+      "items": [
+        {
+          "tag": "隔夜美股",
+          "text": "科技板块集体走强：纳指+0.54%、费半+2.49%；观察池 11 涨 6 跌，最强 超微电脑 +19.02%、最弱 Meta -3.38%。",
+          "level": ""
+        },
+        {
+          "tag": "A股温度",
+          "text": "中国AI50上一交易日均值 +1.96%，43 涨 7 跌，整体偏暖；最强板块 CPO/光模块（+6.10%），最弱 大模型/AI应用（-0.58%）。",
+          "level": ""
+        },
+        {
+          "tag": "资金动向",
+          "text": "主力资金净流入 247.2亿；增量方向：通信、通信设备、通信网络设备及器件；关注链条中 CPO/光模块、算力/智算中心、液冷 呈量价资金共振（详见第4节）。",
+          "level": ""
+        },
+        {
+          "tag": "作战地图",
+          "text": "综合评级偏强：存储、光纤光缆、CPO/光模块、先进封装（行情×资金×消息三维交叉，详见下方地图）。",
+          "level": ""
+        },
+        {
+          "tag": "政策风向",
+          "text": "国家发展改革委：关于印发《煤炭工业发展“十五五”规划》的通知（共 1 条政策类线索，详见第5节）。",
+          "level": ""
+        },
+        {
+          "tag": "产业焦点",
+          "text": "台积电CoWoS良率达98% 计划2029年扩大至14倍光罩尺寸；矽品精密云林斗六厂动工，预计导入 CoWoS 先进封装（国内要闻共 16 条，详见第6节）。",
+          "level": ""
+        },
+        {
+          "tag": "海外风向",
+          "text": "默认情况下，亚马逊将针对 Twitch 主播的内容进行训练，除非他…；NVIDIA 首席执行官荣登 Glassdoor 2026 年最佳…（海外要闻共 9 条，详见第7节）。",
+          "level": ""
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "title": "风险提示",
+      "items": [
+        {
+          "tag": "风险",
+          "text": "本邮件仅做公开信息整理和产业链映射，不构成交易指令、价格判断或收益预测。",
+          "level": "warning"
+        },
+        {
+          "tag": "风险",
+          "text": "行情为公开接口最近交易日数据，盘前请结合实时行情、公司公告复核后再做判断。",
+          "level": "warning"
+        },
+        {
+          "tag": "风险",
+          "text": "政策、订单、扩产、客户验证等信息需持续核验适用范围、落地节奏和业绩传导。",
+          "level": "warning"
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "name": "存储",
+      "rating": "强",
+      "chgText": "+1.41%",
+      "flowText": "+13.1亿",
+      "level": "good"
+    },
+    {
+      "name": "光纤光缆",
+      "rating": "强",
+      "chgText": "+1.10%",
+      "flowText": "+3.3亿",
+      "level": "good"
+    },
+    {
+      "name": "CPO/光模块",
+      "rating": "强",
+      "chgText": "+6.10%",
+      "flowText": "+78.6亿",
+      "level": "good"
+    },
+    {
+      "name": "先进封装",
+      "rating": "强",
+      "chgText": "+2.13%",
+      "flowText": "+4.4亿",
+      "level": "good"
+    },
+    {
+      "name": "算力/智算中心",
+      "rating": "强",
+      "chgText": "+1.82%",
+      "flowText": "+70.8亿",
+      "level": "good"
+    },
+    {
+      "name": "AI芯片",
+      "rating": "强",
+      "chgText": "+1.46%",
+      "flowText": "+6.1亿",
+      "level": "good"
+    },
+    {
+      "name": "服务器",
+      "rating": "偏强",
+      "chgText": "+3.36%",
+      "flowText": "--",
+      "level": "good"
+    },
+    {
+      "name": "PCB",
+      "rating": "偏强",
+      "chgText": "+0.21%",
+      "flowText": "+4.8亿",
+      "level": "good"
+    },
+    {
+      "name": "液冷",
+      "rating": "偏强",
+      "chgText": "+2.17%",
+      "flowText": "+34.7亿",
+      "level": "good"
+    },
+    {
+      "name": "人形机器人",
+      "rating": "中性",
+      "chgText": "+1.03%",
+      "flowText": "-8.4亿",
+      "level": ""
+    },
+    {
+      "name": "MLCC",
+      "rating": "中性",
+      "chgText": "+3.35%",
+      "flowText": "-6.5亿",
+      "level": ""
+    },
+    {
+      "name": "电子布/玻纤",
+      "rating": "中性",
+      "chgText": "+1.02%",
+      "flowText": "-6.3亿",
+      "level": ""
+    },
+    {
+      "name": "大模型/AI应用",
+      "rating": "中性",
+      "chgText": "-0.58%",
+      "flowText": "--",
+      "level": ""
+    }
+  ],
+  "stocks": [
+    {
+      "code": "sz300394",
+      "name": "天孚通信",
+      "text": "20日新高",
+      "level": "good"
+    },
+    {
+      "code": "sz002281",
+      "name": "光迅科技",
+      "text": "20日新高",
+      "level": "good"
+    },
+    {
+      "code": "sz002916",
+      "name": "深南电路",
+      "text": "20日新高",
+      "level": "good"
+    },
+    {
+      "code": "sh600183",
+      "name": "生益科技",
+      "text": "20日新高",
+      "level": "good"
+    },
+    {
+      "code": "sh603728",
+      "name": "鸣志电器",
+      "text": "20日新高",
+      "level": "good"
+    },
+    {
+      "code": "sz301018",
+      "name": "申菱环境",
+      "text": "20日新高",
+      "level": "good"
+    },
+    {
+      "code": "sz300408",
+      "name": "三环集团",
+      "text": "20日新高",
+      "level": "good"
+    },
+    {
+      "code": "sh603678",
+      "name": "火炬电子",
+      "text": "20日新高",
+      "level": "good"
+    },
+    {
+      "code": "sz300442",
+      "name": "润泽科技",
+      "text": "20日新高",
+      "level": "good"
+    },
+    {
+      "code": "sz300502",
+      "name": "新易盛",
+      "text": "上穿20日线",
+      "level": "good"
+    },
+    {
+      "code": "sz000938",
+      "name": "紫光股份",
+      "text": "上穿20日线",
+      "level": "good"
+    },
+    {
+      "code": "sh603986",
+      "name": "兆易创新",
+      "text": "上穿20日线",
+      "level": "good"
+    },
+    {
+      "code": "sz300223",
+      "name": "北京君正",
+      "text": "上穿20日线",
+      "level": "good"
+    },
+    {
+      "code": "sh688362",
+      "name": "甬矽电子",
+      "text": "上穿20日线",
+      "level": "good"
+    },
+    {
+      "code": "sz300308",
+      "name": "中际旭创",
+      "text": "连涨· 连涨3日",
+      "level": "good"
+    },
+    {
+      "code": "sh603019",
+      "name": "中科曙光",
+      "text": "连涨· 连涨3日",
+      "level": "good"
+    },
+    {
+      "code": "sh688525",
+      "name": "佰维存储",
+      "text": "连涨· 连涨3日",
+      "level": "good"
+    },
+    {
+      "code": "sz002230",
+      "name": "科大讯飞",
+      "text": "连跌· 连跌6日",
+      "level": "warning"
+    },
+    {
+      "code": "sh688111",
+      "name": "金山办公",
+      "text": "连跌· 连跌6日",
+      "level": "warning"
+    }
+  ],
+  "sources": [
+    "Google DeepMind",
+    "IT之家",
+    "NVIDIA 官方博客",
+    "OpenAI News",
+    "TechCrunch AI",
+    "The Verge AI",
+    "cnBeta",
+    "国家发展改革委",
+    "快科技",
+    "新浪财经7x24",
+    "钛媒体"
+  ]
+}

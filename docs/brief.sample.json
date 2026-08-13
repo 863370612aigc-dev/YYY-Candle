@@ -1,5 +1,5 @@
 {
-  "_comment": "晨报数据契约的样例。真实文件请命名为 brief.json，与 index.html 同目录（同源，因此不涉及 CORS）。所有字段都是可选的——工作台只渲染实际存在的部分，缺什么就不显示什么，不会因为少一个字段而白屏。",
+  "_comment": "晨报数据契约的样例。真实文件请命名为 brief.json，与 index.html 同目录（同源，因此不涉及 CORS）。所有字段都是可选的——工作台只渲染实际存在的部分，缺什么就不显示什么，不会因为少一个字段而白屏。sectors 的涨跌与资金流两种形态都认：给数字用 chg/flow，给渲染好的文本用 chgText/flowText（晨报侧现在给的是后者）。",
   "date": "2026-08-13",
   "generatedAt": "2026-08-13T06:02:11+08:00",
   "title": "AI 产业链盘前情报",
@@ -9,30 +9,91 @@
       "id": "premarket",
       "title": "盘前导读",
       "items": [
-        { "tag": "隔夜美股", "text": "纳指 +0.82%，费半 +1.41%，英伟达 +2.3% 领涨", "level": "good" },
-        { "tag": "A股温度", "text": "AI50 成分平均 +1.1%，涨跌家数 34/16", "level": "good" },
-        { "tag": "资金动向", "text": "主力净流入 42 亿元，连续第 3 日为正", "level": "good" },
-        { "tag": "风险提示", "text": "MLCC 板块两融余额单日回落 1.8%，注意杠杆资金退潮", "level": "warning" }
+        {
+          "tag": "隔夜美股",
+          "text": "纳指 +0.82%，费半 +1.41%，英伟达 +2.3% 领涨",
+          "level": "good"
+        },
+        {
+          "tag": "A股温度",
+          "text": "AI50 成分平均 +1.1%，涨跌家数 34/16",
+          "level": "good"
+        },
+        {
+          "tag": "资金动向",
+          "text": "主力净流入 42 亿元，连续第 3 日为正",
+          "level": "good"
+        },
+        {
+          "tag": "风险提示",
+          "text": "MLCC 板块两融余额单日回落 1.8%，注意杠杆资金退潮",
+          "level": "warning"
+        }
       ]
     },
     {
       "id": "news",
       "title": "产业要闻",
       "items": [
-        { "tag": "海外", "text": "OpenAI 宣布下一代推理模型将于下季度开放 API", "url": "https://example.com/a" },
-        { "tag": "政策", "text": "工信部发文推进算力基础设施统筹布局", "url": "https://example.com/b" }
+        {
+          "tag": "海外",
+          "text": "OpenAI 宣布下一代推理模型将于下季度开放 API",
+          "url": "https://example.com/a"
+        },
+        {
+          "tag": "政策",
+          "text": "工信部发文推进算力基础设施统筹布局",
+          "url": "https://example.com/b"
+        }
       ]
     }
   ],
   "sectors": [
-    { "name": "CPO/光模块", "rating": "强", "chg": 3.21, "flow": 18.4 },
-    { "name": "液冷", "rating": "偏强", "chg": 1.85, "flow": 6.2 },
-    { "name": "MLCC", "rating": "偏弱", "chg": -0.94, "flow": -3.1 },
-    { "name": "PCB", "rating": "中性", "chg": 0.12, "flow": 0.4 }
+    {
+      "name": "CPO/光模块",
+      "rating": "强",
+      "chgText": "+3.21%",
+      "flowText": "18.4亿",
+      "level": "good"
+    },
+    {
+      "name": "液冷",
+      "rating": "偏强",
+      "chgText": "+1.85%",
+      "flowText": "6.2亿",
+      "level": "good"
+    },
+    {
+      "name": "MLCC",
+      "rating": "偏弱",
+      "chgText": "-0.94%",
+      "flowText": "-3.1亿",
+      "level": "warning"
+    },
+    {
+      "name": "PCB",
+      "rating": "中性",
+      "chg": 0.12,
+      "flow": 0.4
+    }
   ],
   "stocks": [
-    { "code": "sh600795", "text": "20 日新高，主力净流入 1.2 亿元", "level": "good" },
-    { "code": "sz000933", "text": "跌破 20 日线，连跌 3 日", "level": "warning" }
+    {
+      "code": "sh600795",
+      "text": "20 日新高，主力净流入 1.2 亿元",
+      "level": "good"
+    },
+    {
+      "code": "sz000933",
+      "text": "跌破 20 日线，连跌 3 日",
+      "level": "warning"
+    }
   ],
-  "sources": ["36氪", "IT之家", "TechCrunch", "东方财富", "腾讯财经"]
+  "sources": [
+    "36氪",
+    "IT之家",
+    "TechCrunch",
+    "东方财富",
+    "腾讯财经"
+  ]
 }

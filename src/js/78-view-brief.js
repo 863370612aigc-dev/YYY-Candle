@@ -62,17 +62,31 @@ function briefSection(sec) {
   </section>`;
 }
 
-/** 板块强弱。评级是晨报侧给的中文词，原样展示，不去猜它的分档语义 */
+/**
+ * 板块强弱。
+ *
+ * 数字与文本两种形态都认：晨报侧的涨跌与资金流本来就是渲染好的文本
+ * （"+3.21%"、"18.4亿"），邮件的口径与配色都建在那些文本上，让它反过来
+ * 解析回数字只会多出一处可能对不上的地方。所以这边优先用数字（chg/flow），
+ * 没有就原样显示文本（chgText/flowText）—— 原样显示至少不会算错。
+ *
+ * 评级是中文词，同样原样展示，不去猜它的分档语义。
+ */
 function briefSectors(list) {
   if (!Array.isArray(list) || !list.length) return '';
+  const numOr = (n, text, render) => {
+    const v = Number(n);
+    if (Number.isFinite(v)) return render(v);
+    return text ? esc(String(text)) : dash;
+  };
   const rows = list.map((s) => `<tr>
     <td class="dn-name">${esc(String(s.name || ''))}</td>
-    <td>${s.rating ? `<span class="badge">${esc(String(s.rating))}</span>` : dash}</td>
-    <td>${deltaHtml(Number(s.chg))}</td>
-    <td class="mono ${dirClass(Number(s.flow))}">${
+    <td>${s.rating ? `<span class="badge${s.level ? ' badge-' + esc(String(s.level)) : ''}">${esc(String(s.rating))}</span>` : dash}</td>
+    <td>${numOr(s.chg, s.chgText, (v) => deltaHtml(v))}</td>
+    <td class="mono">${numOr(s.flow, s.flowText,
       // 资金流单位是「亿」，交给 fmtBig 按当前语言换算 —— 英文那边是另一套
       // 量级体系（B/M），不是把「亿」换个词的事
-      Number.isFinite(Number(s.flow)) ? (Number(s.flow) > 0 ? '+' : '') + fmtBig(Number(s.flow)) : dash}</td>
+      (v) => `<span class="${dirClass(v)}">${(v > 0 ? '+' : '') + fmtBig(v)}</span>`)}</td>
   </tr>`).join('');
   return `<section>
     ${secHead(t('brief.sectors'))}
