@@ -257,9 +257,24 @@
    下拉是绝对定位的浮层，容器必须 position:relative + 足够的 z-index，
    否则会被下方卡片的 box-shadow 叠上来。
    ============================================================ */
-/* .card 默认 overflow:hidden（卡片圆角要裁掉内部方角），
-   而下拉是卡片内的绝对定位浮层 —— 不解开这一层，下拉会被齐着卡片下沿切掉 */
-.lookup-bar, .mg-form-card { overflow: visible; }
+/* 装着搜索框的那张卡，要解开两层限制才能让下拉正常盖出去：
+ *
+ * 1. overflow —— .card 默认 hidden（圆角要裁掉内部方角），
+ *    不解开的话下拉会被齐着卡片下沿切掉。
+ * 2. z-index —— 这条是被真实故障逼出来的：卡片加上 backdrop-filter 之后，
+ *    **每张卡都成了独立的层叠上下文**，下拉自己那个 z-index:60 只在它所属的
+ *    卡片内部有效，对外不算数。于是同为 z-index:auto 的兄弟卡片纯按 DOM 顺序
+ *    决定谁在上面 —— 排在后面的「即时测算结果卡」直接盖住了下拉，用户查完一只
+ *    再想查下一只时，联想列表被自己刚查出来的卡片挡掉大半。
+ *
+ * 取 20：高过普通内容卡（auto，即 0），低于吸顶工具条（30）与顶栏（40）——
+ * 那两个是滚动时压在所有内容之上的，搜索框不该反过来压住它们。
+ */
+.lookup-bar, .mg-form-card {
+  overflow: visible;
+  position: relative;
+  z-index: 20;
+}
 
 .stk-search { position: relative; width: 260px; }
 .stk-search.is-big { width: 100%; max-width: 520px; }
