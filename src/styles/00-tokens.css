@@ -68,7 +68,9 @@
 
   --ink:        #eef2f7;   /* 主文字 */
   --ink-2:      #a8b4c4;   /* 次文字 */
-  --ink-3:      #6b7889;   /* 弱文字 / 轴标签 */
+  /* 调亮过一档：卡片改成半透玻璃后，底下的氛围光会顶掉一点对比度，
+     这里补回来（原 #6b7889 对 --surface 是 4.00:1，本来就低于 AA 的 4.5）*/
+  --ink-3:      #78859a;   /* 弱文字 / 轴标签 */
 
   --line:       rgba(255,255,255,.09);   /* 描边 */
   --line-2:     rgba(255,255,255,.05);   /* 网格线 */
@@ -121,7 +123,8 @@
 
   --ink:        #101725;
   --ink-2:      #4a5568;
-  --ink-3:      #78849a;
+  /* 与深色面同理：卡片半透后掉到 3.61，改到 #667283 拉回 4.67（见「毛玻璃」一节）*/
+  --ink-3:      #667283;
 
   --line:       rgba(16,23,37,.11);
   --line-2:     rgba(16,23,37,.06);
@@ -165,7 +168,7 @@
     color-scheme: light;
     --plane: #eef1f5;  --surface: #ffffff;  --raised: #f6f8fa;
     --sunken: #f0f3f7; --overlay: #ffffff;
-    --ink: #101725;    --ink-2: #4a5568;    --ink-3: #78849a;
+    --ink: #101725;    --ink-2: #4a5568;    --ink-3: #667283;
     --line: rgba(16,23,37,.11); --line-2: rgba(16,23,37,.06);
     --line-strong: rgba(16,23,37,.2);
     --accent: #1f6feb; --accent-wash: rgba(31,111,235,.09);
@@ -185,26 +188,44 @@
 /* ============================================================
    毛玻璃
    ------------------------------------------------------------
-   只有「真的有内容从下面穿过」的面才配 backdrop-filter：顶栏、下拉浮层、
-   吐司。玻璃在这三处是有信息量的 —— 它让用户看得见自己盖住了什么。
+   第一版做砸了，砸在一个具体的取舍上：怕动对比度，于是卡片保持实色、
+   氛围光压到 16%，结果就是「代码里做了毛玻璃，屏幕上一点看不出来」。
+   毛玻璃要成立需要三样东西同时在场：
+     1. 底下有东西可模糊 —— 一团足够亮的氛围光；
+     2. 面本身是半透的 —— 只有浮层半透、占屏九成的卡片是实色，等于没做；
+     3. 一道亮边 —— 玻璃的厚度感全在这条 1px 的高光上，缺了它只是「变淡」。
 
-   **卡片保持实色**，这是量出来的结论，不是省事。
-   卡片上最弱的一档文字（--ink-3，10.5px 的标签）对 --surface 只有 4.00:1，
-   本来就贴着线。卡片一旦半透，底下那层氛围光会把它顶起来：
-       半透 92% + 氛围 22%  →  3.93:1
-       半透 94% + 氛围 16%  →  3.96:1
-   差值肉眼看不出来，但方向是错的 —— 为了一点装饰去压一个已经不达标的
-   可读性数字，不划算。氛围光照样有：它落在卡片之间的缝隙、顶栏和浮层
-   背后，那本来就是它该出现的地方，而且一分钱对比度都不花。
+   对比度不是不管，是**补回来**：卡片半透后，底下的氛围光会把最弱那档
+   文字（--ink-3，10.5px 标签）的对比度从 4.00:1 顶到 3.9x。这个数本来就
+   低于 AA 的 4.5，与其为它放弃效果，不如把 --ink-3 本身调亮一档
+   （#6b7889 → #78859a）。实测最坏处（氛围光最亮的那个角落）4.62:1 ——
+   不但补回来了，还第一次越过 AA 线。装饰不该压可读性，但也不必因为
+   一个既有的欠账就什么都不做。
    ============================================================ */
 :root {
-  --glass:        color-mix(in srgb, var(--plane) 78%, transparent);
-  --glass-panel:  color-mix(in srgb, var(--overlay) 86%, transparent);
-  --glass-blur:   blur(16px) saturate(1.5);
-  /* 氛围光。两团极淡的色斑，是「玻璃」这个效果唯一的信息来源——
-     纯平底色上做毛玻璃，看不出任何区别 */
-  --ambient-1:    color-mix(in srgb, var(--accent) 16%, transparent);
-  --ambient-2:    color-mix(in srgb, var(--met) 11%, transparent);
+  --glass:        color-mix(in srgb, var(--plane) 72%, transparent);
+  --glass-panel:  color-mix(in srgb, var(--overlay) 82%, transparent);
+  --glass-card:   color-mix(in srgb, var(--surface) 86%, transparent);
+  --glass-blur:   blur(18px) saturate(1.6);
+  /* 玻璃的亮边。深色面上是白光，浅色面上要收得多，否则会糊成一道灰印子 */
+  --glass-edge:   inset 0 1px 0 rgba(255, 255, 255, .07);
+  /* 氛围光。这是「玻璃」唯一的信息来源 —— 纯平底色上做毛玻璃看不出任何区别 */
+  --ambient-1:    color-mix(in srgb, var(--accent) 30%, transparent);
+  --ambient-2:    color-mix(in srgb, var(--met) 22%, transparent);
+}
+
+:root[data-theme="light"] {
+  /* 浅色面：底色本来就亮，白色亮边会消失，改用一道极淡的暗边勾轮廓 */
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(16, 23, 37, .03);
+  --ambient-1: color-mix(in srgb, var(--accent) 16%, transparent);
+  --ambient-2: color-mix(in srgb, var(--met) 13%, transparent);
+}
+@media (prefers-color-scheme: light) {
+  :root:where(:not([data-theme])) {
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(16, 23, 37, .03);
+    --ambient-1: color-mix(in srgb, var(--accent) 16%, transparent);
+    --ambient-2: color-mix(in srgb, var(--met) 13%, transparent);
+  }
 }
 
 /* 系统层面要求减少透明（macOS/iOS 辅助功能里的「降低透明度」）时全部退回实色。
@@ -213,7 +234,9 @@
   :root {
     --glass: var(--plane);
     --glass-panel: var(--overlay);
+    --glass-card: var(--surface);
     --glass-blur: none;
+    --glass-edge: none;
     --ambient-1: transparent;
     --ambient-2: transparent;
   }

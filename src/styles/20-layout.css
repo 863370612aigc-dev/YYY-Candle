@@ -14,19 +14,16 @@
 }
 
 .brand { display: flex; align-items: center; gap: var(--sp-3); flex: none; }
-/* Logo：三根逐级抬高的 K 线 —— 既是烛身，也是股息档位阶梯。
-   内联 SVG，跟着主题令牌换色，不引入任何外部资源。 */
+/* Logo：客户提供的品牌图形，内联 SVG。
+   原文件是纯黑填充，直接用在深色面上等于看不见 —— 改成走主题令牌的渐变，
+   深浅两套配色各自成立。图形本身是镂空造型，不加圆角底板，
+   投影也就没有可贴的边，只留一层极淡的光晕托住它。 */
 .brand-mark {
-  width: 27px; height: 27px; flex: none;
-  border-radius: 8px;                       /* 让投影贴合圆角，不是方的一圈 */
-  box-shadow: 0 3px 12px var(--accent-wash);
+  width: 30px; height: 30px; flex: none;
+  filter: drop-shadow(0 2px 8px var(--accent-wash));
 }
 .brand-mark .g0 { stop-color: var(--accent); }
 .brand-mark .g1 { stop-color: var(--met); }
-.brand-mark .bm-body { fill: #fff; opacity: .96; }
-.brand-mark .bm-wick {
-  stroke: #fff; stroke-width: 1.5; stroke-linecap: round; opacity: .85; fill: none;
-}
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text b { font-size: var(--fs-md); font-weight: 650; letter-spacing: -.01em; }
 .brand-text i {
