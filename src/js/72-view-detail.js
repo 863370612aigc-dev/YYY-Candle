@@ -363,7 +363,7 @@ function viewScorecard() {
       })}
       ${statTile({
         k: t('pos.annualIncome'), v: fmtMoney(pos.annualDividend),
-        sub: pos.annualDividend != null ? `${t('pos.afterTax')} ${fmtMoney(afterTaxYield(pos.annualDividend))}` : '',
+        sub: pos.annualDividend != null ? `${t('pos.afterTax')} ${fmtMoney(afterTaxYield(pos.annualDividend, State.taxTier, pos.code))}` : '',
       })}
     </div></div>
   </section>` : '';

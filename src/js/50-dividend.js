@@ -164,10 +164,18 @@ function meetsAnyTier(code) {
   return y >= Math.min(...tiers) - 1e-9;
 }
 
-/** 税后股息率 */
-function afterTaxYield(grossPct, tierId = State.taxTier) {
+/**
+ * 税后股息率。
+ *
+ * 税率按市场取，不是全站一个开关：A 股按持股期限分档（0/10/20%，
+ * 持满一年免征），港股通按注册地定档、持多久都一样。界面上那三个
+ * 「持股期限」按钮对港股不起作用，照搬会给出一个偏高的税后收益。
+ */
+function afterTaxYield(grossPct, tierId = State.taxTier, code = null) {
+  if (grossPct == null) return null;
+  if (code && marketOf(code) === 'hk') return grossPct * (1 - HK_TAX_RATE);
   const tier = TAX_TIERS.find((x) => x.id === tierId) || TAX_TIERS[0];
-  return grossPct == null ? null : grossPct * (1 - tier.rate);
+  return grossPct * (1 - tier.rate);
 }
 
 /* ------------------------------ EPS TTM ------------------------------ */

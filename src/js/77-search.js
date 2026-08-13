@@ -247,7 +247,7 @@ async function loadLookup(code) {
   }
 
   try {
-    Object.assign(State.data.dividends, await withRetry(() => fetchDividends([code]), 'lookup-div'));
+    Object.assign(State.data.dividends, await withRetry(() => fetchDividendsFor([code]), 'lookup-div'));
     if (stale()) return;
     State.lookup.error = null;
   } catch (err) {
@@ -260,7 +260,8 @@ async function loadLookup(code) {
   State.lookup.phase = 'ready';
   render();
 
-  fetchFinancials([code])
+  // 财报目前只有 A 股有源；港股 F10 是另一套报表，还没接
+  (marketOf(code) === 'a' ? fetchFinancials([code]) : Promise.resolve({}))
     .then((fin) => {
       if (stale()) return;
       Object.assign(State.data.financials, fin);

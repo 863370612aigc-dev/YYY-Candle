@@ -1593,7 +1593,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-13 02:10:01</span>
+      <span class="build" title="build time">2026-08-13 02:19:58</span>
     </p>
   </div>
 </footer>
@@ -1644,12 +1644,24 @@ const INDICES = [
 /** 股息率地块档位：最左 6%、最右 4%，每格 0.5%（原始需求指定） */
 const DEFAULT_TIERS = [6, 5.5, 5, 4.5, 4];
 
-/** A股股息红利差别化个人所得税 */
+/** A股股息红利差别化个人所得税：按持股期限分档 */
 const TAX_TIERS = [
   { id: 'over1y',  rate: 0    },  // 持股 > 1 年，免征
   { id: '1m_1y',   rate: 0.10 },  // 1 个月 ~ 1 年
   { id: 'under1m', rate: 0.20 },  // < 1 个月
 ];
+
+/**
+ * 港股通分红的代扣税率。
+ *
+ * 与 A 股是两套完全不同的规则：A 股按**持股期限**分档（越久越免），
+ * 港股通按**公司注册地**定档，持多久都一样。所以界面上那三个持股期限
+ * 按钮对港股没有意义，不能照搬。
+ *
+ * 20% 是内地个人经港股通投资的常见代扣比例。实际到账仍以券商与
+ * 结算公司的扣税为准 —— 这里给的是估算口径，不是税务意见。
+ */
+const HK_TAX_RATE = 0.20;
 
 /** 分批建仓默认阶梯：档位越高（股价越低）投入越重 */
 const DEFAULT_LADDER = [
@@ -1804,6 +1816,12 @@ const I18N = {
     'div.taxOver1y': '持股 > 1 年（免税）',
     'div.tax1m1y': '1 个月 ~ 1 年（10%）',
     'div.taxUnder1m': '< 1 个月（20%）',
+    'div.taxHk': '港股通代扣 20%',
+    'div.taxHkTip': '港股通分红按公司注册地定档，与持股时长无关，所以左边那三个持股期限档对港股不起作用。20% 是内地个人经港股通投资的常见代扣比例，实际到账以券商与结算公司为准。',
+    'div.mktHk': '港股',
+    'div.hkNoPlan': '港股这个数据源只收录已实施的分红，没有「已公告待除息」这一档，所以看不到预案。',
+    'div.hkSpecial': '特别分配',
+    'div.hkSpecialTip': '一次性的特别股息，不计入财年合计——拿一笔不会再有的钱去推算明年的股息率会算高。',
     'div.percentile': '股息率历史分位',
     'div.percentileTip': '以每个时点往前 12 个月的实际派息 ÷ 当时股价还原历史股息率，当前值处在近 6 年的第 {p} 分位。分位越高说明相对自身历史越便宜。',
     'div.dpr': '派息率',
@@ -1907,6 +1925,7 @@ const I18N = {
     'dash.incomeTip': '按当前生效的派息口径 × 持股数量估算的一年税前股息，税后按当前选择的持股期限档计算。',
     'dash.coverAll': '{n} 只已录持仓',
     'dash.coverPartial': '仅 {n}/{m} 只可计入，金额不完整',
+    'dash.foreignExcluded': '{n} 只港股未计入金额（港币与人民币不能直接相加）',
     'dash.noSignal': '今日无触发信号',
     'dash.sigMet': '已达 {tier}% 股息率档位',
     'dash.sigNear': '距 {tier}% 档位仅 {pct}%',
@@ -2105,6 +2124,12 @@ const I18N = {
     'div.taxOver1y': 'Held > 1 year (exempt)',
     'div.tax1m1y': '1 month – 1 year (10%)',
     'div.taxUnder1m': '< 1 month (20%)',
+    'div.taxHk': 'Stock Connect 20% withheld',
+    'div.taxHkTip': 'Hong Kong dividends via Stock Connect are withheld by place of incorporation, not by holding period, so the three holding-period tiers on the left do not apply. 20% is the common rate for mainland individuals; your broker and the clearing house decide what actually lands.',
+    'div.mktHk': 'HK',
+    'div.hkNoPlan': 'This Hong Kong source only carries executed dividends — there is no "announced, not yet ex-dividend" stage, so no pending plans appear.',
+    'div.hkSpecial': 'Special',
+    'div.hkSpecialTip': 'A one-off special dividend, excluded from the fiscal-year total — projecting next year from money that will not recur reads high.',
     'div.percentile': 'Yield percentile',
     'div.percentileTip': 'Historical yield reconstructed as trailing-12-month actual dividends ÷ price at each point. The current value sits at the {p}th percentile of the last 6 years — higher means cheaper versus its own history.',
     'div.dpr': 'Payout ratio',
@@ -2208,6 +2233,7 @@ const I18N = {
     'dash.incomeTip': 'Estimated pre-tax dividends for one year: the active dividend basis × share count. After-tax uses the holding-period bracket currently selected.',
     'dash.coverAll': '{n} with positions',
     'dash.coverPartial': 'only {n}/{m} counted — figures incomplete',
+    'dash.foreignExcluded': '{n} HK holding(s) left out of the totals — HKD and CNY cannot simply be added',
     'dash.noSignal': 'No signals triggered today',
     'dash.sigMet': 'Reached the {tier}% yield tier',
     'dash.sigNear': 'Only {pct}% from the {tier}% tier',
@@ -2543,6 +2569,20 @@ function readShareHash() {
   } catch { return null; }
 }
 
+/* ------------------------------ 市场与币种 ------------------------------ */
+
+/**
+ * 代码属于哪个市场。前缀是唯一依据，别去猜数字段位。
+ * 住在这一层而不是数据层：市场决定了币种、税制、财年口径，
+ * 是领域模型的一部分，不只是「该打哪个接口」。
+ */
+const marketOf = (code) => (/^hk/i.test(code) ? 'hk' : 'a');
+
+/** 本币。组合里的金额一律以它计价 */
+const BASE_CCY = 'CNY';
+
+const currencyOf = (code) => (marketOf(code) === 'hk' ? 'HKD' : 'CNY');
+
 /* ------------------------------ 读写辅助 ------------------------------ */
 
 /** 手工覆盖值；传 undefined/null 表示清除 */
@@ -2815,9 +2855,6 @@ function parseHkQuoteTime(s) {
   const [, y, mo, d, h, mi, se] = m.map(Number);
   return Date.UTC(y, mo - 1, d, h, mi, se) - 8 * 3600000;
 }
-
-/** 代码属于哪个市场。前缀是唯一依据，别去猜数字段位。 */
-const marketOf = (code) => (/^hk/i.test(code) ? 'hk' : 'a');
 
 /** 批量拉行情。失败时抛错，由调用方决定是否保留旧数据。 */
 async function fetchQuotes(codes) {
@@ -3165,6 +3202,23 @@ async function fetchHkDividends(codes) {
   });
 }
 
+/**
+ * 取分红：按市场分流到各自的接口。
+ *
+ * 两个市场的分红在两套完全不同的接口上（主机、报表名、过滤语法、
+ * 字段含义都不一样）。所有取分红的地方都该走这一个入口 —— 直接调
+ * fetchDividends 的话，港股会安静地拿到空数组，界面上显示成「不分红」。
+ */
+async function fetchDividendsFor(codes) {
+  const a = codes.filter((c) => marketOf(c) === 'a');
+  const hk = codes.filter((c) => marketOf(c) === 'hk');
+  const [ra, rhk] = await Promise.all([
+    a.length ? fetchDividends(a) : {},
+    hk.length ? fetchHkDividends(hk) : {},
+  ]);
+  return { ...ra, ...rhk };
+}
+
 /** 业绩报表（EPS / BPS / ROE / 营收同比 / 净利同比） */
 async function fetchFinancials(codes) {
   if (!codes.length) return {};
@@ -3214,7 +3268,7 @@ async function validateCode(code) {
  * ETF / 指数 / 债券套不上这套模型，让它们出现在搜索结果里
  * 只会让用户加进来之后看到一片破折号。
  */
-const SEARCHABLE_TYPES = { 'GP-A': 'a' };
+const SEARCHABLE_TYPES = { 'GP-A': 'a', GP: 'hk' };
 
 /**
  * 还原 \uXXXX 转义。
@@ -3234,7 +3288,13 @@ function parseSearchHit(raw) {
   const [market, code, name, pinyin, type] = f;
   const kind = SEARCHABLE_TYPES[type];
   if (!kind) return null;
-  if (!/^(sh|sz|bj)$/.test(market) || !/^\d{6}$/.test(code)) return null;
+  // 类型码与市场必须对上：smartbox 的 GP 在港股是个股，别的市场未必，
+  // 只按类型码放行会把不认识的品种混进来
+  if (kind === 'hk') {
+    if (market !== 'hk' || !/^0\d{4}$/.test(code)) return null;
+  } else if (!/^(sh|sz|bj)$/.test(market) || !/^\d{6}$/.test(code)) {
+    return null;
+  }
   return { code: market + code, plain: code, name: unescapeU(name), pinyin, type, kind };
 }
 
@@ -3325,6 +3385,9 @@ function fetchEmSuggest(q, timeout = CFG.searchTimeoutMs) {
  * 全部在此止步。
  */
 function emSuggestCode(r) {
+  // 港股：只放行主板个股（5 位、0 开头）。8 开头的是人民币柜台（如 80700
+  // 腾讯控股-R），它以人民币交易，混进来会让「港币计价」这个前提失效
+  if (r?.Classify === 'HK') return /^0\d{4}$/.test(r.Code) ? 'hk' + r.Code : null;
   const ok = r?.Classify === 'AStock' || r?.SecurityTypeName === '京A';
   return ok ? normalizeCode(r.Code) : null;
 }
@@ -4008,10 +4071,18 @@ function meetsAnyTier(code) {
   return y >= Math.min(...tiers) - 1e-9;
 }
 
-/** 税后股息率 */
-function afterTaxYield(grossPct, tierId = State.taxTier) {
+/**
+ * 税后股息率。
+ *
+ * 税率按市场取，不是全站一个开关：A 股按持股期限分档（0/10/20%，
+ * 持满一年免征），港股通按注册地定档、持多久都一样。界面上那三个
+ * 「持股期限」按钮对港股不起作用，照搬会给出一个偏高的税后收益。
+ */
+function afterTaxYield(grossPct, tierId = State.taxTier, code = null) {
+  if (grossPct == null) return null;
+  if (code && marketOf(code) === 'hk') return grossPct * (1 - HK_TAX_RATE);
   const tier = TAX_TIERS.find((x) => x.id === tierId) || TAX_TIERS[0];
-  return grossPct == null ? null : grossPct * (1 - tier.rate);
+  return grossPct * (1 - tier.rate);
 }
 
 /* ------------------------------ EPS TTM ------------------------------ */
@@ -4535,6 +4606,8 @@ function positionOf(code) {
 
   return {
     code, shares, cost, price, dps,
+    /** 这只票的钱是什么币 —— 港股是港币，加总时不能跟人民币混 */
+    currency: currencyOf(code),
     value,
     costValue,
     annualDividend: dps != null ? shares * dps : null,
@@ -4596,13 +4669,27 @@ function portfolioStats() {
     if (p) positions.push(p);
   }
 
-  const totalValue = sumOf(positions, (p) => p.value);
-  const totalCost = sumOf(positions, (p) => p.costValue);
-  const annualDividend = sumOf(positions, (p) => p.annualDividend);
-  const todayPnl = sumOf(positions, (p) => p.todayPnl);
+  /**
+   * 金额只加同一种币。
+   *
+   * 接入港股之后，一个组合里可能同时躺着人民币计价和港币计价的仓位，
+   * 把它们直接相加会得到一个不存在的数字 —— 而且看不出来，因为两边
+   * 都是「几万」这个量级。这里宁可少算也不混算：非本币的仓位不进金额
+   * 汇总，但会计数，界面上必须说出来「有 N 只没算进去」。
+   *
+   * 比例类字段不受影响：股息率、涨跌幅、分位都是百分数，与币种无关。
+   */
+  const inBase = positions.filter((p) => p.currency === BASE_CCY);
+  const foreign = positions.filter((p) => p.currency !== BASE_CCY);
 
-  // 仓位占比：只有拿到市值的标的才算得出，缺价的留 null
-  if (totalValue) for (const p of positions) {
+  const totalValue = sumOf(inBase, (p) => p.value);
+  const totalCost = sumOf(inBase, (p) => p.costValue);
+  const annualDividend = sumOf(inBase, (p) => p.annualDividend);
+  const todayPnl = sumOf(inBase, (p) => p.todayPnl);
+
+  // 仓位占比：只有拿到市值的标的才算得出，缺价的留 null。
+  // 非本币的仓位没有分母可依，一并留 null，不给一个假的百分比
+  if (totalValue) for (const p of inBase) {
     p.weight = p.value != null ? (p.value / totalValue) * 100 : null;
   }
 
@@ -4614,7 +4701,9 @@ function portfolioStats() {
     /** 录了持仓的标的数 */
     covered: positions.length,
     /** 持仓里拿到了实时价的标的数；小于 covered 说明部分行情缺失，金额是不全的 */
-    priced: positions.filter((p) => p.value != null).length,
+    priced: inBase.filter((p) => p.value != null).length,
+    /** 因为币种不同而没能计入金额的标的数（目前只有港股） */
+    foreignCount: foreign.length,
 
     // 等权口径
     avgYield: avg(yields),
@@ -5133,9 +5222,13 @@ function portfolioTiles(p) {
   }
 
   // 部分标的没录持仓（或没拿到行情）时，金额是不全的，必须说出来
-  const coverSub = p.covered < p.count || p.priced < p.covered
-    ? t('dash.coverPartial', { n: p.priced, m: p.count })
-    : t('dash.coverAll', { n: p.covered });
+  // 少算了就必须说出来。港币仓位不进人民币汇总（见 56-portfolio.js），
+  // 不提一句的话，用户看到的组合市值会平白少一块而毫无线索
+  const coverSub = p.foreignCount
+    ? t('dash.foreignExcluded', { n: p.foreignCount })
+    : (p.covered < p.count || p.priced < p.covered
+      ? t('dash.coverPartial', { n: p.priced, m: p.count })
+      : t('dash.coverAll', { n: p.covered }));
 
   return [
     statTile({ k: t('dash.mktValue'), v: fmtMoney(p.totalValue), sub: coverSub }),
@@ -5419,8 +5512,11 @@ function renderDividendCard(stock, { preview = false } = {}) {
   const years = consecutiveDividendYears(code);
   const spread = yieldSpread(code);
   const next = nextExDividend(code);
-  const afterTax = afterTaxYield(y);
-  const taxLabel = { over1y: 'div.taxOver1y', '1m_1y': 'div.tax1m1y', under1m: 'div.taxUnder1m' }[State.taxTier];
+  const isHk = marketOf(code) === 'hk';
+  const afterTax = afterTaxYield(y, State.taxTier, code);
+  // 港股不按持股期限分档，标签得说的是它自己那套规则，不能照抄左边的按钮
+  const taxLabel = isHk ? 'div.taxHk'
+    : { over1y: 'div.taxOver1y', '1m_1y': 'div.tax1m1y', under1m: 'div.taxUnder1m' }[State.taxTier];
 
   // 派息构成：财年口径下把「年报 + 中期」拆开展示，含待除息标记
   let dpsTip = '';
@@ -5441,7 +5537,8 @@ function renderDividendCard(stock, { preview = false } = {}) {
     }</b></span>`);
   }
   if (Number.isFinite(afterTax)) {
-    meta.push(`<span class="mi" title="${esc(t(taxLabel))}"><span>${esc(t('div.afterTax'))}</span><b>${fmtPct(afterTax)}</b></span>`);
+    const taxTip = isHk ? `${t('div.taxHk')} — ${t('div.taxHkTip')}` : t(taxLabel);
+    meta.push(`<span class="mi" title="${esc(taxTip)}"><span>${esc(t('div.afterTax'))}</span><b>${fmtPct(afterTax)}</b></span>`);
   }
   if (Number.isFinite(pct)) {
     meta.push(`<span class="mi" title="${esc(t('div.percentileTip', { p: Math.round(pct) }))}"><span>${esc(t('div.percentile'))}</span><b>${Math.round(pct)}%</b></span>`);
@@ -5479,6 +5576,7 @@ function renderDividendCard(stock, { preview = false } = {}) {
         <div class="dcard-name">
           <b>${esc(stockName(stock))}</b>
           <code>${esc(code)}</code>
+          ${isHk ? `<span class="badge">${esc(t('div.mktHk'))}</span>` : ''}
           ${preview && owned ? `<span class="badge badge-good">${esc(t('sr.owned'))}</span>` : ''}
           ${priceManual || dpsManual ? `<span class="badge badge-manual">${esc(t('div.basisManual'))}</span>` : ''}
         </div>
@@ -5621,7 +5719,11 @@ function renderDividendHistory(code) {
   /* —— 下次除息 —— */
   let countdown;
   if (!next) {
-    countdown = `<span class="muted">${esc(t('div.noPlan'))}</span>`;
+    // 港股这个源只收录已实施的分红，「暂无待实施方案」在这里会被读成
+    // 「公司最近不打算分红」——完全是另一个意思，必须说明是数据源的边界
+    countdown = marketOf(code) === 'hk'
+      ? `<span class="muted" title="${esc(t('div.hkNoPlan'))}">${esc(t('div.noPlan'))} <span aria-hidden="true">ⓘ</span></span>`
+      : `<span class="muted">${esc(t('div.noPlan'))}</span>`;
   } else {
     // 预案往往只有公告日、还没定除息日，这时只能说「已公告待实施」
     const days = next.exDate ? daysFromToday(next.exDate) : null;
@@ -5636,7 +5738,8 @@ function renderDividendHistory(code) {
   const rows = recs.slice(0, open ? 40 : 0).map((r) => {
     const done = !!r.exDate;
     return `<tr>
-      <td class="mono">${esc(r.reportDate || dash)}</td>
+      <td class="mono">${esc(r.reportDate || r.period || dash)}${
+        r.special ? ` <span class="badge" title="${esc(t('div.hkSpecialTip'))}">${esc(t('div.hkSpecial'))}</span>` : ''}</td>
       <td class="mono"><b>${fmt(r.dps, 4)}</b></td>
       <td class="mono">${esc(r.exDate || dash)}</td>
       <td><span class="badge ${done ? 'badge-good' : 'badge-accent'}">${
@@ -5749,7 +5852,7 @@ function renderDenseTable(rows) {
       <td class="mono">${fmt(priceOf(code), 2)}</td>
       <td>${deltaHtml(q?.changePct)}</td>
       <td class="mono"><b class="${met ? 'down' : ''}">${fmtPct(y)}</b></td>
-      <td class="mono">${fmtPct(afterTaxYield(y))}</td>
+      <td class="mono">${fmtPct(afterTaxYield(y, State.taxTier, code))}</td>
       <td class="mono">${Number.isFinite(pct) ? Math.round(pct) + '%' : dash}</td>
       <td class="mono">${fmt(dividendBases(code).active, 4)}</td>
       <td class="mono">${Number.isFinite(payoutRatio(code)) ? fmtPct(payoutRatio(code), 0) : dash}</td>
@@ -6222,7 +6325,7 @@ function viewScorecard() {
       })}
       ${statTile({
         k: t('pos.annualIncome'), v: fmtMoney(pos.annualDividend),
-        sub: pos.annualDividend != null ? `${t('pos.afterTax')} ${fmtMoney(afterTaxYield(pos.annualDividend))}` : '',
+        sub: pos.annualDividend != null ? `${t('pos.afterTax')} ${fmtMoney(afterTaxYield(pos.annualDividend, State.taxTier, pos.code))}` : '',
       })}
     </div></div>
   </section>` : '';
@@ -6819,7 +6922,7 @@ async function loadLookup(code) {
   }
 
   try {
-    Object.assign(State.data.dividends, await withRetry(() => fetchDividends([code]), 'lookup-div'));
+    Object.assign(State.data.dividends, await withRetry(() => fetchDividendsFor([code]), 'lookup-div'));
     if (stale()) return;
     State.lookup.error = null;
   } catch (err) {
@@ -6832,7 +6935,8 @@ async function loadLookup(code) {
   State.lookup.phase = 'ready';
   render();
 
-  fetchFinancials([code])
+  // 财报目前只有 A 股有源；港股 F10 是另一套报表，还没接
+  (marketOf(code) === 'a' ? fetchFinancials([code]) : Promise.resolve({}))
     .then((fin) => {
       if (stale()) return;
       Object.assign(State.data.financials, fin);
@@ -7173,9 +7277,17 @@ async function refreshQuotes({ silent = false } = {}) {
  */
 async function refreshFundamentals(codes = State.watchlist.map((s) => s.code)) {
   if (!codes.length) return;
-  for (const [key, fetcher] of [['dividends', fetchDividends], ['financials', fetchFinancials]]) {
+  // 分红按市场分流（fetchDividendsFor 内部处理）。财报目前只有 A 股有源
+  // —— 港股 F10 是另一套报表，还没接，所以港股的派息率与质量维度会是空的，
+  // 这比拿 A 股的口径去套港股要诚实。
+  const aOnly = codes.filter((c) => marketOf(c) === 'a');
+  for (const [key, list, fetcher] of [
+    ['dividends', codes, fetchDividendsFor],
+    ['financials', aOnly, fetchFinancials],
+  ]) {
+    if (!list.length) continue;
     try {
-      Object.assign(State.data[key], await withRetry(() => fetcher(codes), key));
+      Object.assign(State.data[key], await withRetry(() => fetcher(list), key));
     } catch (err) {
       console.warn(`[${key}]`, err);
     }

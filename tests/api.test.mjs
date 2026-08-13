@@ -683,7 +683,7 @@ test('parseEmSuggest：取出代码、中文名与拼音，代码带上交易所
   ]);
 });
 
-test('parseEmSuggest：板块、指数、基金、港美股一律挡在门外', () => {
+test('parseEmSuggest：板块、指数、基金、美股一律挡在门外，港股放行', () => {
   const { parseEmSuggest } = load();
   const hits = plain(parseEmSuggest(emJson(
     emRow('BK0475', '银行Ⅱ', 'YH2', 'BK', '板块'),
@@ -692,7 +692,16 @@ test('parseEmSuggest：板块、指数、基金、港美股一律挡在门外', 
     emRow('MAT', '美泰', 'MT', 'UsStock', '美股'),
     emRow('600036', '招商银行', 'ZSYH'),
   )));
-  assert.deepEqual(hits.map((h) => h.code), ['sh600036']);
+  assert.deepEqual(hits.map((h) => h.code), ['hk03690', 'sh600036'], '美股仍在门外——只做了港股');
+});
+
+test('parseEmSuggest：人民币柜台（8 开头）不放行——它以人民币交易，会让港币计价的前提失效', () => {
+  const { parseEmSuggest } = load();
+  const hits = plain(parseEmSuggest(emJson(
+    emRow('00700', '腾讯控股', 'TXKG', 'HK', '港股'),
+    emRow('80700', '腾讯控股-R', 'TXKGR', 'HK', '港股'),
+  )));
+  assert.deepEqual(hits.map((h) => h.code), ['hk00700']);
 });
 
 test('parseEmSuggest：北交所（京A）放行，新三板不放行——前者能交易，后者本工具算不了', () => {

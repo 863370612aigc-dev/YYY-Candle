@@ -229,9 +229,6 @@ function parseHkQuoteTime(s) {
   return Date.UTC(y, mo - 1, d, h, mi, se) - 8 * 3600000;
 }
 
-/** 代码属于哪个市场。前缀是唯一依据，别去猜数字段位。 */
-const marketOf = (code) => (/^hk/i.test(code) ? 'hk' : 'a');
-
 /** 批量拉行情。失败时抛错，由调用方决定是否保留旧数据。 */
 async function fetchQuotes(codes) {
   if (!codes.length) return {};
@@ -578,6 +575,23 @@ async function fetchHkDividends(codes) {
   });
 }
 
+/**
+ * 取分红：按市场分流到各自的接口。
+ *
+ * 两个市场的分红在两套完全不同的接口上（主机、报表名、过滤语法、
+ * 字段含义都不一样）。所有取分红的地方都该走这一个入口 —— 直接调
+ * fetchDividends 的话，港股会安静地拿到空数组，界面上显示成「不分红」。
+ */
+async function fetchDividendsFor(codes) {
+  const a = codes.filter((c) => marketOf(c) === 'a');
+  const hk = codes.filter((c) => marketOf(c) === 'hk');
+  const [ra, rhk] = await Promise.all([
+    a.length ? fetchDividends(a) : {},
+    hk.length ? fetchHkDividends(hk) : {},
+  ]);
+  return { ...ra, ...rhk };
+}
+
 /** 业绩报表（EPS / BPS / ROE / 营收同比 / 净利同比） */
 async function fetchFinancials(codes) {
   if (!codes.length) return {};
@@ -627,7 +641,7 @@ async function validateCode(code) {
  * ETF / 指数 / 债券套不上这套模型，让它们出现在搜索结果里
  * 只会让用户加进来之后看到一片破折号。
  */
-const SEARCHABLE_TYPES = { 'GP-A': 'a' };
+const SEARCHABLE_TYPES = { 'GP-A': 'a', GP: 'hk' };
 
 /**
  * 还原 \uXXXX 转义。
@@ -647,7 +661,13 @@ function parseSearchHit(raw) {
   const [market, code, name, pinyin, type] = f;
   const kind = SEARCHABLE_TYPES[type];
   if (!kind) return null;
-  if (!/^(sh|sz|bj)$/.test(market) || !/^\d{6}$/.test(code)) return null;
+  // 类型码与市场必须对上：smartbox 的 GP 在港股是个股，别的市场未必，
+  // 只按类型码放行会把不认识的品种混进来
+  if (kind === 'hk') {
+    if (market !== 'hk' || !/^0\d{4}$/.test(code)) return null;
+  } else if (!/^(sh|sz|bj)$/.test(market) || !/^\d{6}$/.test(code)) {
+    return null;
+  }
   return { code: market + code, plain: code, name: unescapeU(name), pinyin, type, kind };
 }
 
@@ -738,6 +758,9 @@ function fetchEmSuggest(q, timeout = CFG.searchTimeoutMs) {
  * 全部在此止步。
  */
 function emSuggestCode(r) {
+  // 港股：只放行主板个股（5 位、0 开头）。8 开头的是人民币柜台（如 80700
+  // 腾讯控股-R），它以人民币交易，混进来会让「港币计价」这个前提失效
+  if (r?.Classify === 'HK') return /^0\d{4}$/.test(r.Code) ? 'hk' + r.Code : null;
   const ok = r?.Classify === 'AStock' || r?.SecurityTypeName === '京A';
   return ok ? normalizeCode(r.Code) : null;
 }

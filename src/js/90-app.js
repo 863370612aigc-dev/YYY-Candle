@@ -188,9 +188,17 @@ async function refreshQuotes({ silent = false } = {}) {
  */
 async function refreshFundamentals(codes = State.watchlist.map((s) => s.code)) {
   if (!codes.length) return;
-  for (const [key, fetcher] of [['dividends', fetchDividends], ['financials', fetchFinancials]]) {
+  // 分红按市场分流（fetchDividendsFor 内部处理）。财报目前只有 A 股有源
+  // —— 港股 F10 是另一套报表，还没接，所以港股的派息率与质量维度会是空的，
+  // 这比拿 A 股的口径去套港股要诚实。
+  const aOnly = codes.filter((c) => marketOf(c) === 'a');
+  for (const [key, list, fetcher] of [
+    ['dividends', codes, fetchDividendsFor],
+    ['financials', aOnly, fetchFinancials],
+  ]) {
+    if (!list.length) continue;
     try {
-      Object.assign(State.data[key], await withRetry(() => fetcher(codes), key));
+      Object.assign(State.data[key], await withRetry(() => fetcher(list), key));
     } catch (err) {
       console.warn(`[${key}]`, err);
     }

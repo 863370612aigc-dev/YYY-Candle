@@ -40,6 +40,8 @@ function positionOf(code) {
 
   return {
     code, shares, cost, price, dps,
+    /** 这只票的钱是什么币 —— 港股是港币，加总时不能跟人民币混 */
+    currency: currencyOf(code),
     value,
     costValue,
     annualDividend: dps != null ? shares * dps : null,
@@ -101,13 +103,27 @@ function portfolioStats() {
     if (p) positions.push(p);
   }
 
-  const totalValue = sumOf(positions, (p) => p.value);
-  const totalCost = sumOf(positions, (p) => p.costValue);
-  const annualDividend = sumOf(positions, (p) => p.annualDividend);
-  const todayPnl = sumOf(positions, (p) => p.todayPnl);
+  /**
+   * 金额只加同一种币。
+   *
+   * 接入港股之后，一个组合里可能同时躺着人民币计价和港币计价的仓位，
+   * 把它们直接相加会得到一个不存在的数字 —— 而且看不出来，因为两边
+   * 都是「几万」这个量级。这里宁可少算也不混算：非本币的仓位不进金额
+   * 汇总，但会计数，界面上必须说出来「有 N 只没算进去」。
+   *
+   * 比例类字段不受影响：股息率、涨跌幅、分位都是百分数，与币种无关。
+   */
+  const inBase = positions.filter((p) => p.currency === BASE_CCY);
+  const foreign = positions.filter((p) => p.currency !== BASE_CCY);
 
-  // 仓位占比：只有拿到市值的标的才算得出，缺价的留 null
-  if (totalValue) for (const p of positions) {
+  const totalValue = sumOf(inBase, (p) => p.value);
+  const totalCost = sumOf(inBase, (p) => p.costValue);
+  const annualDividend = sumOf(inBase, (p) => p.annualDividend);
+  const todayPnl = sumOf(inBase, (p) => p.todayPnl);
+
+  // 仓位占比：只有拿到市值的标的才算得出，缺价的留 null。
+  // 非本币的仓位没有分母可依，一并留 null，不给一个假的百分比
+  if (totalValue) for (const p of inBase) {
     p.weight = p.value != null ? (p.value / totalValue) * 100 : null;
   }
 
@@ -119,7 +135,9 @@ function portfolioStats() {
     /** 录了持仓的标的数 */
     covered: positions.length,
     /** 持仓里拿到了实时价的标的数；小于 covered 说明部分行情缺失，金额是不全的 */
-    priced: positions.filter((p) => p.value != null).length,
+    priced: inBase.filter((p) => p.value != null).length,
+    /** 因为币种不同而没能计入金额的标的数（目前只有港股） */
+    foreignCount: foreign.length,
 
     // 等权口径
     avgYield: avg(yields),

@@ -94,8 +94,11 @@ function renderDividendCard(stock, { preview = false } = {}) {
   const years = consecutiveDividendYears(code);
   const spread = yieldSpread(code);
   const next = nextExDividend(code);
-  const afterTax = afterTaxYield(y);
-  const taxLabel = { over1y: 'div.taxOver1y', '1m_1y': 'div.tax1m1y', under1m: 'div.taxUnder1m' }[State.taxTier];
+  const isHk = marketOf(code) === 'hk';
+  const afterTax = afterTaxYield(y, State.taxTier, code);
+  // 港股不按持股期限分档，标签得说的是它自己那套规则，不能照抄左边的按钮
+  const taxLabel = isHk ? 'div.taxHk'
+    : { over1y: 'div.taxOver1y', '1m_1y': 'div.tax1m1y', under1m: 'div.taxUnder1m' }[State.taxTier];
 
   // 派息构成：财年口径下把「年报 + 中期」拆开展示，含待除息标记
   let dpsTip = '';
@@ -116,7 +119,8 @@ function renderDividendCard(stock, { preview = false } = {}) {
     }</b></span>`);
   }
   if (Number.isFinite(afterTax)) {
-    meta.push(`<span class="mi" title="${esc(t(taxLabel))}"><span>${esc(t('div.afterTax'))}</span><b>${fmtPct(afterTax)}</b></span>`);
+    const taxTip = isHk ? `${t('div.taxHk')} — ${t('div.taxHkTip')}` : t(taxLabel);
+    meta.push(`<span class="mi" title="${esc(taxTip)}"><span>${esc(t('div.afterTax'))}</span><b>${fmtPct(afterTax)}</b></span>`);
   }
   if (Number.isFinite(pct)) {
     meta.push(`<span class="mi" title="${esc(t('div.percentileTip', { p: Math.round(pct) }))}"><span>${esc(t('div.percentile'))}</span><b>${Math.round(pct)}%</b></span>`);
@@ -154,6 +158,7 @@ function renderDividendCard(stock, { preview = false } = {}) {
         <div class="dcard-name">
           <b>${esc(stockName(stock))}</b>
           <code>${esc(code)}</code>
+          ${isHk ? `<span class="badge">${esc(t('div.mktHk'))}</span>` : ''}
           ${preview && owned ? `<span class="badge badge-good">${esc(t('sr.owned'))}</span>` : ''}
           ${priceManual || dpsManual ? `<span class="badge badge-manual">${esc(t('div.basisManual'))}</span>` : ''}
         </div>
@@ -296,7 +301,11 @@ function renderDividendHistory(code) {
   /* —— 下次除息 —— */
   let countdown;
   if (!next) {
-    countdown = `<span class="muted">${esc(t('div.noPlan'))}</span>`;
+    // 港股这个源只收录已实施的分红，「暂无待实施方案」在这里会被读成
+    // 「公司最近不打算分红」——完全是另一个意思，必须说明是数据源的边界
+    countdown = marketOf(code) === 'hk'
+      ? `<span class="muted" title="${esc(t('div.hkNoPlan'))}">${esc(t('div.noPlan'))} <span aria-hidden="true">ⓘ</span></span>`
+      : `<span class="muted">${esc(t('div.noPlan'))}</span>`;
   } else {
     // 预案往往只有公告日、还没定除息日，这时只能说「已公告待实施」
     const days = next.exDate ? daysFromToday(next.exDate) : null;
@@ -311,7 +320,8 @@ function renderDividendHistory(code) {
   const rows = recs.slice(0, open ? 40 : 0).map((r) => {
     const done = !!r.exDate;
     return `<tr>
-      <td class="mono">${esc(r.reportDate || dash)}</td>
+      <td class="mono">${esc(r.reportDate || r.period || dash)}${
+        r.special ? ` <span class="badge" title="${esc(t('div.hkSpecialTip'))}">${esc(t('div.hkSpecial'))}</span>` : ''}</td>
       <td class="mono"><b>${fmt(r.dps, 4)}</b></td>
       <td class="mono">${esc(r.exDate || dash)}</td>
       <td><span class="badge ${done ? 'badge-good' : 'badge-accent'}">${
@@ -424,7 +434,7 @@ function renderDenseTable(rows) {
       <td class="mono">${fmt(priceOf(code), 2)}</td>
       <td>${deltaHtml(q?.changePct)}</td>
       <td class="mono"><b class="${met ? 'down' : ''}">${fmtPct(y)}</b></td>
-      <td class="mono">${fmtPct(afterTaxYield(y))}</td>
+      <td class="mono">${fmtPct(afterTaxYield(y, State.taxTier, code))}</td>
       <td class="mono">${Number.isFinite(pct) ? Math.round(pct) + '%' : dash}</td>
       <td class="mono">${fmt(dividendBases(code).active, 4)}</td>
       <td class="mono">${Number.isFinite(payoutRatio(code)) ? fmtPct(payoutRatio(code), 0) : dash}</td>

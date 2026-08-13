@@ -34,9 +34,13 @@ function portfolioTiles(p) {
   }
 
   // 部分标的没录持仓（或没拿到行情）时，金额是不全的，必须说出来
-  const coverSub = p.covered < p.count || p.priced < p.covered
-    ? t('dash.coverPartial', { n: p.priced, m: p.count })
-    : t('dash.coverAll', { n: p.covered });
+  // 少算了就必须说出来。港币仓位不进人民币汇总（见 56-portfolio.js），
+  // 不提一句的话，用户看到的组合市值会平白少一块而毫无线索
+  const coverSub = p.foreignCount
+    ? t('dash.foreignExcluded', { n: p.foreignCount })
+    : (p.covered < p.count || p.priced < p.covered
+      ? t('dash.coverPartial', { n: p.priced, m: p.count })
+      : t('dash.coverAll', { n: p.covered }));
 
   return [
     statTile({ k: t('dash.mktValue'), v: fmtMoney(p.totalValue), sub: coverSub }),
