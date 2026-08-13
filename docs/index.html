@@ -1526,6 +1526,46 @@ svg { display: block; }
   .sr-panel { max-height: 60vh; }
 }
 
+/* ============================================================
+   晨报
+   ------------------------------------------------------------
+   内容来自另一个项目（YYY_AI_Morning_Brief）写在同目录的 brief.json，
+   字段全是可选的，所以样式也要容得下「只有一半内容」的情况。
+   ============================================================ */
+.brief-bar {
+  display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-xs); color: var(--ink-3);
+}
+.brief-bar .lab { white-space: nowrap; }
+.brief-bar code { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-2); }
+.brief-bar .spacer { flex: 1; }
+/* 核心结论：一天里最该先读的一段，字号与行距都放宽 */
+.brief-lead {
+  font-size: var(--fs-lg); line-height: 1.75; color: var(--ink);
+  border-left: 3px solid var(--accent);
+}
+.brief-src { font-size: var(--fs-xs); color: var(--ink-3); margin: 0; line-height: 1.8; }
+
+.bi-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.bi {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  padding: 9px 0; border-bottom: 1px solid var(--line-2);
+  font-size: var(--fs-sm); line-height: 1.7;
+}
+.bi:last-child { border-bottom: 0; }
+.bi-tag {
+  flex: none; min-width: 62px;
+  font-size: var(--fs-xxs); color: var(--ink-3);
+}
+.bi-text { color: var(--ink-2); }
+a.bi-text { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; }
+a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
+/* 色带只在左侧一条竖线上，不给整行上底色——一屏十几条会花掉 */
+.bi-good     { box-shadow: inset 2px 0 0 -0.5px var(--met); padding-left: var(--sp-3); }
+.bi-warning  { box-shadow: inset 2px 0 0 -0.5px var(--st-warning); padding-left: var(--sp-3); }
+.bi-critical { box-shadow: inset 2px 0 0 -0.5px var(--st-critical); padding-left: var(--sp-3); }
+
 </style>
 </head>
 <body>
@@ -1593,7 +1633,7 @@ svg { display: block; }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-13 02:19:58</span>
+      <span class="build" title="build time">2026-08-13 03:05:35</span>
     </p>
   </div>
 </footer>
@@ -1771,7 +1811,23 @@ const I18N = {
     'nav.technical': '技术',
     'nav.quality': '质量',
     'nav.scorecard': '评分卡',
+    'nav.brief': '晨报',
     'nav.manage': '管理',
+
+    /* —— 晨报（数据来自 YYY_AI_Morning_Brief，见 78-view-brief.js）—— */
+    'brief.source': '数据来源',
+    'brief.at': '生成于 {v}',
+    'brief.loading': '正在读取今日晨报…',
+    'brief.sectors': '板块强弱',
+    'brief.sector': '板块',
+    'brief.rating': '评级',
+    'brief.flow': '主力净流入',
+    'brief.stocks': '晨报点名的标的',
+    'brief.stocksHint': '在自选股里的可以直接点进评分卡；不在的可以一键即时测算',
+    'brief.look': '测算',
+    'brief.emptyTitle': '还没有今天的晨报',
+    'brief.emptyHow': '晨报由 YYY_AI_Morning_Brief 每天早上生成。把结果多写一份到 docs/brief.json（与 index.html 同目录，同源因此不涉及跨域），这一页就会自动显示。',
+    'brief.emptySchema': '字段格式见仓库里的 docs/brief.sample.json —— 所有字段都是可选的，缺哪一节就少哪一节，不会白屏。',
 
     'f.name': '标的',
     'f.verdict': '结论',
@@ -2079,7 +2135,23 @@ const I18N = {
     'nav.technical': 'Technical',
     'nav.quality': 'Quality',
     'nav.scorecard': 'Scorecard',
+    'nav.brief': 'Brief',
     'nav.manage': 'Manage',
+
+    /* —— Morning brief (data from YYY_AI_Morning_Brief, see 78-view-brief.js) —— */
+    'brief.source': 'Source',
+    'brief.at': 'Generated {v}',
+    'brief.loading': 'Loading the brief for today…',
+    'brief.sectors': 'Sector strength',
+    'brief.sector': 'Sector',
+    'brief.rating': 'Rating',
+    'brief.flow': 'Net inflow',
+    'brief.stocks': 'Stocks named in the brief',
+    'brief.stocksHint': 'Ones already on your watchlist open the scorecard; the rest can be looked up in one click',
+    'brief.look': 'Look up',
+    'brief.emptyTitle': 'No brief for today yet',
+    'brief.emptyHow': 'The brief is generated each morning by YYY_AI_Morning_Brief. Have it also write docs/brief.json next to index.html — same origin, so no CORS involved — and this page fills itself in.',
+    'brief.emptySchema': 'See docs/brief.sample.json in the repo for the shape. Every field is optional: a missing section is simply skipped, never a blank page.',
 
     'f.name': 'Name',
     'f.verdict': 'Verdict',
@@ -6585,6 +6657,10 @@ async function handleViewAction(act, data) {
       persist(); render();
       break;
 
+    case 'briefReload':
+      loadBrief({ force: true });
+      break;
+
     case 'divDense':
       State.divDense = !State.divDense;
       persist(); render();
@@ -7085,6 +7161,180 @@ function bindSearch() {
 
 
 /* ==================================================================
+   78-view-brief.js
+   ================================================================== */
+/* ============================================================
+   模块 8 · 晨报
+   ------------------------------------------------------------
+   晨报（YYY_AI_Morning_Brief）是另一个项目：每天 06:00 前后往邮箱发一封
+   AI 产业链盘前情报。客户看盘时要在邮箱和工作台之间来回切，所以把它
+   接进来。
+
+   工作台是纯静态单文件，没有后端，只能读**同源**的一个 JSON —— 于是
+   契约就一条：晨报侧把结果多写一份到 docs/brief.json，跟 index.html 同目录。
+   同源意味着不涉及 CORS，也不需要任何代理。样例见 docs/brief.sample.json。
+
+   渲染一律「有什么画什么」：字段全是可选的，缺一节就少一节，绝不会因为
+   晨报侧改了格式而白屏。这条约束不是客气 —— 两个项目各自演进，
+   一方的字段调整不该让另一方挂掉。
+   ============================================================ */
+
+/** 晨报数据。null = 还没取过，false = 取过但没有 */
+const Brief = { data: null, loading: false, error: null, at: 0 };
+
+/** 隔多久重取一次。晨报一天只出一次，盘中反复拉没有意义 */
+const BRIEF_TTL = 30 * 60 * 1000;
+
+async function loadBrief({ force = false } = {}) {
+  if (Brief.loading) return;
+  if (!force && Brief.data && Date.now() - Brief.at < BRIEF_TTL) return;
+  Brief.loading = true;
+  Brief.error = null;
+  render();
+  try {
+    // 相对路径：本地预览、Cloudflare Pages、任何子目录部署都能用
+    const json = await httpGet('./brief.json?t=' + Math.floor(Date.now() / 60000), { as: 'json' });
+    Brief.data = json && typeof json === 'object' ? json : false;
+    Brief.at = Date.now();
+  } catch (err) {
+    console.warn('[brief]', err);
+    // 文件不存在（404）跟「晨报还没接上」是同一件事，不当故障处理
+    Brief.data = false;
+    Brief.error = err?.message || 'error';
+  } finally {
+    Brief.loading = false;
+    render();
+  }
+}
+
+/** 一条要点。level 决定色带，url 有就可点 */
+function briefItem(it) {
+  if (!it || (!it.text && !it.title)) return '';
+  const text = String(it.text || it.title);
+  const tag = it.tag ? `<span class="bi-tag">${esc(String(it.tag))}</span>` : '';
+  const body = it.url
+    ? `<a class="bi-text" href="${esc(String(it.url))}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+    : `<span class="bi-text">${esc(text)}</span>`;
+  return `<li class="bi bi-${esc(it.level || 'plain')}">${tag}${body}</li>`;
+}
+
+function briefSection(sec) {
+  const items = Array.isArray(sec?.items) ? sec.items.map(briefItem).filter(Boolean) : [];
+  if (!items.length) return '';
+  return `<section>
+    ${secHead(String(sec.title || sec.id || ''))}
+    <div class="card card-pad"><ul class="bi-list">${items.join('')}</ul></div>
+  </section>`;
+}
+
+/** 板块强弱。评级是晨报侧给的中文词，原样展示，不去猜它的分档语义 */
+function briefSectors(list) {
+  if (!Array.isArray(list) || !list.length) return '';
+  const rows = list.map((s) => `<tr>
+    <td class="dn-name">${esc(String(s.name || ''))}</td>
+    <td>${s.rating ? `<span class="badge">${esc(String(s.rating))}</span>` : dash}</td>
+    <td>${deltaHtml(Number(s.chg))}</td>
+    <td class="mono ${dirClass(Number(s.flow))}">${
+      // 资金流单位是「亿」，交给 fmtBig 按当前语言换算 —— 英文那边是另一套
+      // 量级体系（B/M），不是把「亿」换个词的事
+      Number.isFinite(Number(s.flow)) ? (Number(s.flow) > 0 ? '+' : '') + fmtBig(Number(s.flow)) : dash}</td>
+  </tr>`).join('');
+  return `<section>
+    ${secHead(t('brief.sectors'))}
+    <div class="card tbl-wrap"><table class="tbl tbl-dense">
+      <thead><tr>
+        <th class="dn-name">${esc(t('brief.sector'))}</th>
+        <th>${esc(t('brief.rating'))}</th>
+        <th>${esc(t('f.change'))}</th>
+        <th>${esc(t('brief.flow'))}</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+  </section>`;
+}
+
+/**
+ * 晨报点名的个股。
+ * 已经在自选股里的做成可点 —— 从「晨报说它今天有异动」到「我自己那套
+ * 五维评分怎么看它」应该是一步的事，而不是回去手动搜一遍。
+ */
+function briefStocks(list) {
+  if (!Array.isArray(list) || !list.length) return '';
+  const rows = list.map((s) => {
+    const code = normalizeCode(s.code) || String(s.code || '');
+    const own = findStock(code);
+    const name = own ? stockName(own) : (s.name || code);
+    const label = own
+      ? `<button type="button" class="linkish" data-act="focus" data-code="${esc(code)}">${esc(name)}</button>`
+      : `<span>${esc(name)}</span>`;
+    return `<li class="bi bi-${esc(s.level || 'plain')}">
+      <span class="bi-tag">${label}</span>
+      <span class="bi-text">${esc(String(s.text || ''))}</span>
+      ${own ? '' : `<button type="button" class="btn btn-sm" data-act="lookup"
+        data-code="${esc(code)}" data-name="${esc(String(s.name || ''))}">${esc(t('brief.look'))}</button>`}
+    </li>`;
+  }).join('');
+  return `<section>
+    ${secHead(t('brief.stocks'), t('brief.stocksHint'))}
+    <div class="card card-pad"><ul class="bi-list">${rows}</ul></div>
+  </section>`;
+}
+
+function viewBrief() {
+  // 进这一页才去取，别为一个可能没人看的模块拖慢启动
+  if (Brief.data === null && !Brief.loading) loadBrief();
+
+  const head = `<div class="brief-bar">
+    <span class="lab">${esc(t('brief.source'))}</span>
+    <code>docs/brief.json</code>
+    <span class="spacer"></span>
+    ${Brief.data?.generatedAt || Brief.data?.date
+      ? `<span class="div-count">${esc(t('brief.at', { v: String(Brief.data.generatedAt || Brief.data.date).replace('T', ' ').slice(0, 16) }))}</span>`
+      : ''}
+    <button class="btn btn-sm" data-act="briefReload">${esc(t('act.refresh'))}</button>
+  </div>`;
+
+  if (Brief.loading && !Brief.data) {
+    return `<div class="view"><section>${secHead(t('nav.brief'))}${head}
+      <div class="card card-pad"><div class="dcard-loading">
+        <span class="sr-dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(t('brief.loading'))}
+      </div></div></section></div>`;
+  }
+
+  if (!Brief.data) {
+    // 空态要能自己解释清楚「怎么才能有」—— 这一页依赖的是另一个项目的产物，
+    // 不说明白的话，用户只会以为工作台坏了
+    return `<div class="view"><section>${secHead(t('nav.brief'))}${head}
+      <div class="card card-pad">
+        <div class="empty">
+          <b>${esc(t('brief.emptyTitle'))}</b>
+          <span>${esc(t('brief.emptyHow'))}</span>
+          <span class="muted">${esc(t('brief.emptySchema'))}</span>
+        </div>
+      </div></section></div>`;
+  }
+
+  const d = Brief.data;
+  const sections = Array.isArray(d.sections) ? d.sections.map(briefSection).join('') : '';
+  const sources = Array.isArray(d.sources) && d.sources.length
+    ? `<p class="brief-src">${esc(t('foot.sources'))}: ${d.sources.map((x) => esc(String(x))).join(' · ')}</p>`
+    : '';
+
+  return `<div class="view">
+    <section>
+      ${secHead(String(d.title || t('nav.brief')), d.date ? String(d.date) : '')}
+      ${head}
+      ${d.headline ? `<div class="card card-pad brief-lead">${esc(String(d.headline))}</div>` : ''}
+    </section>
+    ${briefStocks(d.stocks)}
+    ${briefSectors(d.sectors)}
+    ${sections}
+    ${sources ? `<section><div class="card card-pad">${sources}</div></section>` : ''}
+  </div>`;
+}
+
+
+/* ==================================================================
    90-app.js
    ================================================================== */
 /* ============================================================
@@ -7098,6 +7348,7 @@ const VIEWS = [
   { id: 'technical', key: 'nav.technical', render: () => viewTechnical() },
   { id: 'quality',   key: 'nav.quality',   render: () => viewQuality() },
   { id: 'scorecard', key: 'nav.scorecard', render: () => viewScorecard() },
+  { id: 'brief',     key: 'nav.brief',     render: () => viewBrief() },
   { id: 'manage',    key: 'nav.manage',    render: () => viewManage() },
 ];
 

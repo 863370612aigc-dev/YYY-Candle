@@ -403,3 +403,43 @@
   .stk-search, .stk-search.is-big { width: 100%; max-width: none; }
   .sr-panel { max-height: 60vh; }
 }
+
+/* ============================================================
+   晨报
+   ------------------------------------------------------------
+   内容来自另一个项目（YYY_AI_Morning_Brief）写在同目录的 brief.json，
+   字段全是可选的，所以样式也要容得下「只有一半内容」的情况。
+   ============================================================ */
+.brief-bar {
+  display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-xs); color: var(--ink-3);
+}
+.brief-bar .lab { white-space: nowrap; }
+.brief-bar code { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-2); }
+.brief-bar .spacer { flex: 1; }
+/* 核心结论：一天里最该先读的一段，字号与行距都放宽 */
+.brief-lead {
+  font-size: var(--fs-lg); line-height: 1.75; color: var(--ink);
+  border-left: 3px solid var(--accent);
+}
+.brief-src { font-size: var(--fs-xs); color: var(--ink-3); margin: 0; line-height: 1.8; }
+
+.bi-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.bi {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  padding: 9px 0; border-bottom: 1px solid var(--line-2);
+  font-size: var(--fs-sm); line-height: 1.7;
+}
+.bi:last-child { border-bottom: 0; }
+.bi-tag {
+  flex: none; min-width: 62px;
+  font-size: var(--fs-xxs); color: var(--ink-3);
+}
+.bi-text { color: var(--ink-2); }
+a.bi-text { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; }
+a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
+/* 色带只在左侧一条竖线上，不给整行上底色——一屏十几条会花掉 */
+.bi-good     { box-shadow: inset 2px 0 0 -0.5px var(--met); padding-left: var(--sp-3); }
+.bi-warning  { box-shadow: inset 2px 0 0 -0.5px var(--st-warning); padding-left: var(--sp-3); }
+.bi-critical { box-shadow: inset 2px 0 0 -0.5px var(--st-critical); padding-left: var(--sp-3); }

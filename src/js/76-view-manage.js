@@ -205,6 +205,10 @@ async function handleViewAction(act, data) {
       persist(); render();
       break;
 
+    case 'briefReload':
+      loadBrief({ force: true });
+      break;
+
     case 'divDense':
       State.divDense = !State.divDense;
       persist(); render();
