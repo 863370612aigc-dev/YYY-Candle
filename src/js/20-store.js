@@ -243,6 +243,12 @@ function tiersOf(code) {
 
 function findStock(code) { return State.watchlist.find((s) => s.code === code) || null; }
 
+/**
+ * 会读 State.focus 的那几个视图 —— 它们各自带标的选择器，聚焦换一只就地生效。
+ * 其余视图不看这个字段，所以在那些页面点标的名必须跳过来（见 handleViewAction）。
+ */
+const FOCUS_VIEWS = ['valuation', 'technical', 'quality', 'scorecard'];
+
 /** 当前聚焦标的，缺省取第一只 */
 function focusStock() {
   return findStock(State.focus) || State.watchlist[0] || null;

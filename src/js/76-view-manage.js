@@ -171,8 +171,12 @@ async function handleViewAction(act, data) {
 
     case 'focus': {
       State.focus = data.code;
-      // 从驾驶舱点标的名 → 直接跳到评分卡（最完整的单只标的视图）
-      if (State.view === 'dashboard') State.view = 'scorecard';
+      // 只有这四个是「单只标的」视图，它们自己带选择器，就地换一只即可。
+      // 从别处（驾驶舱、日历、晨报…）点标的名，必须跳到评分卡 ——
+      // 否则 State.focus 是改了，但当前页面根本不看这个字段，
+      // 用户点了一下什么也没发生，只会以为这个名字不可点。
+      // 实测踩过：日历里点「海尔智家」，focus 设成了 sh600690，页面纹丝不动。
+      if (!FOCUS_VIEWS.includes(State.view)) State.view = 'scorecard';
       persist(); render();
       break;
     }

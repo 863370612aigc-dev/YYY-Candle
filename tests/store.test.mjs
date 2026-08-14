@@ -395,3 +395,14 @@ test('setOverride：空值/NaN 清掉这一项，清空后连壳都不留', () =
   app.setOverride('sh600795', 'dps', NaN);
   assert.equal(app.State.overrides.sh600795, undefined, '最后一项被清掉后不该留一个空对象');
 });
+
+test('FOCUS_VIEWS：只有带标的选择器的那几个视图会读 State.focus', () => {
+  const app = load();
+  // 这个清单决定了「在别处点标的名要不要跳页」。漏掉一个的后果是
+  // 用户点了一下什么也没发生 —— 实测踩过：日历里点标的名，focus 改了，
+  // 页面纹丝不动，因为日历根本不看这个字段。
+  assert.deepEqual(plain(app.FOCUS_VIEWS), ['valuation', 'technical', 'quality', 'scorecard']);
+  for (const v of ['dashboard', 'dividend', 'calendar', 'brief', 'manage']) {
+    assert.ok(!app.FOCUS_VIEWS.includes(v), `${v} 不读 focus，从它点标的名必须跳走`);
+  }
+});

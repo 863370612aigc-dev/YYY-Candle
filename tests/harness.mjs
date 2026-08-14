@@ -25,7 +25,7 @@ const NAMES = [
   'APP', 'DEFAULT_WATCHLIST', 'INDICES', 'DEFAULT_TIERS', 'TAX_TIERS', 'DEFAULT_LADDER', 'SCORE_WEIGHTS', 'CFG',
   'I18N', 't', 'stockName',
   'State', 'setOverride', 'getOverride', 'hasOverride', 'priceOf', 'tiersOf', 'findStock', 'focusStock',
-  'persist', 'restore', 'buildShareUrl', 'readShareHash', 'b64urlEncode', 'b64urlDecode',
+  'persist', 'restore', 'FOCUS_VIEWS', 'buildShareUrl', 'readShareHash', 'b64urlEncode', 'b64urlDecode',
   'sma', 'ema', 'macd', 'rsi', 'boll', 'atr', 'percentileOf', 'quantile', 'annualVol', 'maxDrawdown',
   'pctChange', 'streak', 'supportResistance', 'computeTechnicals',
   'clamp', 'esc', 'dash', 'fmt', 'fmtSigned', 'fmtPct', 'fmtPctSigned', 'fmtBig', 'fmtAmount', 'fmtMoney',
