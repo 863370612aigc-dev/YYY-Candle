@@ -42,13 +42,20 @@ async function loadBrief({ force = false } = {}) {
   }
 }
 
-/** 一条要点。level 决定色带，url 有就可点 */
+/**
+ * 一条要点。level 决定色带，url 是 http/https 外链时才可点。
+ *
+ * url 必须过 safeUrl：这是全项目唯一一处把外部数据拼进 href 的地方，而 esc()
+ * 只管转义、不管协议，`javascript:` 能原样穿过去。认不出来的地址降级成纯文本，
+ * 跟本模块「有什么画什么」的调子一致 —— 少一个链接，不白屏也不留后门。
+ */
 function briefItem(it) {
   if (!it || (!it.text && !it.title)) return '';
   const text = String(it.text || it.title);
   const tag = it.tag ? `<span class="bi-tag">${esc(String(it.tag))}</span>` : '';
-  const body = it.url
-    ? `<a class="bi-text" href="${esc(String(it.url))}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+  const href = safeUrl(it.url);
+  const body = href
+    ? `<a class="bi-text" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
     : `<span class="bi-text">${esc(text)}</span>`;
   return `<li class="bi bi-${esc(it.level || 'plain')}">${tag}${body}</li>`;
 }

@@ -28,7 +28,7 @@ const NAMES = [
   'persist', 'restore', 'FOCUS_VIEWS', 'buildShareUrl', 'readShareHash', 'b64urlEncode', 'b64urlDecode',
   'sma', 'ema', 'macd', 'rsi', 'boll', 'atr', 'percentileOf', 'quantile', 'annualVol', 'maxDrawdown',
   'pctChange', 'streak', 'supportResistance', 'computeTechnicals',
-  'clamp', 'esc', 'dash', 'fmt', 'fmtSigned', 'fmtPct', 'fmtPctSigned', 'fmtBig', 'fmtAmount', 'fmtMoney',
+  'clamp', 'esc', 'safeUrl', 'dash', 'fmt', 'fmtSigned', 'fmtPct', 'fmtPctSigned', 'fmtBig', 'fmtAmount', 'fmtMoney',
   'dirClass', 'dirArrow', 'fmtTime', 'fmtDate', 'daysFromToday',
   'DAY', 'isPending', 'fiscalYearDividend', 'ttmPaid', 'dividendBases', 'currentYield', 'targetPrice',
   'afterTaxYield', 'epsTTM', 'payoutRatio', 'consecutiveDividendYears', 'hasDividendGap', 'nextExDividend',
@@ -46,6 +46,7 @@ const NAMES = [
   'fetchHkFinancials', 'fetchDividendsFor', 'fetchFinancialsFor',
   'normalizeCode', 'codeOf', 'fetchQuotes', 'fetchDividends', 'fetchFinancials',
   'fetchEmByCode', 'groupByCode', 'validateCode',
+  'briefItem',
 ];
 
 /**
@@ -101,7 +102,8 @@ function makeBrowserEnv({ hash = '', lang = 'zh-CN', prefersLight = false } = {}
       addEventListener() {},
       removeEventListener() {},
     }),
-    btoa, atob, TextEncoder, TextDecoder, URLSearchParams, AbortController,
+    // URL 是 safeUrl() 判定链接协议时用的解析器 —— 挡 javascript: 那条闸
+    btoa, atob, TextEncoder, TextDecoder, URL, URLSearchParams, AbortController,
     setTimeout, clearTimeout, setInterval, clearInterval,
 
     /**

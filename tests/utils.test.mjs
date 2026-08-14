@@ -75,3 +75,69 @@ test('fmtAmount 中文分支不受影响', () => {
   assert.equal(fmtAmount(888), '888万');
   assert.equal(fmtAmount(50000), '5.00亿');
 });
+
+/* ============================================================
+   safeUrl —— 外链协议白名单
+   ------------------------------------------------------------
+   晨报（78-view-brief.js）是全项目唯一一处把外部数据拼进 href 的地方，
+   数据来自另一个项目对外部新闻的 AI 摘要。esc() 只转义 & < > " ' 五个字符，
+   `javascript:` 里一个都不含，原样穿过去落进 href，点一下就在本页 origin 里
+   执行 —— 而这个 origin 的 localStorage 里存着用户的股数与成本价。
+   ============================================================ */
+
+test('safeUrl 放行正常的 http/https 外链', () => {
+  const { safeUrl } = loadApp();
+  assert.equal(safeUrl('https://example.com/a'), 'https://example.com/a');
+  assert.equal(safeUrl('http://example.com/b?x=1'), 'http://example.com/b?x=1');
+});
+
+test('safeUrl 挡掉 javascript: —— esc() 挡不住的就是这一类', () => {
+  const { safeUrl } = loadApp();
+  assert.equal(safeUrl('javascript:alert(1)'), null);
+  // 前导空白、大小写混写、schema 里内嵌 \t \n 都是绕过正则的老手法，
+  // 交给 URL 解析器统一归一化，不自己拼正则
+  assert.equal(safeUrl('  JaVaScRiPt:alert(1)'), null);
+  assert.equal(safeUrl('java\tscript:alert(1)'), null);
+  assert.equal(safeUrl('java\nscript:alert(1)'), null);
+});
+
+test('safeUrl 挡掉 data: / vbscript: / file: 这些同样不该出现在新闻链接里的协议', () => {
+  const { safeUrl } = loadApp();
+  assert.equal(safeUrl('data:text/html,hi'), null);
+  assert.equal(safeUrl('vbscript:msgbox'), null);
+  assert.equal(safeUrl('file:///etc/passwd'), null);
+});
+
+test('safeUrl 对空值与畸形地址返回 null，不抛错', () => {
+  const { safeUrl } = loadApp();
+  for (const v of [null, undefined, '', '   ', 'not a url', '///', 42, {}]) {
+    assert.equal(safeUrl(v), null, `${JSON.stringify(v)} 应被判为不可用`);
+  }
+});
+
+test('safeUrl 不认相对路径——晨报给的本来就该是绝对外链', () => {
+  const { safeUrl } = loadApp();
+  // 猜一个 base 去拼，比不认更危险：指错地方却看起来正常
+  assert.equal(safeUrl('/news/a'), null);
+  assert.equal(safeUrl('./a.html'), null);
+});
+
+/**
+ * 上面测的是闸门本身，这条测的是「闸门确实装在了管道上」——
+ * briefItem 是真正把 url 拼进 href 的那个函数，回归要盯它。
+ */
+test('briefItem：javascript: 链接降级成纯文本，不产出 href', () => {
+  const app = loadApp(['00-config.js', '10-i18n.js', '20-store.js', '45-utils.js', '78-view-brief.js']);
+  const html = app.briefItem({ text: '点我看新闻', url: 'javascript:alert(1)' });
+  assert.ok(!/href=/.test(html), `不该渲染出 href：${html}`);
+  assert.ok(!/javascript:/i.test(html), `javascript: 不该出现在产物里：${html}`);
+  // 链接没了，但文案还在——「有什么画什么」，不因为一个坏字段整条不见
+  assert.ok(html.includes('点我看新闻'), `正文该原样保留：${html}`);
+});
+
+test('briefItem：正常外链照常可点', () => {
+  const app = loadApp(['00-config.js', '10-i18n.js', '20-store.js', '45-utils.js', '78-view-brief.js']);
+  const html = app.briefItem({ text: '英伟达财报', url: 'https://example.com/nvda' });
+  assert.match(html, /href="https:\/\/example\.com\/nvda"/);
+  assert.match(html, /rel="noopener noreferrer"/);
+});

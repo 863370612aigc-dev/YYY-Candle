@@ -10,6 +10,31 @@ function esc(s) {
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+/**
+ * 外链白名单：只放行 http/https 的绝对地址，其余一律 null（调用方降级成纯文本）。
+ *
+ * esc() 挡不住这一类。它只换掉 & < > " ' 五个字符，而 `javascript:...` 里一个
+ * 都不含，原样穿过转义落进 href —— 点一下就在本页 origin 里执行。实测过：
+ * 把 `javascript:` 开头的地址喂给 briefItem，渲染出来的 href 一字未改。
+ *
+ * 这不是假想的威胁。晨报的 url 来自另一个项目对外部新闻的 AI 摘要，是实打实的
+ * 跨信任边界数据；而本页 localStorage 里存着用户的股数与成本价。一条新闻链接
+ * 不该有机会读它。
+ *
+ * 判定交给浏览器自己的 URL 解析器，不用正则 —— 前导空白、schema 里内嵌
+ * \t \n、大小写混写这类变体由它统一归一化，正则挨个去堵是堵不完的。
+ */
+function safeUrl(u) {
+  try {
+    const { protocol, href } = new URL(String(u ?? '').trim());
+    return protocol === 'http:' || protocol === 'https:' ? href : null;
+  } catch {
+    // 相对路径与畸形地址都落这里。晨报给的本来就该是绝对外链，
+    // 与其猜一个 base 去拼，不如不认——降级成纯文本至少不会指错地方。
+    return null;
+  }
+}
+
 const dash = '—';
 
 /** 定点数字；无效值返回破折号 */
