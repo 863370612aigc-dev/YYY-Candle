@@ -1722,7 +1722,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-14 01:59:32</span>
+      <span class="build" title="build time">2026-08-14 02:00:33</span>
     </p>
   </div>
 </footer>
@@ -8151,13 +8151,12 @@ async function refreshQuotes({ silent = false } = {}) {
  */
 async function refreshFundamentals(codes = State.watchlist.map((s) => s.code)) {
   if (!codes.length) return;
-  // 分红按市场分流（fetchDividendsFor 内部处理）。财报目前只有 A 股有源
-  // —— 港股 F10 是另一套报表，还没接，所以港股的派息率与质量维度会是空的，
-  // 这比拿 A 股的口径去套港股要诚实。
-  const aOnly = codes.filter((c) => marketOf(c) === 'a');
+  // 分红与财报都按市场分流，两个 ...For 入口内部各自处理 A 股与港股。
+  // 别在这里直接调 fetchDividends / fetchFinancials —— 那样港股会安静地
+  // 拿到空数组，界面上表现为「这只票不分红」「质量维永远是缺」。
   for (const [key, list, fetcher] of [
     ['dividends', codes, fetchDividendsFor],
-    ['financials', aOnly, fetchFinancials],
+    ['financials', codes, fetchFinancialsFor],
   ]) {
     if (!list.length) continue;
     try {
