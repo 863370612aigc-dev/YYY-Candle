@@ -9,6 +9,7 @@ const VIEWS = [
   { id: 'technical', key: 'nav.technical', render: () => viewTechnical() },
   { id: 'quality',   key: 'nav.quality',   render: () => viewQuality() },
   { id: 'scorecard', key: 'nav.scorecard', render: () => viewScorecard() },
+  { id: 'calendar',  key: 'nav.calendar',  render: () => viewCalendar() },
   { id: 'brief',     key: 'nav.brief',     render: () => viewBrief() },
   { id: 'manage',    key: 'nav.manage',    render: () => viewManage() },
 ];

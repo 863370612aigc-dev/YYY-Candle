@@ -988,6 +988,66 @@ svg { display: block; }
   .div-toolbar .seg { flex-wrap: wrap; }
 }
 
+/* ============================================================
+   分红日历
+   ============================================================ */
+/* 收入柱状图：12 根柱子，高度按当月收入占峰值的比例 */
+.cal-chart {
+  display: grid; grid-template-columns: repeat(13, 1fr); gap: var(--sp-2);
+  align-items: end; min-height: 148px;
+}
+.cal-bar { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.cal-bar .cb-track {
+  width: 100%; height: 96px; display: flex; align-items: flex-end;
+  background: var(--sunken); border-radius: var(--r-sm);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.cal-bar .cb-fill {
+  width: 100%; border-radius: var(--r-sm);
+  background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 55%, transparent));
+  min-height: 2px;
+}
+/* 空月份不画柱子，但格子留着 —— 「这个月没有」本身就是信息 */
+.cal-bar .cb-val {
+  font-size: var(--fs-xxs); color: var(--ink-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.cal-bar .cb-m {
+  font-size: var(--fs-xxs); color: var(--ink-3); white-space: nowrap;
+}
+.cal-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  margin: 1px 3px 1px 0; padding: 1px 7px; border-radius: var(--r-pill);
+  background: var(--raised); box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: var(--fs-xxs); color: var(--ink-2); white-space: nowrap;
+}
+
+.cal-note {
+  display: flex; gap: var(--sp-3); align-items: flex-start;
+  font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.7;
+  margin-bottom: var(--sp-4);
+}
+.cal-note .ic { color: var(--accent); flex: none; }
+
+.cal-groups { display: flex; flex-direction: column; gap: var(--sp-4); }
+.cal-group {
+  background: var(--surface); border-radius: var(--r-lg);
+  box-shadow: var(--glass-edge), 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.cal-group-head {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--raised); border-bottom: 1px solid var(--line-2);
+  font-size: var(--fs-sm);
+}
+.cal-group-head .spacer { flex: 1; }
+
+@media (max-width: 720px) {
+  /* 13 根柱子在 375px 上每根不到 25px，标签会糊成一团 —— 图表让位给表格 */
+  .cal-chart { display: none; }
+}
+
 
 /* ==================================================================
    50-charts.css
@@ -1662,7 +1722,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-13 08:25:31</span>
+      <span class="build" title="build time">2026-08-14 00:57:12</span>
     </p>
   </div>
 </footer>
@@ -1840,7 +1900,43 @@ const I18N = {
     'nav.technical': '技术',
     'nav.quality': '质量',
     'nav.scorecard': '评分卡',
+    'nav.calendar': '日历',
     'nav.brief': '晨报',
+
+    /* —— 分红日历（引擎见 51-schedule.js）—— */
+    'cal.income': '股息收入日历',
+    'cal.incomeHint': '未来 12 个月每个月大概能收到多少 —— 拿股息的人真正关心的是现金流节奏，不是年度总额',
+    'cal.ex': '除息日历',
+    'cal.exHint': '接下来谁除息、每股派多少、这个时间有多大把握',
+    'cal.month': '{y}年{m}月',
+    'cal.monthCol': '月份',
+    'cal.pretax': '税前',
+    'cal.detail': '构成',
+    'cal.total12m': '未来 12 个月合计',
+    'cal.totalTip': '按当前生效的派息口径 × 持股数量估算。金额只统计人民币计价的仓位；派息金额沿用最近一期，不假设公司会加派或减派。',
+    'cal.avgMonth': '月均',
+    'cal.avgMonthSub': '合计 ÷ 12，不是每月都有',
+    'cal.payMonths': '有进账的月份',
+    'cal.foreign': '港股仓位',
+    'cal.foreignSub': '未计入金额（港币与人民币不能直接相加）',
+    'cal.needPosition': '还算不出金额',
+    'cal.needPositionHow': '收入日历要按「持股数量 × 每股派息」算。到管理页填上股数，这一页就会出数。',
+    'cal.noneThisMonth': '这个月没有派息',
+    'cal.nEvents': '{n} 笔',
+    'cal.myAmount': '我能收到',
+    'cal.pending': '已公告',
+    'cal.pendingTip': '公司已经公告了这笔分红，金额是确定的，只是还没定除息日 —— 所以月份仍是按历史节奏推的。',
+    'cal.projected': '按节奏推算',
+    'cal.confidence': '把握',
+    'cal.confHigh': '稳',
+    'cal.confMedium': '一般',
+    'cal.confLow': '仅参考',
+    'cal.confTipHigh': '历年除息月份基本不动（跨度 ≤1 个月）。',
+    'cal.confTipLoose': '历年除息月份跨度有 {n} 个月，这个时间只能当参考。',
+    'cal.periodAnnual': '年报',
+    'cal.periodInterim': '中期 {p}',
+    'cal.exEmpty': '自选股里还没有可推算的分红记录。',
+    'cal.method': '待实施的分红方案不带除息日（实测 334 条记录里，除息日在未来的一条都没有），所以这里的月份是按每只票自己的历史节奏推的：同一报告期历年从报告期末到除息日隔几个月，取中位数。只排到月不排到日 —— 历史本身就有 ±1~3 个月的抖动，排到日是假精确。',
     'nav.manage': '管理',
 
     /* —— 晨报（数据来自 YYY_AI_Morning_Brief，见 78-view-brief.js）—— */
@@ -2164,7 +2260,43 @@ const I18N = {
     'nav.technical': 'Technical',
     'nav.quality': 'Quality',
     'nav.scorecard': 'Scorecard',
+    'nav.calendar': 'Calendar',
     'nav.brief': 'Brief',
+
+    /* —— Dividend calendar (engine in 51-schedule.js) —— */
+    'cal.income': 'Income calendar',
+    'cal.incomeHint': 'Roughly what lands each month over the next 12 — income investors care about the rhythm of the cash, not the annual total',
+    'cal.ex': 'Ex-dividend calendar',
+    'cal.exHint': 'Who goes ex next, how much per share, and how firm the timing is',
+    'cal.month': '{m}/{y}',
+    'cal.monthCol': 'Month',
+    'cal.pretax': 'Pre-tax',
+    'cal.detail': 'Breakdown',
+    'cal.total12m': 'Next 12 months',
+    'cal.totalTip': 'Shares held x the dividend under the active basis. Only CNY-denominated holdings are summed; the per-share figure carries the latest period forward and assumes no raise or cut.',
+    'cal.avgMonth': 'Monthly average',
+    'cal.avgMonthSub': 'Total / 12 — not every month pays',
+    'cal.payMonths': 'Months with income',
+    'cal.foreign': 'HK holdings',
+    'cal.foreignSub': 'Left out of the totals (HKD and CNY cannot simply be added)',
+    'cal.needPosition': 'No amounts yet',
+    'cal.needPositionHow': 'The income calendar needs share counts. Fill them in on the watchlist page and this fills itself in.',
+    'cal.noneThisMonth': 'Nothing due this month',
+    'cal.nEvents': '{n} payment(s)',
+    'cal.myAmount': 'You receive',
+    'cal.pending': 'Announced',
+    'cal.pendingTip': 'The company has announced this dividend, so the amount is firm — only the ex-date is unset, which is why the month is still projected.',
+    'cal.projected': 'Projected',
+    'cal.confidence': 'Firmness',
+    'cal.confHigh': 'Firm',
+    'cal.confMedium': 'Loose',
+    'cal.confLow': 'Rough',
+    'cal.confTipHigh': 'The ex-month has barely moved across years (spread <= 1 month).',
+    'cal.confTipLoose': 'The ex-month has swung {n} months across years — treat this timing as a rough guide.',
+    'cal.periodAnnual': 'Annual',
+    'cal.periodInterim': 'Interim {p}',
+    'cal.exEmpty': 'No dividend history to project from yet.',
+    'cal.method': 'Announced-but-unpaid plans carry no ex-date (across 334 real records, not one ex-date fell in the future), so each month here is projected from that stock own rhythm: the median gap, in months, from period end to ex-date across past years. Months only, never days — the history itself swings 1-3 months, so a day would be false precision.',
     'nav.manage': 'Manage',
 
     /* —— Morning brief (data from YYY_AI_Morning_Brief, see 78-view-brief.js) —— */
@@ -4300,6 +4432,178 @@ function yieldPercentile(code) {
 function yieldSpread(code) {
   const y = currentYield(code);
   return y == null ? null : y - State.bondYield;
+}
+
+
+/* ==================================================================
+   51-schedule.js
+   ================================================================== */
+/* ============================================================
+   分红日程：未来大概什么时候、能收到多少
+   ------------------------------------------------------------
+   股息投资者每天问两个问题，而这两个问题现在都答不上来：
+     「下一笔什么时候到？」
+     「未来一年每个月能收多少？」
+
+   数据其实全在手上，但有一个硬约束，是实测出来的：
+
+   **待实施的分红方案没有除息日。** 实测 12 只票 334 条记录，待实施的
+   只有 2 条（格力 2.0、海尔 0.8915），两条都只有报告期和公告日；
+   而**除息日在未来的记录，一条都没有**。所以「按确定日期排日历」
+   排出来是一张空页 —— 这个功能只能建在历史规律上。
+
+   规律靠不靠得住也量过（2020 年起，同一报告期的历年除息月份）：
+       伊利 12-31   6,6,6,6,6,6,6      跨度 0
+       招行 12-31   7,7,7,7,7,7,7      跨度 0
+       平安 12-31   6,6,7,6,6,4,5      跨度 3
+       格力 06-30   5,2,4,11           跨度 9  ← 这种就是没规律
+     16 组里 10 组跨度 ≤1 个月。
+
+   所以这里只排到**月**，不排到日：历史说「7 月上下浮动一个月」时，
+   给出「2026-07-15」是假精确 —— 对排现金流也没有额外用处。
+   跨度大的单独标出来，让用户知道哪几条只能当参考。
+   ============================================================ */
+
+/** 推算窗口内每个报告期最多看几年的历史 —— 太久远的除息节奏参考价值下降 */
+const SCHEDULE_LOOKBACK_YEARS = 6;
+
+const monthIndex = (iso) => +iso.slice(0, 4) * 12 + (+iso.slice(5, 7) - 1);
+const monthKey = (idx) => `${Math.floor(idx / 12)}-${String((idx % 12) + 1).padStart(2, '0')}`;
+
+/**
+ * 「现在」是哪个月，按北京时间算。
+ * 不用 UTC：月末最后一天的晚上，UTC 还停在上个月，日历会整体错一格。
+ * 这里不调 beijingNow()（它在数据层），免得日程引擎凭空多一个依赖。
+ */
+const currentMonthIdx = (atMs) => monthIndex(new Date(atMs + 8 * 3600000).toISOString().slice(0, 10));
+
+/**
+ * 从报告期末到除息日隔了几个月。
+ *
+ * 用「间隔」而不是「除息月份」，是为了自动兼容跨年：年报（12-31）的除息
+ * 发生在次年 7 月，间隔就是 7；中期（06-30）的除息发生在当年 10 月，
+ * 间隔是 4。两者用同一个数表达，不必再判断「这次是不是跨年了」。
+ */
+function exOffsetMonths(reportDate, exDate) {
+  return monthIndex(exDate) - monthIndex(reportDate);
+}
+
+const median = (nums) => {
+  const s = [...nums].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+/**
+ * 一只标的的分红日程。
+ *
+ * @returns [{ monthIdx, month, dps, currency, period, status, spread, confidence, fiscalYear }]
+ *   status      pending  已公告待除息 —— 钱是确定的，只有日期要推
+ *               projected 完全按历史节奏推算
+ *   confidence  high    历史除息月份跨度 ≤1
+ *               medium  跨度 2~3
+ *               low     跨度更大，或样本不足两年
+ */
+function dividendSchedule(code, { months = 12, atMs = Date.now() } = {}) {
+  const recs = (State.data.dividends[code] || []).filter((r) => r.dps > 0 && r.reportDate);
+  if (!recs.length) return [];
+
+  const nowIdx = currentMonthIdx(atMs);
+  const cutYear = Math.floor(nowIdx / 12) - SCHEDULE_LOOKBACK_YEARS;
+
+  /* —— 按报告期（mm-dd）分组：每个报告期是一次会重复发生的派息场合 —— */
+  const groups = new Map();
+  for (const r of recs) {
+    const period = r.reportDate.slice(5);
+    const g = groups.get(period) || { period, offsets: [], byYear: new Map() };
+    const year = +r.reportDate.slice(0, 4);
+    g.byYear.set(year, r);
+    if (r.exDate && year >= cutYear) g.offsets.push(exOffsetMonths(r.reportDate, r.exDate));
+    groups.set(period, g);
+  }
+
+  const out = [];
+  for (const g of groups.values()) {
+    if (!g.offsets.length) continue;              // 从没除过息，推不出节奏
+    const offset = Math.round(median(g.offsets));
+    const spread = Math.max(...g.offsets) - Math.min(...g.offsets);
+    const confidence = g.offsets.length < 2 ? 'low'
+      : spread <= 1 ? 'high'
+      : spread <= 3 ? 'medium' : 'low';
+
+    const years = [...g.byYear.keys()].sort((a, b) => b - a);
+    const latestYear = years[0];
+    const latest = g.byYear.get(latestYear);
+
+    // 最近一期还没除息 → 那笔钱是确定的，只是日期要推
+    const candidates = [];
+    if (latest && !latest.exDate) {
+      candidates.push({ year: latestYear, dps: latest.dps, currency: latest.currency, status: 'pending' });
+    }
+    // 再把下一个财年排进来：最近一期若已除息，用户关心的就是下一次。
+    // 金额沿用最近一期 —— 这是此刻可得的最佳估计，不假装知道公司会不会加派
+    candidates.push({
+      year: latestYear + 1, dps: latest.dps, currency: latest.currency, status: 'projected',
+    });
+
+    for (const c of candidates) {
+      const periodEnd = `${c.year}-${g.period}`;
+      const idx = monthIndex(periodEnd) + offset;
+      // 已经过去的月份不排；超出窗口的也不排
+      if (idx < nowIdx || idx > nowIdx + months) continue;
+      out.push({
+        code,
+        monthIdx: idx,
+        month: monthKey(idx),
+        dps: c.dps,
+        currency: c.currency || currencyOf(code),
+        period: g.period,
+        fiscalYear: c.year,
+        status: c.status,
+        spread,
+        confidence,
+      });
+    }
+  }
+
+  // 同一个月可能撞上两笔（例如年报与中期挨得近），保持时间顺序
+  return out.sort((a, b) => a.monthIdx - b.monthIdx);
+}
+
+/** 自选股全部标的的日程，按月归集 */
+function scheduleByMonth({ months = 12, atMs = Date.now() } = {}) {
+  const nowIdx = currentMonthIdx(atMs);
+  const buckets = new Map();
+  for (let i = 0; i <= months; i++) {
+    const idx = nowIdx + i;
+    buckets.set(idx, { monthIdx: idx, month: monthKey(idx), events: [], income: 0, incomeAfterTax: 0, foreign: 0 });
+  }
+
+  for (const stock of State.watchlist) {
+    for (const ev of dividendSchedule(stock.code, { months, atMs })) {
+      const b = buckets.get(ev.monthIdx);
+      if (!b) continue;
+      const shares = posNum(stock.shares);
+      const money = shares != null ? shares * ev.dps : null;
+      // 金额只加本币。港币仓位单独计数 —— 跟组合汇总同一个规矩，
+      // 把港币和人民币加在一起会得到一个不存在的数字（见 56-portfolio.js）
+      if (money != null) {
+        if (ev.currency === BASE_CCY) {
+          b.income += money;
+          b.incomeAfterTax += afterTaxYield(money, State.taxTier, ev.code);
+        } else {
+          b.foreign += 1;
+        }
+      }
+      b.events.push({ ...ev, stock, shares, money });
+    }
+  }
+  return [...buckets.values()];
+}
+
+/** 未来 N 个月的税前股息收入合计（仅本币、仅已录持仓的标的） */
+function scheduleIncomeTotal(list) {
+  return list.reduce((sum, b) => sum + b.income, 0);
 }
 
 
@@ -7378,6 +7682,176 @@ function viewBrief() {
 
 
 /* ==================================================================
+   79-view-calendar.js
+   ================================================================== */
+/* ============================================================
+   模块 8 · 分红日历
+   ------------------------------------------------------------
+   两张表，同一份数据的两种看法：
+     收入日历  未来 12 个月每个月能收到多少钱（要录了持仓才有金额）
+     除息日历  接下来谁除息、每股派多少、把握有多大
+
+   为什么只到月不到日、以及推算依据，见 51-schedule.js 顶部那段
+   —— 一句话：待实施的方案根本没有除息日，日历只能建在历史节奏上，
+   而历史节奏本身有 ±1~3 个月的抖动，排到日就是假精确。
+   ============================================================ */
+
+/**
+ * 把握程度的角标。低把握的必须一眼看出来，否则用户会拿它当准数。
+ * 词条 key 写成字面量而不是拼出来的 —— 拼出来的 key 既 grep 不到，
+ * 也会被「没人用的词条」那条断言当成死词条误报。
+ */
+const CONF_BADGE = {
+  high:   { cls: 'badge-good',    key: 'cal.confHigh' },
+  medium: { cls: '',              key: 'cal.confMedium' },
+  low:    { cls: 'badge-warning', key: 'cal.confLow' },
+};
+
+function confidenceBadge(ev) {
+  const meta = CONF_BADGE[ev.confidence] || CONF_BADGE.low;
+  const tip = ev.confidence === 'high' ? t('cal.confTipHigh') : t('cal.confTipLoose', { n: ev.spread });
+  return `<span class="badge ${meta.cls}" title="${esc(tip)}">${esc(t(meta.key))}</span>`;
+}
+
+/** 月份标签：2026-07 → 「26年7月」／「Jul 26」 */
+function monthLabel(month) {
+  const [y, m] = month.split('-');
+  return t('cal.month', { y: y.slice(2), m: +m });
+}
+
+/* ------------------------------ 收入日历 ------------------------------ */
+
+function renderIncomeCalendar(buckets) {
+  const withMoney = buckets.filter((b) => b.income > 0);
+  const total = scheduleIncomeTotal(buckets);
+  const afterTax = buckets.reduce((s, b) => s + b.incomeAfterTax, 0);
+  const foreign = buckets.reduce((s, b) => s + b.foreign, 0);
+
+  if (!withMoney.length) {
+    // 没录持仓时这一页算不出金额。说清楚差什么，别只给一句「暂无数据」
+    return `<section>
+      ${secHead(t('cal.income'), t('cal.incomeHint'))}
+      <div class="card card-pad"><div class="empty">
+        <b>${esc(t('cal.needPosition'))}</b>
+        <span>${esc(t('cal.needPositionHow'))}</span>
+        <button class="btn btn-sm" data-view="manage">${esc(t('nav.manage'))}</button>
+      </div></div>
+    </section>`;
+  }
+
+  const peak = Math.max(...buckets.map((b) => b.income));
+  const bars = buckets.map((b) => {
+    const h = peak > 0 ? (b.income / peak) * 100 : 0;
+    const names = b.events.filter((e) => e.money > 0).map((e) => stockName(e.stock)).join(t('ui.listSep'));
+    const title = b.income > 0
+      ? `${monthLabel(b.month)} · ${fmtMoney(b.income)}${names ? ' · ' + names : ''}`
+      : `${monthLabel(b.month)} · ${t('cal.noneThisMonth')}`;
+    return `<div class="cal-bar" title="${esc(title)}">
+      <div class="cb-track"><div class="cb-fill" style="height:${h.toFixed(1)}%"></div></div>
+      <div class="cb-val">${b.income > 0 ? esc(fmtMoney(b.income)) : ''}</div>
+      <div class="cb-m">${esc(monthLabel(b.month))}</div>
+    </div>`;
+  }).join('');
+
+  const rows = withMoney.map((b) => `<tr>
+    <td class="dn-name">${esc(monthLabel(b.month))}</td>
+    <td class="mono"><b>${esc(fmtMoney(b.income))}</b></td>
+    <td class="mono muted">${esc(fmtMoney(b.incomeAfterTax))}</td>
+    <td>${b.events.filter((e) => e.money > 0).map((e) => `<span class="cal-chip">${
+      esc(stockName(e.stock))} ${esc(fmtMoney(e.money))}${e.status === 'pending' ? ' ★' : ''}</span>`).join('')}</td>
+  </tr>`).join('');
+
+  return `<section>
+    ${secHead(t('cal.income'), t('cal.incomeHint'))}
+    <div class="grid grid-stats" style="margin-bottom:var(--sp-4)">
+      ${statTile({ k: t('cal.total12m'), v: fmtMoney(total), sub: `${t('pos.afterTax')} ${fmtMoney(afterTax)}`, tip: t('cal.totalTip') })}
+      ${statTile({ k: t('cal.avgMonth'), v: fmtMoney(total / 12), sub: t('cal.avgMonthSub') })}
+      ${statTile({ k: t('cal.payMonths'), v: `${withMoney.length}<span class="muted" style="font-size:.5em"> / 12</span>`,
+        sub: withMoney.map((b) => monthLabel(b.month)).slice(0, 4).join(' ') })}
+      ${foreign ? statTile({ k: t('cal.foreign'), v: foreign, sub: t('cal.foreignSub'), cls: 'muted' }) : ''}
+    </div>
+    <div class="card card-pad">
+      <div class="cal-chart">${bars}</div>
+      <div class="tbl-wrap" style="margin-top:var(--sp-5)"><table class="tbl tbl-dense">
+        <thead><tr>
+          <th class="dn-name">${esc(t('cal.monthCol'))}</th>
+          <th>${esc(t('cal.pretax'))}</th>
+          <th>${esc(t('pos.afterTax'))}</th>
+          <th class="dn-name">${esc(t('cal.detail'))}</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>
+  </section>`;
+}
+
+/* ------------------------------ 除息日历 ------------------------------ */
+
+function renderExCalendar(buckets) {
+  const events = buckets.flatMap((b) => b.events);
+  if (!events.length) {
+    return `<section>
+      ${secHead(t('cal.ex'), t('cal.exHint'))}
+      <div class="card card-pad"><div class="empty"><b>${esc(t('err.noData'))}</b>
+        <span>${esc(t('cal.exEmpty'))}</span></div></div>
+    </section>`;
+  }
+
+  const groups = buckets.filter((b) => b.events.length).map((b) => {
+    const rows = b.events.map((ev) => `<tr>
+      <td class="dn-name">
+        <button type="button" class="linkish" data-act="focus" data-code="${esc(ev.code)}">${esc(stockName(ev.stock))}</button>
+        <code>${esc(ev.code)}</code>
+      </td>
+      <td class="mono"><b>${fmt(ev.dps, 4)}</b>${ev.currency !== BASE_CCY ? ` <span class="muted">${esc(ev.currency)}</span>` : ''}</td>
+      <td class="mono">${ev.money != null ? esc(fmtMoney(ev.money)) : dash}</td>
+      <td>${esc(ev.period === '12-31' ? t('cal.periodAnnual') : t('cal.periodInterim', { p: ev.period }))}</td>
+      <td>${ev.status === 'pending'
+        ? `<span class="badge badge-accent" title="${esc(t('cal.pendingTip'))}">${esc(t('cal.pending'))}</span>`
+        : `<span class="badge">${esc(t('cal.projected'))}</span>`}</td>
+      <td>${confidenceBadge(ev)}</td>
+    </tr>`).join('');
+
+    return `<div class="cal-group">
+      <div class="cal-group-head">
+        <b>${esc(monthLabel(b.month))}</b>
+        <span class="muted">${esc(t('cal.nEvents', { n: b.events.length }))}</span>
+        ${b.income > 0 ? `<span class="spacer"></span><span class="div-count">${esc(fmtMoney(b.income))}</span>` : ''}
+      </div>
+      <div class="tbl-wrap"><table class="tbl tbl-dense">
+        <thead><tr>
+          <th class="dn-name">${esc(t('f.name'))}</th>
+          <th>${esc(t('f.dps'))}</th>
+          <th>${esc(t('cal.myAmount'))}</th>
+          <th>${esc(t('qual.period'))}</th>
+          <th>${esc(t('f.verdict'))}</th>
+          <th>${esc(t('cal.confidence'))}</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>`;
+  }).join('');
+
+  return `<section>
+    ${secHead(t('cal.ex'), t('cal.exHint'))}
+    <div class="card card-pad cal-note">
+      <span class="ic" aria-hidden="true">ⓘ</span>
+      <span>${esc(t('cal.method'))}</span>
+    </div>
+    <div class="cal-groups">${groups}</div>
+  </section>`;
+}
+
+function viewCalendar() {
+  const buckets = scheduleByMonth({ months: 12 });
+  return `<div class="view">
+    ${renderIncomeCalendar(buckets)}
+    ${renderExCalendar(buckets)}
+  </div>`;
+}
+
+
+/* ==================================================================
    90-app.js
    ================================================================== */
 /* ============================================================
@@ -7391,6 +7865,7 @@ const VIEWS = [
   { id: 'technical', key: 'nav.technical', render: () => viewTechnical() },
   { id: 'quality',   key: 'nav.quality',   render: () => viewQuality() },
   { id: 'scorecard', key: 'nav.scorecard', render: () => viewScorecard() },
+  { id: 'calendar',  key: 'nav.calendar',  render: () => viewCalendar() },
   { id: 'brief',     key: 'nav.brief',     render: () => viewBrief() },
   { id: 'manage',    key: 'nav.manage',    render: () => viewManage() },
 ];
