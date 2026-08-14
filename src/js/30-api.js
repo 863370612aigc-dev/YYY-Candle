@@ -583,13 +583,98 @@ async function fetchHkDividends(codes) {
  * fetchDividends 的话，港股会安静地拿到空数组，界面上显示成「不分红」。
  */
 async function fetchDividendsFor(codes) {
-  const a = codes.filter((c) => marketOf(c) === 'a');
-  const hk = codes.filter((c) => marketOf(c) === 'hk');
-  const [ra, rhk] = await Promise.all([
-    a.length ? fetchDividends(a) : {},
-    hk.length ? fetchHkDividends(hk) : {},
-  ]);
-  return { ...ra, ...rhk };
+  return splitByMarket(codes, fetchDividends, fetchHkDividends, 'dividends');
+}
+
+/**
+ * 港股财报。字段能 1:1 映射到 A 股那份的形状，所以上层的 epsTTM、
+ * annualizedRoe、payoutRatio、估值分位全都不必改。
+ *
+ * 关键一点：这个报表**本来就是港币计价**（CURRENCY 字段实测为 HKD），
+ * 跟港股行情同币种 —— 于是 EPS/BPS 与股价可以直接相除，PE、PB、ROE、
+ * 派息率不需要任何汇率换算。要是它给人民币，这些比率就全是错的，
+ * 而且看不出来。
+ *
+ * 没有公告日字段。上层算历史估值分位时用「报告期 + 60 天」兜底
+ * （见 52-valuation.js），这是保守方向：宁可晚一点认这份财报，
+ * 也不能拿还没披露的数字去套更早的股价。
+ */
+async function fetchHkFinancials(codes) {
+  if (!codes.length) return {};
+  return fetchEmByCode(codes, {
+    ns: 'hkfin1',
+    ttl: CFG.ttl.financial,
+    chunkSize: 1,                       // 港股 F10 的 filter 是单只等值匹配
+    run: async (chunk) => {
+      const code = chunk[0];
+      const p = new URLSearchParams({
+        reportName: 'RPT_HKF10_FN_MAININDICATOR',
+        columns: 'ALL',
+        pageSize: '80',
+        pageNumber: '1',
+        filter: `(SECUCODE="${codeOf(code)}.HK")`,
+        sortColumns: 'STD_REPORT_DATE',
+        sortTypes: '-1',
+        source: 'F10',
+        client: 'PC',
+      });
+      const json = await httpGet(`${CFG.emHkHost}/securities/api/data/v1/get?${p}`, { as: 'json' });
+      if (json?.code === EM_EMPTY) return { [code]: [] };
+      if (json?.success === false) throw new Error(json.message || 'eastmoney hk fin error');
+
+      const out = (json?.result?.data ?? []).map((r) => ({
+        date: r.STD_REPORT_DATE ? r.STD_REPORT_DATE.slice(0, 10) : null,
+        noticeDate: null,
+        q: r.REPORT_TYPE || '',
+        eps: r.BASIC_EPS ?? null,            // 当期累计，与 A 股同口径
+        bps: r.BPS ?? null,
+        roe: r.ROE_AVG ?? null,              // 加权 ROE（累计）
+        revYoY: r.OPERATE_INCOME_YOY ?? null,
+        profitYoY: r.HOLDER_PROFIT_YOY ?? null,
+        revenue: r.OPERATE_INCOME ?? null,
+        profit: r.HOLDER_PROFIT ?? null,
+        currency: r.CURRENCY || 'HKD',
+      })).filter((f) => f.date);
+      out.sort((a, b) => b.date.localeCompare(a.date));
+      return { [code]: out };
+    },
+  });
+}
+
+/**
+ * 取财报：按市场分流。跟 fetchDividendsFor 同一个道理 ——
+ * 所有取财报的地方都该走这一个入口，直接调 fetchFinancials 会让港股拿到空数组。
+ */
+async function fetchFinancialsFor(codes) {
+  return splitByMarket(codes, fetchFinancials, fetchHkFinancials, 'financials');
+}
+
+/**
+ * 按市场分头取数，**一边失败不影响另一边**。
+ *
+ * 一开始这里写的是 Promise.all，看着更简洁，实际是个陷阱：A 股那半边是
+ * 打东财的重查询，冷启动时超时是常态（这一点 refreshFundamentals 的注释里
+ * 早就写过）。Promise.all 一拒全拒，于是港股明明已经拿到 80 条财报，
+ * 也跟着被丢掉 —— 界面上表现为「港股质量维永远是缺」，而日志里只有
+ * 一条 A 股超时，根本对不上号。实测就是这么发现的。
+ *
+ * 两边都失败才抛错，让调用方能区分「接口挂了」和「这些票没有数据」。
+ */
+async function splitByMarket(codes, fetchA, fetchHk, label) {
+  const jobs = [
+    [codes.filter((c) => marketOf(c) === 'a'), fetchA, 'a'],
+    [codes.filter((c) => marketOf(c) === 'hk'), fetchHk, 'hk'],
+  ].filter(([list]) => list.length);
+
+  const settled = await Promise.allSettled(jobs.map(([list, fn]) => fn(list)));
+  const out = {};
+  let ok = 0, lastErr = null;
+  settled.forEach((r, i) => {
+    if (r.status === 'fulfilled') { Object.assign(out, r.value); ok++; }
+    else { lastErr = r.reason; console.warn(`[${label}:${jobs[i][2]}]`, r.reason); }
+  });
+  if (!ok && lastErr) throw lastErr;
+  return out;
 }
 
 /** 业绩报表（EPS / BPS / ROE / 营收同比 / 净利同比） */

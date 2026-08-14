@@ -1722,7 +1722,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-14 00:57:12</span>
+      <span class="build" title="build time">2026-08-14 01:59:32</span>
     </p>
   </div>
 </footer>
@@ -3443,13 +3443,98 @@ async function fetchHkDividends(codes) {
  * fetchDividends 的话，港股会安静地拿到空数组，界面上显示成「不分红」。
  */
 async function fetchDividendsFor(codes) {
-  const a = codes.filter((c) => marketOf(c) === 'a');
-  const hk = codes.filter((c) => marketOf(c) === 'hk');
-  const [ra, rhk] = await Promise.all([
-    a.length ? fetchDividends(a) : {},
-    hk.length ? fetchHkDividends(hk) : {},
-  ]);
-  return { ...ra, ...rhk };
+  return splitByMarket(codes, fetchDividends, fetchHkDividends, 'dividends');
+}
+
+/**
+ * 港股财报。字段能 1:1 映射到 A 股那份的形状，所以上层的 epsTTM、
+ * annualizedRoe、payoutRatio、估值分位全都不必改。
+ *
+ * 关键一点：这个报表**本来就是港币计价**（CURRENCY 字段实测为 HKD），
+ * 跟港股行情同币种 —— 于是 EPS/BPS 与股价可以直接相除，PE、PB、ROE、
+ * 派息率不需要任何汇率换算。要是它给人民币，这些比率就全是错的，
+ * 而且看不出来。
+ *
+ * 没有公告日字段。上层算历史估值分位时用「报告期 + 60 天」兜底
+ * （见 52-valuation.js），这是保守方向：宁可晚一点认这份财报，
+ * 也不能拿还没披露的数字去套更早的股价。
+ */
+async function fetchHkFinancials(codes) {
+  if (!codes.length) return {};
+  return fetchEmByCode(codes, {
+    ns: 'hkfin1',
+    ttl: CFG.ttl.financial,
+    chunkSize: 1,                       // 港股 F10 的 filter 是单只等值匹配
+    run: async (chunk) => {
+      const code = chunk[0];
+      const p = new URLSearchParams({
+        reportName: 'RPT_HKF10_FN_MAININDICATOR',
+        columns: 'ALL',
+        pageSize: '80',
+        pageNumber: '1',
+        filter: `(SECUCODE="${codeOf(code)}.HK")`,
+        sortColumns: 'STD_REPORT_DATE',
+        sortTypes: '-1',
+        source: 'F10',
+        client: 'PC',
+      });
+      const json = await httpGet(`${CFG.emHkHost}/securities/api/data/v1/get?${p}`, { as: 'json' });
+      if (json?.code === EM_EMPTY) return { [code]: [] };
+      if (json?.success === false) throw new Error(json.message || 'eastmoney hk fin error');
+
+      const out = (json?.result?.data ?? []).map((r) => ({
+        date: r.STD_REPORT_DATE ? r.STD_REPORT_DATE.slice(0, 10) : null,
+        noticeDate: null,
+        q: r.REPORT_TYPE || '',
+        eps: r.BASIC_EPS ?? null,            // 当期累计，与 A 股同口径
+        bps: r.BPS ?? null,
+        roe: r.ROE_AVG ?? null,              // 加权 ROE（累计）
+        revYoY: r.OPERATE_INCOME_YOY ?? null,
+        profitYoY: r.HOLDER_PROFIT_YOY ?? null,
+        revenue: r.OPERATE_INCOME ?? null,
+        profit: r.HOLDER_PROFIT ?? null,
+        currency: r.CURRENCY || 'HKD',
+      })).filter((f) => f.date);
+      out.sort((a, b) => b.date.localeCompare(a.date));
+      return { [code]: out };
+    },
+  });
+}
+
+/**
+ * 取财报：按市场分流。跟 fetchDividendsFor 同一个道理 ——
+ * 所有取财报的地方都该走这一个入口，直接调 fetchFinancials 会让港股拿到空数组。
+ */
+async function fetchFinancialsFor(codes) {
+  return splitByMarket(codes, fetchFinancials, fetchHkFinancials, 'financials');
+}
+
+/**
+ * 按市场分头取数，**一边失败不影响另一边**。
+ *
+ * 一开始这里写的是 Promise.all，看着更简洁，实际是个陷阱：A 股那半边是
+ * 打东财的重查询，冷启动时超时是常态（这一点 refreshFundamentals 的注释里
+ * 早就写过）。Promise.all 一拒全拒，于是港股明明已经拿到 80 条财报，
+ * 也跟着被丢掉 —— 界面上表现为「港股质量维永远是缺」，而日志里只有
+ * 一条 A 股超时，根本对不上号。实测就是这么发现的。
+ *
+ * 两边都失败才抛错，让调用方能区分「接口挂了」和「这些票没有数据」。
+ */
+async function splitByMarket(codes, fetchA, fetchHk, label) {
+  const jobs = [
+    [codes.filter((c) => marketOf(c) === 'a'), fetchA, 'a'],
+    [codes.filter((c) => marketOf(c) === 'hk'), fetchHk, 'hk'],
+  ].filter(([list]) => list.length);
+
+  const settled = await Promise.allSettled(jobs.map(([list, fn]) => fn(list)));
+  const out = {};
+  let ok = 0, lastErr = null;
+  settled.forEach((r, i) => {
+    if (r.status === 'fulfilled') { Object.assign(out, r.value); ok++; }
+    else { lastErr = r.reason; console.warn(`[${label}:${jobs[i][2]}]`, r.reason); }
+  });
+  if (!ok && lastErr) throw lastErr;
+  return out;
 }
 
 /** 业绩报表（EPS / BPS / ROE / 营收同比 / 净利同比） */
@@ -4728,13 +4813,31 @@ function scoreLinear(v, lo, hi) {
 }
 
 /** 把若干 (分值, 权重) 折算成 0–100；全为空则返回 null */
-function blend(parts) {
-  let sum = 0, wsum = 0;
+/**
+ * 加权平均，缺失项跳过 —— 但**证据不够就不给分**。
+ *
+ * 原来的写法是「有几项算几项，权重重新归一化」。这在数据齐全时没问题，
+ * 缺一大半时就会造出一个假的高分：实测港股建设银行的质量维度得了满分 100，
+ * 而它一条财报都没有 —— ROE、净利同比、营收同比、派息率四项全缺，只剩
+ * 「连续分红 21 年」这个 10% 权重的子项，归一化之后被放大成了整维的满分。
+ *
+ * 同一个坑这个项目踩过第二次了（见 90-app.js refreshFundamentals 的注释：
+ * 财报超时导致质量维缺失，总分虚高 58 → 69）。区别只是上次表现为「维度没了」，
+ * 这次表现为「维度信心十足地给了 100」，后者更危险。
+ *
+ * 所以要求至少 minWeight 比例的权重在场，否则宁可返回 null（界面显示「缺」）。
+ * 阈值取一半：多数证据必须到齐，这一维的分数才代表得了这一维。
+ * 实测 12 只 A 股每一维的证据都是 100%，这条约束一分不动它们。
+ */
+function blend(parts, { minWeight = 0.5 } = {}) {
+  let sum = 0, wsum = 0, total = 0;
   for (const [s, w] of parts) {
+    total += w;
     if (!Number.isFinite(s)) continue;
     sum += s * w; wsum += w;
   }
-  return wsum > 0 ? sum / wsum : null;
+  if (!wsum || !total || wsum / total < minWeight) return null;
+  return sum / wsum;
 }
 
 /* ------------------------------ 各维度 ------------------------------ */
@@ -7344,8 +7447,7 @@ async function loadLookup(code) {
   State.lookup.phase = 'ready';
   render();
 
-  // 财报目前只有 A 股有源；港股 F10 是另一套报表，还没接
-  (marketOf(code) === 'a' ? fetchFinancials([code]) : Promise.resolve({}))
+  fetchFinancialsFor([code])
     .then((fin) => {
       if (stale()) return;
       Object.assign(State.data.financials, fin);
@@ -8043,6 +8145,9 @@ async function refreshQuotes({ silent = false } = {}) {
  * 并发时会互相拖慢——实测在全新 origin 首次访问时，财报必被 12 秒超时掐掉，
  * 而分红总能成功。后果比超时本身更糟：质量维度整个缺失，评分被 blend()
  * 重新归一化后虚高（实测 58 → 69），界面上却看不出任何异常。
+ *
+ * 归一化虚高这条后来在 blend() 里加了「证据不到一半就不给分」的下限收口，
+ * 但串行取数这条纪律仍然要守：少等几秒 ≠ 值得拿一维数据去换。
  */
 async function refreshFundamentals(codes = State.watchlist.map((s) => s.code)) {
   if (!codes.length) return;

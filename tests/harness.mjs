@@ -43,6 +43,7 @@ const NAMES = [
   'cacheGet', 'cacheSet', 'memCache', 'withRetry', 'pruneCache',
   'parseSearchHit', 'parseSearchHits', 'searchStocks', 'parseEmSuggest', 'emSuggestCode',
   'parseQuoteHk', 'parseHkQuoteTime', 'marketOf', 'parseHkDividend', 'hkReportDate', 'fetchHkDividends',
+  'fetchHkFinancials', 'fetchDividendsFor', 'fetchFinancialsFor',
   'normalizeCode', 'codeOf', 'fetchQuotes', 'fetchDividends', 'fetchFinancials',
   'fetchEmByCode', 'groupByCode', 'validateCode',
 ];

@@ -187,6 +187,9 @@ async function refreshQuotes({ silent = false } = {}) {
  * 并发时会互相拖慢——实测在全新 origin 首次访问时，财报必被 12 秒超时掐掉，
  * 而分红总能成功。后果比超时本身更糟：质量维度整个缺失，评分被 blend()
  * 重新归一化后虚高（实测 58 → 69），界面上却看不出任何异常。
+ *
+ * 归一化虚高这条后来在 blend() 里加了「证据不到一半就不给分」的下限收口，
+ * 但串行取数这条纪律仍然要守：少等几秒 ≠ 值得拿一维数据去换。
  */
 async function refreshFundamentals(codes = State.watchlist.map((s) => s.code)) {
   if (!codes.length) return;

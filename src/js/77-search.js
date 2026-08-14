@@ -260,8 +260,7 @@ async function loadLookup(code) {
   State.lookup.phase = 'ready';
   render();
 
-  // 财报目前只有 A 股有源；港股 F10 是另一套报表，还没接
-  (marketOf(code) === 'a' ? fetchFinancials([code]) : Promise.resolve({}))
+  fetchFinancialsFor([code])
     .then((fin) => {
       if (stale()) return;
       Object.assign(State.data.financials, fin);

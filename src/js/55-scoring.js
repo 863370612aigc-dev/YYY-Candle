@@ -13,13 +13,31 @@ function scoreLinear(v, lo, hi) {
 }
 
 /** 把若干 (分值, 权重) 折算成 0–100；全为空则返回 null */
-function blend(parts) {
-  let sum = 0, wsum = 0;
+/**
+ * 加权平均，缺失项跳过 —— 但**证据不够就不给分**。
+ *
+ * 原来的写法是「有几项算几项，权重重新归一化」。这在数据齐全时没问题，
+ * 缺一大半时就会造出一个假的高分：实测港股建设银行的质量维度得了满分 100，
+ * 而它一条财报都没有 —— ROE、净利同比、营收同比、派息率四项全缺，只剩
+ * 「连续分红 21 年」这个 10% 权重的子项，归一化之后被放大成了整维的满分。
+ *
+ * 同一个坑这个项目踩过第二次了（见 90-app.js refreshFundamentals 的注释：
+ * 财报超时导致质量维缺失，总分虚高 58 → 69）。区别只是上次表现为「维度没了」，
+ * 这次表现为「维度信心十足地给了 100」，后者更危险。
+ *
+ * 所以要求至少 minWeight 比例的权重在场，否则宁可返回 null（界面显示「缺」）。
+ * 阈值取一半：多数证据必须到齐，这一维的分数才代表得了这一维。
+ * 实测 12 只 A 股每一维的证据都是 100%，这条约束一分不动它们。
+ */
+function blend(parts, { minWeight = 0.5 } = {}) {
+  let sum = 0, wsum = 0, total = 0;
   for (const [s, w] of parts) {
+    total += w;
     if (!Number.isFinite(s)) continue;
     sum += s * w; wsum += w;
   }
-  return wsum > 0 ? sum / wsum : null;
+  if (!wsum || !total || wsum / total < minWeight) return null;
+  return sum / wsum;
 }
 
 /* ------------------------------ 各维度 ------------------------------ */
