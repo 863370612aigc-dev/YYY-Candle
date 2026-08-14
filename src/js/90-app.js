@@ -211,32 +211,51 @@ async function refreshFundamentals(codes = State.watchlist.map((s) => s.code)) {
 }
 
 /**
- * K 线按需加载，一只一只串行，避免瞬间打满接口。
- * 每拿到一只就重渲染一次，界面渐进填充而不是空等一整批。
+ * K 线按需加载，固定几路并发。
+ *
+ * 原来是一只一只串行，理由是「避免瞬间打满接口」——方向对，但代价没量过：
+ * 十三只票两个周期就是 26 个请求，实测串行要 20.4 秒，是整个冷启动
+ * （29 秒）的绝对大头。并发数是量出来的，不是拍的（见 CFG.klineConcurrency）：
+ * 四路 7.5 秒，六路反而退回 10.6 秒 —— 服务端在四路以上开始节流。
+ *
+ * 每拿到几只就重渲染一次，界面渐进填充而不是空等一整批。
  * 同一 (code, period) 的并发请求用 inflight 去重。
  */
 const klineInflight = new Set();
 
 async function loadKlines(codes, period = 'day') {
-  let got = 0;
-  for (const code of codes) {
-    if (State.data.klines[code]?.[period]) continue;
+  // 先把要拉的挑出来并占坑，再分给几路工人 —— 占坑和取数分开，
+  // 否则两路工人可能同时认领同一只票
+  const queue = codes.filter((code) => {
+    if (State.data.klines[code]?.[period]) return false;
     const key = code + ':' + period;
-    if (klineInflight.has(key)) continue;
+    if (klineInflight.has(key)) return false;
     klineInflight.add(key);
-    try {
-      const bars = await fetchKline(code, period);
-      (State.data.klines[code] ||= {})[period] = bars;
-    } catch (err) {
-      console.warn('[kline]', code, period, err);
-      // 存空数组，避免视图反复重试同一个失败的请求
-      (State.data.klines[code] ||= {})[period] = [];
-    } finally {
-      klineInflight.delete(key);
+    return true;
+  });
+  if (!queue.length) return;
+
+  let got = 0;
+  let next = 0;
+  const worker = async () => {
+    while (next < queue.length) {
+      const code = queue[next++];
+      try {
+        (State.data.klines[code] ||= {})[period] = await fetchKline(code, period);
+      } catch (err) {
+        console.warn('[kline]', code, period, err);
+        // 存空数组，避免视图反复重试同一个失败的请求
+        (State.data.klines[code] ||= {})[period] = [];
+      } finally {
+        klineInflight.delete(code + ':' + period);
+      }
+      if (++got % 3 === 0) render();
     }
-    if (++got % 3 === 0) render();
-  }
-  if (got) render();
+  };
+  await Promise.all(
+    Array.from({ length: Math.min(CFG.klineConcurrency, queue.length) }, worker),
+  );
+  render();
 }
 
 /* ------------------------------ 自动刷新 ------------------------------ */
