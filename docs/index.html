@@ -414,7 +414,7 @@ svg { display: block; }
   padding: 3px; border-radius: var(--r-pill);
   background: var(--sunken);
   box-shadow: inset 0 0 0 1px var(--line-2);
-  /* 隐藏了系统滚动条，7 个模块在窄屏下装不下时全靠这道边缘渐隐提示"还能滑"——
+  /* 隐藏了系统滚动条，9 个模块在窄屏下装不下时全靠这道边缘渐隐提示"还能滑"——
      不然文字被硬切在词中间，用户会当成标签本来就叫这个名字，划都不会去划 */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
   mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
@@ -1722,7 +1722,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-14 09:14:50</span>
+      <span class="build" title="build time">2026-08-14 14:11:22</span>
     </p>
   </div>
 </footer>
@@ -1913,6 +1913,7 @@ const I18N = {
     'nav.scorecard': '评分卡',
     'nav.calendar': '日历',
     'nav.brief': '晨报',
+    'nav.shortcut': '按 {n} 直达',
 
     /* —— 分红日历（引擎见 51-schedule.js）—— */
     'cal.income': '股息收入日历',
@@ -2273,6 +2274,7 @@ const I18N = {
     'nav.scorecard': 'Scorecard',
     'nav.calendar': 'Calendar',
     'nav.brief': 'Brief',
+    'nav.shortcut': 'Press {n}',
 
     /* —— Dividend calendar (engine in 51-schedule.js) —— */
     'cal.income': 'Income calendar',
@@ -8012,10 +8014,18 @@ function applyLang() {
 
 /* ------------------------------ 顶栏 ------------------------------ */
 
+/**
+ * 角标上的序号就是快捷键号，两者同出一个 i —— 改动 VIEWS 的顺序时它们一起动，
+ * 不会出现「角标写 3、按 3 却跳到别处」。键盘那一侧见 bindEvents 里的数字键分支。
+ *
+ * 序号对读屏用户是纯噪音（会被念成「1 驾驶舱」），快捷键该走 aria-keyshortcuts
+ * 这个语义通道，所以把视觉角标 aria-hidden 掉。
+ */
 function renderNav() {
   $('#modnav').innerHTML = VIEWS.map((v, i) => `
-    <button type="button" data-view="${v.id}" ${State.view === v.id ? 'aria-current="page"' : ''}>
-      <span class="nav-idx">${i + 1}</span>${esc(t(v.key))}
+    <button type="button" data-view="${v.id}" ${State.view === v.id ? 'aria-current="page"' : ''}
+            aria-keyshortcuts="${i + 1}" title="${esc(t('nav.shortcut', { n: i + 1 }))}">
+      <span class="nav-idx" aria-hidden="true">${i + 1}</span>${esc(t(v.key))}
     </button>`).join('');
 }
 
@@ -8361,6 +8371,30 @@ function bindEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.matches('[data-edit]')) e.target.blur();
+
+    /**
+     * 数字键 1~9 直达对应模块。
+     *
+     * 这不是新功能，是把一个一直摆在那儿的承诺兑现掉：导航按钮左边那个小角标
+     * 从第一版起就印着 1~9，还专门给当前项换了强调色 —— 界面上长得就是快捷键，
+     * 但在此之前全项目没有任何一处监听数字键，按下去毫无反应。
+     * 和「日历里点标的名点了等于没点」是同一类账：界面许诺了，代码没接。
+     *
+     * 三道闸必须留着：
+     * - 输入框里的数字是数据不是快捷键。手工派息、实时价、股数、成本价、档位
+     *   全是 number 框，在里面敲 3 必须落进框里，而不是把页面跳走。
+     * - 带修饰键的不接。Ctrl/Cmd+数字是浏览器的切标签页，抢了就是砸用户的手。
+     * - 输入法组字中的不接。中文输入法用数字选候选词，isComposing 期间的数字
+     *   属于那次组字，不属于我们。
+     */
+    if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+    if (!/^[1-9]$/.test(e.key)) return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+    const view = VIEWS[+e.key - 1];
+    if (!view) return;
+    e.preventDefault();
+    go(view.id);
   });
 
   // 浮标贴边修正依赖实测宽度，窗口尺寸变了要重算

@@ -40,6 +40,7 @@ const I18N = {
     'nav.scorecard': '评分卡',
     'nav.calendar': '日历',
     'nav.brief': '晨报',
+    'nav.shortcut': '按 {n} 直达',
 
     /* —— 分红日历（引擎见 51-schedule.js）—— */
     'cal.income': '股息收入日历',
@@ -400,6 +401,7 @@ const I18N = {
     'nav.scorecard': 'Scorecard',
     'nav.calendar': 'Calendar',
     'nav.brief': 'Brief',
+    'nav.shortcut': 'Press {n}',
 
     /* —— Dividend calendar (engine in 51-schedule.js) —— */
     'cal.income': 'Income calendar',

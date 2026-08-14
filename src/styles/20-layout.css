@@ -38,7 +38,7 @@
   padding: 3px; border-radius: var(--r-pill);
   background: var(--sunken);
   box-shadow: inset 0 0 0 1px var(--line-2);
-  /* 隐藏了系统滚动条，7 个模块在窄屏下装不下时全靠这道边缘渐隐提示"还能滑"——
+  /* 隐藏了系统滚动条，9 个模块在窄屏下装不下时全靠这道边缘渐隐提示"还能滑"——
      不然文字被硬切在词中间，用户会当成标签本来就叫这个名字，划都不会去划 */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
   mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
