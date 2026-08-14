@@ -9,7 +9,12 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve, join } from 'node:path';
 import { loadApp } from './harness.mjs';
+
+const JS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../src/js');
 
 test('fmtBig 英文：万亿量级用 T', () => {
   const { fmtBig } = loadApp();
@@ -140,4 +145,33 @@ test('briefItem：正常外链照常可点', () => {
   const html = app.briefItem({ text: '英伟达财报', url: 'https://example.com/nvda' });
   assert.match(html, /href="https:\/\/example\.com\/nvda"/);
   assert.match(html, /rel="noopener noreferrer"/);
+});
+
+/**
+ * 源码护栏：拼进 href 的地址必须走白名单。
+ *
+ * 这条是给「下一处」准备的。今天全项目只有晨报一个动态 href，safeUrl 也确实
+ * 装在了它上面；危险的是往后有人在别处再拼一个，顺手只写了 esc() ——
+ * 那一处不会报错、界面看着也正常，跟修好之前一模一样。
+ */
+test('动态 href 只允许存在于已上白名单的那一处', () => {
+  const files = readdirSync(JS_DIR).filter((f) => f.endsWith('.js'));
+  const hits = [];
+  for (const f of files) {
+    const src = readFileSync(join(JS_DIR, f), 'utf8');
+    // 只盯把表达式拼进 href 的写法；写死的 href="#" 之类不算
+    for (const m of src.matchAll(/href="\$\{[^}]*\}/g)) {
+      hits.push({ file: f, snippet: m[0], guarded: src.includes('safeUrl(') });
+    }
+  }
+
+  const unguarded = hits.filter((h) => !h.guarded).map((h) => `${h.file}  ${h.snippet}`);
+  assert.deepEqual(unguarded, [],
+    `以下文件把地址拼进了 href 却没调用 safeUrl()——esc() 挡不住 javascript:：\n${unguarded.join('\n')}`);
+
+  // 数量本身是个绊线：多出一处就得有人当场想清楚它的地址是哪来的、
+  // 可不可信、要不要也过白名单，而不是让它悄悄混进来。
+  assert.equal(hits.length, 1,
+    `动态 href 的数量变了（现在 ${hits.length} 处）。新增的那处地址是哪来的？` +
+    `可信吗？确认过就把这个数字改掉：\n${hits.map((h) => `${h.file}  ${h.snippet}`).join('\n')}`);
 });
