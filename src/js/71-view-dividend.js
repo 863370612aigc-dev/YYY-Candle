@@ -264,12 +264,31 @@ function renderLookup() {
     body = lookupSkeleton(lk);
   } else {
     const stock = findStock(lk.code) || { code: lk.code, zh: lk.name, en: lk.name };
-    // 行情到了、分红没到：股息率一定是空的，必须说明原因，
-    // 否则用户会把「没取到数据」读成「这只票不分红」——结论正好相反
-    const warn = lk.error
-      ? `<div class="diverge"><span class="ic" aria-hidden="true">⚠</span><span>${esc(t(lk.error))}</span></div>`
-      : (State.data.dividends[lk.code]?.some((r) => r.dps > 0) ? '' :
-        `<div class="diverge"><span class="ic" aria-hidden="true">ⓘ</span><span>${esc(t('sr.noDividend'))}</span></div>`);
+    /**
+     * 行情到了、分红没到：股息率一定是空的，必须说明原因，
+     * 否则用户会把「没取到数据」读成「这只票不分红」——结论正好相反。
+     *
+     * 三种「股息率是空的」必须分开说，它们的含义完全不同：
+     *   error            取数失败了      → 重试能解决
+     *   phase==='dividend'  还在路上      → 等几秒就有
+     *   以上都不是        取到了、确实没有 → 这才是「这票不分红」
+     *
+     * 前两种曾经一起掉进第三种。实测代价很具体：查贵州茅台（客户最可能拿来
+     * 试的那只），头几秒界面斩钉截铁地说「查不到任何分红记录…不分红的票
+     * 不适合用本工具评估」，六秒后才换成真实的 3.87%、连续分红 25 年。
+     * 一个专做股息的工具，把茅台判成不分红，比慢几秒严重得多。
+     *
+     * 判定顺序是「先看有没有数据」而不是「先看阶段」：自选股里的票分红
+     * 早就缓存好了，这时虽然仍处于 dividend 阶段，却没有任何理由再提示加载。
+     */
+    const hasDiv = State.data.dividends[lk.code]?.some((r) => r.dps > 0);
+    const note = lk.error ? { ic: '⚠', key: lk.error }
+      : hasDiv ? null
+        : lk.phase === 'dividend' ? { ic: '⏳', key: 'sr.divLoading' }
+          : { ic: 'ⓘ', key: 'sr.noDividend' };
+    const warn = note
+      ? `<div class="diverge"><span class="ic" aria-hidden="true">${note.ic}</span><span>${esc(t(note.key))}</span></div>`
+      : '';
     body = warn + renderDividendCard(stock, { preview: true });
   }
 

@@ -1722,7 +1722,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-14 14:21:03</span>
+      <span class="build" title="build time">2026-08-15 06:04:33</span>
     </p>
   </div>
 </footer>
@@ -2210,6 +2210,7 @@ const I18N = {
     'sr.failed': '联想接口没响应，可能被网络或插件拦截了。直接输入 6 位代码同样可以查，例如 600519。',
     'sr.lookupFail': '查不到这只标的。请确认是 A 股 6 位代码：沪市 6 开头、深市 0 / 3 开头、北交所 4 / 8 开头。',
     'sr.divFail': '分红数据没取到，股息率暂时算不出来 —— 这不代表该标的不分红。稍后重试一次。',
+    'sr.divLoading': '正在取分红数据，股息率马上就出 —— 这一步比行情慢几秒。',
     'sr.noDividend': '这只标的查不到任何分红记录，股息率无从谈起。不分红的票不适合用本工具评估。',
 
     'mg.title': '自选股管理',
@@ -2570,6 +2571,7 @@ const I18N = {
     'sr.failed': 'The suggestion endpoint did not respond — a network filter or browser extension may be blocking it. Typing the 6-digit code directly still works, e.g. 600519.',
     'sr.lookupFail': 'No such listing. Check the 6-digit A-share code: Shanghai starts with 6, Shenzhen with 0 / 3, Beijing with 4 / 8.',
     'sr.divFail': 'Dividend data could not be fetched, so no yield can be computed — this does not mean the stock pays nothing. Try again shortly.',
+    'sr.divLoading': 'Fetching dividend records — the yield lands in a moment. This step runs a few seconds behind the quote.',
     'sr.noDividend': 'No dividend record found for this listing, so there is no yield to speak of. A non-paying stock is outside what this tool evaluates.',
 
     'mg.title': 'Watchlist',
@@ -6234,12 +6236,31 @@ function renderLookup() {
     body = lookupSkeleton(lk);
   } else {
     const stock = findStock(lk.code) || { code: lk.code, zh: lk.name, en: lk.name };
-    // 行情到了、分红没到：股息率一定是空的，必须说明原因，
-    // 否则用户会把「没取到数据」读成「这只票不分红」——结论正好相反
-    const warn = lk.error
-      ? `<div class="diverge"><span class="ic" aria-hidden="true">⚠</span><span>${esc(t(lk.error))}</span></div>`
-      : (State.data.dividends[lk.code]?.some((r) => r.dps > 0) ? '' :
-        `<div class="diverge"><span class="ic" aria-hidden="true">ⓘ</span><span>${esc(t('sr.noDividend'))}</span></div>`);
+    /**
+     * 行情到了、分红没到：股息率一定是空的，必须说明原因，
+     * 否则用户会把「没取到数据」读成「这只票不分红」——结论正好相反。
+     *
+     * 三种「股息率是空的」必须分开说，它们的含义完全不同：
+     *   error            取数失败了      → 重试能解决
+     *   phase==='dividend'  还在路上      → 等几秒就有
+     *   以上都不是        取到了、确实没有 → 这才是「这票不分红」
+     *
+     * 前两种曾经一起掉进第三种。实测代价很具体：查贵州茅台（客户最可能拿来
+     * 试的那只），头几秒界面斩钉截铁地说「查不到任何分红记录…不分红的票
+     * 不适合用本工具评估」，六秒后才换成真实的 3.87%、连续分红 25 年。
+     * 一个专做股息的工具，把茅台判成不分红，比慢几秒严重得多。
+     *
+     * 判定顺序是「先看有没有数据」而不是「先看阶段」：自选股里的票分红
+     * 早就缓存好了，这时虽然仍处于 dividend 阶段，却没有任何理由再提示加载。
+     */
+    const hasDiv = State.data.dividends[lk.code]?.some((r) => r.dps > 0);
+    const note = lk.error ? { ic: '⚠', key: lk.error }
+      : hasDiv ? null
+        : lk.phase === 'dividend' ? { ic: '⏳', key: 'sr.divLoading' }
+          : { ic: 'ⓘ', key: 'sr.noDividend' };
+    const warn = note
+      ? `<div class="diverge"><span class="ic" aria-hidden="true">${note.ic}</span><span>${esc(t(note.key))}</span></div>`
+      : '';
     body = warn + renderDividendCard(stock, { preview: true });
   }
 

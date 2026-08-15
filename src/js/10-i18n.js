@@ -337,6 +337,7 @@ const I18N = {
     'sr.failed': '联想接口没响应，可能被网络或插件拦截了。直接输入 6 位代码同样可以查，例如 600519。',
     'sr.lookupFail': '查不到这只标的。请确认是 A 股 6 位代码：沪市 6 开头、深市 0 / 3 开头、北交所 4 / 8 开头。',
     'sr.divFail': '分红数据没取到，股息率暂时算不出来 —— 这不代表该标的不分红。稍后重试一次。',
+    'sr.divLoading': '正在取分红数据，股息率马上就出 —— 这一步比行情慢几秒。',
     'sr.noDividend': '这只标的查不到任何分红记录，股息率无从谈起。不分红的票不适合用本工具评估。',
 
     'mg.title': '自选股管理',
@@ -697,6 +698,7 @@ const I18N = {
     'sr.failed': 'The suggestion endpoint did not respond — a network filter or browser extension may be blocking it. Typing the 6-digit code directly still works, e.g. 600519.',
     'sr.lookupFail': 'No such listing. Check the 6-digit A-share code: Shanghai starts with 6, Shenzhen with 0 / 3, Beijing with 4 / 8.',
     'sr.divFail': 'Dividend data could not be fetched, so no yield can be computed — this does not mean the stock pays nothing. Try again shortly.',
+    'sr.divLoading': 'Fetching dividend records — the yield lands in a moment. This step runs a few seconds behind the quote.',
     'sr.noDividend': 'No dividend record found for this listing, so there is no yield to speak of. A non-paying stock is outside what this tool evaluates.',
 
     'mg.title': 'Watchlist',

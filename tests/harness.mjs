@@ -46,7 +46,7 @@ const NAMES = [
   'fetchHkFinancials', 'fetchDividendsFor', 'fetchFinancialsFor',
   'normalizeCode', 'codeOf', 'fetchQuotes', 'fetchDividends', 'fetchFinancials',
   'fetchEmByCode', 'groupByCode', 'validateCode',
-  'briefItem',
+  'briefItem', 'renderLookup',
 ];
 
 /**
