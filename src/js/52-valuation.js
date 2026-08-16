@@ -90,6 +90,9 @@ function valuationSnapshot(code) {
   return {
     pe,
     pb,
+    // 估值页把 PE 静/TTM/动 三个口径并排显示，那两个也得按同一比例缩放，
+    // 否则手工改价后只有 TTM 跟着动，三个数会自相矛盾
+    scale,
     peSeries: s?.pe || null,
     pbSeries: s?.pb || null,
     pePct: s?.pe && pe != null ? percentileOf(s.pe.map((p) => p.value), pe) : null,

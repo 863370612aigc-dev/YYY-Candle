@@ -1460,6 +1460,36 @@ svg { display: block; }
 .fl-none { background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-3); }
 .fl-none .fi { color: var(--met); }
 
+/* —— PE 三口径并排 ——
+   当前生效的那个（TTM）用品牌色描边标出来，另两个是参照。
+   数字用等宽，三个并排时小数点才对得齐 —— 这一行的全部意义就是让人
+   一眼看出三者差多少，对不齐就白做了。 */
+.pe-calibers {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2);
+  margin-top: var(--sp-4); padding-top: var(--sp-4);
+  border-top: 1px solid var(--line-2);
+}
+.pe-calibers .pc-lab {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .06em; margin-right: var(--sp-1);
+}
+.pc-item {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  padding: 3px 9px; border-radius: var(--r-sm);
+  background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .04em;
+}
+.pc-item b {
+  font-size: var(--fs-md); font-weight: 640; color: var(--ink);
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.pc-item.is-on {
+  background: var(--accent-wash);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  color: var(--ink-2);
+}
+.pe-calibers .pc-tip { color: var(--ink-3); font-size: var(--fs-sm); cursor: help; }
+
 /* —— 分红可持续性体检 ——
    结论用色遵守全站规矩：品牌酒绿只做外壳，判定走状态色（st-*）。
    逐项那几行刻意做得很轻 —— 它们是证据不是警报，抢了红旗的注意力就错了。 */
@@ -1884,7 +1914,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-16 10:33:53</span>
+      <span class="build" title="build time">2026-08-16 16:17:10</span>
     </p>
   </div>
 </footer>
@@ -2149,6 +2179,8 @@ const I18N = {
     'f.open': '今开',
     'f.prevClose': '昨收',
     'f.amplitude': '振幅',
+    'f.buyRatio': '主动买盘占比',
+    'f.buyRatioTip': '外盘 ÷（外盘 + 内盘）。外盘是以卖一价成交（买方主动出手），内盘是以买一价成交（卖方主动出手）。同样是放量，主动买占七成还是三成含义完全相反 —— 单看成交量看不出方向。',
 
     'div.title': '股息率工作台',
     'div.hint': '每股派息 ÷ 目标股息率 = 该档位对应的买入价',
@@ -2345,6 +2377,11 @@ const I18N = {
     'val.cheap': '低估区',
     'val.fair': '合理区',
     'val.rich': '高估区',
+    'val.peCalibers': 'PE 三口径',
+    'val.peStatic': '静',
+    'val.peTtm': 'TTM',
+    'val.peDyn': '动',
+    'val.peCalibersTip': '三者分母不同：静 = 上一个完整年度的每股收益，最稳但最旧；TTM = 滚动十二个月，标准口径；动 = 最新单季年化，最新但对季节性行业会严重失真。周期股在景气顶点时动态 PE 会低得离谱 —— 看着最便宜的那一刻往往最贵。所以三个都摆出来，让差异自己说话。',
     'val.bands': '分位带',
     'val.weekly6y': '近6年周线',
     'val.weekly6yYield': '近6年周线（按财年派息还原）',
@@ -2543,6 +2580,8 @@ const I18N = {
     'f.open': 'Open',
     'f.prevClose': 'Prev close',
     'f.amplitude': 'Amplitude',
+    'f.buyRatio': 'Buyer-initiated share',
+    'f.buyRatioTip': 'Outer volume ÷ (outer + inner). Outer volume trades at the ask (the buyer reached up), inner at the bid (the seller hit down). The same volume spike means the opposite thing at 70% versus 30% — raw volume alone has no direction.',
 
     'div.title': 'Dividend Yield Workbench',
     'div.hint': 'Dividend per share ÷ target yield = the price to buy at',
@@ -2739,6 +2778,11 @@ const I18N = {
     'val.cheap': 'Cheap',
     'val.fair': 'Fair',
     'val.rich': 'Rich',
+    'val.peCalibers': 'P/E calibers',
+    'val.peStatic': 'Static',
+    'val.peTtm': 'TTM',
+    'val.peDyn': 'Forward',
+    'val.peCalibersTip': 'Three different denominators: Static = last full year’s EPS, steadiest but oldest; TTM = trailing twelve months, the standard; Forward = latest quarter annualised, freshest but badly distorted for seasonal businesses. A cyclical at the top of its cycle shows an absurdly low forward P/E — the moment it looks cheapest is often the most expensive. All three are shown so the spread speaks for itself.',
     'val.bands': 'Percentile bands',
     'val.weekly6y': '6y weekly',
     'val.weekly6yYield': '6y weekly (reconstructed)',
@@ -3292,6 +3336,14 @@ function parseQuote(code, f) {
     limitDown: num(f[48]),
     volRatio: num(f[49]),
     avgPrice: num(f[51]),
+    // 以下四个是 2026-08 补取的，都在 FIELD_MAP 已校验的范围内（≤53）。
+    // 外盘 + 内盘 ≈ 成交量（差额是集合竞价等未归类部分），据此算主动买盘占比。
+    outerVol: num(f[7]),        // 外盘（主动买）手
+    innerVol: num(f[8]),        // 内盘（主动卖）手
+    // PE 三口径。静=上一完整年度、TTM=滚动十二月、动=最新单季年化。
+    // 三个一起给，理由跟派息的三口径一样：单看一个会被口径本身骗过去。
+    peDyn: num(f[52]),          // PE(动)
+    peStatic: num(f[53]),       // PE(静)
     time: parseQuoteTime(f[30]),
   };
 }
@@ -4351,6 +4403,11 @@ function safeUrl(u) {
   }
 }
 
+/** 按比例缩放一个正数估值指标；非正或缺失一律返回 null（负 PE 没有意义） */
+function scaled(v, k) {
+  return Number.isFinite(v) && v > 0 && Number.isFinite(k) ? v * k : null;
+}
+
 const dash = '—';
 
 /** 定点数字；无效值返回破折号 */
@@ -5128,6 +5185,9 @@ function valuationSnapshot(code) {
   return {
     pe,
     pb,
+    // 估值页把 PE 静/TTM/动 三个口径并排显示，那两个也得按同一比例缩放，
+    // 否则手工改价后只有 TTM 跟着动，三个数会自相矛盾
+    scale,
     peSeries: s?.pe || null,
     pbSeries: s?.pb || null,
     pePct: s?.pe && pe != null ? percentileOf(s.pe.map((p) => p.value), pe) : null,
@@ -6995,6 +7055,24 @@ function viewTechnical() {
     metric({ k: t('f.turnover'), v: fmtPct(q.turnover, 2) }),
     metric({ k: t('f.volRatio'), v: fmt(q.volRatio, 2) }),
     metric({ k: t('f.amount'), v: fmtAmount(q.amount) }),
+    /**
+     * 主动买盘占比 = 外盘 ÷ (外盘 + 内盘)。
+     *
+     * 外盘是以卖一价成交（买方主动），内盘是以买一价成交（卖方主动）。
+     * 同样是放量，主动买占七成还是三成，含义完全相反 —— 而单看成交量
+     * 是看不出方向的。这两个字段（索引 7/8）一直在响应里，从没被解析过。
+     *
+     * 只在两者都拿到时才算：缺一个就没有比例可言，给 dash 而不是当 0。
+     */
+    metric({
+      k: t('f.buyRatio'),
+      v: (Number.isFinite(q.outerVol) && Number.isFinite(q.innerVol) && q.outerVol + q.innerVol > 0)
+        ? fmtPct((q.outerVol / (q.outerVol + q.innerVol)) * 100, 1)
+        : dash,
+      cls: (Number.isFinite(q.outerVol) && Number.isFinite(q.innerVol) && q.outerVol + q.innerVol > 0)
+        ? (q.outerVol > q.innerVol ? 'up' : 'down') : '',
+      tip: t('f.buyRatioTip'),
+    }),
   ].join('') : '';
 
   const metrics = [
@@ -7113,6 +7191,31 @@ function viewValuation() {
     metric({ k: t('qual.eps'), v: fmt(epsTTM(code), 3) }),
   ].join('');
 
+  /**
+   * PE 三口径并列。
+   *
+   * 跟派息坚持「财年/TTM/手工三个口径必须同时可见」是同一条道理：单看一个
+   * 会被口径本身骗过去。三者的分母不同 ——
+   *   静 = 上一个完整年度的 EPS，最稳，但最旧；
+   *   TTM = 滚动十二个月，标准口径；
+   *   动 = 最新单季 × 4 年化，最新，但对季节性行业会严重失真。
+   *
+   * 神火股份就是活例子：8.74 / 6.29 / 15.02，三个数差出一倍以上。周期股
+   * 在景气顶点时动态 PE 会低得离谱，看着最便宜的那一刻往往最贵。
+   * 所以这里不挑一个「最好的」显示，而是三个都摆出来让差异自己说话。
+   *
+   * 手工改价时按同一比例缩放 —— 与 valuationSnapshot 对 pe/pb 的处理一致，
+   * 否则改了价格只有 TTM 那个跟着动，三个数会自相矛盾。
+   */
+  const peRow = (q?.peStatic || q?.peDyn) ? `
+    <div class="pe-calibers">
+      <span class="pc-lab">${esc(t('val.peCalibers'))}</span>
+      <span class="pc-item"><b>${fmt(scaled(q?.peStatic, v.scale), 2)}</b>${esc(t('val.peStatic'))}</span>
+      <span class="pc-item is-on"><b>${fmt(v.pe, 2)}</b>${esc(t('val.peTtm'))}</span>
+      <span class="pc-item"><b>${fmt(scaled(q?.peDyn, v.scale), 2)}</b>${esc(t('val.peDyn'))}</span>
+      <span class="pc-tip" title="${esc(t('val.peCalibersTip'))}" aria-label="${esc(t('val.peCalibersTip'))}">ⓘ</span>
+    </div>` : '';
+
   const charts = [];
   if (v.pbSeries) {
     charts.push(`<div class="card card-pad">${chartBand(v.pbSeries, {
@@ -7137,7 +7240,7 @@ function viewValuation() {
     <section>
       ${secHead(t('val.title'), stockName(stock))}
       ${stockPicker(code)}
-      <div class="card card-pad"><div class="metrics">${metrics}</div></div>
+      <div class="card card-pad"><div class="metrics">${metrics}</div>${peRow}</div>
     </section>
     ${charts.length ? `<section>
       ${secHead(t('val.bands'), t('val.pctTip'))}

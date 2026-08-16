@@ -35,6 +35,11 @@ function safeUrl(u) {
   }
 }
 
+/** 按比例缩放一个正数估值指标；非正或缺失一律返回 null（负 PE 没有意义） */
+function scaled(v, k) {
+  return Number.isFinite(v) && v > 0 && Number.isFinite(k) ? v * k : null;
+}
+
 const dash = '—';
 
 /** 定点数字；无效值返回破折号 */

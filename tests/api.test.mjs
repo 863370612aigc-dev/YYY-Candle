@@ -102,9 +102,14 @@ test('parseQuote：未核验的索引不得混进结果——字段集合是封�
   const { parseQuote } = load();
   const q = parseQuote('sh600795', quoteFields());
 
+  // 加字段必须来改这份清单 —— 这正是这条断言存在的意义：
+  // 让「多读了一个索引」成为一次显式决定，而不是顺手加一行。
+  // 新增的四个（outerVol/innerVol/peDyn/peStatic）索引分别是 7/8/52/53，
+  // 全部落在 FIELD_MAP 已校验的范围内。
   assert.deepEqual(Object.keys(q).sort(), [
     'amount', 'amplitude', 'avgPrice', 'change', 'changePct', 'code', 'floatCap',
-    'high', 'limitDown', 'limitUp', 'low', 'market', 'name', 'open', 'pb', 'pe', 'prevClose',
+    'high', 'innerVol', 'limitDown', 'limitUp', 'low', 'market', 'name', 'open',
+    'outerVol', 'pb', 'pe', 'peDyn', 'peStatic', 'prevClose',
     'price', 'time', 'totalCap', 'turnover', 'volRatio', 'volume',
   ]);
   // 哨兵值一个都不许出现（说明没有读到未核验的索引）

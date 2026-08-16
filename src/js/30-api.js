@@ -176,6 +176,14 @@ function parseQuote(code, f) {
     limitDown: num(f[48]),
     volRatio: num(f[49]),
     avgPrice: num(f[51]),
+    // 以下四个是 2026-08 补取的，都在 FIELD_MAP 已校验的范围内（≤53）。
+    // 外盘 + 内盘 ≈ 成交量（差额是集合竞价等未归类部分），据此算主动买盘占比。
+    outerVol: num(f[7]),        // 外盘（主动买）手
+    innerVol: num(f[8]),        // 内盘（主动卖）手
+    // PE 三口径。静=上一完整年度、TTM=滚动十二月、动=最新单季年化。
+    // 三个一起给，理由跟派息的三口径一样：单看一个会被口径本身骗过去。
+    peDyn: num(f[52]),          // PE(动)
+    peStatic: num(f[53]),       // PE(静)
     time: parseQuoteTime(f[30]),
   };
 }

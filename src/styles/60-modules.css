@@ -147,6 +147,36 @@
 .fl-none { background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-3); }
 .fl-none .fi { color: var(--met); }
 
+/* —— PE 三口径并排 ——
+   当前生效的那个（TTM）用品牌色描边标出来，另两个是参照。
+   数字用等宽，三个并排时小数点才对得齐 —— 这一行的全部意义就是让人
+   一眼看出三者差多少，对不齐就白做了。 */
+.pe-calibers {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2);
+  margin-top: var(--sp-4); padding-top: var(--sp-4);
+  border-top: 1px solid var(--line-2);
+}
+.pe-calibers .pc-lab {
+  font-size: var(--fs-xxs); color: var(--ink-3);
+  letter-spacing: .06em; margin-right: var(--sp-1);
+}
+.pc-item {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  padding: 3px 9px; border-radius: var(--r-sm);
+  background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .04em;
+}
+.pc-item b {
+  font-size: var(--fs-md); font-weight: 640; color: var(--ink);
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.pc-item.is-on {
+  background: var(--accent-wash);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  color: var(--ink-2);
+}
+.pe-calibers .pc-tip { color: var(--ink-3); font-size: var(--fs-sm); cursor: help; }
+
 /* —— 分红可持续性体检 ——
    结论用色遵守全站规矩：品牌酒绿只做外壳，判定走状态色（st-*）。
    逐项那几行刻意做得很轻 —— 它们是证据不是警报，抢了红旗的注意力就错了。 */

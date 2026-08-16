@@ -62,6 +62,24 @@ function viewTechnical() {
     metric({ k: t('f.turnover'), v: fmtPct(q.turnover, 2) }),
     metric({ k: t('f.volRatio'), v: fmt(q.volRatio, 2) }),
     metric({ k: t('f.amount'), v: fmtAmount(q.amount) }),
+    /**
+     * 主动买盘占比 = 外盘 ÷ (外盘 + 内盘)。
+     *
+     * 外盘是以卖一价成交（买方主动），内盘是以买一价成交（卖方主动）。
+     * 同样是放量，主动买占七成还是三成，含义完全相反 —— 而单看成交量
+     * 是看不出方向的。这两个字段（索引 7/8）一直在响应里，从没被解析过。
+     *
+     * 只在两者都拿到时才算：缺一个就没有比例可言，给 dash 而不是当 0。
+     */
+    metric({
+      k: t('f.buyRatio'),
+      v: (Number.isFinite(q.outerVol) && Number.isFinite(q.innerVol) && q.outerVol + q.innerVol > 0)
+        ? fmtPct((q.outerVol / (q.outerVol + q.innerVol)) * 100, 1)
+        : dash,
+      cls: (Number.isFinite(q.outerVol) && Number.isFinite(q.innerVol) && q.outerVol + q.innerVol > 0)
+        ? (q.outerVol > q.innerVol ? 'up' : 'down') : '',
+      tip: t('f.buyRatioTip'),
+    }),
   ].join('') : '';
 
   const metrics = [
@@ -180,6 +198,31 @@ function viewValuation() {
     metric({ k: t('qual.eps'), v: fmt(epsTTM(code), 3) }),
   ].join('');
 
+  /**
+   * PE 三口径并列。
+   *
+   * 跟派息坚持「财年/TTM/手工三个口径必须同时可见」是同一条道理：单看一个
+   * 会被口径本身骗过去。三者的分母不同 ——
+   *   静 = 上一个完整年度的 EPS，最稳，但最旧；
+   *   TTM = 滚动十二个月，标准口径；
+   *   动 = 最新单季 × 4 年化，最新，但对季节性行业会严重失真。
+   *
+   * 神火股份就是活例子：8.74 / 6.29 / 15.02，三个数差出一倍以上。周期股
+   * 在景气顶点时动态 PE 会低得离谱，看着最便宜的那一刻往往最贵。
+   * 所以这里不挑一个「最好的」显示，而是三个都摆出来让差异自己说话。
+   *
+   * 手工改价时按同一比例缩放 —— 与 valuationSnapshot 对 pe/pb 的处理一致，
+   * 否则改了价格只有 TTM 那个跟着动，三个数会自相矛盾。
+   */
+  const peRow = (q?.peStatic || q?.peDyn) ? `
+    <div class="pe-calibers">
+      <span class="pc-lab">${esc(t('val.peCalibers'))}</span>
+      <span class="pc-item"><b>${fmt(scaled(q?.peStatic, v.scale), 2)}</b>${esc(t('val.peStatic'))}</span>
+      <span class="pc-item is-on"><b>${fmt(v.pe, 2)}</b>${esc(t('val.peTtm'))}</span>
+      <span class="pc-item"><b>${fmt(scaled(q?.peDyn, v.scale), 2)}</b>${esc(t('val.peDyn'))}</span>
+      <span class="pc-tip" title="${esc(t('val.peCalibersTip'))}" aria-label="${esc(t('val.peCalibersTip'))}">ⓘ</span>
+    </div>` : '';
+
   const charts = [];
   if (v.pbSeries) {
     charts.push(`<div class="card card-pad">${chartBand(v.pbSeries, {
@@ -204,7 +247,7 @@ function viewValuation() {
     <section>
       ${secHead(t('val.title'), stockName(stock))}
       ${stockPicker(code)}
-      <div class="card card-pad"><div class="metrics">${metrics}</div></div>
+      <div class="card card-pad"><div class="metrics">${metrics}</div>${peRow}</div>
     </section>
     ${charts.length ? `<section>
       ${secHead(t('val.bands'), t('val.pctTip'))}
