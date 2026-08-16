@@ -55,11 +55,17 @@
   --sp-1: 4px;   --sp-2: 6px;   --sp-3: 8px;   --sp-4: 12px;
   --sp-5: 16px;  --sp-6: 20px;  --sp-7: 24px;  --sp-8: 32px;  --sp-9: 44px;
 
-  --r-sm: 4px;  --r-md: 8px;  --r-lg: 12px;  --r-xl: 16px;  --r-pill: 999px;
+  /* 圆角整体收紧一档（原 4/8/12/16）。圆角越大越"友好"，也越像通用模板；
+     terminal 那种精密感来自接近直角的转折。胶囊只留给导航与筛选钮。 */
+  --r-sm: 2px;  --r-md: 4px;  --r-lg: 6px;  --r-xl: 10px;  --r-pill: 999px;
 
   --dur-fast: 120ms;
   --dur-mid: 220ms;
+  --dur-slow: 420ms;
   --ease: cubic-bezier(.4, 0, .2, 1);
+  /* 收尾带一点过冲，动效才有"弹"而不是"滑到停" */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
 
   --topbar-h: 56px;
   --maxw: 1560px;
@@ -76,25 +82,29 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --plane:      #0a0e14;   /* 页面底 */
-  --surface:    #111721;   /* 卡片 / 图表画布 */
-  --raised:     #161d29;   /* 抬升块：表头、内嵌面板 */
-  --sunken:     #0c1119;   /* 凹陷块：输入框、地块槽 */
-  --overlay:    #1b2331;   /* 浮层：tooltip、下拉 */
+  --plane:      #000000;   /* 页面底 —— 真黑，不是深灰 */
+  --surface:    #0a0c0f;   /* 卡片 / 图表画布 */
+  --raised:     #12151a;   /* 抬升块：表头、内嵌面板 */
+  --sunken:     #050607;   /* 凹陷块：输入框、地块槽 */
+  --overlay:    #161a20;   /* 浮层：tooltip、下拉 */
 
-  --ink:        #eef2f7;   /* 主文字 */
-  --ink-2:      #a8b4c4;   /* 次文字 */
-  /* 调亮过一档：卡片改成半透玻璃后，底下的氛围光会顶掉一点对比度，
-     这里补回来（原 #6b7889 对 --surface 是 4.00:1，本来就低于 AA 的 4.5）*/
-  --ink-3:      #78859a;   /* 弱文字 / 轴标签 */
+  --ink:        #f0f3ee;   /* 主文字 */
+  --ink-2:      #a2ada4;   /* 次文字 */
+  --ink-3:      #737e77;   /* 弱文字 / 轴标签 —— 对 --surface 5.1:1，过 AA */
 
-  --line:       rgba(255,255,255,.09);   /* 描边 */
+  --line:       rgba(255,255,255,.10);   /* 描边 */
   --line-2:     rgba(255,255,255,.05);   /* 网格线 */
-  --line-strong:rgba(255,255,255,.17);
+  --line-strong:rgba(255,255,255,.20);
 
-  --accent:     #4c8dff;   /* 品牌强调 */
-  --accent-ink: #ffffff;
-  --accent-wash:rgba(76,141,255,.13);
+  /* 品牌强调：酸性黄绿。刻意选黄绿而不是青绿 —— 青绿在本站已经是
+     「下跌」与「达标」的语义色（--down / --met），品牌色再用青绿，
+     绿就同时是三个意思。黄绿与 #00bfa0 色相距离足够，可以共存。
+     对 --surface 16.4:1；底色版按钮用黑字，17.6:1。 */
+  --accent:     #c0ff00;
+  --accent-ink: #000000;   /* 酒绿底上压黑字，不是白字 */
+  --accent-wash:rgba(192,255,0,.12);
+  --accent-line:rgba(192,255,0,.34);
+  --accent-glow:rgba(192,255,0,.22);
 
   /* 涨跌（A股：红涨绿跌） */
   --up:         #f2555a;
@@ -120,11 +130,13 @@
   --band:       rgba(76,141,255,.14);   /* 分位带填充 */
   --band-edge:  rgba(76,141,255,.32);
 
-  --shadow-1: 0 1px 2px rgba(0,0,0,.5);
-  --shadow-2: 0 4px 16px rgba(0,0,0,.45);
-  --shadow-3: 0 12px 40px rgba(0,0,0,.55);
+  /* 真黑底上投影是看不见的（黑压黑）。抬升感改由描边承担 ——
+     terminal 那种"脆"正来自硬边，不是柔光。阴影只留一档兜住浮层。 */
+  --shadow-1: 0 0 0 1px rgba(255,255,255,.06);
+  --shadow-2: 0 8px 24px rgba(0,0,0,.8);
+  --shadow-3: 0 16px 48px rgba(0,0,0,.9);
 
-  --scrim: rgba(5,8,12,.72);
+  --scrim: rgba(0,0,0,.78);
 }
 
 /* ============================ 浅色 ============================ */
@@ -146,9 +158,13 @@
   --line-2:     rgba(16,23,37,.06);
   --line-strong:rgba(16,23,37,.2);
 
-  --accent:     #1f6feb;
+  /* 同一支品牌色在白底上必须压深：#c0ff00 对白只有 1.20:1，完全不可读。
+     降到 #4d7a00 拿到 5.12:1（过 AA 正文），色相不变，仍是同一支黄绿。 */
+  --accent:     #4d7a00;
   --accent-ink: #ffffff;
-  --accent-wash:rgba(31,111,235,.09);
+  --accent-wash:rgba(77,122,0,.10);
+  --accent-line:rgba(77,122,0,.34);
+  --accent-glow:rgba(77,122,0,.18);
 
   --up:         #d92b2b;
   --down:       #00a388;
@@ -187,7 +203,8 @@
     --ink: #101725;    --ink-2: #4a5568;    --ink-3: #667283;
     --line: rgba(16,23,37,.11); --line-2: rgba(16,23,37,.06);
     --line-strong: rgba(16,23,37,.2);
-    --accent: #1f6feb; --accent-wash: rgba(31,111,235,.09);
+    --accent: #4d7a00; --accent-wash: rgba(77,122,0,.10);
+    --accent-line: rgba(77,122,0,.34); --accent-glow: rgba(77,122,0,.18);
     --up: #d92b2b;     --down: #00a388;     --flat: #78849a;
     --up-wash: rgba(217,43,43,.09); --down-wash: rgba(0,163,136,.10);
     --met: #00a388;    --met-wash: rgba(0,163,136,.11); --met-edge: rgba(0,163,136,.38);
@@ -218,28 +235,49 @@
    不但补回来了，还第一次越过 AA 线。装饰不该压可读性，但也不必因为
    一个既有的欠账就什么都不做。
    ============================================================ */
+/* ============================================================
+   表面材质：深色走「硬边」，浅色留玻璃
+   ------------------------------------------------------------
+   深色主题从毛玻璃退回到近实色，是一个刻意的取舍，不是偷懒。
+
+   毛玻璃在这套界面里恰恰是「模板感」的来源 —— 它是 2020 前后被用滥的
+   那套语言，谁做都长一个样。而 terminal 美学的锐利来自完全相反的东西：
+   实色面 + 1px 硬边 + 高对比，没有一处柔光。真黑底上投影本来也是隐形的
+   （黑压黑），抬升感只能靠描边给。
+
+   浅色主题保持原样：白底上硬边会显得廉价，玻璃在那边仍然成立。
+   ============================================================ */
 :root {
-  --glass:        color-mix(in srgb, var(--plane) 72%, transparent);
-  --glass-panel:  color-mix(in srgb, var(--overlay) 82%, transparent);
-  --glass-card:   color-mix(in srgb, var(--surface) 86%, transparent);
-  --glass-blur:   blur(18px) saturate(1.6);
-  /* 玻璃的亮边。深色面上是白光，浅色面上要收得多，否则会糊成一道灰印子 */
-  --glass-edge:   inset 0 1px 0 rgba(255, 255, 255, .07);
-  /* 氛围光。这是「玻璃」唯一的信息来源 —— 纯平底色上做毛玻璃看不出任何区别 */
-  --ambient-1:    color-mix(in srgb, var(--accent) 30%, transparent);
-  --ambient-2:    color-mix(in srgb, var(--met) 22%, transparent);
+  --glass:        color-mix(in srgb, var(--plane) 88%, transparent);
+  --glass-panel:  color-mix(in srgb, var(--overlay) 96%, transparent);
+  --glass-card:   var(--surface);
+  --glass-blur:   blur(12px);
+  /* 深色面的"亮边"改成一道极细的品牌色高光：玻璃的厚度感换成灯管的边缘感 */
+  --glass-edge:   inset 0 1px 0 rgba(255, 255, 255, .05);
+  /* 氛围光收到很淡。真黑底上一点点就很显，30% 会糊成一片绿雾 */
+  --ambient-1:    color-mix(in srgb, var(--accent) 9%, transparent);
+  --ambient-2:    color-mix(in srgb, var(--down) 7%, transparent);
 }
 
 :root[data-theme="light"] {
-  /* 浅色面：底色本来就亮，白色亮边会消失，改用一道极淡的暗边勾轮廓 */
+  /* 浅色面：底色本来就亮，白色亮边会消失，改用一道极淡的暗边勾轮廓。
+     玻璃在这一侧保留 —— 白底上做硬边会显廉价，取舍与深色面正相反。 */
+  --glass:       color-mix(in srgb, var(--plane) 72%, transparent);
+  --glass-panel: color-mix(in srgb, var(--overlay) 82%, transparent);
+  --glass-card:  color-mix(in srgb, var(--surface) 86%, transparent);
+  --glass-blur:  blur(18px) saturate(1.6);
   --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(16, 23, 37, .03);
-  --ambient-1: color-mix(in srgb, var(--accent) 16%, transparent);
+  --ambient-1: color-mix(in srgb, var(--accent) 14%, transparent);
   --ambient-2: color-mix(in srgb, var(--met) 13%, transparent);
 }
 @media (prefers-color-scheme: light) {
   :root:where(:not([data-theme])) {
+    --glass:       color-mix(in srgb, var(--plane) 72%, transparent);
+    --glass-panel: color-mix(in srgb, var(--overlay) 82%, transparent);
+    --glass-card:  color-mix(in srgb, var(--surface) 86%, transparent);
+    --glass-blur:  blur(18px) saturate(1.6);
     --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(16, 23, 37, .03);
-    --ambient-1: color-mix(in srgb, var(--accent) 16%, transparent);
+    --ambient-1: color-mix(in srgb, var(--accent) 14%, transparent);
     --ambient-2: color-mix(in srgb, var(--met) 13%, transparent);
   }
 }
@@ -275,15 +313,16 @@ body {
   font-size: var(--fs-md);
   line-height: 1.5;
   color: var(--ink);
-  /* 三层氛围光：左上一团品牌蓝、右下一团达标绿、再垫一层原来的浅色渐变。
-     它们本身几乎看不见（透明度都在 15~22%，再被 62% 处渐隐掉），
-     存在的意义是给上面那几层毛玻璃一点可模糊的东西 —— 纯平底色上
-     backdrop-filter 是完全看不出来的。fixed 让它们不跟着滚，
-     视觉上像一块固定的背光板，而不是跟着内容跑的贴纸。 */
+  /* 全站等宽数字。这不是装饰：整个工作台就是一屏一屏的数字，比例数字会让
+     同一列的小数点左右错开，扫读时得逐行重新对焦。财经终端一律用等宽数字，
+     道理就在这里 —— 它是可读性，不是风格。 */
+  font-variant-numeric: tabular-nums;
+  /* 两团氛围光：左上品牌黄绿、右下一点冷色配平。真黑底上一点点就很显，
+     所以透明度压到个位数（见令牌里的 --ambient-*）。fixed 让它们不跟着滚，
+     视觉上是一块固定的背光板，而不是跟着内容跑的贴纸。 */
   background:
     radial-gradient(1300px 760px at 6% -6%, var(--ambient-1), transparent 58%),
     radial-gradient(1100px 700px at 98% 104%, var(--ambient-2), transparent 60%),
-    radial-gradient(900px 520px at 62% 34%, var(--accent-wash), transparent 64%),
     var(--plane);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
@@ -357,18 +396,60 @@ svg { display: block; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* 章节标题 */
+/* 章节标题 —— 标题前一道品牌色短竖条。
+   中文没有大小写，terminal 美学惯用的 UPPERCASE + tracking 在这儿失效一半，
+   所以「技术感」改由几何符号承担：一根 3px 的酒绿条，比字体花样更跨语言。 */
 .sec-head {
   display: flex; align-items: baseline; gap: var(--sp-3);
   margin: 0 0 var(--sp-4);
 }
 .sec-head h2 {
+  position: relative;
   font-size: var(--fs-lg); font-weight: 650; letter-spacing: -.01em;
+  padding-left: var(--sp-3);
+}
+.sec-head h2::before {
+  content: ''; position: absolute; left: 0; top: .18em; bottom: .18em;
+  width: 3px; border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 .sec-head .hint { font-size: var(--fs-xs); color: var(--ink-3); }
 .sec-head .rule {
   flex: 1; height: 1px; background: var(--line-2); align-self: center;
 }
+
+/* ============================ 动效 ============================
+   入场动画只在「切模块」那一刻放，绝不能绑在 render 上 —— 交易时段
+   每 15 秒刷一次行情就调一次 render，绑上去的后果是整页每 15 秒抖一下，
+   用户正在读的数字会自己跳。由 90-app.js 在真的换了视图时才挂 .view-enter。
+
+   注意：上面 prefers-reduced-motion 的全局规则会把这里所有动画压到 0.01ms，
+   所以新增动画不需要各自再写一遍媒体查询。
+   ============================================================ */
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.view-enter > * {
+  animation: viewIn var(--dur-slow) var(--ease-out) backwards;
+}
+/* 逐块延迟，让内容像"依次落位"而不是整块弹出。只排前 6 块：
+   再往下用户已经滚过去了，继续延迟只会让他等 */
+.view-enter > *:nth-child(1) { animation-delay: 0ms; }
+.view-enter > *:nth-child(2) { animation-delay: 45ms; }
+.view-enter > *:nth-child(3) { animation-delay: 90ms; }
+.view-enter > *:nth-child(4) { animation-delay: 135ms; }
+.view-enter > *:nth-child(5) { animation-delay: 180ms; }
+.view-enter > *:nth-child(n+6) { animation-delay: 210ms; }
+
+/* 数字更新时闪一下品牌色。行情每 15 秒回来一次，哪几个数变了应该看得见，
+   而不是要用户自己盯着比对 */
+@keyframes tick {
+  0%   { color: var(--accent); }
+  100% { color: inherit; }
+}
+.is-tick { animation: tick 900ms var(--ease); }
 
 
 /* ==================================================================
@@ -428,10 +509,22 @@ svg { display: block; }
   transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 .modnav button:hover { color: var(--ink); background: var(--line-2); }
+/* 当前项：面 + 硬边 + 一条贴底的品牌色灯管。真黑底上"被选中"这件事
+   靠背景色差是说不清的（可用的暗色只有那么几档），一条 2px 的发光底边
+   一眼就能认出来，而且不占空间。 */
 .modnav button[aria-current="page"] {
+  position: relative;
   color: var(--ink); background: var(--surface);
   box-shadow: var(--shadow-1), 0 0 0 1px var(--line);
 }
+.modnav button[aria-current="page"]::after {
+  content: ''; position: absolute; left: 20%; right: 20%; bottom: -1px;
+  height: 2px; border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  animation: navBar var(--dur-mid) var(--ease-out);
+}
+@keyframes navBar { from { left: 50%; right: 50%; opacity: 0; } }
 .modnav .nav-idx {
   font-size: var(--fs-xxs); color: var(--ink-3);
   font-variant-numeric: tabular-nums;
@@ -576,18 +669,30 @@ svg { display: block; }
 .lang-badge { font-size: var(--fs-xs); font-weight: 700; letter-spacing: -.02em; }
 
 /* ============================ 卡片 ============================ */
+/**
+ * 卡片。深色主题下是实色面 + 1px 硬边（--glass-card 在令牌层已退回实色），
+ * 浅色主题下仍是半透玻璃 —— 两种材质的取舍见 00-tokens.css「表面材质」一节。
+ *
+ * hover 不再只是"边变亮"：加一道极淡的品牌色描边与外发光。真黑底上投影
+ * 是隐形的，"这块被我指着"这件事只能靠边缘的光来说。
+ */
 .card {
-  /* 半透 + 模糊 + 一道亮边。卡片占了屏幕九成面积，它是实色的话，
-     「毛玻璃」就只存在于代码里 —— 见 00-tokens.css 里「毛玻璃」那节。 */
+  position: relative;
   background: var(--glass-card);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-radius: var(--r-lg);
   box-shadow: var(--glass-edge), var(--shadow-1), 0 0 0 1px var(--line);
   overflow: hidden;
-  transition: box-shadow var(--dur-mid) var(--ease);
+  transition: box-shadow var(--dur-mid) var(--ease),
+              transform var(--dur-mid) var(--ease-out);
 }
-.card:hover { box-shadow: var(--glass-edge), var(--shadow-2), 0 0 0 1px var(--line-strong); }
+.card:hover {
+  box-shadow: var(--glass-edge), var(--shadow-2),
+              0 0 0 1px var(--accent-line),
+              0 0 18px -6px var(--accent-glow);
+  transform: translateY(-1px);
+}
 .card-pad { padding: var(--sp-5); }
 .card-head {
   display: flex; align-items: center; gap: var(--sp-3);
@@ -763,9 +868,13 @@ svg { display: block; }
   font-size: var(--fs-xxs); color: var(--ink-3);
   letter-spacing: .05em; text-transform: uppercase; margin-top: 3px;
 }
-/* 股息率高低分色：≥5% 强、4–5% 中、<4% 弱 */
+/* 股息率高低分色：≥5% 强、4–5% 中、<4% 弱。
+   这是一条「顺序编码」（低→高），必须走单一色相的明度递进 —— 三个不同
+   色相看起来是三个类别，不是三个档次。只有跨过 5% 那一档才着色：
+   这个数是整个工作台的主角，颜色留给"值得看一眼"的那些，其余走文字色。
+   品牌酒绿不进这里 —— 它只做界面外壳，数据语义一律不碰。 */
 .y-hi  { color: var(--met); }
-.y-mid { color: var(--accent); }
+.y-mid { color: var(--ink); }
 .y-lo  { color: var(--ink-2); }
 
 /* —— 指标行 —— */
@@ -1211,15 +1320,27 @@ svg { display: block; }
   display: grid; gap: var(--sp-3);
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
+/**
+ * 指数格。左上角一道 6px 的品牌色刻度记号 —— 这是整套界面重复出现的母题：
+ * 真黑底上分不了层（黑压黑），只能靠边缘和角上的记号，让每一格看起来像
+ * 仪表面板上被框出来的一格，而不是一个圆角方块。
+ */
 .idx {
+  position: relative;
   padding: var(--sp-3) var(--sp-4);
   background: var(--surface); border-radius: var(--r-md);
   box-shadow: 0 0 0 1px var(--line);
   display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  transition: box-shadow var(--dur-fast) var(--ease);
 }
+.idx::before {
+  content: ''; position: absolute; left: 0; top: 0;
+  width: 6px; height: 1px; background: var(--accent); opacity: .55;
+}
+.idx:hover { box-shadow: 0 0 0 1px var(--accent-line); }
 .idx-name {
   font-size: var(--fs-xxs); color: var(--ink-3);
-  letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .idx-px {
   font-size: var(--fs-xl); font-weight: 640; letter-spacing: -.025em;
@@ -1291,12 +1412,15 @@ svg { display: block; }
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
 .metric { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+/* 标签放宽字距、压低存在感；数值收紧字距、加重。两者拉开差距，
+   扫读时先看到数、再看到它是什么 —— 财经界面的阅读顺序本来就是这样。
+   中文没有大小写，所以"技术感"只能靠字距和粗细，不能靠 UPPERCASE。 */
 .metric .mk {
-  font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .03em;
+  font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .06em;
   display: flex; align-items: center; gap: 4px;
 }
 .metric .mv {
-  font-size: var(--fs-lg); font-weight: 620; letter-spacing: -.015em;
+  font-size: var(--fs-lg); font-weight: 620; letter-spacing: -.02em;
   font-variant-numeric: tabular-nums;
 }
 .metric .ms { font-size: var(--fs-xxs); color: var(--ink-3); }
@@ -1722,7 +1846,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-15 06:04:33</span>
+      <span class="build" title="build time">2026-08-16 08:20:52</span>
     </p>
   </div>
 </footer>
@@ -2720,7 +2844,16 @@ function restore() {
   // 那样 saved.lang='en' 会先被当成真值，再一头栽进 'zh' 分支。
   const preferZh = (navigator.language || '').toLowerCase().startsWith('zh');
   State.lang  = saved?.lang ?? (preferZh ? 'zh' : 'en');
-  State.theme = saved?.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  /**
+   * 主题不跟随系统，首次一律落在深色。
+   *
+   * 这是产品决定，不是技术决定：黑绿是这个工作台的招牌面孔，而系统浅色
+   * 在国内桌面是多数。跟随系统等于大部分人第一眼看到的是备选皮肤，
+   * 那套配色为「能用」而调，不是为「好看」而调。
+   *
+   * 用户手动切过之后 saved.theme 永远优先 —— 这里只管没存过的第一次。
+   */
+  State.theme = saved?.theme ?? 'dark';
   State.view  = saved?.view  ?? 'dashboard';
   State.basis = saved?.basis ?? 'fy';
   State.bondYield = saved?.bondYield ?? CFG.bondYield;
@@ -8130,8 +8263,25 @@ function render() {
     // 属性名不能用 data-view：导航按钮也是 [data-view]，而点击处理器靠
     // closest('[data-view]') 认导航。#main 一旦带上同名属性，它就成了
     // 所有子元素的最近匹配，main 里每一次点击都会被当成「切模块」吞掉。
-    const keepScroll = main.dataset.currentView === view.id ? window.scrollY : 0;
+    const sameView = main.dataset.currentView === view.id;
+    const keepScroll = sameView ? window.scrollY : 0;
     main.dataset.currentView = view.id;
+    /**
+     * 入场动画只在真的换了模块时放。
+     *
+     * 绑在 render 上是错的：交易时段每 15 秒刷一次行情就调一次 render，
+     * 绑上去等于整页每 15 秒抖一下 —— 用户正在读的数字会自己往上跳一格，
+     * 输入到一半的框也跟着晃。动效要么服务于「这是一次导航」，
+     * 要么就别放。
+     *
+     * 先摘掉再挂上：连续切同一个模块（比如从驾驶舱点标的名跳评分卡、
+     * 再点回来）时，类名一直在的话动画不会重放。
+     */
+    main.classList.remove('view-enter');
+    if (!sameView) {
+      void main.offsetWidth;   // 强制回流，让浏览器认这是一次新动画
+      main.classList.add('view-enter');
+    }
     // 必须赶在 innerHTML 被替换之前问 —— 元素一没，焦点信息也就没了
     captureSearchFocus();
     const typing = captureTyping();

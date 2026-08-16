@@ -11,15 +11,16 @@ body {
   font-size: var(--fs-md);
   line-height: 1.5;
   color: var(--ink);
-  /* 三层氛围光：左上一团品牌蓝、右下一团达标绿、再垫一层原来的浅色渐变。
-     它们本身几乎看不见（透明度都在 15~22%，再被 62% 处渐隐掉），
-     存在的意义是给上面那几层毛玻璃一点可模糊的东西 —— 纯平底色上
-     backdrop-filter 是完全看不出来的。fixed 让它们不跟着滚，
-     视觉上像一块固定的背光板，而不是跟着内容跑的贴纸。 */
+  /* 全站等宽数字。这不是装饰：整个工作台就是一屏一屏的数字，比例数字会让
+     同一列的小数点左右错开，扫读时得逐行重新对焦。财经终端一律用等宽数字，
+     道理就在这里 —— 它是可读性，不是风格。 */
+  font-variant-numeric: tabular-nums;
+  /* 两团氛围光：左上品牌黄绿、右下一点冷色配平。真黑底上一点点就很显，
+     所以透明度压到个位数（见令牌里的 --ambient-*）。fixed 让它们不跟着滚，
+     视觉上是一块固定的背光板，而不是跟着内容跑的贴纸。 */
   background:
     radial-gradient(1300px 760px at 6% -6%, var(--ambient-1), transparent 58%),
     radial-gradient(1100px 700px at 98% 104%, var(--ambient-2), transparent 60%),
-    radial-gradient(900px 520px at 62% 34%, var(--accent-wash), transparent 64%),
     var(--plane);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
@@ -93,15 +94,57 @@ svg { display: block; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* 章节标题 */
+/* 章节标题 —— 标题前一道品牌色短竖条。
+   中文没有大小写，terminal 美学惯用的 UPPERCASE + tracking 在这儿失效一半，
+   所以「技术感」改由几何符号承担：一根 3px 的酒绿条，比字体花样更跨语言。 */
 .sec-head {
   display: flex; align-items: baseline; gap: var(--sp-3);
   margin: 0 0 var(--sp-4);
 }
 .sec-head h2 {
+  position: relative;
   font-size: var(--fs-lg); font-weight: 650; letter-spacing: -.01em;
+  padding-left: var(--sp-3);
+}
+.sec-head h2::before {
+  content: ''; position: absolute; left: 0; top: .18em; bottom: .18em;
+  width: 3px; border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 .sec-head .hint { font-size: var(--fs-xs); color: var(--ink-3); }
 .sec-head .rule {
   flex: 1; height: 1px; background: var(--line-2); align-self: center;
 }
+
+/* ============================ 动效 ============================
+   入场动画只在「切模块」那一刻放，绝不能绑在 render 上 —— 交易时段
+   每 15 秒刷一次行情就调一次 render，绑上去的后果是整页每 15 秒抖一下，
+   用户正在读的数字会自己跳。由 90-app.js 在真的换了视图时才挂 .view-enter。
+
+   注意：上面 prefers-reduced-motion 的全局规则会把这里所有动画压到 0.01ms，
+   所以新增动画不需要各自再写一遍媒体查询。
+   ============================================================ */
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.view-enter > * {
+  animation: viewIn var(--dur-slow) var(--ease-out) backwards;
+}
+/* 逐块延迟，让内容像"依次落位"而不是整块弹出。只排前 6 块：
+   再往下用户已经滚过去了，继续延迟只会让他等 */
+.view-enter > *:nth-child(1) { animation-delay: 0ms; }
+.view-enter > *:nth-child(2) { animation-delay: 45ms; }
+.view-enter > *:nth-child(3) { animation-delay: 90ms; }
+.view-enter > *:nth-child(4) { animation-delay: 135ms; }
+.view-enter > *:nth-child(5) { animation-delay: 180ms; }
+.view-enter > *:nth-child(n+6) { animation-delay: 210ms; }
+
+/* 数字更新时闪一下品牌色。行情每 15 秒回来一次，哪几个数变了应该看得见，
+   而不是要用户自己盯着比对 */
+@keyframes tick {
+  0%   { color: var(--accent); }
+  100% { color: inherit; }
+}
+.is-tick { animation: tick 900ms var(--ease); }

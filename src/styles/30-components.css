@@ -45,18 +45,30 @@
 .lang-badge { font-size: var(--fs-xs); font-weight: 700; letter-spacing: -.02em; }
 
 /* ============================ 卡片 ============================ */
+/**
+ * 卡片。深色主题下是实色面 + 1px 硬边（--glass-card 在令牌层已退回实色），
+ * 浅色主题下仍是半透玻璃 —— 两种材质的取舍见 00-tokens.css「表面材质」一节。
+ *
+ * hover 不再只是"边变亮"：加一道极淡的品牌色描边与外发光。真黑底上投影
+ * 是隐形的，"这块被我指着"这件事只能靠边缘的光来说。
+ */
 .card {
-  /* 半透 + 模糊 + 一道亮边。卡片占了屏幕九成面积，它是实色的话，
-     「毛玻璃」就只存在于代码里 —— 见 00-tokens.css 里「毛玻璃」那节。 */
+  position: relative;
   background: var(--glass-card);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-radius: var(--r-lg);
   box-shadow: var(--glass-edge), var(--shadow-1), 0 0 0 1px var(--line);
   overflow: hidden;
-  transition: box-shadow var(--dur-mid) var(--ease);
+  transition: box-shadow var(--dur-mid) var(--ease),
+              transform var(--dur-mid) var(--ease-out);
 }
-.card:hover { box-shadow: var(--glass-edge), var(--shadow-2), 0 0 0 1px var(--line-strong); }
+.card:hover {
+  box-shadow: var(--glass-edge), var(--shadow-2),
+              0 0 0 1px var(--accent-line),
+              0 0 18px -6px var(--accent-glow);
+  transform: translateY(-1px);
+}
 .card-pad { padding: var(--sp-5); }
 .card-head {
   display: flex; align-items: center; gap: var(--sp-3);

@@ -69,16 +69,28 @@ test('restore：存档优先于浏览器偏好——用户手动选过就不许�
   assert.equal(app.State.theme, 'dark');
 });
 
-test('restore：没有存档时，语言跟浏览器、主题跟系统配色', () => {
+test('restore：没有存档时语言跟浏览器，但主题一律深色、不跟系统', () => {
   const zh = load({ lang: 'zh-CN', prefersLight: false });
   zh.restore();
   assert.equal(zh.State.lang, 'zh');
   assert.equal(zh.State.theme, 'dark');
 
+  // 系统是浅色也照样给深色。黑绿是这个工作台的招牌面孔，跟随系统等于
+  // 让多数人第一眼看到的是备选皮肤 —— 那套配色是为「能用」调的，
+  // 不是为「好看」调的。语言仍然跟浏览器，那条没变。
   const en = load({ lang: 'en-US', prefersLight: true });
   en.restore();
   assert.equal(en.State.lang, 'en');
-  assert.equal(en.State.theme, 'light');
+  assert.equal(en.State.theme, 'dark', '系统浅色时也必须给深色——这是产品决定');
+});
+
+test('restore：手动切过主题后，存档永远优先于默认', () => {
+  // 上一条把默认钉死成深色，这条守住「用户的选择不会被那个默认吃掉」
+  const app = load({ prefersLight: false });
+  app.State.theme = 'light';
+  app.persist();
+  app.restore();
+  assert.equal(app.State.theme, 'light');
 });
 
 test('restore：没有存档时装上默认自选股，且是副本——改它不许污染常量', () => {

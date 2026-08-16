@@ -7,15 +7,27 @@
   display: grid; gap: var(--sp-3);
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
+/**
+ * 指数格。左上角一道 6px 的品牌色刻度记号 —— 这是整套界面重复出现的母题：
+ * 真黑底上分不了层（黑压黑），只能靠边缘和角上的记号，让每一格看起来像
+ * 仪表面板上被框出来的一格，而不是一个圆角方块。
+ */
 .idx {
+  position: relative;
   padding: var(--sp-3) var(--sp-4);
   background: var(--surface); border-radius: var(--r-md);
   box-shadow: 0 0 0 1px var(--line);
   display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  transition: box-shadow var(--dur-fast) var(--ease);
 }
+.idx::before {
+  content: ''; position: absolute; left: 0; top: 0;
+  width: 6px; height: 1px; background: var(--accent); opacity: .55;
+}
+.idx:hover { box-shadow: 0 0 0 1px var(--accent-line); }
 .idx-name {
   font-size: var(--fs-xxs); color: var(--ink-3);
-  letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .idx-px {
   font-size: var(--fs-xl); font-weight: 640; letter-spacing: -.025em;
@@ -87,12 +99,15 @@
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
 .metric { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+/* 标签放宽字距、压低存在感；数值收紧字距、加重。两者拉开差距，
+   扫读时先看到数、再看到它是什么 —— 财经界面的阅读顺序本来就是这样。
+   中文没有大小写，所以"技术感"只能靠字距和粗细，不能靠 UPPERCASE。 */
 .metric .mk {
-  font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .03em;
+  font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .06em;
   display: flex; align-items: center; gap: 4px;
 }
 .metric .mv {
-  font-size: var(--fs-lg); font-weight: 620; letter-spacing: -.015em;
+  font-size: var(--fs-lg); font-weight: 620; letter-spacing: -.02em;
   font-variant-numeric: tabular-nums;
 }
 .metric .ms { font-size: var(--fs-xxs); color: var(--ink-3); }

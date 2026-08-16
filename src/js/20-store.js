@@ -99,7 +99,16 @@ function restore() {
   // 那样 saved.lang='en' 会先被当成真值，再一头栽进 'zh' 分支。
   const preferZh = (navigator.language || '').toLowerCase().startsWith('zh');
   State.lang  = saved?.lang ?? (preferZh ? 'zh' : 'en');
-  State.theme = saved?.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  /**
+   * 主题不跟随系统，首次一律落在深色。
+   *
+   * 这是产品决定，不是技术决定：黑绿是这个工作台的招牌面孔，而系统浅色
+   * 在国内桌面是多数。跟随系统等于大部分人第一眼看到的是备选皮肤，
+   * 那套配色为「能用」而调，不是为「好看」而调。
+   *
+   * 用户手动切过之后 saved.theme 永远优先 —— 这里只管没存过的第一次。
+   */
+  State.theme = saved?.theme ?? 'dark';
   State.view  = saved?.view  ?? 'dashboard';
   State.basis = saved?.basis ?? 'fy';
   State.bondYield = saved?.bondYield ?? CFG.bondYield;

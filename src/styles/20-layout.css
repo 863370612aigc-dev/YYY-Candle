@@ -52,10 +52,22 @@
   transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 .modnav button:hover { color: var(--ink); background: var(--line-2); }
+/* 当前项：面 + 硬边 + 一条贴底的品牌色灯管。真黑底上"被选中"这件事
+   靠背景色差是说不清的（可用的暗色只有那么几档），一条 2px 的发光底边
+   一眼就能认出来，而且不占空间。 */
 .modnav button[aria-current="page"] {
+  position: relative;
   color: var(--ink); background: var(--surface);
   box-shadow: var(--shadow-1), 0 0 0 1px var(--line);
 }
+.modnav button[aria-current="page"]::after {
+  content: ''; position: absolute; left: 20%; right: 20%; bottom: -1px;
+  height: 2px; border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  animation: navBar var(--dur-mid) var(--ease-out);
+}
+@keyframes navBar { from { left: 50%; right: 50%; opacity: 0; } }
 .modnav .nav-idx {
   font-size: var(--fs-xxs); color: var(--ink-3);
   font-variant-numeric: tabular-nums;

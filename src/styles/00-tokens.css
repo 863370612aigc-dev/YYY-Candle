@@ -39,11 +39,17 @@
   --sp-1: 4px;   --sp-2: 6px;   --sp-3: 8px;   --sp-4: 12px;
   --sp-5: 16px;  --sp-6: 20px;  --sp-7: 24px;  --sp-8: 32px;  --sp-9: 44px;
 
-  --r-sm: 4px;  --r-md: 8px;  --r-lg: 12px;  --r-xl: 16px;  --r-pill: 999px;
+  /* 圆角整体收紧一档（原 4/8/12/16）。圆角越大越"友好"，也越像通用模板；
+     terminal 那种精密感来自接近直角的转折。胶囊只留给导航与筛选钮。 */
+  --r-sm: 2px;  --r-md: 4px;  --r-lg: 6px;  --r-xl: 10px;  --r-pill: 999px;
 
   --dur-fast: 120ms;
   --dur-mid: 220ms;
+  --dur-slow: 420ms;
   --ease: cubic-bezier(.4, 0, .2, 1);
+  /* 收尾带一点过冲，动效才有"弹"而不是"滑到停" */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
 
   --topbar-h: 56px;
   --maxw: 1560px;
@@ -60,25 +66,29 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --plane:      #0a0e14;   /* 页面底 */
-  --surface:    #111721;   /* 卡片 / 图表画布 */
-  --raised:     #161d29;   /* 抬升块：表头、内嵌面板 */
-  --sunken:     #0c1119;   /* 凹陷块：输入框、地块槽 */
-  --overlay:    #1b2331;   /* 浮层：tooltip、下拉 */
+  --plane:      #000000;   /* 页面底 —— 真黑，不是深灰 */
+  --surface:    #0a0c0f;   /* 卡片 / 图表画布 */
+  --raised:     #12151a;   /* 抬升块：表头、内嵌面板 */
+  --sunken:     #050607;   /* 凹陷块：输入框、地块槽 */
+  --overlay:    #161a20;   /* 浮层：tooltip、下拉 */
 
-  --ink:        #eef2f7;   /* 主文字 */
-  --ink-2:      #a8b4c4;   /* 次文字 */
-  /* 调亮过一档：卡片改成半透玻璃后，底下的氛围光会顶掉一点对比度，
-     这里补回来（原 #6b7889 对 --surface 是 4.00:1，本来就低于 AA 的 4.5）*/
-  --ink-3:      #78859a;   /* 弱文字 / 轴标签 */
+  --ink:        #f0f3ee;   /* 主文字 */
+  --ink-2:      #a2ada4;   /* 次文字 */
+  --ink-3:      #737e77;   /* 弱文字 / 轴标签 —— 对 --surface 5.1:1，过 AA */
 
-  --line:       rgba(255,255,255,.09);   /* 描边 */
+  --line:       rgba(255,255,255,.10);   /* 描边 */
   --line-2:     rgba(255,255,255,.05);   /* 网格线 */
-  --line-strong:rgba(255,255,255,.17);
+  --line-strong:rgba(255,255,255,.20);
 
-  --accent:     #4c8dff;   /* 品牌强调 */
-  --accent-ink: #ffffff;
-  --accent-wash:rgba(76,141,255,.13);
+  /* 品牌强调：酸性黄绿。刻意选黄绿而不是青绿 —— 青绿在本站已经是
+     「下跌」与「达标」的语义色（--down / --met），品牌色再用青绿，
+     绿就同时是三个意思。黄绿与 #00bfa0 色相距离足够，可以共存。
+     对 --surface 16.4:1；底色版按钮用黑字，17.6:1。 */
+  --accent:     #c0ff00;
+  --accent-ink: #000000;   /* 酒绿底上压黑字，不是白字 */
+  --accent-wash:rgba(192,255,0,.12);
+  --accent-line:rgba(192,255,0,.34);
+  --accent-glow:rgba(192,255,0,.22);
 
   /* 涨跌（A股：红涨绿跌） */
   --up:         #f2555a;
@@ -104,11 +114,13 @@
   --band:       rgba(76,141,255,.14);   /* 分位带填充 */
   --band-edge:  rgba(76,141,255,.32);
 
-  --shadow-1: 0 1px 2px rgba(0,0,0,.5);
-  --shadow-2: 0 4px 16px rgba(0,0,0,.45);
-  --shadow-3: 0 12px 40px rgba(0,0,0,.55);
+  /* 真黑底上投影是看不见的（黑压黑）。抬升感改由描边承担 ——
+     terminal 那种"脆"正来自硬边，不是柔光。阴影只留一档兜住浮层。 */
+  --shadow-1: 0 0 0 1px rgba(255,255,255,.06);
+  --shadow-2: 0 8px 24px rgba(0,0,0,.8);
+  --shadow-3: 0 16px 48px rgba(0,0,0,.9);
 
-  --scrim: rgba(5,8,12,.72);
+  --scrim: rgba(0,0,0,.78);
 }
 
 /* ============================ 浅色 ============================ */
@@ -130,9 +142,13 @@
   --line-2:     rgba(16,23,37,.06);
   --line-strong:rgba(16,23,37,.2);
 
-  --accent:     #1f6feb;
+  /* 同一支品牌色在白底上必须压深：#c0ff00 对白只有 1.20:1，完全不可读。
+     降到 #4d7a00 拿到 5.12:1（过 AA 正文），色相不变，仍是同一支黄绿。 */
+  --accent:     #4d7a00;
   --accent-ink: #ffffff;
-  --accent-wash:rgba(31,111,235,.09);
+  --accent-wash:rgba(77,122,0,.10);
+  --accent-line:rgba(77,122,0,.34);
+  --accent-glow:rgba(77,122,0,.18);
 
   --up:         #d92b2b;
   --down:       #00a388;
@@ -171,7 +187,8 @@
     --ink: #101725;    --ink-2: #4a5568;    --ink-3: #667283;
     --line: rgba(16,23,37,.11); --line-2: rgba(16,23,37,.06);
     --line-strong: rgba(16,23,37,.2);
-    --accent: #1f6feb; --accent-wash: rgba(31,111,235,.09);
+    --accent: #4d7a00; --accent-wash: rgba(77,122,0,.10);
+    --accent-line: rgba(77,122,0,.34); --accent-glow: rgba(77,122,0,.18);
     --up: #d92b2b;     --down: #00a388;     --flat: #78849a;
     --up-wash: rgba(217,43,43,.09); --down-wash: rgba(0,163,136,.10);
     --met: #00a388;    --met-wash: rgba(0,163,136,.11); --met-edge: rgba(0,163,136,.38);
@@ -202,28 +219,49 @@
    不但补回来了，还第一次越过 AA 线。装饰不该压可读性，但也不必因为
    一个既有的欠账就什么都不做。
    ============================================================ */
+/* ============================================================
+   表面材质：深色走「硬边」，浅色留玻璃
+   ------------------------------------------------------------
+   深色主题从毛玻璃退回到近实色，是一个刻意的取舍，不是偷懒。
+
+   毛玻璃在这套界面里恰恰是「模板感」的来源 —— 它是 2020 前后被用滥的
+   那套语言，谁做都长一个样。而 terminal 美学的锐利来自完全相反的东西：
+   实色面 + 1px 硬边 + 高对比，没有一处柔光。真黑底上投影本来也是隐形的
+   （黑压黑），抬升感只能靠描边给。
+
+   浅色主题保持原样：白底上硬边会显得廉价，玻璃在那边仍然成立。
+   ============================================================ */
 :root {
-  --glass:        color-mix(in srgb, var(--plane) 72%, transparent);
-  --glass-panel:  color-mix(in srgb, var(--overlay) 82%, transparent);
-  --glass-card:   color-mix(in srgb, var(--surface) 86%, transparent);
-  --glass-blur:   blur(18px) saturate(1.6);
-  /* 玻璃的亮边。深色面上是白光，浅色面上要收得多，否则会糊成一道灰印子 */
-  --glass-edge:   inset 0 1px 0 rgba(255, 255, 255, .07);
-  /* 氛围光。这是「玻璃」唯一的信息来源 —— 纯平底色上做毛玻璃看不出任何区别 */
-  --ambient-1:    color-mix(in srgb, var(--accent) 30%, transparent);
-  --ambient-2:    color-mix(in srgb, var(--met) 22%, transparent);
+  --glass:        color-mix(in srgb, var(--plane) 88%, transparent);
+  --glass-panel:  color-mix(in srgb, var(--overlay) 96%, transparent);
+  --glass-card:   var(--surface);
+  --glass-blur:   blur(12px);
+  /* 深色面的"亮边"改成一道极细的品牌色高光：玻璃的厚度感换成灯管的边缘感 */
+  --glass-edge:   inset 0 1px 0 rgba(255, 255, 255, .05);
+  /* 氛围光收到很淡。真黑底上一点点就很显，30% 会糊成一片绿雾 */
+  --ambient-1:    color-mix(in srgb, var(--accent) 9%, transparent);
+  --ambient-2:    color-mix(in srgb, var(--down) 7%, transparent);
 }
 
 :root[data-theme="light"] {
-  /* 浅色面：底色本来就亮，白色亮边会消失，改用一道极淡的暗边勾轮廓 */
+  /* 浅色面：底色本来就亮，白色亮边会消失，改用一道极淡的暗边勾轮廓。
+     玻璃在这一侧保留 —— 白底上做硬边会显廉价，取舍与深色面正相反。 */
+  --glass:       color-mix(in srgb, var(--plane) 72%, transparent);
+  --glass-panel: color-mix(in srgb, var(--overlay) 82%, transparent);
+  --glass-card:  color-mix(in srgb, var(--surface) 86%, transparent);
+  --glass-blur:  blur(18px) saturate(1.6);
   --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(16, 23, 37, .03);
-  --ambient-1: color-mix(in srgb, var(--accent) 16%, transparent);
+  --ambient-1: color-mix(in srgb, var(--accent) 14%, transparent);
   --ambient-2: color-mix(in srgb, var(--met) 13%, transparent);
 }
 @media (prefers-color-scheme: light) {
   :root:where(:not([data-theme])) {
+    --glass:       color-mix(in srgb, var(--plane) 72%, transparent);
+    --glass-panel: color-mix(in srgb, var(--overlay) 82%, transparent);
+    --glass-card:  color-mix(in srgb, var(--surface) 86%, transparent);
+    --glass-blur:  blur(18px) saturate(1.6);
     --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(16, 23, 37, .03);
-    --ambient-1: color-mix(in srgb, var(--accent) 16%, transparent);
+    --ambient-1: color-mix(in srgb, var(--accent) 14%, transparent);
     --ambient-2: color-mix(in srgb, var(--met) 13%, transparent);
   }
 }

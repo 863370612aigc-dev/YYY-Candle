@@ -96,8 +96,25 @@ function render() {
     // 属性名不能用 data-view：导航按钮也是 [data-view]，而点击处理器靠
     // closest('[data-view]') 认导航。#main 一旦带上同名属性，它就成了
     // 所有子元素的最近匹配，main 里每一次点击都会被当成「切模块」吞掉。
-    const keepScroll = main.dataset.currentView === view.id ? window.scrollY : 0;
+    const sameView = main.dataset.currentView === view.id;
+    const keepScroll = sameView ? window.scrollY : 0;
     main.dataset.currentView = view.id;
+    /**
+     * 入场动画只在真的换了模块时放。
+     *
+     * 绑在 render 上是错的：交易时段每 15 秒刷一次行情就调一次 render，
+     * 绑上去等于整页每 15 秒抖一下 —— 用户正在读的数字会自己往上跳一格，
+     * 输入到一半的框也跟着晃。动效要么服务于「这是一次导航」，
+     * 要么就别放。
+     *
+     * 先摘掉再挂上：连续切同一个模块（比如从驾驶舱点标的名跳评分卡、
+     * 再点回来）时，类名一直在的话动画不会重放。
+     */
+    main.classList.remove('view-enter');
+    if (!sameView) {
+      void main.offsetWidth;   // 强制回流，让浏览器认这是一次新动画
+      main.classList.add('view-enter');
+    }
     // 必须赶在 innerHTML 被替换之前问 —— 元素一没，焦点信息也就没了
     captureSearchFocus();
     const typing = captureTyping();

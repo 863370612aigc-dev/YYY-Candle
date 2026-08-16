@@ -37,9 +37,13 @@
   font-size: var(--fs-xxs); color: var(--ink-3);
   letter-spacing: .05em; text-transform: uppercase; margin-top: 3px;
 }
-/* 股息率高低分色：≥5% 强、4–5% 中、<4% 弱 */
+/* 股息率高低分色：≥5% 强、4–5% 中、<4% 弱。
+   这是一条「顺序编码」（低→高），必须走单一色相的明度递进 —— 三个不同
+   色相看起来是三个类别，不是三个档次。只有跨过 5% 那一档才着色：
+   这个数是整个工作台的主角，颜色留给"值得看一眼"的那些，其余走文字色。
+   品牌酒绿不进这里 —— 它只做界面外壳，数据语义一律不碰。 */
 .y-hi  { color: var(--met); }
-.y-mid { color: var(--accent); }
+.y-mid { color: var(--ink); }
 .y-lo  { color: var(--ink-2); }
 
 /* —— 指标行 —— */
