@@ -13,6 +13,22 @@ const chartReg = new Map();
 let chartSeq = 0;
 const nextChartId = () => `ch${++chartSeq}`;
 
+/**
+ * 已经放过入场描线的图表。
+ *
+ * 键取图表标题，不取 data-chart 的 id —— 后者是自增计数器，每次 render
+ * 都换一个新值，拿它记「播过了」等于没记。
+ *
+ * 为什么需要这张表，而不是像视图入场那样直接挂在 .view-enter 上：
+ * K 线是异步到货的，切到技术页那一刻图表往往还不存在，等数据回来时
+ * 又是一次普通 render（同一个视图，没有 .view-enter），描线就永远不会放。
+ * 反过来，如果不记，交易时段每 15 秒一次的行情刷新会让整屏图表重描一遍。
+ *
+ * 切模块时清空：重新进入一个页面，图表应该重新描一次。
+ */
+const chartIntroPlayed = new Set();
+function resetChartIntro() { chartIntroPlayed.clear(); }
+
 const svgEsc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 
 /** 数值 → 紧凑刻度文本 */
@@ -117,7 +133,7 @@ function chartCandles(bars, opts = {}) {
   let lines = '', labels = '', legend = [];
   showMA.forEach((p, k) => {
     const arr = maSeries[p];
-    lines += `<path class="c-ma c-s${k + 1}" d="${path(arr)}"/>`;
+    lines += `<path class="c-ma c-s${k + 1}" pathLength="1" d="${path(arr)}"/>`;
     const last = [...arr].reverse().find(Number.isFinite);
     if (Number.isFinite(last)) {
       labels += `<text class="c-lab c-s${k + 1}" x="${padL + plotW + 5}" y="${(y(last) + 3).toFixed(1)}">MA${p}</text>`;
@@ -127,7 +143,7 @@ function chartCandles(bars, opts = {}) {
   refMA.forEach((p) => {
     const arr = maSeries[p];
     if (!arr.some(Number.isFinite)) return;
-    lines += `<path class="c-ma c-ref" d="${path(arr)}"/>`;
+    lines += `<path class="c-ma c-ref" pathLength="1" d="${path(arr)}"/>`;
     legend.push({ cls: 'c-ref', label: `MA${p}`, dash: true });
   });
 
@@ -221,7 +237,7 @@ function chartBand(series, opts = {}) {
       <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${esc(title)}">
         ${grid}${band}
         <path class="c-area" d="${area}"/>
-        <path class="c-line" d="${d}"/>
+        <path class="c-line" pathLength="1" d="${d}"/>
         ${cur}
         <g class="c-cross" hidden>
           <line class="c-cross-v" y1="${padT}" y2="${padT + plotH}"/>
@@ -386,6 +402,13 @@ function mountCharts() {
 
     const canvas = $('.chart-canvas', wrap);
     const svg = $('svg', canvas);
+
+    // 这张图这一轮还没描过就放一次入场动画（详见 chartIntroPlayed 的说明）
+    const introKey = $('.chart-title', wrap)?.textContent || wrap.dataset.chart;
+    if (svg && !chartIntroPlayed.has(introKey)) {
+      chartIntroPlayed.add(introKey);
+      svg.classList.add('is-intro');
+    }
     const cross = $('.c-cross', svg);
     const vline = $('.c-cross-v', svg);
     const dot = $('.c-cross-dot', svg);

@@ -143,3 +143,42 @@
   fill: var(--ink-3); font-size: 9px; font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+
+/* ============================================================
+   入场描线
+   ------------------------------------------------------------
+   线条用 stroke-dashoffset 从头描到尾。关键是 <path> 上的
+   pathLength="1"：它把路径长度归一化成 1，于是 CSS 不必知道真实长度
+   就能写 dasharray/dashoffset —— 否则得用 JS 逐条 getTotalLength()，
+   而那会在每次渲染时强制一轮同步布局。
+
+   .is-intro 由 mountCharts 只在「这一轮还没描过」时挂上，不是每次渲染都挂。
+   交易时段每 15 秒刷一次行情，绑错了就是整屏图表每 15 秒重描一遍。
+
+   prefers-reduced-motion 由 10-base.css 里那条全局规则统一压到 0.01ms，
+   这里不重复写媒体查询；压掉后动画瞬间落到终态（dashoffset:0），
+   线是完整的，不会留下半截。
+   ============================================================ */
+@keyframes chartDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes chartFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes chartRise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.is-intro .c-line,
+.is-intro .c-ma {
+  stroke-dasharray: 1;
+  animation: chartDraw 820ms var(--ease-out) backwards;
+}
+/* 均线比主线晚一点起步，主次才分得开 */
+.is-intro .c-ma { animation-duration: 900ms; animation-delay: 120ms; }
+
+/* 面积、分位带、蜡烛、成交量柱：形状类的没法描，改用淡入。
+   面积等主线描到一半再出来，否则一上来就是一块色块，描线就白做了 */
+.is-intro .c-area { animation: chartFade 620ms var(--ease) 300ms backwards; }
+.is-intro .c-band { animation: chartFade 520ms var(--ease) 160ms backwards; }
+.is-intro .c-body,
+.is-intro .c-vol  { animation: chartFade 460ms var(--ease) backwards; }
+.is-intro .c-bar  { animation: chartRise 520ms var(--ease-out) backwards; }
+
+/* 当前值标记与线尾标注最后落位 —— 它们是结论，应该在图画完之后出现 */
+.is-intro .c-now-mark,
+.is-intro .c-label { animation: chartFade 400ms var(--ease) 700ms backwards; }

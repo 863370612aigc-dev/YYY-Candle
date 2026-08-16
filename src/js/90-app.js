@@ -114,6 +114,9 @@ function render() {
     if (!sameView) {
       void main.offsetWidth;   // 强制回流，让浏览器认这是一次新动画
       main.classList.add('view-enter');
+      // 图表的描线动画自己记「这一轮播过没」，换页时归零 —— K 线是异步
+      // 到货的，不能跟着 .view-enter 走（详见 60-charts.js 里的说明）
+      if (typeof resetChartIntro === 'function') resetChartIntro();
     }
     // 必须赶在 innerHTML 被替换之前问 —— 元素一没，焦点信息也就没了
     captureSearchFocus();
