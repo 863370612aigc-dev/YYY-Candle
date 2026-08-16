@@ -211,6 +211,26 @@ const I18N = {
     'verdict.trap': '股息陷阱风险 · 优先回避',
     'verdict.na': '数据不足',
 
+    /* —— 分红可持续性体检（引擎见 55-scoring.js 的 dividendSafety）——
+       措辞一律用「目前」，不出现「将会」：这是位置，不是预测。 */
+    'safe.title': '这笔分红靠什么撑着',
+    'safe.hint': '五项独立检查，每项都给出可核对的数字',
+    'safe.solid': '目前站得住',
+    'safe.watch': '有需要盯的地方',
+    'safe.fragile': '目前靠不住',
+    'safe.unknown': '证据不足，不下判断',
+    'safe.count': '{n}/{m} 项通过',
+    'safe.short': '可跑的检查只有 {n} 项，不足以下判断',
+    'safe.vetoCash': '现金覆盖不足，这一条不参与投票 —— 分红的钱不是本期挣出来的',
+    'safe.vetoDeduct': '扣非为负，这一条不参与投票 —— 主业实际在亏',
+    'safe.cash': '经营现金流覆盖派息 {v}',
+    'safe.payout': '派息率 {v}',
+    'safe.quality': '扣非利润占净利 {v}',
+    'safe.streak': '连续分红 {v} 年',
+    'safe.streakGap': '连续分红 {v} 年，但近年有过断档',
+    'safe.trend': '净利同比 {v}',
+    'safe.na': '这一项没有数据，跑不了',
+
     'flag.title': '风险红旗',
     'flag.tip': '会让高股息变成亏钱的具体形态',
     'flag.none': '未触发红旗',
@@ -584,6 +604,26 @@ const I18N = {
     'verdict.avoid': 'Poor value · stand aside',
     'verdict.trap': 'Dividend-trap risk · avoid',
     'verdict.na': 'Insufficient data',
+
+    /* —— Dividend durability check (engine in 55-scoring.js, dividendSafety) ——
+       Always phrased as "currently", never "will": this is position, not prediction. */
+    'safe.title': 'What is holding this dividend up',
+    'safe.hint': 'Five independent checks, each with the number behind it',
+    'safe.solid': 'Currently holds up',
+    'safe.watch': 'Something to keep an eye on',
+    'safe.fragile': 'Currently does not hold up',
+    'safe.unknown': 'Not enough evidence to judge',
+    'safe.count': '{n} of {m} passed',
+    'safe.short': 'Only {n} checks could run — not enough to judge',
+    'safe.vetoCash': 'Cash cover falls short — this one does not get a vote: the payout was not earned this period',
+    'safe.vetoDeduct': 'Recurring EPS is negative — this one does not get a vote: the core business is losing money',
+    'safe.cash': 'Operating cash flow covers the payout {v}',
+    'safe.payout': 'Payout ratio {v}',
+    'safe.quality': 'Recurring profit is {v} of net profit',
+    'safe.streak': 'Paid {v} years running',
+    'safe.streakGap': 'Paid {v} years running, but has skipped a year recently',
+    'safe.trend': 'Net profit YoY {v}',
+    'safe.na': 'No data for this check',
 
     'flag.title': 'Red flags',
     'flag.tip': 'The shapes that turn a high yield into a loss',

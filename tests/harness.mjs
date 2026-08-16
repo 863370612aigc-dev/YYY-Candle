@@ -37,7 +37,7 @@ const NAMES = [
   'dividendSchedule', 'scheduleByMonth', 'scheduleIncomeTotal', 'exOffsetMonths',
   'historicalYieldSeries', 'yieldPercentile', 'yieldSpread',
   'fundamentalTimeline', 'valuationSeries', 'valuationSnapshot',
-  'scoreLinear', 'blend', 'scoreDividend', 'scoreValuation', 'scoreQuality', 'annualizedRoe',
+  'dividendSafety', 'scoreLinear', 'blend', 'scoreDividend', 'scoreValuation', 'scoreQuality', 'annualizedRoe',
   'scoreTechnical', 'scoreMomentum', 'techOf', 'scoreOf', 'scoreVerdict', 'redFlags', 'buildLadder',
   'posNum', 'positionOf', 'hasPositions', 'sumOf', 'portfolioStats',
   'parseQuote', 'parseQuoteTime', 'parseKline', 'marketStatus', 'beijingNow', 'quoteTimestamp',

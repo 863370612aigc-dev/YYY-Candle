@@ -147,6 +147,44 @@
 .fl-none { background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-3); }
 .fl-none .fi { color: var(--met); }
 
+/* —— 分红可持续性体检 ——
+   结论用色遵守全站规矩：品牌酒绿只做外壳，判定走状态色（st-*）。
+   逐项那几行刻意做得很轻 —— 它们是证据不是警报，抢了红旗的注意力就错了。 */
+.sf-head {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.sf-verdict {
+  font-size: var(--fs-lg); font-weight: 650; letter-spacing: -.015em;
+}
+.sf-solid   { color: var(--st-good); }
+.sf-watch   { color: var(--st-warning); }
+.sf-fragile { color: var(--st-critical); }
+.sf-unknown { color: var(--ink-3); }
+.sf-count {
+  font-size: var(--fs-xs); color: var(--ink-3);
+  font-variant-numeric: tabular-nums; letter-spacing: .04em;
+}
+.sflist {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--sp-1) var(--sp-5);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.sflist li {
+  display: flex; align-items: baseline; gap: var(--sp-2);
+  font-size: var(--fs-xs); line-height: 1.6; color: var(--ink-2);
+}
+.sflist .si { flex: none; width: 1em; text-align: center; font-weight: 700; }
+.sf-ok .si { color: var(--st-good); }
+.sf-no .si { color: var(--st-critical); }
+.sf-na     { color: var(--ink-3); }
+.sf-na .si { color: var(--ink-3); }
+.sf-note {
+  margin-top: var(--sp-3); padding-top: var(--sp-3);
+  border-top: 1px solid var(--line-2);
+  font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.6;
+}
+
 /* —— 评分卡 —— */
 .scorecard {
   display: grid; gap: var(--sp-5);

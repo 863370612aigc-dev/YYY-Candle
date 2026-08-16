@@ -260,6 +260,81 @@ function redFlags(code) {
   return out;
 }
 
+/* ------------------------------ 分红可持续性体检 ------------------------------ */
+
+/**
+ * 五项独立检查，回答一个问题：**这笔分红目前靠什么撑着**。
+ *
+ * 这是解读层，不是预测层。全站的立场是「评分是位置，不是预测」，所以这里
+ * 只陈述现在的位置，每一项都带着那个可核对的数字 —— 用户能在同一页上
+ * 自己验证每一条结论是从哪个数来的。措辞一律用「目前」，不出现「将会」。
+ *
+ * 两条设计纪律：
+ *
+ * 1. **一票否决，不投票平均。** 现金覆盖不足、或扣非为负，这两条直接判
+ *    fragile，不许被另外四项「通过」投票盖过去。这不是我发明的，是全站
+ *    既有原则的延续：红旗独立于评分单列，就是为了不让单一数字把风险
+ *    平均掉。一个「四项通过、但分红的钱不是挣来的」标的，不该显示成
+ *    「只是有点需要盯」。
+ *
+ * 2. **能跑的检查不到三项就不下判断。** 返回 unknown 而不是拿两项硬凑
+ *    一个结论 —— 跟估值分位那边「样本不足 60 个点直接返回 null，
+ *    宁可不画」是同一条纪律。港股与次新股经常只能跑一两项。
+ */
+const SAFETY_MIN_CHECKS = 3;
+
+function dividendSafety(code) {
+  const cov = cashCoverage(code);
+  const dpr = payoutRatio(code);
+  const pq = profitQuality(code);
+  const years = consecutiveDividendYears(code);
+  const gap = hasDividendGap(code);
+  const yoy = (State.data.financials[code] || [])[0]?.profitYoY;
+
+  // ok === null 表示「这一项没有数据、跑不了」，与「跑了但没通过」严格区分
+  const checks = [
+    { id: 'cash', key: 'safe.cash',
+      ok: Number.isFinite(cov) ? cov >= 1 : null,
+      vars: { v: Number.isFinite(cov) ? `${fmt(cov, 2)}×` : dash } },
+    { id: 'payout', key: 'safe.payout',
+      ok: Number.isFinite(dpr) ? dpr <= 80 : null,
+      vars: { v: fmtPct(dpr, 0) } },
+    { id: 'quality', key: 'safe.quality',
+      ok: Number.isFinite(pq) ? pq >= 70 : null,
+      vars: { v: fmtPct(pq, 0) } },
+    // 文案必须随实际情况变。写死成「连续分红 N 年且未断档」的下场是：
+    // 因断档而判否时，界面出现一个 ✗ 配一句肯定句，自相矛盾。
+    // 每一行都只陈述事实，判定交给前面那个 ✓/✗ 符号。
+    { id: 'streak', key: gap ? 'safe.streakGap' : 'safe.streak',
+      ok: years > 0 ? (years >= 3 && !gap) : null,
+      vars: { v: years } },
+    { id: 'trend', key: 'safe.trend',
+      ok: Number.isFinite(yoy) ? yoy > -20 : null,
+      vars: { v: fmtPctSigned(yoy, 0) } },
+  ];
+
+  const ran = checks.filter((c) => c.ok !== null);
+  const passed = ran.filter((c) => c.ok).length;
+  const base = { checks, passed, ran: ran.length };
+
+  if (ran.length < SAFETY_MIN_CHECKS) return { ...base, level: 'unknown' };
+
+  const veto = (Number.isFinite(cov) && cov < 1) || (Number.isFinite(pq) && pq < 0);
+  if (veto) return { ...base, level: 'fragile' };
+  if (passed === ran.length) return { ...base, level: 'solid' };
+  /**
+   * 非否决情形下，过半即 watch，不轻易说「靠不住」。
+   *
+   * 「分红根本没被挣出来」这两种硬伤已经由上面的一票否决兜住了；剩下三项
+   * （派息率、连续性、盈利趋势）说的是「有没有需要盯的地方」，不是
+   * 「这笔钱发不出来」。国电电力就是实例：现金覆盖 11.28×、派息率 64%、
+   * 扣非占比 101% 全过，只因历史断过档 + 净利同比 −23% 而丢两项 ——
+   * 把它说成「目前靠不住」是过度断言，"有需要盯的地方"才对得上证据。
+   */
+  if (passed * 2 >= ran.length) return { ...base, level: 'watch' };
+  return { ...base, level: 'fragile' };
+}
+
 /* ------------------------------ 分批建仓阶梯 ------------------------------ */
 
 /**

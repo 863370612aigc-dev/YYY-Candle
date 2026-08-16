@@ -277,6 +277,39 @@ function viewQuality() {
     ? flags.map((f) => `<li class="fl-${f.level}"><span class="fi" aria-hidden="true">${f.level === 'critical' ? '⛔' : '⚠'}</span><span>${esc(t(f.key, f.vars))}</span></li>`).join('')
     : `<li class="fl-none"><span class="fi" aria-hidden="true">✓</span><span>${esc(t('flag.none'))}</span></li>`;
 
+  /**
+   * 判定 → 词条的显式映射。别写成 t(`safe.${level}`) —— 拼出来的 key
+   * 在源码里不以字面量出现，i18n 那条「死词条」护栏就永远扫不到它们，
+   * 于是这四条即使哪天没人用了也不会被发现。护栏拦下过一次，这是修法。
+   */
+  const SAFE_VERDICT_KEY = {
+    solid: 'safe.solid', watch: 'safe.watch',
+    fragile: 'safe.fragile', unknown: 'safe.unknown',
+  };
+
+  /**
+   * 分红可持续性体检。逐项列出，每项都带着那个可核对的数字 ——
+   * 结论必须能被追回到具体某个数，否则它就只是一句口号。
+   * 跑不了的检查照样列出来并写明「没有数据」，不悄悄少一行：
+   * 少一行会让用户以为只做了四项检查，而不知道有一项是缺数据。
+   */
+  const safety = dividendSafety(code);
+  const safeRows = safety.checks.map((c) => {
+    const state = c.ok === null ? 'na' : c.ok ? 'ok' : 'no';
+    const icon = c.ok === null ? '—' : c.ok ? '✓' : '✗';
+    const text = c.ok === null ? t('safe.na') : t(c.key, c.vars);
+    return `<li class="sf-${state}"><span class="si" aria-hidden="true">${icon}</span><span>${esc(text)}</span></li>`;
+  }).join('');
+  // 一票否决时把否决理由单列，否则用户会困惑「四项都通过了为什么是靠不住」
+  const vetoKey = safety.level === 'fragile'
+    ? (safety.checks.find((c) => c.id === 'cash' && c.ok === false) ? 'safe.vetoCash'
+      : safety.checks.find((c) => c.id === 'quality' && c.ok === false && profitQuality(code) < 0) ? 'safe.vetoDeduct'
+        : null)
+    : null;
+  const safeNote = safety.level === 'unknown'
+    ? `<p class="sf-note">${esc(t('safe.short', { n: safety.ran }))}</p>`
+    : vetoKey ? `<p class="sf-note">${esc(t(vetoKey))}</p>` : '';
+
   // 财务明细表
   const finRows = fin.slice(0, 8).map((f) => `<tr>
     <td>${esc(f.q || f.date)}</td>
@@ -294,6 +327,18 @@ function viewQuality() {
       ${secHead(t('qual.title'), stockName(stock))}
       ${stockPicker(code)}
       <div class="card card-pad"><div class="metrics">${metrics}</div></div>
+    </section>
+    <section>
+      ${secHead(t('safe.title'), t('safe.hint'))}
+      <div class="card card-pad">
+        <div class="sf-head">
+          <span class="sf-verdict sf-${safety.level}">${esc(t(SAFE_VERDICT_KEY[safety.level]))}</span>
+          ${safety.level === 'unknown' ? '' :
+            `<span class="sf-count">${esc(t('safe.count', { n: safety.passed, m: safety.ran }))}</span>`}
+        </div>
+        <ul class="sflist">${safeRows}</ul>
+        ${safeNote}
+      </div>
     </section>
     <section>
       ${secHead(t('flag.title'), t('flag.tip'))}

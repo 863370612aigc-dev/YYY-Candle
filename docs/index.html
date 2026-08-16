@@ -1460,6 +1460,44 @@ svg { display: block; }
 .fl-none { background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-3); }
 .fl-none .fi { color: var(--met); }
 
+/* —— 分红可持续性体检 ——
+   结论用色遵守全站规矩：品牌酒绿只做外壳，判定走状态色（st-*）。
+   逐项那几行刻意做得很轻 —— 它们是证据不是警报，抢了红旗的注意力就错了。 */
+.sf-head {
+  display: flex; align-items: baseline; gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.sf-verdict {
+  font-size: var(--fs-lg); font-weight: 650; letter-spacing: -.015em;
+}
+.sf-solid   { color: var(--st-good); }
+.sf-watch   { color: var(--st-warning); }
+.sf-fragile { color: var(--st-critical); }
+.sf-unknown { color: var(--ink-3); }
+.sf-count {
+  font-size: var(--fs-xs); color: var(--ink-3);
+  font-variant-numeric: tabular-nums; letter-spacing: .04em;
+}
+.sflist {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--sp-1) var(--sp-5);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.sflist li {
+  display: flex; align-items: baseline; gap: var(--sp-2);
+  font-size: var(--fs-xs); line-height: 1.6; color: var(--ink-2);
+}
+.sflist .si { flex: none; width: 1em; text-align: center; font-weight: 700; }
+.sf-ok .si { color: var(--st-good); }
+.sf-no .si { color: var(--st-critical); }
+.sf-na     { color: var(--ink-3); }
+.sf-na .si { color: var(--ink-3); }
+.sf-note {
+  margin-top: var(--sp-3); padding-top: var(--sp-3);
+  border-top: 1px solid var(--line-2);
+  font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.6;
+}
+
 /* —— 评分卡 —— */
 .scorecard {
   display: grid; gap: var(--sp-5);
@@ -1846,7 +1884,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-16 08:52:28</span>
+      <span class="build" title="build time">2026-08-16 10:33:53</span>
     </p>
   </div>
 </footer>
@@ -2207,6 +2245,26 @@ const I18N = {
     'verdict.avoid': '性价比不足 · 暂避',
     'verdict.trap': '股息陷阱风险 · 优先回避',
     'verdict.na': '数据不足',
+
+    /* —— 分红可持续性体检（引擎见 55-scoring.js 的 dividendSafety）——
+       措辞一律用「目前」，不出现「将会」：这是位置，不是预测。 */
+    'safe.title': '这笔分红靠什么撑着',
+    'safe.hint': '五项独立检查，每项都给出可核对的数字',
+    'safe.solid': '目前站得住',
+    'safe.watch': '有需要盯的地方',
+    'safe.fragile': '目前靠不住',
+    'safe.unknown': '证据不足，不下判断',
+    'safe.count': '{n}/{m} 项通过',
+    'safe.short': '可跑的检查只有 {n} 项，不足以下判断',
+    'safe.vetoCash': '现金覆盖不足，这一条不参与投票 —— 分红的钱不是本期挣出来的',
+    'safe.vetoDeduct': '扣非为负，这一条不参与投票 —— 主业实际在亏',
+    'safe.cash': '经营现金流覆盖派息 {v}',
+    'safe.payout': '派息率 {v}',
+    'safe.quality': '扣非利润占净利 {v}',
+    'safe.streak': '连续分红 {v} 年',
+    'safe.streakGap': '连续分红 {v} 年，但近年有过断档',
+    'safe.trend': '净利同比 {v}',
+    'safe.na': '这一项没有数据，跑不了',
 
     'flag.title': '风险红旗',
     'flag.tip': '会让高股息变成亏钱的具体形态',
@@ -2581,6 +2639,26 @@ const I18N = {
     'verdict.avoid': 'Poor value · stand aside',
     'verdict.trap': 'Dividend-trap risk · avoid',
     'verdict.na': 'Insufficient data',
+
+    /* —— Dividend durability check (engine in 55-scoring.js, dividendSafety) ——
+       Always phrased as "currently", never "will": this is position, not prediction. */
+    'safe.title': 'What is holding this dividend up',
+    'safe.hint': 'Five independent checks, each with the number behind it',
+    'safe.solid': 'Currently holds up',
+    'safe.watch': 'Something to keep an eye on',
+    'safe.fragile': 'Currently does not hold up',
+    'safe.unknown': 'Not enough evidence to judge',
+    'safe.count': '{n} of {m} passed',
+    'safe.short': 'Only {n} checks could run — not enough to judge',
+    'safe.vetoCash': 'Cash cover falls short — this one does not get a vote: the payout was not earned this period',
+    'safe.vetoDeduct': 'Recurring EPS is negative — this one does not get a vote: the core business is losing money',
+    'safe.cash': 'Operating cash flow covers the payout {v}',
+    'safe.payout': 'Payout ratio {v}',
+    'safe.quality': 'Recurring profit is {v} of net profit',
+    'safe.streak': 'Paid {v} years running',
+    'safe.streakGap': 'Paid {v} years running, but has skipped a year recently',
+    'safe.trend': 'Net profit YoY {v}',
+    'safe.na': 'No data for this check',
 
     'flag.title': 'Red flags',
     'flag.tip': 'The shapes that turn a high yield into a loss',
@@ -5323,6 +5401,81 @@ function redFlags(code) {
   return out;
 }
 
+/* ------------------------------ 分红可持续性体检 ------------------------------ */
+
+/**
+ * 五项独立检查，回答一个问题：**这笔分红目前靠什么撑着**。
+ *
+ * 这是解读层，不是预测层。全站的立场是「评分是位置，不是预测」，所以这里
+ * 只陈述现在的位置，每一项都带着那个可核对的数字 —— 用户能在同一页上
+ * 自己验证每一条结论是从哪个数来的。措辞一律用「目前」，不出现「将会」。
+ *
+ * 两条设计纪律：
+ *
+ * 1. **一票否决，不投票平均。** 现金覆盖不足、或扣非为负，这两条直接判
+ *    fragile，不许被另外四项「通过」投票盖过去。这不是我发明的，是全站
+ *    既有原则的延续：红旗独立于评分单列，就是为了不让单一数字把风险
+ *    平均掉。一个「四项通过、但分红的钱不是挣来的」标的，不该显示成
+ *    「只是有点需要盯」。
+ *
+ * 2. **能跑的检查不到三项就不下判断。** 返回 unknown 而不是拿两项硬凑
+ *    一个结论 —— 跟估值分位那边「样本不足 60 个点直接返回 null，
+ *    宁可不画」是同一条纪律。港股与次新股经常只能跑一两项。
+ */
+const SAFETY_MIN_CHECKS = 3;
+
+function dividendSafety(code) {
+  const cov = cashCoverage(code);
+  const dpr = payoutRatio(code);
+  const pq = profitQuality(code);
+  const years = consecutiveDividendYears(code);
+  const gap = hasDividendGap(code);
+  const yoy = (State.data.financials[code] || [])[0]?.profitYoY;
+
+  // ok === null 表示「这一项没有数据、跑不了」，与「跑了但没通过」严格区分
+  const checks = [
+    { id: 'cash', key: 'safe.cash',
+      ok: Number.isFinite(cov) ? cov >= 1 : null,
+      vars: { v: Number.isFinite(cov) ? `${fmt(cov, 2)}×` : dash } },
+    { id: 'payout', key: 'safe.payout',
+      ok: Number.isFinite(dpr) ? dpr <= 80 : null,
+      vars: { v: fmtPct(dpr, 0) } },
+    { id: 'quality', key: 'safe.quality',
+      ok: Number.isFinite(pq) ? pq >= 70 : null,
+      vars: { v: fmtPct(pq, 0) } },
+    // 文案必须随实际情况变。写死成「连续分红 N 年且未断档」的下场是：
+    // 因断档而判否时，界面出现一个 ✗ 配一句肯定句，自相矛盾。
+    // 每一行都只陈述事实，判定交给前面那个 ✓/✗ 符号。
+    { id: 'streak', key: gap ? 'safe.streakGap' : 'safe.streak',
+      ok: years > 0 ? (years >= 3 && !gap) : null,
+      vars: { v: years } },
+    { id: 'trend', key: 'safe.trend',
+      ok: Number.isFinite(yoy) ? yoy > -20 : null,
+      vars: { v: fmtPctSigned(yoy, 0) } },
+  ];
+
+  const ran = checks.filter((c) => c.ok !== null);
+  const passed = ran.filter((c) => c.ok).length;
+  const base = { checks, passed, ran: ran.length };
+
+  if (ran.length < SAFETY_MIN_CHECKS) return { ...base, level: 'unknown' };
+
+  const veto = (Number.isFinite(cov) && cov < 1) || (Number.isFinite(pq) && pq < 0);
+  if (veto) return { ...base, level: 'fragile' };
+  if (passed === ran.length) return { ...base, level: 'solid' };
+  /**
+   * 非否决情形下，过半即 watch，不轻易说「靠不住」。
+   *
+   * 「分红根本没被挣出来」这两种硬伤已经由上面的一票否决兜住了；剩下三项
+   * （派息率、连续性、盈利趋势）说的是「有没有需要盯的地方」，不是
+   * 「这笔钱发不出来」。国电电力就是实例：现金覆盖 11.28×、派息率 64%、
+   * 扣非占比 101% 全过，只因历史断过档 + 净利同比 −23% 而丢两项 ——
+   * 把它说成「目前靠不住」是过度断言，"有需要盯的地方"才对得上证据。
+   */
+  if (passed * 2 >= ran.length) return { ...base, level: 'watch' };
+  return { ...base, level: 'fragile' };
+}
+
 /* ------------------------------ 分批建仓阶梯 ------------------------------ */
 
 /**
@@ -7057,6 +7210,39 @@ function viewQuality() {
     ? flags.map((f) => `<li class="fl-${f.level}"><span class="fi" aria-hidden="true">${f.level === 'critical' ? '⛔' : '⚠'}</span><span>${esc(t(f.key, f.vars))}</span></li>`).join('')
     : `<li class="fl-none"><span class="fi" aria-hidden="true">✓</span><span>${esc(t('flag.none'))}</span></li>`;
 
+  /**
+   * 判定 → 词条的显式映射。别写成 t(`safe.${level}`) —— 拼出来的 key
+   * 在源码里不以字面量出现，i18n 那条「死词条」护栏就永远扫不到它们，
+   * 于是这四条即使哪天没人用了也不会被发现。护栏拦下过一次，这是修法。
+   */
+  const SAFE_VERDICT_KEY = {
+    solid: 'safe.solid', watch: 'safe.watch',
+    fragile: 'safe.fragile', unknown: 'safe.unknown',
+  };
+
+  /**
+   * 分红可持续性体检。逐项列出，每项都带着那个可核对的数字 ——
+   * 结论必须能被追回到具体某个数，否则它就只是一句口号。
+   * 跑不了的检查照样列出来并写明「没有数据」，不悄悄少一行：
+   * 少一行会让用户以为只做了四项检查，而不知道有一项是缺数据。
+   */
+  const safety = dividendSafety(code);
+  const safeRows = safety.checks.map((c) => {
+    const state = c.ok === null ? 'na' : c.ok ? 'ok' : 'no';
+    const icon = c.ok === null ? '—' : c.ok ? '✓' : '✗';
+    const text = c.ok === null ? t('safe.na') : t(c.key, c.vars);
+    return `<li class="sf-${state}"><span class="si" aria-hidden="true">${icon}</span><span>${esc(text)}</span></li>`;
+  }).join('');
+  // 一票否决时把否决理由单列，否则用户会困惑「四项都通过了为什么是靠不住」
+  const vetoKey = safety.level === 'fragile'
+    ? (safety.checks.find((c) => c.id === 'cash' && c.ok === false) ? 'safe.vetoCash'
+      : safety.checks.find((c) => c.id === 'quality' && c.ok === false && profitQuality(code) < 0) ? 'safe.vetoDeduct'
+        : null)
+    : null;
+  const safeNote = safety.level === 'unknown'
+    ? `<p class="sf-note">${esc(t('safe.short', { n: safety.ran }))}</p>`
+    : vetoKey ? `<p class="sf-note">${esc(t(vetoKey))}</p>` : '';
+
   // 财务明细表
   const finRows = fin.slice(0, 8).map((f) => `<tr>
     <td>${esc(f.q || f.date)}</td>
@@ -7074,6 +7260,18 @@ function viewQuality() {
       ${secHead(t('qual.title'), stockName(stock))}
       ${stockPicker(code)}
       <div class="card card-pad"><div class="metrics">${metrics}</div></div>
+    </section>
+    <section>
+      ${secHead(t('safe.title'), t('safe.hint'))}
+      <div class="card card-pad">
+        <div class="sf-head">
+          <span class="sf-verdict sf-${safety.level}">${esc(t(SAFE_VERDICT_KEY[safety.level]))}</span>
+          ${safety.level === 'unknown' ? '' :
+            `<span class="sf-count">${esc(t('safe.count', { n: safety.passed, m: safety.ran }))}</span>`}
+        </div>
+        <ul class="sflist">${safeRows}</ul>
+        ${safeNote}
+      </div>
     </section>
     <section>
       ${secHead(t('flag.title'), t('flag.tip'))}
