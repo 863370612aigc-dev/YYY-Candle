@@ -229,6 +229,34 @@ function redFlags(code) {
   if (Number.isFinite(roe) && roe < 5) {
     out.push({ level: 'serious', key: 'flag.lowRoe', vars: { v: fmtPct(roe, 1) } });
   }
+
+  /**
+   * 现金覆盖不足：这一年的派息不是本期经营挣出来的。
+   *
+   * 派息率（上面那条 dprOver）只看利润，看不见这一层 —— 利润里塞满应收账款
+   * 时，派息率可以很好看，账上却没有钱可打。1.0 倍是「刚好够」，所以门槛
+   * 定在 1.0；资本开支大的年份偶尔低于 1 是正常的，因此级别给 serious
+   * 而不是 critical，让它排在「派息率超 100%」后面。
+   */
+  const cov = cashCoverage(code);
+  if (Number.isFinite(cov) && cov < 1) {
+    out.push({ level: 'serious', key: 'flag.cashShort', vars: { v: fmt(cov, 2) } });
+  }
+
+  /**
+   * 利润含金量低：高股息是靠一次性收益撑起来的。
+   *
+   * 扣非为负单列 —— 那是「主业其实在亏，全靠补贴和卖资产」，
+   * 和「主业赚钱、只是掺了点一次性收益」不是一个量级的问题。
+   * 70% 这条线不是行业标准，是个提醒阈值：三成以上利润来自非经常性
+   * 损益时，值得回头看一眼那笔钱是什么。
+   */
+  const pq = profitQuality(code);
+  if (Number.isFinite(pq) && pq < 0) {
+    out.push({ level: 'critical', key: 'flag.deductNeg', vars: { v: fmtPct(pq, 0) } });
+  } else if (Number.isFinite(pq) && pq < 70) {
+    out.push({ level: 'warning', key: 'flag.lowQuality', vars: { v: fmtPct(pq, 0) } });
+  }
   return out;
 }
 

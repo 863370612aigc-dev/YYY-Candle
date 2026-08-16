@@ -229,12 +229,32 @@ function viewQuality() {
   const roeA = annualizedRoe(code);
   const years = consecutiveDividendYears(code);
 
+  const cov = cashCoverage(code);
+  const pq = profitQuality(code);
+
   const metrics = [
     metric({ k: t('qual.roe'), v: fmtPct(roeA, 2), s: latest?.q || '', cls: roeA >= 12 ? 'down' : roeA < 5 ? 'up' : '' }),
+    metric({ k: t('qual.grossMargin'), v: fmtPct(latest?.grossMargin, 1) }),
     metric({ k: t('qual.profitYoY'), v: deltaHtml(latest?.profitYoY, { digits: 1 }) }),
     metric({ k: t('qual.revYoY'), v: deltaHtml(latest?.revYoY, { digits: 1 }) }),
+    // 环比补在同比旁边：同比看「比去年这时候好没好」，环比看「最近一个季度
+    // 是在加速还是在掉头」。只有同比时，连续两季的恶化会被一个还不错的
+    // 同比数字盖住
+    metric({ k: t('qual.profitQoQ'), v: deltaHtml(latest?.profitQoQ, { digits: 1 }) }),
+    metric({ k: t('qual.revQoQ'), v: deltaHtml(latest?.revQoQ, { digits: 1 }) }),
     metric({ k: t('div.dpr'), v: fmtPct(dpr, 1), cls: dpr > 100 ? 'up' : '', tip: t('div.dprTip') }),
+    // 这两个是本次补的主角：派息率只回答「赚的够不够分」，
+    // 覆盖倍数回答「手里的现金够不够分」，含金量回答「赚的是不是真的」
+    metric({
+      k: t('qual.cashCover'), v: Number.isFinite(cov) ? `${fmt(cov, 2)}×` : dash,
+      cls: cov < 1 ? 'up' : cov >= 1.5 ? 'down' : '', tip: t('qual.cashCoverTip'),
+    }),
+    metric({
+      k: t('qual.profitQuality'), v: fmtPct(pq, 0),
+      cls: pq < 0 ? 'up' : pq < 70 ? 'up' : '', tip: t('qual.profitQualityTip'),
+    }),
     metric({ k: t('qual.eps'), v: fmt(epsTTM(code), 3) }),
+    metric({ k: t('qual.deductEps'), v: fmt(ttmOf(code, 'deductEps'), 3), tip: t('qual.deductEpsTip') }),
     metric({ k: t('qual.bps'), v: fmt(latest?.bps, 2) }),
     metric({ k: t('div.years'), v: `${years}${t('unit.year')}` }),
   ].join('');

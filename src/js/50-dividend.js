@@ -185,20 +185,33 @@ function afterTaxYield(grossPct, tierId = State.taxTier, code = null) {
  * 拼接：TTM = 上一年年报 + 最新累计 − 去年同期累计
  * 若最新一期本身是年报，直接取用。
  */
-function epsTTM(code) {
-  const fin = (State.data.financials[code] || []).filter((f) => f.date && Number.isFinite(f.eps));
+/**
+ * 把「年初至今累计」的某个字段折成 TTM。
+ *
+ * 东财这张表给的全是累计值：一季报是 Q1，半年报是 Q1+Q2 …… 直接拿来当
+ * 全年会严重低估，拿上年年报冒充今年又忽略了本期变化。标准算法是
+ * 「上年年报 + 本期累计 − 去年同期累计」，拼不齐时退回上年年报。
+ *
+ * 原来这段写死在 eps 上。每股经营现金流、扣非每股收益是同一种累计口径，
+ * 必须走同一套换算 —— 各写一遍的下场是三个字段三种口径，而且只有一个
+ * 有测试。参数化之后，epsTTM 既有的断言同时也在守着另外两个。
+ */
+function ttmOf(code, field) {
+  const fin = (State.data.financials[code] || []).filter((f) => f.date && Number.isFinite(f[field]));
   if (!fin.length) return null;
 
   const latest = fin[0];
   const mmdd = latest.date.slice(5);
-  if (mmdd === '12-31') return latest.eps;
+  if (mmdd === '12-31') return latest[field];
 
   const year = +latest.date.slice(0, 4);
   const lastAnnual = fin.find((f) => f.date === `${year - 1}-12-31`);
   const yearAgo = fin.find((f) => f.date === `${year - 1}-${mmdd}`);
-  if (lastAnnual && yearAgo) return lastAnnual.eps + latest.eps - yearAgo.eps;
-  return lastAnnual ? lastAnnual.eps : latest.eps;
+  if (lastAnnual && yearAgo) return lastAnnual[field] + latest[field] - yearAgo[field];
+  return lastAnnual ? lastAnnual[field] : latest[field];
 }
+
+function epsTTM(code) { return ttmOf(code, 'eps'); }
 
 /** 派息率 DPR = 每股派息 / EPS(TTM)，超过 100% 不可持续 */
 function payoutRatio(code) {
@@ -206,6 +219,41 @@ function payoutRatio(code) {
   const eps = epsTTM(code);
   if (!active || !Number.isFinite(eps) || eps <= 0) return null;
   return (active / eps) * 100;
+}
+
+/**
+ * 现金分红覆盖倍数 = 每股经营现金流(TTM) ÷ 每股派息。
+ *
+ * 派息率只回答「赚的够不够分」，这个数回答「手里的现金够不够分」——
+ * 分红是拿现金发的，不是拿账面利润发的。两者可以差很远：应收账款堆出来
+ * 的利润不能用来打款，而折旧摊销压低了利润却不花现金。
+ *
+ * 低于 1 意味着这一年的派息不是本期经营挣出来的，得动用存量现金、
+ * 卖资产或者借钱。偶尔一年可以（大额资本开支年份很常见），连续低于 1
+ * 才是真问题 —— 所以这里只给数，判定交给红旗那一层。
+ */
+function cashCoverage(code) {
+  const { active } = dividendBases(code);
+  const ocf = ttmOf(code, 'ocfps');
+  if (!Number.isFinite(active) || active <= 0 || !Number.isFinite(ocf)) return null;
+  return ocf / active;
+}
+
+/**
+ * 利润含金量 = 扣非每股收益(TTM) ÷ 每股收益(TTM) × 100%。
+ *
+ * 差额是卖资产、政府补贴、公允价值变动这类一次性收益。它们不会每年都来，
+ * 靠它们撑起来的高股息正是股息陷阱最常见的入口：今年 EPS 好看、派息率
+ * 也不高，明年一次性收益没了，分红就得砍。
+ *
+ * 扣非可能为负（主业亏损、全靠补贴），此时返回负数而不是 null ——
+ * 那种情况恰恰最该被看见。
+ */
+function profitQuality(code) {
+  const eps = ttmOf(code, 'eps');
+  const deduct = ttmOf(code, 'deductEps');
+  if (!Number.isFinite(eps) || eps <= 0 || !Number.isFinite(deduct)) return null;
+  return (deduct / eps) * 100;
 }
 
 /* ------------------------------ 分红连续性 ------------------------------ */

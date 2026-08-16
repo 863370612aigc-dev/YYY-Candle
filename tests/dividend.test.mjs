@@ -237,3 +237,65 @@ test('meetsAnyTier：跟着这只票自己的档位走，不是写死的 4%', ()
   app.State.tiers['sh600007'] = [9, 8, 7];    // 自定义档位，最低 7%
   assert.equal(app.meetsAnyTier('sh600007'), false, '4.5% 够不着自定义的最低档 7%');
 });
+
+/* ============================================================
+   现金覆盖 / 利润含金量
+   ------------------------------------------------------------
+   派息率只回答「赚的够不够分」。这两个补上另外两问：
+   现金够不够分（分红是拿现金发的），以及赚的是不是真的（一次性收益不复现）。
+   两者都吃「年初至今累计」口径，必须走 ttmOf 那套换算 —— 直接拿半年报的
+   累计值当全年，覆盖倍数会腰斩，红旗就会误报。
+   ============================================================ */
+
+test('ttmOf：季报场景下按「上年年报 + 本期 − 去年同期」折算，任意字段通用', () => {
+  const app = loadApp();
+  app.State.data.financials.sh600519 = [
+    { date: '2026-06-30', q: '2026中报', eps: 20, ocfps: 30 },
+    { date: '2025-12-31', q: '2025年报', eps: 60, ocfps: 90 },
+    { date: '2025-06-30', q: '2025中报', eps: 18, ocfps: 25 },
+  ];
+  // 60 + 20 − 18 = 62；现金流同理 90 + 30 − 25 = 95
+  assert.equal(app.ttmOf('sh600519', 'eps'), 62);
+  assert.equal(app.ttmOf('sh600519', 'ocfps'), 95);
+});
+
+test('cashCoverage：覆盖倍数 = 每股经营现金流TTM ÷ 每股派息', () => {
+  const app = loadApp();
+  app.State.watchlist = [{ code: 'sh600519', zh: '贵州茅台', dps: 20 }];
+  app.State.data.financials.sh600519 = [{ date: '2025-12-31', q: '2025年报', eps: 60, ocfps: 50 }];
+  // 50 / 20 = 2.5 倍
+  assert.equal(app.cashCoverage('sh600519'), 2.5);
+});
+
+test('cashCoverage：没有现金流字段时返回 null，不拿 0 冒充', () => {
+  const app = loadApp();
+  app.State.watchlist = [{ code: 'sh600519', zh: '贵州茅台', dps: 20 }];
+  // 旧缓存里的记录就长这样——没有 ocfps。返回 0 会让红旗误报「现金不足」
+  app.State.data.financials.sh600519 = [{ date: '2025-12-31', q: '2025年报', eps: 60 }];
+  assert.equal(app.cashCoverage('sh600519'), null);
+});
+
+test('profitQuality：扣非占比 = 扣非EPS ÷ EPS', () => {
+  const app = loadApp();
+  app.State.data.financials.sh600519 = [
+    { date: '2025-12-31', q: '2025年报', eps: 10, deductEps: 8 },
+  ];
+  assert.equal(app.profitQuality('sh600519'), 80);
+});
+
+test('profitQuality：扣非为负时返回负数，不吞成 null——那种情况最该被看见', () => {
+  const app = loadApp();
+  app.State.data.financials.sh600519 = [
+    { date: '2025-12-31', q: '2025年报', eps: 10, deductEps: -2 },
+  ];
+  // 主业在亏，账面利润全靠补贴和卖资产撑着
+  assert.equal(app.profitQuality('sh600519'), -20);
+});
+
+test('profitQuality：EPS ≤ 0 时返回 null——分母无意义，比例算出来是噪音', () => {
+  const app = loadApp();
+  app.State.data.financials.sh600519 = [
+    { date: '2025-12-31', q: '2025年报', eps: -5, deductEps: -8 },
+  ];
+  assert.equal(app.profitQuality('sh600519'), null);
+});

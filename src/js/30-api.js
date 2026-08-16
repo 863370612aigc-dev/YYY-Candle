@@ -681,13 +681,17 @@ async function splitByMarket(codes, fetchA, fetchHk, label) {
 async function fetchFinancials(codes) {
   if (!codes.length) return {};
   return fetchEmByCode(codes, {
-    ns: 'fin1',
+    // ns 从 fin1 升到 fin2：这一版多要了 6 列。不升的话，旧缓存里那些
+    // 没有新字段的记录会在未来 12 小时里安静地让「现金覆盖」「利润含金量」
+    // 全线显示为空 —— 又是一个不报错、只是数字没了的故障。
+    ns: 'fin2',
     ttl: CFG.ttl.financial,
     chunkSize: CFG.em.financialChunk,
     run: async (chunk) => {
       const rows = await emReport(
         'RPT_LICO_FN_CPD',
-        'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
+        'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT,'
+        + 'DEDUCT_BASIC_EPS,MGJYXJJE,XSMLL,YSHZ,SJLHZ,BOARD_NAME',
         inList(chunk),
         { pageSize: CFG.em.maxRows, sort: 'REPORTDATE', sortType: -1 },
       );
@@ -705,6 +709,14 @@ async function fetchFinancials(codes) {
         profitYoY: r.SJLTZ ?? null,        // 净利同比 %
         revenue: r.TOTAL_OPERATE_INCOME ?? null,
         profit: r.PARENT_NETPROFIT ?? null,
+        // 以下六个是 2026-08 补取的。这张表一共 37 列，之前只映射了 12 列，
+        // 剩下的不是拿不到，是从没有人去要 —— 跟当初「今日行情」那批字段一样。
+        deductEps: r.DEDUCT_BASIC_EPS ?? null,   // 扣非每股收益（累计）
+        ocfps: r.MGJYXJJE ?? null,               // 每股经营现金流（累计）
+        grossMargin: r.XSMLL ?? null,            // 销售毛利率 %
+        revQoQ: r.YSHZ ?? null,                  // 营收环比 %
+        profitQoQ: r.SJLHZ ?? null,              // 净利环比 %
+        board: r.BOARD_NAME || '',               // 所属行业（如「白酒Ⅱ」）
       }));
       for (const c of chunk) out[c].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       return out;

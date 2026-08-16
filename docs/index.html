@@ -1846,7 +1846,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-16 08:20:52</span>
+      <span class="build" title="build time">2026-08-16 08:52:28</span>
     </p>
   </div>
 </footer>
@@ -2218,6 +2218,9 @@ const I18N = {
     'flag.passive': '近一年跌 {p}，当前高股息很可能是「被动高股息」',
     'flag.overEstimate': '手工派息比接口实算高 {pct}%，股息率被高估',
     'flag.lowRoe': '年化 ROE 仅 {v}，资本回报偏低',
+    'flag.cashShort': '每股经营现金流只够覆盖派息 {v} 倍，这笔分红不是本期经营挣出来的',
+    'flag.lowQuality': '扣非利润仅占净利 {v}，高股息有相当部分靠一次性收益撑着',
+    'flag.deductNeg': '扣非后每股收益为负（占比 {v}），主业实际在亏，分红全靠非经常性损益',
 
     'dash.indices': '大盘温度',
     'dash.portfolio': '组合概览',
@@ -2294,6 +2297,15 @@ const I18N = {
     'qual.profitYoY': '净利同比',
     'qual.eps': '每股收益 TTM',
     'qual.bps': '每股净资产',
+    'qual.grossMargin': '销售毛利率',
+    'qual.revQoQ': '营收环比',
+    'qual.profitQoQ': '净利环比',
+    'qual.cashCover': '现金分红覆盖',
+    'qual.cashCoverTip': '每股经营现金流 ÷ 每股派息。分红是拿现金发的，不是拿利润发的 —— 派息率只回答「赚的够不够分」，这个数回答「手里的现金够不够分」。低于 1 倍说明这一年的派息不是本期经营挣出来的，需动用存量现金、卖资产或举债。',
+    'qual.profitQuality': '利润含金量',
+    'qual.profitQualityTip': '扣非每股收益 ÷ 每股收益。差额是卖资产、政府补贴、公允价值变动这类一次性收益，它们不会每年都来。靠它们撑起来的高股息是股息陷阱最常见的入口。',
+    'qual.deductEps': '扣非每股收益 TTM',
+    'qual.deductEpsTip': '剔除非经常性损益后的每股收益。与「每股收益 TTM」的差额，就是这家公司这一年靠主业以外赚到的钱。',
     'qual.trend': '近八期趋势',
     'qual.detail': '财务明细',
     'qual.period': '报告期',
@@ -2580,6 +2592,9 @@ const I18N = {
     'flag.passive': 'Down {p} over the past year — the high yield is likely passive, not earned',
     'flag.overEstimate': 'Manual dividend runs {pct}% above the computed figure — the yield is overstated',
     'flag.lowRoe': 'Annualised ROE only {v} — weak return on capital',
+    'flag.cashShort': 'Operating cash flow per share covers the payout just {v}× — this dividend was not earned by this period’s operations',
+    'flag.lowQuality': 'Recurring profit is only {v} of net profit — a sizeable part of this yield rests on one-off gains',
+    'flag.deductNeg': 'EPS excluding non-recurring items is negative ({v} of net profit) — the core business is losing money and the dividend rests entirely on one-off gains',
 
     'dash.indices': 'Market temperature',
     'dash.portfolio': 'Portfolio',
@@ -2656,6 +2671,15 @@ const I18N = {
     'qual.profitYoY': 'Net profit YoY',
     'qual.eps': 'EPS TTM',
     'qual.bps': 'Book value / share',
+    'qual.grossMargin': 'Gross margin',
+    'qual.revQoQ': 'Revenue QoQ',
+    'qual.profitQoQ': 'Net profit QoQ',
+    'qual.cashCover': 'Cash dividend cover',
+    'qual.cashCoverTip': 'Operating cash flow per share ÷ dividend per share. Dividends are paid in cash, not in accounting profit — the payout ratio asks whether earnings cover the dividend, this asks whether the cash does. Below 1× the year’s payout was not earned by current operations and must come from existing cash, asset sales or borrowing.',
+    'qual.profitQuality': 'Recurring-profit share',
+    'qual.profitQualityTip': 'EPS excluding non-recurring items ÷ basic EPS. The gap is asset sales, government grants and fair-value swings — none of which recur reliably. A high yield resting on them is the most common entry point to a dividend trap.',
+    'qual.deductEps': 'Recurring EPS TTM',
+    'qual.deductEpsTip': 'Earnings per share with non-recurring items stripped out. The gap versus basic EPS is what the company earned outside its core business this year.',
     'qual.trend': 'Last eight periods',
     'qual.detail': 'Financial detail',
     'qual.period': 'Period',
@@ -3695,13 +3719,17 @@ async function splitByMarket(codes, fetchA, fetchHk, label) {
 async function fetchFinancials(codes) {
   if (!codes.length) return {};
   return fetchEmByCode(codes, {
-    ns: 'fin1',
+    // ns 从 fin1 升到 fin2：这一版多要了 6 列。不升的话，旧缓存里那些
+    // 没有新字段的记录会在未来 12 小时里安静地让「现金覆盖」「利润含金量」
+    // 全线显示为空 —— 又是一个不报错、只是数字没了的故障。
+    ns: 'fin2',
     ttl: CFG.ttl.financial,
     chunkSize: CFG.em.financialChunk,
     run: async (chunk) => {
       const rows = await emReport(
         'RPT_LICO_FN_CPD',
-        'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT',
+        'SECURITY_CODE,SECURITY_NAME_ABBR,REPORTDATE,QDATE,NOTICE_DATE,BASIC_EPS,BPS,WEIGHTAVG_ROE,YSTZ,SJLTZ,TOTAL_OPERATE_INCOME,PARENT_NETPROFIT,'
+        + 'DEDUCT_BASIC_EPS,MGJYXJJE,XSMLL,YSHZ,SJLHZ,BOARD_NAME',
         inList(chunk),
         { pageSize: CFG.em.maxRows, sort: 'REPORTDATE', sortType: -1 },
       );
@@ -3719,6 +3747,14 @@ async function fetchFinancials(codes) {
         profitYoY: r.SJLTZ ?? null,        // 净利同比 %
         revenue: r.TOTAL_OPERATE_INCOME ?? null,
         profit: r.PARENT_NETPROFIT ?? null,
+        // 以下六个是 2026-08 补取的。这张表一共 37 列，之前只映射了 12 列，
+        // 剩下的不是拿不到，是从没有人去要 —— 跟当初「今日行情」那批字段一样。
+        deductEps: r.DEDUCT_BASIC_EPS ?? null,   // 扣非每股收益（累计）
+        ocfps: r.MGJYXJJE ?? null,               // 每股经营现金流（累计）
+        grossMargin: r.XSMLL ?? null,            // 销售毛利率 %
+        revQoQ: r.YSHZ ?? null,                  // 营收环比 %
+        profitQoQ: r.SJLHZ ?? null,              // 净利环比 %
+        board: r.BOARD_NAME || '',               // 所属行业（如「白酒Ⅱ」）
       }));
       for (const c of chunk) out[c].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       return out;
@@ -4589,20 +4625,33 @@ function afterTaxYield(grossPct, tierId = State.taxTier, code = null) {
  * 拼接：TTM = 上一年年报 + 最新累计 − 去年同期累计
  * 若最新一期本身是年报，直接取用。
  */
-function epsTTM(code) {
-  const fin = (State.data.financials[code] || []).filter((f) => f.date && Number.isFinite(f.eps));
+/**
+ * 把「年初至今累计」的某个字段折成 TTM。
+ *
+ * 东财这张表给的全是累计值：一季报是 Q1，半年报是 Q1+Q2 …… 直接拿来当
+ * 全年会严重低估，拿上年年报冒充今年又忽略了本期变化。标准算法是
+ * 「上年年报 + 本期累计 − 去年同期累计」，拼不齐时退回上年年报。
+ *
+ * 原来这段写死在 eps 上。每股经营现金流、扣非每股收益是同一种累计口径，
+ * 必须走同一套换算 —— 各写一遍的下场是三个字段三种口径，而且只有一个
+ * 有测试。参数化之后，epsTTM 既有的断言同时也在守着另外两个。
+ */
+function ttmOf(code, field) {
+  const fin = (State.data.financials[code] || []).filter((f) => f.date && Number.isFinite(f[field]));
   if (!fin.length) return null;
 
   const latest = fin[0];
   const mmdd = latest.date.slice(5);
-  if (mmdd === '12-31') return latest.eps;
+  if (mmdd === '12-31') return latest[field];
 
   const year = +latest.date.slice(0, 4);
   const lastAnnual = fin.find((f) => f.date === `${year - 1}-12-31`);
   const yearAgo = fin.find((f) => f.date === `${year - 1}-${mmdd}`);
-  if (lastAnnual && yearAgo) return lastAnnual.eps + latest.eps - yearAgo.eps;
-  return lastAnnual ? lastAnnual.eps : latest.eps;
+  if (lastAnnual && yearAgo) return lastAnnual[field] + latest[field] - yearAgo[field];
+  return lastAnnual ? lastAnnual[field] : latest[field];
 }
+
+function epsTTM(code) { return ttmOf(code, 'eps'); }
 
 /** 派息率 DPR = 每股派息 / EPS(TTM)，超过 100% 不可持续 */
 function payoutRatio(code) {
@@ -4610,6 +4659,41 @@ function payoutRatio(code) {
   const eps = epsTTM(code);
   if (!active || !Number.isFinite(eps) || eps <= 0) return null;
   return (active / eps) * 100;
+}
+
+/**
+ * 现金分红覆盖倍数 = 每股经营现金流(TTM) ÷ 每股派息。
+ *
+ * 派息率只回答「赚的够不够分」，这个数回答「手里的现金够不够分」——
+ * 分红是拿现金发的，不是拿账面利润发的。两者可以差很远：应收账款堆出来
+ * 的利润不能用来打款，而折旧摊销压低了利润却不花现金。
+ *
+ * 低于 1 意味着这一年的派息不是本期经营挣出来的，得动用存量现金、
+ * 卖资产或者借钱。偶尔一年可以（大额资本开支年份很常见），连续低于 1
+ * 才是真问题 —— 所以这里只给数，判定交给红旗那一层。
+ */
+function cashCoverage(code) {
+  const { active } = dividendBases(code);
+  const ocf = ttmOf(code, 'ocfps');
+  if (!Number.isFinite(active) || active <= 0 || !Number.isFinite(ocf)) return null;
+  return ocf / active;
+}
+
+/**
+ * 利润含金量 = 扣非每股收益(TTM) ÷ 每股收益(TTM) × 100%。
+ *
+ * 差额是卖资产、政府补贴、公允价值变动这类一次性收益。它们不会每年都来，
+ * 靠它们撑起来的高股息正是股息陷阱最常见的入口：今年 EPS 好看、派息率
+ * 也不高，明年一次性收益没了，分红就得砍。
+ *
+ * 扣非可能为负（主业亏损、全靠补贴），此时返回负数而不是 null ——
+ * 那种情况恰恰最该被看见。
+ */
+function profitQuality(code) {
+  const eps = ttmOf(code, 'eps');
+  const deduct = ttmOf(code, 'deductEps');
+  if (!Number.isFinite(eps) || eps <= 0 || !Number.isFinite(deduct)) return null;
+  return (deduct / eps) * 100;
 }
 
 /* ------------------------------ 分红连续性 ------------------------------ */
@@ -5207,6 +5291,34 @@ function redFlags(code) {
   const roe = annualizedRoe(code);
   if (Number.isFinite(roe) && roe < 5) {
     out.push({ level: 'serious', key: 'flag.lowRoe', vars: { v: fmtPct(roe, 1) } });
+  }
+
+  /**
+   * 现金覆盖不足：这一年的派息不是本期经营挣出来的。
+   *
+   * 派息率（上面那条 dprOver）只看利润，看不见这一层 —— 利润里塞满应收账款
+   * 时，派息率可以很好看，账上却没有钱可打。1.0 倍是「刚好够」，所以门槛
+   * 定在 1.0；资本开支大的年份偶尔低于 1 是正常的，因此级别给 serious
+   * 而不是 critical，让它排在「派息率超 100%」后面。
+   */
+  const cov = cashCoverage(code);
+  if (Number.isFinite(cov) && cov < 1) {
+    out.push({ level: 'serious', key: 'flag.cashShort', vars: { v: fmt(cov, 2) } });
+  }
+
+  /**
+   * 利润含金量低：高股息是靠一次性收益撑起来的。
+   *
+   * 扣非为负单列 —— 那是「主业其实在亏，全靠补贴和卖资产」，
+   * 和「主业赚钱、只是掺了点一次性收益」不是一个量级的问题。
+   * 70% 这条线不是行业标准，是个提醒阈值：三成以上利润来自非经常性
+   * 损益时，值得回头看一眼那笔钱是什么。
+   */
+  const pq = profitQuality(code);
+  if (Number.isFinite(pq) && pq < 0) {
+    out.push({ level: 'critical', key: 'flag.deductNeg', vars: { v: fmtPct(pq, 0) } });
+  } else if (Number.isFinite(pq) && pq < 70) {
+    out.push({ level: 'warning', key: 'flag.lowQuality', vars: { v: fmtPct(pq, 0) } });
   }
   return out;
 }
@@ -6897,12 +7009,32 @@ function viewQuality() {
   const roeA = annualizedRoe(code);
   const years = consecutiveDividendYears(code);
 
+  const cov = cashCoverage(code);
+  const pq = profitQuality(code);
+
   const metrics = [
     metric({ k: t('qual.roe'), v: fmtPct(roeA, 2), s: latest?.q || '', cls: roeA >= 12 ? 'down' : roeA < 5 ? 'up' : '' }),
+    metric({ k: t('qual.grossMargin'), v: fmtPct(latest?.grossMargin, 1) }),
     metric({ k: t('qual.profitYoY'), v: deltaHtml(latest?.profitYoY, { digits: 1 }) }),
     metric({ k: t('qual.revYoY'), v: deltaHtml(latest?.revYoY, { digits: 1 }) }),
+    // 环比补在同比旁边：同比看「比去年这时候好没好」，环比看「最近一个季度
+    // 是在加速还是在掉头」。只有同比时，连续两季的恶化会被一个还不错的
+    // 同比数字盖住
+    metric({ k: t('qual.profitQoQ'), v: deltaHtml(latest?.profitQoQ, { digits: 1 }) }),
+    metric({ k: t('qual.revQoQ'), v: deltaHtml(latest?.revQoQ, { digits: 1 }) }),
     metric({ k: t('div.dpr'), v: fmtPct(dpr, 1), cls: dpr > 100 ? 'up' : '', tip: t('div.dprTip') }),
+    // 这两个是本次补的主角：派息率只回答「赚的够不够分」，
+    // 覆盖倍数回答「手里的现金够不够分」，含金量回答「赚的是不是真的」
+    metric({
+      k: t('qual.cashCover'), v: Number.isFinite(cov) ? `${fmt(cov, 2)}×` : dash,
+      cls: cov < 1 ? 'up' : cov >= 1.5 ? 'down' : '', tip: t('qual.cashCoverTip'),
+    }),
+    metric({
+      k: t('qual.profitQuality'), v: fmtPct(pq, 0),
+      cls: pq < 0 ? 'up' : pq < 70 ? 'up' : '', tip: t('qual.profitQualityTip'),
+    }),
     metric({ k: t('qual.eps'), v: fmt(epsTTM(code), 3) }),
+    metric({ k: t('qual.deductEps'), v: fmt(ttmOf(code, 'deductEps'), 3), tip: t('qual.deductEpsTip') }),
     metric({ k: t('qual.bps'), v: fmt(latest?.bps, 2) }),
     metric({ k: t('div.years'), v: `${years}${t('unit.year')}` }),
   ].join('');
