@@ -636,14 +636,17 @@ svg { display: block; }
 .btn:active { transform: translateY(.5px); }
 .btn[disabled] { opacity: .45; pointer-events: none; }
 
+/* 主按钮：酒绿底压黑字。深色面上这是全屏最亮的一块，hover 时靠外发光
+   再推一档 —— 真黑底上"更亮"比"更深"更能表达可按，加深等于消失。 */
 .btn-primary {
   color: var(--accent-ink); background: var(--accent);
-  box-shadow: 0 1px 3px var(--accent-wash), inset 0 0 0 1px transparent;
+  font-weight: 620;
+  box-shadow: 0 0 0 1px var(--accent), 0 0 14px -4px var(--accent-glow);
 }
 .btn-primary:hover {
   color: var(--accent-ink);
-  background: color-mix(in srgb, var(--accent) 88%, white);
-  box-shadow: 0 2px 10px var(--accent-wash);
+  background: color-mix(in srgb, var(--accent) 86%, white);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 22px -4px var(--accent-glow);
 }
 .btn-icon { width: 32px; height: 32px; padding: 0; flex: none; }
 .btn-sm { padding: 3px 9px; font-size: var(--fs-xs); border-radius: var(--r-sm); }
@@ -759,16 +762,26 @@ svg { display: block; }
 /* ============================ 输入 ============================ */
 .field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .field > label { font-size: var(--fs-xxs); color: var(--ink-3); letter-spacing: .03em; }
+/* 输入框里几乎全是要手输的数字（派息、实时价、股数、成本、档位），
+   所以直接上等宽字体而不只是等宽数字 —— 边打边核对时，跟旁边表格里的
+   数字能逐位对齐。 */
 .input {
   padding: 5px 9px; border-radius: var(--r-sm);
   background: var(--sunken); color: var(--ink);
   border: 1px solid var(--line);
+  font-family: var(--font-mono);
   font-size: var(--fs-sm); font-variant-numeric: tabular-nums;
   min-width: 0; width: 100%;
-  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease);
 }
 .input:hover { border-color: var(--line-strong); }
-.input:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+/* 聚焦时除了换边色再加一圈很淡的光晕：真黑底上 1px 边色变化太不显眼，
+   而这个框正在承接键盘输入，必须一眼看得出焦点在哪 */
+.input:focus {
+  outline: none; border-color: var(--accent); background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
 .input.is-manual { border-color: var(--accent); background: var(--accent-wash); }
 .input::-webkit-outer-spin-button, .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .input[type="number"] { -moz-appearance: textfield; }
@@ -783,11 +796,19 @@ svg { display: block; }
 }
 .tbl th {
   font-size: var(--fs-xxs); font-weight: 600; color: var(--ink-3);
-  letter-spacing: .04em; text-transform: uppercase;
+  letter-spacing: .07em; text-transform: uppercase;
   position: sticky; top: 0; background: var(--raised); z-index: 1;
+  /* 表头下压一条实线，与行间的淡线拉开层级 —— 硬边是这套风格的骨架 */
+  border-bottom: 1px solid var(--line-strong);
 }
 .tbl th:first-child, .tbl td:first-child { text-align: left; }
+/* 数值列一律等宽。表格是整个工作台读数最密的地方，列不对齐就得逐行重新对焦 */
+.tbl td { font-family: var(--font-mono); }
+.tbl td:first-child { font-family: var(--font-sans); }
+/* hover 行：左侧一道品牌色标记，比整行变底色更轻、也更准确地指出"这一行"。
+   用 box-shadow 内描边而不是 border，避免撑开行高导致整表跳动。 */
 .tbl tbody tr:hover td { background: var(--line-2); }
+.tbl tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
 .tbl tbody tr:last-child td { border-bottom: 0; }
 
 /* ============================ 提示气泡 ============================ */
@@ -1914,7 +1935,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-16 16:17:10</span>
+      <span class="build" title="build time">2026-08-16 16:20:53</span>
     </p>
   </div>
 </footer>
