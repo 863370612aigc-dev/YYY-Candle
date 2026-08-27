@@ -175,3 +175,47 @@ test('动态 href 只允许存在于已上白名单的那一处', () => {
     `动态 href 的数量变了（现在 ${hits.length} 处）。新增的那处地址是哪来的？` +
     `可信吗？确认过就把这个数字改掉：\n${hits.map((h) => `${h.file}  ${h.snippet}`).join('\n')}`);
 });
+
+/**
+ * 晨报「停在几天前」。
+ *
+ * 这一页的内容由另一个项目每天推过来，推送断了这边不会报错，只是日期不动。
+ * 2026-08-13 到 08-27 就这么停了十四天没人发现 —— 邮件照发、CI 全绿，
+ * 只有这一页悄悄停住。所以天数必须算得出来、并且写在界面上。
+ */
+// 带上 50-dividend.js 不是为了分红逻辑：daysFromToday 用的常量 DAY 定义在那里，
+// 浏览器里所有脚本都加载完才会有人调用它，沙箱里得把这条依赖补齐
+const BRIEF_JS = ['00-config.js', '10-i18n.js', '20-store.js', '45-utils.js', '50-dividend.js', '78-view-brief.js'];
+
+/** 相对今天偏移 n 天的 `YYYY-MM-DD`，按 UTC 取——与 daysFromToday 同一口径 */
+function isoOffsetDays(n) {
+  return new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+}
+
+test('briefAgeDays：今天的晨报是 0 天，不是 null', () => {
+  const { briefAgeDays } = loadApp(BRIEF_JS);
+  assert.equal(briefAgeDays(isoOffsetDays(0)), 0);
+});
+
+test('briefAgeDays：停更十四天要算得出十四天', () => {
+  const { briefAgeDays } = loadApp(BRIEF_JS);
+  assert.equal(briefAgeDays(isoOffsetDays(-14)), 14);
+});
+
+test('briefAgeDays：退到 generatedAt 时带着时分秒时区，仍要算出天数而不是 NaN', () => {
+  const { briefAgeDays } = loadApp(BRIEF_JS);
+  // date 缺失时代码会退用 generatedAt，它长这样：2026-08-13T12:15:01+08:00
+  assert.equal(briefAgeDays(`${isoOffsetDays(-3)}T12:15:01+08:00`), 3);
+});
+
+test('briefAgeDays：日期落在未来说明上游有问题，返回 null 而不是负数', () => {
+  const { briefAgeDays } = loadApp(BRIEF_JS);
+  assert.equal(briefAgeDays(isoOffsetDays(5)), null);
+});
+
+test('briefAgeDays：认不出来的日期一律 null——宁可不显示，也不显示一个错天数', () => {
+  const { briefAgeDays } = loadApp(BRIEF_JS);
+  for (const bad of ['', null, undefined, '昨天', '2026/08/13', '20260813']) {
+    assert.equal(briefAgeDays(bad), null, `不该认这个：${String(bad)}`);
+  }
+});

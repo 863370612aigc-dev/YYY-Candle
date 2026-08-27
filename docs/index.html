@@ -1889,6 +1889,22 @@ svg { display: block; }
 .brief-bar .lab { white-space: nowrap; }
 .brief-bar code { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-2); }
 .brief-bar .spacer { flex: 1; }
+/* 这一页有多旧。日期本身不够——得直接写「N 天前」，
+   否则停更十四天这种事只能靠人自己去减两个日期 */
+.brief-age {
+  font-family: var(--font-mono); font-size: var(--fs-xxs);
+  color: var(--ink-3); white-space: nowrap;
+}
+.brief-age.is-stale { color: var(--st-warning); font-weight: 600; }
+/* 停更横幅。沿用全局行情陈旧横幅的配色，同一类问题长同一个样 */
+.brief-stale {
+  display: flex; align-items: flex-start; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-4);
+  font-size: var(--fs-xs); line-height: 1.7; color: var(--st-warning);
+  background: var(--unmet-wash);
+  border: 1px solid var(--unmet-edge);
+}
+
 /* 核心结论：一天里最该先读的一段，字号与行距都放宽 */
 .brief-lead {
   font-size: var(--fs-lg); line-height: 1.75; color: var(--ink);
@@ -1974,7 +1990,7 @@ a.bi-text:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <span data-i18n="foot.sources">数据来源</span>:
       <span class="src">腾讯财经 qt.gtimg.cn</span>
       <span class="src">东方财富 datacenter</span>
-      <span class="build" title="build time">2026-08-16 16:25:16</span>
+      <span class="build" title="build time">2026-08-27 03:33:02</span>
     </p>
   </div>
 </footer>
@@ -2214,6 +2230,9 @@ const I18N = {
     'brief.stocks': '晨报点名的标的',
     'brief.stocksHint': '在自选股里的可以直接点进评分卡；不在的可以一键即时测算',
     'brief.look': '测算',
+    'brief.staleToday': '今天的',
+    'brief.staleDays': '{n} 天前',
+    'brief.staleWarn': '这一页停在 {n} 天前。晨报是另一个项目每天推过来的，长时间不动通常是那条推送断了，不是行情没更新 —— 本页其它模块的数据仍是实时的。',
     'brief.emptyTitle': '还没有今天的晨报',
     'brief.emptyHow': '晨报由 YYY_AI_Morning_Brief 每天早上生成。把结果多写一份到 docs/brief.json（与 index.html 同目录，同源因此不涉及跨域），这一页就会自动显示。',
     'brief.emptySchema': '字段格式见仓库里的 docs/brief.sample.json —— 所有字段都是可选的，缺哪一节就少哪一节，不会白屏。',
@@ -2615,6 +2634,9 @@ const I18N = {
     'brief.stocks': 'Stocks named in the brief',
     'brief.stocksHint': 'Ones already on your watchlist open the scorecard; the rest can be looked up in one click',
     'brief.look': 'Look up',
+    'brief.staleToday': "today's",
+    'brief.staleDays': '{n} days ago',
+    'brief.staleWarn': 'This page is {n} days behind. The brief is pushed here daily by a separate project, so a long gap usually means that push broke — not that the market data is stale. Every other module on this site is still live.',
     'brief.emptyTitle': 'No brief for today yet',
     'brief.emptyHow': 'The brief is generated each morning by YYY_AI_Morning_Brief. Have it also write docs/brief.json next to index.html — same origin, so no CORS involved — and this page fills itself in.',
     'brief.emptySchema': 'See docs/brief.sample.json in the repo for the shape. Every field is optional: a missing section is simply skipped, never a blank page.',
@@ -8454,9 +8476,38 @@ function briefStocks(list) {
   </section>`;
 }
 
+/** 落后几天算「停更」。晨报每天出，隔一天很正常（当天的还没生成），
+    连着三天不动就不是节奏问题了 */
+const BRIEF_STALE_DAYS = 3;
+
+/**
+ * 这一页落后了几天。
+ *
+ * 晨报是另一个项目每天推过来的。那条推送一断，这一页就静静地停在旧日期上 ——
+ * 邮件照发、CI 全绿，只有这里不动。2026-08-13 到 08-27 就这么停了十四天，
+ * 期间没人看出来，客户只觉得「工作台的数据不对」。所以「几天前」必须写在脸上，
+ * 不能只摆一个日期让人自己去减。
+ *
+ * 天数走 daysFromToday（仪表盘算「公告过去几天」用的也是它取负），日期口径
+ * 全项目保持一份。先截前 10 位：date 是 `2026-08-13`，但退路 generatedAt 带着
+ * 时分秒时区，直接喂进去会被拼成非法时间串，算出 NaN。
+ */
+function briefAgeDays(dateStr) {
+  const iso = String(dateStr || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  // daysFromToday 是正数=未来；这里要的是「过去了几天」，方向正好相反
+  const ahead = daysFromToday(iso);
+  // 日期落在未来说明上游给的日期有问题，这时不该编一个天数出来
+  if (!Number.isFinite(ahead) || ahead > 0) return null;
+  return Math.abs(ahead);
+}
+
 function viewBrief() {
   // 进这一页才去取，别为一个可能没人看的模块拖慢启动
   if (Brief.data === null && !Brief.loading) loadBrief();
+
+  const age = briefAgeDays(Brief.data?.date || Brief.data?.generatedAt);
+  const ageText = age === null ? '' : age === 0 ? t('brief.staleToday') : t('brief.staleDays', { n: age });
 
   const head = `<div class="brief-bar">
     <span class="lab">${esc(t('brief.source'))}</span>
@@ -8465,6 +8516,7 @@ function viewBrief() {
     ${Brief.data?.generatedAt || Brief.data?.date
       ? `<span class="div-count">${esc(t('brief.at', { v: String(Brief.data.generatedAt || Brief.data.date).replace('T', ' ').slice(0, 16) }))}</span>`
       : ''}
+    ${ageText ? `<span class="brief-age${age >= BRIEF_STALE_DAYS ? ' is-stale' : ''}">${esc(ageText)}</span>` : ''}
     <button class="btn btn-sm" data-act="briefReload">${esc(t('act.refresh'))}</button>
   </div>`;
 
@@ -8498,6 +8550,9 @@ function viewBrief() {
     <section>
       ${secHead(String(d.title || t('nav.brief')), d.date ? String(d.date) : '')}
       ${head}
+      ${age !== null && age >= BRIEF_STALE_DAYS
+        ? `<div class="brief-stale"><span aria-hidden="true">⚠</span><span>${esc(t('brief.staleWarn', { n: age }))}</span></div>`
+        : ''}
       ${d.headline ? `<div class="card card-pad brief-lead">${esc(String(d.headline))}</div>` : ''}
     </section>
     ${briefStocks(d.stocks)}

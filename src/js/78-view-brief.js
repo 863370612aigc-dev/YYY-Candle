@@ -136,9 +136,38 @@ function briefStocks(list) {
   </section>`;
 }
 
+/** 落后几天算「停更」。晨报每天出，隔一天很正常（当天的还没生成），
+    连着三天不动就不是节奏问题了 */
+const BRIEF_STALE_DAYS = 3;
+
+/**
+ * 这一页落后了几天。
+ *
+ * 晨报是另一个项目每天推过来的。那条推送一断，这一页就静静地停在旧日期上 ——
+ * 邮件照发、CI 全绿，只有这里不动。2026-08-13 到 08-27 就这么停了十四天，
+ * 期间没人看出来，客户只觉得「工作台的数据不对」。所以「几天前」必须写在脸上，
+ * 不能只摆一个日期让人自己去减。
+ *
+ * 天数走 daysFromToday（仪表盘算「公告过去几天」用的也是它取负），日期口径
+ * 全项目保持一份。先截前 10 位：date 是 `2026-08-13`，但退路 generatedAt 带着
+ * 时分秒时区，直接喂进去会被拼成非法时间串，算出 NaN。
+ */
+function briefAgeDays(dateStr) {
+  const iso = String(dateStr || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  // daysFromToday 是正数=未来；这里要的是「过去了几天」，方向正好相反
+  const ahead = daysFromToday(iso);
+  // 日期落在未来说明上游给的日期有问题，这时不该编一个天数出来
+  if (!Number.isFinite(ahead) || ahead > 0) return null;
+  return Math.abs(ahead);
+}
+
 function viewBrief() {
   // 进这一页才去取，别为一个可能没人看的模块拖慢启动
   if (Brief.data === null && !Brief.loading) loadBrief();
+
+  const age = briefAgeDays(Brief.data?.date || Brief.data?.generatedAt);
+  const ageText = age === null ? '' : age === 0 ? t('brief.staleToday') : t('brief.staleDays', { n: age });
 
   const head = `<div class="brief-bar">
     <span class="lab">${esc(t('brief.source'))}</span>
@@ -147,6 +176,7 @@ function viewBrief() {
     ${Brief.data?.generatedAt || Brief.data?.date
       ? `<span class="div-count">${esc(t('brief.at', { v: String(Brief.data.generatedAt || Brief.data.date).replace('T', ' ').slice(0, 16) }))}</span>`
       : ''}
+    ${ageText ? `<span class="brief-age${age >= BRIEF_STALE_DAYS ? ' is-stale' : ''}">${esc(ageText)}</span>` : ''}
     <button class="btn btn-sm" data-act="briefReload">${esc(t('act.refresh'))}</button>
   </div>`;
 
@@ -180,6 +210,9 @@ function viewBrief() {
     <section>
       ${secHead(String(d.title || t('nav.brief')), d.date ? String(d.date) : '')}
       ${head}
+      ${age !== null && age >= BRIEF_STALE_DAYS
+        ? `<div class="brief-stale"><span aria-hidden="true">⚠</span><span>${esc(t('brief.staleWarn', { n: age }))}</span></div>`
+        : ''}
       ${d.headline ? `<div class="card card-pad brief-lead">${esc(String(d.headline))}</div>` : ''}
     </section>
     ${briefStocks(d.stocks)}

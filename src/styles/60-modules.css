@@ -516,6 +516,22 @@
 .brief-bar .lab { white-space: nowrap; }
 .brief-bar code { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-2); }
 .brief-bar .spacer { flex: 1; }
+/* 这一页有多旧。日期本身不够——得直接写「N 天前」，
+   否则停更十四天这种事只能靠人自己去减两个日期 */
+.brief-age {
+  font-family: var(--font-mono); font-size: var(--fs-xxs);
+  color: var(--ink-3); white-space: nowrap;
+}
+.brief-age.is-stale { color: var(--st-warning); font-weight: 600; }
+/* 停更横幅。沿用全局行情陈旧横幅的配色，同一类问题长同一个样 */
+.brief-stale {
+  display: flex; align-items: flex-start; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-4);
+  font-size: var(--fs-xs); line-height: 1.7; color: var(--st-warning);
+  background: var(--unmet-wash);
+  border: 1px solid var(--unmet-edge);
+}
+
 /* 核心结论：一天里最该先读的一段，字号与行距都放宽 */
 .brief-lead {
   font-size: var(--fs-lg); line-height: 1.75; color: var(--ink);
