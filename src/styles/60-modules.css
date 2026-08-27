@@ -414,7 +414,7 @@
 }
 .sr-mini:hover { color: var(--accent); }
 .sr-hit {
-  display: grid; grid-template-columns: 1fr auto auto auto; gap: var(--sp-2);
+  display: grid; grid-template-columns: 1fr auto auto auto auto; gap: var(--sp-2);
   align-items: center; width: 100%; text-align: left;
   padding: 8px 9px; border: 0; border-radius: var(--r-sm);
   background: transparent; color: var(--ink); cursor: pointer;
@@ -424,6 +424,12 @@
 .sr-hit .hn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sr-hit .hc { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--ink-3); }
 .sr-hit .hp { font-size: var(--fs-xxs); color: var(--ink-3); text-transform: uppercase; }
+/* 市场标记。只有港股会写字，A 股留空占位——把「与众不同的那个」标出来，
+   而不是给每一行都挂一个谁也不看的标签 */
+.sr-hit .hm:not(:empty) {
+  font-size: var(--fs-xxs); color: var(--ink-2); letter-spacing: .04em;
+  padding: 1px 5px; border: 1px solid var(--line-2); border-radius: var(--r-sm);
+}
 /* 已在自选股里的仍然列出，加入自选模式下不可点——比直接隐藏好，
    否则用户搜不到会以为是接口没返回 */
 .sr-hit.is-owned { opacity: .5; cursor: default; }

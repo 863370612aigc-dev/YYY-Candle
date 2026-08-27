@@ -69,15 +69,23 @@ function renderSearchBox({ mode = 'look', label = '', hint = '', big = false } =
   </div>`;
 }
 
-/** 一条候选。已在自选股里的仍然列出但不可选，比直接隐藏好 —— 否则用户会以为没搜到 */
+/**
+ * 一条候选。已在自选股里的仍然列出但不可选，比直接隐藏好 —— 否则用户会以为没搜到。
+ *
+ * 港股要标出来。它跟 A 股在这张列表里长得一模一样，但选中之后是另一套东西：
+ * 港币计价、20% 股息税、末期/中期而不是年度分红 —— 让人看完卡片才反应过来
+ * 「哦这是港股」，前面读到的每个数字都得重读一遍。
+ */
 function hitRow(h, i) {
   const owned = !!findStock(h.code);
   const dead = owned && Search.mode === 'add';
+  const hk = (h.kind || marketOf(h.code)) === 'hk';
   return `<button type="button" class="sr-hit${i === Search.idx ? ' is-active' : ''}${dead ? ' is-owned' : ''}"
     role="option" aria-selected="${i === Search.idx}" tabindex="-1"
     data-hit-idx="${i}" ${dead ? 'disabled' : ''}>
     <span class="hn">${esc(h.name || h.code)}</span>
     <code class="hc">${esc(h.code)}</code>
+    ${hk ? `<span class="hm">${esc(t('sr.mktHk'))}</span>` : '<span class="hm"></span>'}
     ${h.pinyin ? `<span class="hp">${esc(h.pinyin)}</span>` : '<span class="hp"></span>'}
     ${owned ? `<span class="badge">${esc(t('sr.owned'))}</span>` : ''}
   </button>`;

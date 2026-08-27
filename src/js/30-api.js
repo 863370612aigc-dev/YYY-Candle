@@ -857,10 +857,9 @@ function fetchEmSuggest(q, timeout = CFG.searchTimeoutMs) {
 /**
  * 东财 suggest 的一条记录 → 我们的代码。
  *
- * 只放行 A 股个股：Classify 为 AStock（沪A / 深A），外加北交所
- * ——后者 Classify 是 NEEQ，得靠 SecurityTypeName 区分「京A」（可交易）
- * 和「三板」（新三板，本工具不支持）。板块、指数、基金、港股、美股
- * 全部在此止步。
+ * 放行 A 股个股（Classify 为 AStock，沪A / 深A）、北交所（Classify 是 NEEQ，
+ * 得靠 SecurityTypeName 区分「京A」可交易与「三板」新三板）与港股主板个股。
+ * 板块、指数、基金、美股全部在此止步。
  */
 function emSuggestCode(r) {
   // 港股：只放行主板个股（5 位、0 开头）。8 开头的是人民币柜台（如 80700
@@ -879,13 +878,16 @@ function parseEmSuggest(json, limit = 10) {
     const code = emSuggestCode(r);
     if (!code || seen.has(code)) continue;
     seen.add(code);
+    // kind 跟着代码走，不写死成 A 股 —— 下拉要靠它标出「港股」，
+    // 标错了等于告诉用户这是一只 A 股，而它的币种与税制都是另一套
+    const kind = marketOf(code);
     out.push({
       code,
       plain: codeOf(code),
       name: String(r.Name || ''),
       pinyin: String(r.PinYin || '').toLowerCase(),
-      type: 'GP-A',
-      kind: 'a',
+      type: kind === 'hk' ? 'GP' : 'GP-A',
+      kind,
     });
     if (out.length >= limit) break;
   }
@@ -906,25 +908,35 @@ function parseEmSuggest(json, limit = 10) {
  *               华夏、民生、招商…
  *      「maotai」东财一条不认（它不做拼音）；smartbox 精确命中贵州茅台
  *    所以不是主备关系，而是合并去重，东财的排前面（中文相关性更好）。
- * 2. 两边都空，但输入本身是合法代码 → 直接问行情接口，能报价就是真票。
+ * 2. 输入是 3~5 位纯数字时另开一路：直接问行情接口。港股代码是 5 位，
+ *    A 股是 6 位 —— 打到第 5 位还没成形的，多半是在打港股。两个联想源
+ *    都按字面匹配，「700」只会回一串 600700 / 000700 之类的 A 股，
+ *    hk00700 永远排不进来；而回车走的 normalizeCode 却直奔腾讯，
+ *    下拉与回车给出两个不同的答案。补上这一路，两边就对上了。
+ * 3. 两边都空，但输入本身是合法代码 → 同样直接问行情接口，能报价就是真票。
  *    这条路专治「联想被拦截」：两个端点都靠注入 <script> 取数，广告插件
  *    屏蔽域名或公司网络掐断，onerror 就直接触发了。用户明明知道代码，
  *    不该被联想接口的死活挡在门外。
- * 3. 还是没有 → 空数组，界面上给出「换个词试试」的说明。
+ * 4. 还是没有 → 空数组，界面上给出「换个词试试」的说明。
  */
 async function searchStocks(query, { limit = 10 } = {}) {
   const q = String(query || '').trim();
   if (!q) return [];
 
   const quiet = (label) => (err) => { console.warn(`[search:${label}]`, err); return []; };
-  const [em, tx] = await Promise.all([
+  // 港股这一路与两个联想源并发，别让它把整个下拉的响应压后一个来回
+  const hkCode = /^\d{3,5}$/.test(q) ? normalizeCode(q) : null;
+  const [em, tx, hk] = await Promise.all([
     fetchEmSuggest(q).then((json) => parseEmSuggest(json, limit)).catch(quiet('em')),
     fetchSearchHint(q).then((hint) => parseSearchHits(hint, limit)).catch(quiet('smartbox')),
+    hkCode ? quoteHit(hkCode).catch(quiet('hk')) : [],
   ]);
 
   const merged = [];
   const seen = new Set();
-  for (const h of [...em, ...tx]) {
+  // 港股候选排在最前：3~5 位数字对港股是**整串命中**，对 A 股只是前缀或
+  // 中段像，整串命中的那只更可能是用户要找的
+  for (const h of [...hk, ...em, ...tx]) {
     if (seen.has(h.code)) continue;
     seen.add(h.code);
     merged.push(h);
@@ -933,9 +945,23 @@ async function searchStocks(query, { limit = 10 } = {}) {
   if (merged.length) return merged;
 
   const code = normalizeCode(q);
-  if (!code) return [];
+  if (!code || code === hkCode) return [];   // 港股那一路刚问过，没有就是没有
+  return quoteHit(code);
+}
+
+/** 拿代码直接问行情：报得出价就是一只真票，报不出就当没有。恒返回数组，好并进联想结果 */
+async function quoteHit(code) {
   const quotes = await fetchQuotes([code]);
   const hit = quotes[code];
   if (!hit) return [];
-  return [{ code, plain: codeOf(code), name: hit.name, pinyin: '', type: 'GP-A', kind: 'a', direct: true }];
+  const kind = marketOf(code);
+  return [{
+    code,
+    plain: codeOf(code),
+    name: hit.name,
+    pinyin: '',
+    type: kind === 'hk' ? 'GP' : 'GP-A',
+    kind,
+    direct: true,
+  }];
 }

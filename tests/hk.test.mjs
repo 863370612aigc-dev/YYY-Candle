@@ -207,3 +207,50 @@ test('parseHkQuoteTime：斜杠格式按香港时间解释；格式不对给 0 �
     assert.equal(parseHkQuoteTime(bad), 0, JSON.stringify(bad));
   }
 });
+
+/* ============================================================
+   搜索：短代码这一路
+   ------------------------------------------------------------
+   沙箱里没有 document，两个联想源（都靠注入 <script> 取数）必然失败 ——
+   这正好是真实的「广告插件屏蔽 gtimg.cn」故障，也让这几条用例只测
+   新加的港股直查这一路。
+   ============================================================ */
+
+/** 造一条腾讯的港股行情响应，并记下每次请求的 URL */
+function stubHkQuote(app, { body } = {}) {
+  const urls = [];
+  app.__env.fetchImpl = (url) => {
+    urls.push(String(url));
+    const text = body ?? `v_hk00700="${hkFields().join('~')}";`;
+    return { ok: true, arrayBuffer: async () => new TextEncoder().encode(text).buffer };
+  };
+  return urls;
+}
+
+test('searchStocks：3~5 位数字按港股代码直查——「700」「0700」都该落到腾讯', async () => {
+  for (const q of ['700', '0700', '00700']) {
+    const app = load();
+    stubHkQuote(app);
+    const hits = plain(await app.searchStocks(q));
+    assert.equal(hits.length, 1, q);
+    assert.equal(hits[0].code, 'hk00700', q);
+    assert.equal(hits[0].kind, 'hk', '标成港股，下拉才能把它跟 A 股区分开');
+    assert.equal(hits[0].type, 'GP', '类型码也得跟着市场走');
+  }
+});
+
+test('searchStocks：6 位数字不去问港股——那是 A 股代码，凭空多打一次请求没有意义', async () => {
+  const app = load();
+  const urls = stubHkQuote(app, { body: 'v_sh600519="";' });
+  await app.searchStocks('600519');
+  assert.equal(urls.length, 1, '只应问一次行情');
+  assert.ok(urls[0].includes('sh600519'), urls[0]);
+  assert.ok(!urls.some((u) => u.includes('hk')), '不该出现港股代码：' + urls.join(' '));
+});
+
+test('searchStocks：港股这一路查无此票时不再用同一个代码问第二遍', async () => {
+  const app = load();
+  const urls = stubHkQuote(app, { body: 'v_hk00700="";' });
+  assert.deepEqual(plain(await app.searchStocks('700')), []);
+  assert.equal(urls.length, 1, '同一个代码问两次是纯浪费——第二次的答案不会变');
+});
