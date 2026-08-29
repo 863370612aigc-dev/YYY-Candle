@@ -1,8 +1,8 @@
 {
-  "date": "2026-08-29",
-  "generatedAt": "2026-08-29T10:54:26+08:00",
+  "date": "2026-08-30",
+  "generatedAt": "2026-08-30T06:46:52+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体回调（纳指-0.52%、费半-3.47%）；A股AI链上一交易日温和偏冷（AI50均值-1.33%）；资金面主力资金净流出 343.7亿；今日盘前重点跟踪人形机器人、存储、算力/智算中心方向的消息催化。",
+  "headline": "隔夜美股科技集体回调（纳指-0.52%、费半-3.47%）；A股AI链上一交易日温和偏冷（AI50均值-1.33%）；资金面主力资金净流出 1,038.0亿，近5日累计净流出 1,216.5亿；今日盘前重点跟踪人形机器人、算力/智算中心、存储方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -20,27 +20,27 @@
         },
         {
           "tag": "资金动向",
-          "text": "主力资金净流出 343.7亿；增量方向：基础化工、横向通用软件、软件开发；关注链条中 电子布/玻纤 呈量价资金共振（详见第4节）。",
+          "text": "主力资金净流出 1,038.0亿，近5日累计净流出 1,216.5亿；增量方向：基础化工、横向通用软件、软件开发；关注链条中 电子布/玻纤 呈量价资金共振（详见第4节）。",
           "level": ""
         },
         {
           "tag": "作战地图",
-          "text": "偏弱回避：人形机器人、PCB、液冷、存储（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "偏弱回避：人形机器人、存储、先进封装、CPO/光模块（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
           "tag": "政策风向",
-          "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
+          "text": "快科技：《人民日报》为玄戒O3等点赞 雷军表态继续努力！小米已是中国半导体前三规模的公司（共 1 条政策类线索，详见第5节）。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "4199元起！微星暗黑骑士Codex主机上新：可选 RTX 506…；内存减半！天钡推出Nex395低配版：64GB内存 无硬盘1199…（国内要闻共 18 条，详见第6节）。",
+          "text": "堵远程算力后门！美国拟推新规：禁止中国AI企业通过泰国新加坡调用英…；美光中国台湾工会9月罢工投票！八成员工支持：不满奖金连三星零头都不到（国内要闻共 20 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "Neocloud Lambda 获得 10 亿美元债务以购买更多芯片；支持泰国下一代人工智能初创公司（海外要闻共 8 条，详见第7节）。",
+          "text": "Nvidia 的 AI 优势正在超越 GPU；索尼音乐、华纳起诉 Anthropic，指控其进行“无耻的盗窃知识…（海外要闻共 5 条，详见第7节）。",
           "level": ""
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,375.7（-0.35%） · 韩元走强，利于外资流入",
+          "text": "1,371.5（-0.65%） · 韩元走强，利于外资流入",
           "level": ""
         },
         {
@@ -287,39 +287,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "亚洲经济证券",
-          "text": "NVIDIA表现好……最大受益者是“半导体和功率器件”",
-          "url": "https://view.asiae.co.kr/article/2026082810103844501",
+          "tag": "每日经济证券",
+          "text": "9月KOSPI触及8100...长期利率将趋于平静",
+          "url": "https://www.mk.co.kr/news/stock/12139452",
           "level": ""
         },
         {
           "tag": "亚洲经济证券",
-          "text": "政府还有其他股票推荐吗？...半导体、人工智能和国防工业的“国家溢价”[最终资金]",
+          "text": "有没有政府推荐的股票？半导体、人工智能和国防工业的“国家溢价”[最终资金]",
           "url": "https://view.asiae.co.kr/article/2026082716524421144",
           "level": ""
         },
         {
-          "tag": "朝鲜Biz证券",
-          "text": "【市场观点】美国遭半导体关税“伏击”…KOSPI大跌近2%",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/08/28/3YD3TBB6S5CUXDSWRW4P73WMYY/",
-          "level": ""
-        },
-        {
-          "tag": "朝鲜Biz证券",
-          "text": "KOSPI 开始下跌……讨论美国半导体关税“负担”",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/08/28/3KPOELIJ2ZD2ZPENUGPMME5IV4/",
-          "level": ""
-        },
-        {
           "tag": "每日经济证券",
-          "text": "“尽管英伟达传来好消息，但我们无能为力”……半导体股疲软导致 KOSPI 跌破 6800 点",
-          "url": "https://www.mk.co.kr/news/stock/12138889",
+          "text": "我独自生活 其他企业通过股票回购单独支持 KOSPI",
+          "url": "https://www.mk.co.kr/news/stock/12139393",
           "level": ""
         },
         {
-          "tag": "每日经济证券",
-          "text": "“我错过了，因为我只看 Samchon Nix”……8 月份哪个行业的回报率更高？",
-          "url": "https://www.mk.co.kr/news/stock/12138700",
+          "tag": "亚洲经济证券",
+          "text": "“Seohak Ant，没有理由不买 NVIDIA”……由于 AI 生态系统的扩展，性能也“膨胀”[Final Money]",
+          "url": "https://view.asiae.co.kr/article/2026082715544370670",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "[会议] Cospo 主席“人工智能是无国界的竞争......韩国特定的法规必须取消”",
+          "url": "https://www.yna.co.kr/view/AKR20260829043300017",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "核电站、AIDC 和重建预期融为一体……建筑股仅本月就上涨 33%",
+          "url": "https://www.yna.co.kr/view/AKR20260828176000008",
           "level": ""
         }
       ]
@@ -447,7 +447,7 @@
       "items": [
         {
           "tag": "主力资金",
-          "text": "净流出 343.7亿",
+          "text": "净流出 1,038.0亿，近5日累计净流出 1,216.5亿",
           "level": "warning"
         },
         {
@@ -532,7 +532,7 @@
         },
         {
           "tag": "量能与方向",
-          "text": "两市成交 6.35万亿（较前日+0.9%），主力全日净流出 344亿；量增价跌，抛压仍在释放，关注承接力度。",
+          "text": "两市成交 6.35万亿（较前日+0.9%），主力全日净流出 1,038亿；量增价跌，抛压仍在释放，关注承接力度。",
           "level": ""
         },
         {
@@ -553,67 +553,79 @@
       ]
     },
     {
+      "id": "policy",
+      "title": "政策风向",
+      "items": [
+        {
+          "tag": "快科技",
+          "text": "《人民日报》为玄戒O3等点赞 雷军表态继续努力！小米已是中国半导体前三规模的公司",
+          "url": "https://news.mydrivers.com/1/1147/1147355.htm",
+          "level": ""
+        }
+      ]
+    },
+    {
       "id": "domestic",
       "title": "国内产业要闻",
       "items": [
         {
           "tag": "快科技",
-          "text": "4199元起！微星暗黑骑士Codex主机上新：可选 RTX 5060/RX 6500XT",
-          "url": "https://news.mydrivers.com/1/1147/1147256.htm",
+          "text": "堵远程算力后门！美国拟推新规：禁止中国AI企业通过泰国新加坡调用英伟达芯片",
+          "url": "https://news.mydrivers.com/1/1147/1147334.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "内存减半！天钡推出Nex395低配版：64GB内存 无硬盘11999元",
-          "url": "https://news.mydrivers.com/1/1147/1147252.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "手机等拿什么降价！长鑫科技半年净赚787.39亿：今年下半年存储供给紧缺格局持续",
-          "url": "https://news.mydrivers.com/1/1147/1147241.htm",
+          "text": "美光中国台湾工会9月罢工投票！八成员工支持：不满奖金连三星零头都不到",
+          "url": "https://news.mydrivers.com/1/1147/1147349.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "X称中国运营约20万个机器人账号 其中200个试图影响美国民众反对数据中心建设",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1575422.htm",
+          "text": "美光员工以罢工相威胁 要求分享AI热潮红利",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1575514.htm",
           "level": ""
         },
         {
           "tag": "新浪财经7x24",
-          "text": "覆铜板龙头年内第七次涨价，产业链公司回应",
-          "url": "https://finance.sina.com.cn/7x24/2026-08-29/doc-inipxyyx5518197.shtml",
+          "text": "马斯克：市场普遍预估，2027年约15吉瓦的AI算力硬件即便生产出来，也无法在2027年投入运行。问题不只是获取电力，还",
+          "url": "https://finance.sina.com.cn/7x24/2026-08-30/doc-inipztkc5187046.shtml",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "英伟达 RTX 5090 显卡供电接口熔毁怎么避免？超频团队直接将电源线焊在 PCB 上",
+          "url": "https://www.ithome.com/0/996/045.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "国家数据局：截至 7 月底，我国智算总规模达到 245 万 PFLOPS",
+          "url": "https://www.ithome.com/0/996/044.htm",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "机器人运动会：智元、天工、银河通用赢麻了",
-          "url": "https://www.tmtpost.com/8119366.html",
+          "text": "八万亿中国人寿的科技进阶",
+          "url": "https://www.tmtpost.com/8121809.html",
           "level": ""
         },
         {
-          "tag": "爱范儿",
-          "text": "早报｜皮卡丘造访苹果,见到库克、特努斯/微信回应方言采集争议:已清理异常文本/鸿蒙生态设备突破8000万",
-          "url": "https://www.ifanr.com/1676877?utm_source=rss&utm_medium=rss&utm_campaign=",
+          "tag": "Solidot",
+          "text": "人形机器人的跑步方式与人类不同",
+          "url": "https://www.solidot.org/story?sid=85228",
           "level": ""
         },
         {
-          "tag": "cnBeta",
-          "text": "AI引发“专业知识衰退” 人们越来越质疑医生等专业人士的资历与建议",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1575420.htm",
+          "tag": "IT之家",
+          "text": "宝马摩托车 CEO 弗拉施：寻求与中国、印度同行开展合作",
+          "url": "https://www.ithome.com/0/996/052.htm",
           "level": ""
         },
         {
-          "tag": "新浪财经7x24",
-          "text": "晶澳科技：光伏未来几年大幅增长大概率不会出现，但光储结合更紧密",
-          "url": "https://finance.sina.com.cn/7x24/2026-08-29/doc-inipxyyx5498631.shtml",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "揭秘电动自行车灰色改装：新国标限死的时速25公里被偷改到70 仍显示时速25",
-          "url": "https://news.mydrivers.com/1/1147/1147255.htm",
+          "tag": "IT之家",
+          "text": "“开源 Windows”ReactOS 0.4.16 发布：全新图形安装程序、提升硬件支持",
+          "url": "https://www.ithome.com/0/996/039.htm",
           "level": ""
         }
       ]
@@ -624,50 +636,32 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "Neocloud Lambda 获得 10 亿美元债务以购买更多芯片",
-          "url": "https://techcrunch.com/2026/08/28/neocloud-lambda-secures-1b-in-debt-to-buy-more-chips/",
-          "level": ""
-        },
-        {
-          "tag": "OpenAI News",
-          "text": "支持泰国下一代人工智能初创公司",
-          "url": "https://openai.com/index/supporting-next-generation-ai-startups-thailand",
+          "text": "Nvidia 的 AI 优势正在超越 GPU",
+          "url": "https://techcrunch.com/2026/08/29/nvidias-ai-advantage-is-moving-beyond-the-gpu/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "由于社交媒体巨头在印度面临越来越严格的审查，Meta 高管离职前往 OpenAI",
-          "url": "https://techcrunch.com/2026/08/28/meta-executive-leaves-for-openai-as-the-social-media-giant-faces-growing-scrutiny-in-india/",
+          "text": "索尼音乐、华纳起诉 Anthropic，指控其进行“无耻的盗窃知识产权活动”",
+          "url": "https://techcrunch.com/2026/08/29/sony-music-warner-sue-anthropic-alleging-a-brazen-campaign-of-intellectual-property-theft/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "一位人类研究人员刚刚让我们了解了自我改进的人工智能",
-          "url": "https://techcrunch.com/2026/08/28/an-anthropic-researcher-just-gave-us-a-peek-at-self-improving-ai/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "Anthropic 首次在法庭上战胜五角大楼的供应链风险标签",
-          "url": "https://techcrunch.com/2026/08/28/anthropic-gets-its-first-court-win-over-the-pentagons-supply-chain-risk-label/",
+          "text": "“我们每年不会进行 30 次投注”：Vijay Pande 在 a16z 投入 40 亿美元后谈小额投注",
+          "url": "https://techcrunch.com/2026/08/29/were-not-doing-30-bets-a-year-vijay-pande-on-betting-small-after-running-4-billion-at-a16z/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "法院裁定 Anthropic 被特朗普政府非法列入黑名单",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/985947/anthropic-supply-chain-risk-lawsuit-judge-ruling",
+          "text": "索尼音乐和华纳查佩尔起诉 Anthropic",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/986438/sony-music-warner-chappell-anthropic-lawsuit-copyright",
           "level": ""
         },
         {
-          "tag": "OpenAI News",
-          "text": "Cursor 被 SpaceX 收购后我们对 Cursor 的决定",
-          "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "开放式人工智能公司是硅谷最热门的收购目标",
-          "url": "https://techcrunch.com/2026/08/28/open-weight-ai-companies-are-the-valleys-hottest-acquisition-targets/",
+          "tag": "The Verge AI",
+          "text": "音乐家出身的侦探正在追捕人工智能诈骗者",
+          "url": "https://www.theverge.com/entertainment/985866/h4rris-nihil-young-edm-suno-ai",
           "level": ""
         }
       ]
@@ -677,53 +671,63 @@
       "title": "今日催化剂图谱",
       "items": [
         {
+          "tag": "政策催化",
+          "text": "《人民日报》为玄戒O3等点赞 雷军表态继续努力！小米已是中国半导体前三规模的公司",
+          "level": ""
+        },
+        {
           "tag": "风险催化",
-          "text": "揭秘电动自行车灰色改装：新国标限死的时速25公里被偷改到70 仍显示时速25",
+          "text": "堵远程算力后门！美国拟推新规：禁止中国AI企业通过泰国新加坡调用英伟达芯片",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "手机等拿什么降价！长鑫科技半年净赚787.39亿：今年下半年存储供给紧缺格局持续",
+          "text": "美光中国台湾工会9月罢工投票！八成员工支持：不满奖金连三星零头都不到",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "X称中国运营约20万个机器人账号 其中200个试图影响美国民众反对数据中心建设",
+          "text": "美光员工以罢工相威胁 要求分享AI热潮红利",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "覆铜板龙头年内第七次涨价，产业链公司回应",
+          "text": "马斯克：市场普遍预估，2027年约15吉瓦的AI算力硬件即便生产出来，也无法在2027年投入运行。问题不只是获取电力，还",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "宝马摩托车 CEO 弗拉施：寻求与中国、印度同行开展合作",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "4199元起！微星暗黑骑士Codex主机上新：可选 RTX 5060/RX 6500XT",
+          "text": "英伟达 RTX 5090 显卡供电接口熔毁怎么避免？超频团队直接将电源线焊在 PCB 上",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "内存减半！天钡推出Nex395低配版：64GB内存 无硬盘11999元",
+          "text": "国家数据局：截至 7 月底，我国智算总规模达到 245 万 PFLOPS",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "早报｜皮卡丘造访苹果,见到库克、特努斯/微信回应方言采集争议:已清理异常文本/鸿蒙生态设备突破8000万",
+          "text": "“开源 Windows”ReactOS 0.4.16 发布：全新图形安装程序、提升硬件支持",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "Neocloud Lambda 获得 10 亿美元债务以购买更多芯片",
+          "text": "Nvidia 的 AI 优势正在超越 GPU",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "支持泰国下一代人工智能初创公司",
+          "text": "索尼音乐、华纳起诉 Anthropic，指控其进行“无耻的盗窃知识产权活动”",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "由于社交媒体巨头在印度面临越来越严格的审查，Meta 高管离职前往 OpenAI",
+          "text": "“我们每年不会进行 30 次投注”：Vijay Pande 在 a16z 投入 40 亿美元后谈小额投注",
           "level": ""
         }
       ]
@@ -757,17 +761,17 @@
   ],
   "sectors": [
     {
-      "name": "电子布/玻纤",
-      "rating": "中性",
-      "chgText": "+0.09%",
-      "flowText": "+0.9亿",
-      "level": ""
-    },
-    {
       "name": "MLCC",
       "rating": "中性",
       "chgText": "+0.17%",
       "flowText": "+5.2亿",
+      "level": ""
+    },
+    {
+      "name": "电子布/玻纤",
+      "rating": "中性",
+      "chgText": "+0.09%",
+      "flowText": "+0.9亿",
       "level": ""
     },
     {
@@ -799,24 +803,24 @@
       "level": ""
     },
     {
+      "name": "PCB",
+      "rating": "中性",
+      "chgText": "-1.17%",
+      "flowText": "-42.5亿",
+      "level": ""
+    },
+    {
+      "name": "液冷",
+      "rating": "中性",
+      "chgText": "-2.82%",
+      "flowText": "-84.7亿",
+      "level": ""
+    },
+    {
       "name": "人形机器人",
       "rating": "偏弱",
       "chgText": "-0.96%",
       "flowText": "-65.9亿",
-      "level": "warning"
-    },
-    {
-      "name": "PCB",
-      "rating": "偏弱",
-      "chgText": "-1.17%",
-      "flowText": "-42.5亿",
-      "level": "warning"
-    },
-    {
-      "name": "液冷",
-      "rating": "偏弱",
-      "chgText": "-2.82%",
-      "flowText": "-84.7亿",
       "level": "warning"
     },
     {
@@ -828,7 +832,7 @@
     },
     {
       "name": "先进封装",
-      "rating": "弱",
+      "rating": "偏弱",
       "chgText": "-1.41%",
       "flowText": "-40.8亿",
       "level": "warning"
@@ -942,13 +946,14 @@
   ],
   "sources": [
     "IT之家",
-    "OpenAI News",
+    "Solidot",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
+    "上海证券报",
     "快科技",
     "新浪财经7x24",
-    "爱范儿",
+    "证券时报",
     "钛媒体"
   ]
 }
