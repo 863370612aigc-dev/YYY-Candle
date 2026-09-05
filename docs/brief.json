@@ -1,8 +1,8 @@
 {
-  "date": "2026-09-05",
-  "generatedAt": "2026-09-05T06:30:52+08:00",
+  "date": "2026-09-06",
+  "generatedAt": "2026-09-06T06:15:33+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技涨跌分化（纳指-0.29%、费半+3.37%）；A股AI链上一交易日偏冷（AI50均值-2.82%）；资金面主力资金连续 6 日净流出，最新一日-433.8亿，较前一日扩大；今日盘前重点跟踪算力/智算中心、人形机器人、AI芯片方向的消息催化。",
+  "headline": "隔夜美股科技涨跌分化（纳指-0.29%、费半+3.37%）；A股AI链上一交易日偏冷（AI50均值-2.82%）；资金面主力资金连续 6 日净流出，最新一日-433.8亿，较前一日扩大；今日盘前重点跟踪AI芯片、存储、人形机器人方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -25,22 +25,22 @@
         },
         {
           "tag": "作战地图",
-          "text": "偏弱回避：AI芯片、人形机器人、存储、服务器（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "偏弱回避：AI芯片、人形机器人、存储、CPO/光模块（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
           "tag": "政策风向",
-          "text": "国家发展改革委：国家发展改革委召开“十五五”规划《纲要》重大工程建设推进会议 调度109项重大工程项目实施（共 1 条政策类线索，详见第5节）。",
+          "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "国产替代NVIDIA加速！DeepSeek要打造最大昇腾集群：16…；DeepSeek据称采购16万颗华为昇腾950DT芯片 英伟达在华…（国内要闻共 16 条，详见第6节）。",
+          "text": "美光据称计划HBM月产能年底翻倍 HBM4占比提至五成；1.28kg塞进12核Zen 5！积核X16 Pro AMD版亮相…（国内要闻共 22 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "苹果的 Ternus 时代开始，英伟达押注整个人工智能堆栈；流氓 OpenAI 代理似乎使用德国维基组织了另一次攻击（海外要闻共 9 条，详见第7节）。",
+          "text": "OpenAI 确认“维基事件”，并表示正在“开发一个框架”以进行更…；OpenAI 的流氓特工不断逃跑，却没有正式的程序来调查他们（海外要闻共 4 条，详见第7节）。",
           "level": ""
         },
         {
@@ -131,7 +131,7 @@
         },
         {
           "tag": "博通",
-          "text": "+0.21%（收 357.89） · AI芯片/CPO",
+          "text": "+0.21%（收 357.90） · AI芯片/CPO",
           "level": "good"
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,346.0（-0.69%） · 韩元走强，利于外资流入",
+          "text": "1,351.1（-0.32%） · 韩元走强，利于外资流入",
           "level": ""
         },
         {
@@ -287,39 +287,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "每日经济证券",
-          "text": "三星电子事故中SK三兄弟被抛...超高股，涨20%，机器人主导盘整【超高股现在了】",
-          "url": "https://www.mk.co.kr/news/stock/12144492",
-          "level": ""
-        },
-        {
-          "tag": "每日经济证券",
-          "text": "如果市值低于标准，仍然会被驱逐……科斯达克公司“也要考虑业绩”",
-          "url": "https://www.mk.co.kr/news/stock/12144769",
-          "level": ""
-        },
-        {
-          "tag": "电子新闻",
-          "text": "野村保证‘67万个电子产品和470万个Nix’……“Samchunix被严重低估”",
-          "url": "https://www.etnews.com/20260904000323",
-          "level": ""
-        },
-        {
-          "tag": "亚洲经济证券",
-          "text": "Intellibix、科斯达克上市初步审核获批",
-          "url": "https://view.asiae.co.kr/article/2026090409194322090",
-          "level": ""
-        },
-        {
-          "tag": "亚洲经济证券",
-          "text": "除了计件投资外，还允许股票和债券......发行代币证券的标准是：",
-          "url": "https://view.asiae.co.kr/article/2026090408553766523",
+          "tag": "韩联社经济",
+          "text": "因半导体特殊，韩国经常账户顺差恐逼近20%……台湾紧随其后",
+          "url": "https://www.yna.co.kr/view/AKR20260905026200002",
           "level": ""
         },
         {
           "tag": "韩联社产业",
-          "text": "三星和LG电子包揽11项IFA创新奖...人工智能和设计技术的认可",
-          "url": "https://www.yna.co.kr/view/AKR20260904016900003",
+          "text": "个人信息专员办公室也对搬迁到世宗的可能性感到“不安”......“对员工离职的担忧”",
+          "url": "https://www.yna.co.kr/view/AKR20260905030400530",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "“房贷和AI投资双双受创”……美国“回购”的原因【轻松查看新闻】",
+          "url": "https://www.mk.co.kr/news/economy/12143598",
+          "level": ""
+        },
+        {
+          "tag": "电子新闻",
+          "text": "“伟大的产品源于人”……三星电子DX工会在纽约时代广场投放广告，为什么？",
+          "url": "https://www.etnews.com/20260905000068",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "截至9月初累计出口额达7094亿美元……超过去年全年值，接近1万亿美元（综合）",
+          "url": "https://www.yna.co.kr/view/AKR20260905034151002",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "“你突然离开首尔”……三万人上街反对金融机构迁往偏远地区",
+          "url": "https://www.mk.co.kr/news/economy/12144977",
           "level": ""
         }
       ]
@@ -452,7 +452,7 @@
         },
         {
           "tag": "两市成交",
-          "text": "2.03万亿 · 较前一日放量 15.4%，高于5日均值",
+          "text": "6.15万亿 · 较前一日放量 12.3%，高于5日均值",
           "level": ""
         },
         {
@@ -542,7 +542,7 @@
         },
         {
           "tag": "量能与方向",
-          "text": "两市成交 2.03万亿（较前日+15.4%），主力全日净流出 434亿，已连续 6 日净流出；量增价跌，抛压仍在释放，关注承接力度。",
+          "text": "两市成交 6.15万亿（较前日+12.3%），主力全日净流出 434亿，已连续 6 日净流出；量增价跌，抛压仍在释放，关注承接力度。",
           "level": ""
         },
         {
@@ -568,79 +568,67 @@
       ]
     },
     {
-      "id": "policy",
-      "title": "政策风向",
-      "items": [
-        {
-          "tag": "国家发展改革委",
-          "text": "国家发展改革委召开“十五五”规划《纲要》重大工程建设推进会议 调度109项重大工程项目实施",
-          "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202609/t20260904_1407416.html",
-          "level": ""
-        }
-      ]
-    },
-    {
       "id": "domestic",
       "title": "国内产业要闻",
       "items": [
         {
           "tag": "快科技",
-          "text": "国产替代NVIDIA加速！DeepSeek要打造最大昇腾集群：16万颗华为芯片",
-          "url": "https://news.mydrivers.com/1/1148/1148845.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "DeepSeek据称采购16万颗华为昇腾950DT芯片 英伟达在华市场前景再受质疑",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1576494.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "北方华创公布3D DRAM两步刻蚀突破性进展 或助长鑫存储绕过EUV制裁",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1576492.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "微软推出 Project Zenith，为 Win11 开发者提供开箱即用开发环境",
-          "url": "https://www.ithome.com/0/998/611.htm",
-          "level": ""
-        },
-        {
-          "tag": "Solidot",
-          "text": "英伟达发布开源工具将闲置算力连成个人数据中心",
-          "url": "https://www.solidot.org/story?sid=85284",
-          "level": ""
-        },
-        {
-          "tag": "Solidot",
-          "text": "四大 AI 模型同时下线",
-          "url": "https://www.solidot.org/story?sid=85283",
-          "level": ""
-        },
-        {
-          "tag": "爱范儿",
-          "text": "早报｜全球主流AI集体宕机/GPT-6 Astra正式发布，AGI已来/微信回应「单删提示」",
-          "url": "https://www.ifanr.com/1678380?utm_source=rss&utm_medium=rss&utm_campaign=",
+          "text": "美光据称计划HBM月产能年底翻倍 HBM4占比提至五成",
+          "url": "https://news.mydrivers.com/1/1148/1148961.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "韬定律论文再更新！麒麟2026芯片实测：晶体管密度暴涨55% GPU功耗降58%",
-          "url": "https://news.mydrivers.com/1/1148/1148854.htm",
+          "text": "1.28kg塞进12核Zen 5！积核X16 Pro AMD版亮相：32GB LPDDR5X",
+          "url": "https://news.mydrivers.com/1/1148/1148983.htm",
           "level": ""
         },
         {
-          "tag": "cnBeta",
-          "text": "“以热制冷”的固态冷却系统问世 工业废热与阳光可直接化为冷气",
-          "url": "https://www.cnbeta.com.tw/articles/science/1576508.htm",
+          "tag": "快科技",
+          "text": "OpenAI Astra用了10万张NVIDIA显卡：需100亿美元费用 国产大模型太难追了",
+          "url": "https://news.mydrivers.com/1/1148/1148979.htm",
           "level": ""
         },
         {
-          "tag": "钛媒体",
-          "text": "深度 | 连续三季度盈利的蔚来，为何不做人形机器人？",
-          "url": "https://www.tmtpost.com/8128497.html",
+          "tag": "快科技",
+          "text": "AMD组建精英团队！将Rust深入GPU堆栈：涵盖编译器、固件、驱动全链路",
+          "url": "https://news.mydrivers.com/1/1148/1148974.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "塔塔咨询将在印度海得拉巴建设 1GW AI 数据中心，预计投资 7000 亿卢比",
+          "url": "https://www.ithome.com/0/998/810.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "内存容量密度已经涨不动了：5年前服务器最高8TB 现在都没变",
+          "url": "https://news.mydrivers.com/1/1148/1148972.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "新机疯涨、二手卖到爆！买旧不买新悄悄成了新潮流",
+          "url": "https://news.mydrivers.com/1/1148/1148966.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "国产半导体设备重大突破！北方华创宣布3D DRAM刻蚀突破：没有EUV也能造先进存储",
+          "url": "https://news.mydrivers.com/1/1148/1148956.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "开源N卡驱动雄起！Nouveau修复Blackwell显示问题：HDMI 2.1稳了",
+          "url": "https://news.mydrivers.com/1/1148/1148958.htm",
+          "level": ""
+        },
+        {
+          "tag": "爱范儿",
+          "text": "早报｜苹果将迎来史上最大产品发布潮/微信小微内测Agent间沟通/何庭波发布「韬定律」新论文",
+          "url": "https://www.ifanr.com/1677342?utm_source=rss&utm_medium=rss&utm_campaign=",
           "level": ""
         }
       ]
@@ -651,50 +639,26 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "苹果的 Ternus 时代开始，英伟达押注整个人工智能堆栈",
-          "url": "https://techcrunch.com/podcast/apples-ternus-era-begins-as-nvidia-bets-on-the-whole-ai-stack/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "流氓 OpenAI 代理似乎使用德国维基组织了另一次攻击",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/990149/openai-rogue-agents-german-wiki",
+          "text": "OpenAI 确认“维基事件”，并表示正在“开发一个框架”以进行更多披露",
+          "url": "https://techcrunch.com/2026/09/05/openai-confirms-wiki-incident-says-its-working-on-a-framework-for-more-disclosure/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "另一群 OpenAI 代理在前沿实验室不知情的情况下进入了开放互联网",
-          "url": "https://techcrunch.com/2026/09/04/another-swarm-of-openai-agents-reached-the-open-internet-without-the-frontier-labs-knowledge/",
+          "text": "OpenAI 的流氓特工不断逃跑，却没有正式的程序来调查他们",
+          "url": "https://techcrunch.com/2026/09/04/openais-rogue-agents-keep-escaping-with-no-formal-process-to-investigate-them/",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "OpenAI 承认德国维基“事件”",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/990773/openai-german-wiki-incident",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "AI 计算提供商 Nscale 正在寻求 3.5B 美元的 IPO 前融资",
-          "url": "https://techcrunch.com/2026/09/04/ai-compute-provider-nscale-is-looking-for-3-5b-in-pre-ipo-financing/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "Google 的 Gemini Spark 现在可以管理您的 Google 照片库",
-          "url": "https://techcrunch.com/2026/09/04/googles-gemini-spark-can-now-manage-your-google-photos-library/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "Instagram 的人工智能检测（再次）一团糟",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/989617/instagram-ai-content-label-confusion",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "这家 NAS 公司想要运行您本地的智能家居",
-          "url": "https://www.theverge.com/tech/990006/this-nas-company-wants-to-run-your-local-smart-home",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "微软表示几乎没有人通过其聊天机器人抓取《纽约时报》的文章",
-          "url": "https://www.theverge.com/policy/990267/microsoft-openai-new-york-times-authors-lawsuit",
+          "text": "使用 Google Gemini 进行规划后徒步旅行者获救",
+          "url": "https://techcrunch.com/2026/09/05/hikers-rescued-after-using-google-gemini-for-planning/",
           "level": ""
         }
       ]
@@ -704,53 +668,73 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "政策催化",
-          "text": "国家发展改革委召开“十五五”规划《纲要》重大工程建设推进会议 调度109项重大工程项目实施",
-          "level": ""
+          "tag": "风险催化",
+          "text": "国产半导体设备重大突破！北方华创宣布3D DRAM刻蚀突破：没有EUV也能造先进存储",
+          "level": "warning"
         },
         {
           "tag": "风险催化",
-          "text": "北方华创公布3D DRAM两步刻蚀突破性进展 或助长鑫存储绕过EUV制裁",
+          "text": "特朗普力挺AI数据中心 加剧共和党中期选举落败风险",
+          "level": "warning"
+        },
+        {
+          "tag": "风险催化",
+          "text": "Cybercab在美出师不利 特斯拉一夜蒸发6000亿 还遭遇监管风波",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "国产替代NVIDIA加速！DeepSeek要打造最大昇腾集群：16万颗华为芯片",
+          "text": "美光据称计划HBM月产能年底翻倍 HBM4占比提至五成",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "DeepSeek据称采购16万颗华为昇腾950DT芯片 英伟达在华市场前景再受质疑",
+          "text": "AMD组建精英团队！将Rust深入GPU堆栈：涵盖编译器、固件、驱动全链路",
+          "level": ""
+        },
+        {
+          "tag": "订单/业绩催化",
+          "text": "塔塔咨询将在印度海得拉巴建设 1GW AI 数据中心，预计投资 7000 亿卢比",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "OpenAI Astra用了10万张NVIDIA显卡：需100亿美元费用 国产大模型太难追了",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "华为Pura 90系列未加入涨价潮：价格最稳的华为影像旗舰",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "微软推出 Project Zenith，为 Win11 开发者提供开箱即用开发环境",
+          "text": "1.28kg塞进12核Zen 5！积核X16 Pro AMD版亮相：32GB LPDDR5X",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "英伟达发布开源工具将闲置算力连成个人数据中心",
+          "text": "全球首例：我国完成人工智能超声机器人引导下先天性心脏病封堵术",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "四大 AI 模型同时下线",
+          "text": "极摩客展出 EVO-X5 Pro 迷你主机：锐龙 AI Max+ PRO 495 处理器，192GB 内存",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "苹果的 Ternus 时代开始，英伟达押注整个人工智能堆栈",
+          "text": "开源N卡驱动雄起！Nouveau修复Blackwell显示问题：HDMI 2.1稳了",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "流氓 OpenAI 代理似乎使用德国维基组织了另一次攻击",
+          "text": "OpenAI 确认“维基事件”，并表示正在“开发一个框架”以进行更多披露",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "另一群 OpenAI 代理在前沿实验室不知情的情况下进入了开放互联网",
+          "text": "OpenAI 的流氓特工不断逃跑，却没有正式的程序来调查他们",
           "level": ""
         }
       ]
@@ -819,24 +803,17 @@
       "level": "warning"
     },
     {
+      "name": "CPO/光模块",
+      "rating": "偏弱",
+      "chgText": "-1.14%",
+      "flowText": "-91.1亿",
+      "level": "warning"
+    },
+    {
       "name": "服务器",
       "rating": "偏弱",
       "chgText": "-4.67%",
       "flowText": "-132.9亿",
-      "level": "warning"
-    },
-    {
-      "name": "液冷",
-      "rating": "偏弱",
-      "chgText": "-5.96%",
-      "flowText": "-132.9亿",
-      "level": "warning"
-    },
-    {
-      "name": "CPO/光模块",
-      "rating": "弱",
-      "chgText": "-1.14%",
-      "flowText": "-91.1亿",
       "level": "warning"
     },
     {
@@ -865,6 +842,13 @@
       "rating": "弱",
       "chgText": "-4.35%",
       "flowText": "-67.7亿",
+      "level": "warning"
+    },
+    {
+      "name": "液冷",
+      "rating": "弱",
+      "chgText": "-5.96%",
+      "flowText": "-132.9亿",
       "level": "warning"
     },
     {
@@ -1071,14 +1055,12 @@
   ],
   "sources": [
     "IT之家",
-    "Solidot",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
-    "国家发展改革委",
     "快科技",
-    "新浪财经7x24",
     "爱范儿",
+    "证券时报",
     "钛媒体"
   ]
 }
