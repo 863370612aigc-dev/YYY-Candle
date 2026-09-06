@@ -1,8 +1,8 @@
 {
-  "date": "2026-09-06",
-  "generatedAt": "2026-09-06T06:15:33+08:00",
+  "date": "2026-09-07",
+  "generatedAt": "2026-09-07T06:19:01+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技涨跌分化（纳指-0.29%、费半+3.37%）；A股AI链上一交易日偏冷（AI50均值-2.82%）；资金面主力资金连续 6 日净流出，最新一日-433.8亿，较前一日扩大；今日盘前重点跟踪AI芯片、存储、人形机器人方向的消息催化。",
+  "headline": "隔夜美股科技涨跌分化（纳指-0.29%、费半+3.37%）；A股AI链上一交易日偏冷（AI50均值-2.82%）；资金面主力资金连续 6 日净流出，最新一日-433.8亿，较前一日扩大；今日盘前重点跟踪人形机器人、算力/智算中心、AI芯片方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -25,7 +25,7 @@
         },
         {
           "tag": "作战地图",
-          "text": "偏弱回避：AI芯片、人形机器人、存储、CPO/光模块（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "偏弱回避：AI芯片、人形机器人、存储、PCB（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
@@ -35,18 +35,13 @@
         },
         {
           "tag": "产业焦点",
-          "text": "美光据称计划HBM月产能年底翻倍 HBM4占比提至五成；1.28kg塞进12核Zen 5！积核X16 Pro AMD版亮相…（国内要闻共 22 条，详见第6节）。",
+          "text": "2大关键处仍被卡：国产AI芯片还在追赶3年前的NVIDIA显卡；面对AI别焦虑：人脑仍比硅脑强大 能效更强100倍（国内要闻共 22 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "OpenAI 确认“维基事件”，并表示正在“开发一个框架”以进行更…；OpenAI 的流氓特工不断逃跑，却没有正式的程序来调查他们（海外要闻共 4 条，详见第7节）。",
+          "text": "《西雅图时报》和《新闻日报》是最新起诉 OpenAI 和微软的出版物；研究加速：OpenAI 内部的观点（海外要闻共 4 条，详见第7节）。",
           "level": ""
-        },
-        {
-          "tag": "风险提示",
-          "text": "今日情报中含监管、出口管制或供需变化类风险线索，建议优先核验原文后再做决策。",
-          "level": "warning"
         }
       ]
     },
@@ -177,7 +172,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,351.1（-0.32%） · 韩元走强，利于外资流入",
+          "text": "1,345.1（-0.76%） · 韩元走强，利于外资流入",
           "level": ""
         },
         {
@@ -287,39 +282,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "韩联社经济",
-          "text": "因半导体特殊，韩国经常账户顺差恐逼近20%……台湾紧随其后",
-          "url": "https://www.yna.co.kr/view/AKR20260905026200002",
+          "tag": "每日经济证券",
+          "text": "库存增加……半导体和造船笑，汽车和化学哭，",
+          "url": "https://www.mk.co.kr/news/stock/12145483",
           "level": ""
         },
         {
-          "tag": "韩联社产业",
-          "text": "个人信息专员办公室也对搬迁到世宗的可能性感到“不安”......“对员工离职的担忧”",
-          "url": "https://www.yna.co.kr/view/AKR20260905030400530",
+          "tag": "每日经济证券",
+          "text": "“周一Samjeonix的时间到了吗？”...美国半导体因GPT-6起火",
+          "url": "https://www.mk.co.kr/news/stock/12145603",
           "level": ""
         },
         {
-          "tag": "每日经济",
-          "text": "“房贷和AI投资双双受创”……美国“回购”的原因【轻松查看新闻】",
-          "url": "https://www.mk.co.kr/news/economy/12143598",
-          "level": ""
-        },
-        {
-          "tag": "电子新闻",
-          "text": "“伟大的产品源于人”……三星电子DX工会在纽约时代广场投放广告，为什么？",
-          "url": "https://www.etnews.com/20260905000068",
-          "level": ""
-        },
-        {
-          "tag": "韩联社经济",
-          "text": "截至9月初累计出口额达7094亿美元……超过去年全年值，接近1万亿美元（综合）",
-          "url": "https://www.yna.co.kr/view/AKR20260905034151002",
+          "tag": "朝鲜Biz证券",
+          "text": "Seohak Ant 9月大量抛售大型半导体股...杠杆ETF是净买家",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/09/06/ME3TIYRQMY2DQYZUMMYGEYZXHA/",
           "level": ""
         },
         {
           "tag": "每日经济",
-          "text": "“你突然离开首尔”……三万人上街反对金融机构迁往偏远地区",
-          "url": "https://www.mk.co.kr/news/economy/12144977",
+          "text": "韩国出口似乎跻身全球前四……在半导体繁荣中已创新纪录",
+          "url": "https://www.mk.co.kr/news/economy/12145512",
+          "level": ""
+        },
+        {
+          "tag": "亚洲经济证券",
+          "text": "【本周IPO】9月第二周需求预测及认购时间表",
+          "url": "https://view.asiae.co.kr/article/2026090522541113845",
+          "level": ""
+        },
+        {
+          "tag": "亚洲经济证券",
+          "text": "金融监督院在釜山、大邱召开企业信息披露说明会...商法修订及信息披露制度信息",
+          "url": "https://view.asiae.co.kr/article/2026090511134121990",
           "level": ""
         }
       ]
@@ -573,62 +568,62 @@
       "items": [
         {
           "tag": "快科技",
-          "text": "美光据称计划HBM月产能年底翻倍 HBM4占比提至五成",
-          "url": "https://news.mydrivers.com/1/1148/1148961.htm",
+          "text": "2大关键处仍被卡：国产AI芯片还在追赶3年前的NVIDIA显卡",
+          "url": "https://news.mydrivers.com/1/1149/1149059.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "1.28kg塞进12核Zen 5！积核X16 Pro AMD版亮相：32GB LPDDR5X",
-          "url": "https://news.mydrivers.com/1/1148/1148983.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "OpenAI Astra用了10万张NVIDIA显卡：需100亿美元费用 国产大模型太难追了",
-          "url": "https://news.mydrivers.com/1/1148/1148979.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "AMD组建精英团队！将Rust深入GPU堆栈：涵盖编译器、固件、驱动全链路",
-          "url": "https://news.mydrivers.com/1/1148/1148974.htm",
+          "text": "面对AI别焦虑：人脑仍比硅脑强大 能效更强100倍",
+          "url": "https://news.mydrivers.com/1/1149/1149055.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "塔塔咨询将在印度海得拉巴建设 1GW AI 数据中心，预计投资 7000 亿卢比",
-          "url": "https://www.ithome.com/0/998/810.htm",
+          "text": "比亚迪：今年受电池产能制约，闪充太受欢迎",
+          "url": "https://www.ithome.com/0/999/034.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "我国已建成高效完备的动力电池产业体系，下一步将突破全固态电池等技术",
+          "url": "https://www.ithome.com/0/999/025.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "JPR：2026 二季度 PC 市场需求疲软，独立 GPU 出货量逆势增长 12.2%",
+          "url": "https://www.ithome.com/0/999/018.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "内存容量密度已经涨不动了：5年前服务器最高8TB 现在都没变",
-          "url": "https://news.mydrivers.com/1/1148/1148972.htm",
+          "text": "抽象杂牌半高RTX 3060 手机大小无供电接口：连GTX 1060都打不过！",
+          "url": "https://news.mydrivers.com/1/1149/1149054.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "新机疯涨、二手卖到爆！买旧不买新悄悄成了新潮流",
-          "url": "https://news.mydrivers.com/1/1148/1148966.htm",
+          "tag": "cnBeta",
+          "text": "2026年第二季度独立显卡出货量逆势增长12.2%",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1576644.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "国产半导体设备重大突破！北方华创宣布3D DRAM刻蚀突破：没有EUV也能造先进存储",
-          "url": "https://news.mydrivers.com/1/1148/1148956.htm",
+          "tag": "IT之家",
+          "text": "大众与众 08 猎影版车型已陆续登陆全国门店：预售价 23 万元，9 月 12 日上市",
+          "url": "https://www.ithome.com/0/999/012.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "开源N卡驱动雄起！Nouveau修复Blackwell显示问题：HDMI 2.1稳了",
-          "url": "https://news.mydrivers.com/1/1148/1148958.htm",
+          "tag": "钛媒体",
+          "text": "从精密技术到行业与机器人，爱普生正在重新给技术“定价”",
+          "url": "https://www.tmtpost.com/8129869.html",
           "level": ""
         },
         {
-          "tag": "爱范儿",
-          "text": "早报｜苹果将迎来史上最大产品发布潮/微信小微内测Agent间沟通/何庭波发布「韬定律」新论文",
-          "url": "https://www.ifanr.com/1677342?utm_source=rss&utm_medium=rss&utm_campaign=",
+          "tag": "钛媒体",
+          "text": "车企的焦虑，都在押注机器人",
+          "url": "https://www.tmtpost.com/8129734.html",
           "level": ""
         }
       ]
@@ -639,26 +634,26 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "OpenAI 确认“维基事件”，并表示正在“开发一个框架”以进行更多披露",
-          "url": "https://techcrunch.com/2026/09/05/openai-confirms-wiki-incident-says-its-working-on-a-framework-for-more-disclosure/",
+          "text": "《西雅图时报》和《新闻日报》是最新起诉 OpenAI 和微软的出版物",
+          "url": "https://techcrunch.com/2026/09/05/seattle-times-and-newsday-are-the-latest-publications-to-sue-openai-and-microsoft/",
+          "level": ""
+        },
+        {
+          "tag": "OpenAI News",
+          "text": "研究加速：OpenAI 内部的观点",
+          "url": "https://openai.com/index/research-acceleration-view-inside-openai",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "OpenAI 的流氓特工不断逃跑，却没有正式的程序来调查他们",
-          "url": "https://techcrunch.com/2026/09/04/openais-rogue-agents-keep-escaping-with-no-formal-process-to-investigate-them/",
+          "text": "出版商和代理商对人择和解提出索赔，作者予以反击",
+          "url": "https://techcrunch.com/2026/09/06/authors-push-back-as-publishers-and-agents-seek-share-of-anthropic-settlement/",
           "level": ""
         },
         {
-          "tag": "The Verge AI",
-          "text": "OpenAI 承认德国维基“事件”",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/990773/openai-german-wiki-incident",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "使用 Google Gemini 进行规划后徒步旅行者获救",
-          "url": "https://techcrunch.com/2026/09/05/hikers-rescued-after-using-google-gemini-for-planning/",
+          "tag": "OpenAI News",
+          "text": "外星人的心灵",
+          "url": "https://openai.com/index/an-alien-mind",
           "level": ""
         }
       ]
@@ -668,73 +663,48 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "风险催化",
-          "text": "国产半导体设备重大突破！北方华创宣布3D DRAM刻蚀突破：没有EUV也能造先进存储",
-          "level": "warning"
-        },
-        {
-          "tag": "风险催化",
-          "text": "特朗普力挺AI数据中心 加剧共和党中期选举落败风险",
-          "level": "warning"
-        },
-        {
-          "tag": "风险催化",
-          "text": "Cybercab在美出师不利 特斯拉一夜蒸发6000亿 还遭遇监管风波",
-          "level": "warning"
-        },
-        {
           "tag": "订单/业绩催化",
-          "text": "美光据称计划HBM月产能年底翻倍 HBM4占比提至五成",
+          "text": "比亚迪：今年受电池产能制约，闪充太受欢迎",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "AMD组建精英团队！将Rust深入GPU堆栈：涵盖编译器、固件、驱动全链路",
+          "text": "我国已建成高效完备的动力电池产业体系，下一步将突破全固态电池等技术",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "塔塔咨询将在印度海得拉巴建设 1GW AI 数据中心，预计投资 7000 亿卢比",
-          "level": ""
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "OpenAI Astra用了10万张NVIDIA显卡：需100亿美元费用 国产大模型太难追了",
-          "level": ""
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "华为Pura 90系列未加入涨价潮：价格最稳的华为影像旗舰",
+          "text": "JPR：2026 二季度 PC 市场需求疲软，独立 GPU 出货量逆势增长 12.2%",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "1.28kg塞进12核Zen 5！积核X16 Pro AMD版亮相：32GB LPDDR5X",
+          "text": "2大关键处仍被卡：国产AI芯片还在追赶3年前的NVIDIA显卡",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "全球首例：我国完成人工智能超声机器人引导下先天性心脏病封堵术",
+          "text": "面对AI别焦虑：人脑仍比硅脑强大 能效更强100倍",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "极摩客展出 EVO-X5 Pro 迷你主机：锐龙 AI Max+ PRO 495 处理器，192GB 内存",
+          "text": "抽象杂牌半高RTX 3060 手机大小无供电接口：连GTX 1060都打不过！",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "开源N卡驱动雄起！Nouveau修复Blackwell显示问题：HDMI 2.1稳了",
+          "text": "《西雅图时报》和《新闻日报》是最新起诉 OpenAI 和微软的出版物",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "OpenAI 确认“维基事件”，并表示正在“开发一个框架”以进行更多披露",
+          "text": "研究加速：OpenAI 内部的观点",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "OpenAI 的流氓特工不断逃跑，却没有正式的程序来调查他们",
+          "text": "出版商和代理商对人择和解提出索赔，作者予以反击",
           "level": ""
         }
       ]
@@ -743,11 +713,6 @@
       "id": "risks",
       "title": "风险提示",
       "items": [
-        {
-          "tag": "风险",
-          "text": "今日存在监管、出口管制、供需变化或信息真实性相关风险线索，请优先核验原文。",
-          "level": "warning"
-        },
         {
           "tag": "风险",
           "text": "本邮件仅做公开信息整理和产业链映射，不构成交易指令、价格判断或收益预测。",
@@ -803,24 +768,17 @@
       "level": "warning"
     },
     {
-      "name": "CPO/光模块",
-      "rating": "偏弱",
-      "chgText": "-1.14%",
-      "flowText": "-91.1亿",
-      "level": "warning"
-    },
-    {
-      "name": "服务器",
-      "rating": "偏弱",
-      "chgText": "-4.67%",
-      "flowText": "-132.9亿",
-      "level": "warning"
-    },
-    {
       "name": "PCB",
-      "rating": "弱",
+      "rating": "偏弱",
       "chgText": "-2.77%",
       "flowText": "-108.8亿",
+      "level": "warning"
+    },
+    {
+      "name": "CPO/光模块",
+      "rating": "弱",
+      "chgText": "-1.14%",
+      "flowText": "-91.1亿",
       "level": "warning"
     },
     {
@@ -842,6 +800,13 @@
       "rating": "弱",
       "chgText": "-4.35%",
       "flowText": "-67.7亿",
+      "level": "warning"
+    },
+    {
+      "name": "服务器",
+      "rating": "弱",
+      "chgText": "-4.67%",
+      "flowText": "-132.9亿",
       "level": "warning"
     },
     {
@@ -1055,12 +1020,10 @@
   ],
   "sources": [
     "IT之家",
+    "OpenAI News",
     "TechCrunch AI",
-    "The Verge AI",
     "cnBeta",
     "快科技",
-    "爱范儿",
-    "证券时报",
     "钛媒体"
   ]
 }
