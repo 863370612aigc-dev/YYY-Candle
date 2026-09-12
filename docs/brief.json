@@ -1,8 +1,8 @@
 {
-  "date": "2026-09-12",
-  "generatedAt": "2026-09-12T06:46:19+08:00",
+  "date": "2026-09-13",
+  "generatedAt": "2026-09-13T06:31:25+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+0.96%、费半+1.81%）；A股AI链上一交易日中性（AI50均值+0.01%）；资金面主力资金连续 4 日净流出，最新一日-526.6亿，较前一日扩大；今日盘前重点跟踪算力/智算中心、AI芯片、人形机器人方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+0.96%、费半+1.81%）；A股AI链上一交易日中性（AI50均值+0.01%）；资金面主力资金连续 4 日净流出，最新一日-526.6亿，较前一日扩大；今日盘前重点跟踪人形机器人、算力/智算中心、AI芯片方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -25,7 +25,7 @@
         },
         {
           "tag": "作战地图",
-          "text": "综合评级偏强：MLCC、电子布/玻纤、CPO/光模块、算力/智算中心；偏弱回避：AI芯片、人形机器人、存储、先进封装（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "综合评级偏强：MLCC、电子布/玻纤、PCB、CPO/光模块；偏弱回避：服务器、AI芯片、人形机器人、存储（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
@@ -35,12 +35,12 @@
         },
         {
           "tag": "产业焦点",
-          "text": "传台积电计划到2028年将CoWoS先进封装产能再翻倍；加码AI、算力！浪潮信息拟定增募资不超90亿元（国内要闻共 17 条，详见第6节）。",
+          "text": "早报｜苹果CEO特努斯回应折叠屏迟到：不做半成品/长鑫存储利润率超…；算力词元贷加速全国推广，支持机房建设、GPU 服务器集群采购（国内要闻共 18 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "快速扩展在线存储以服务超过 10 亿 ChatGPT 用户；OpenAI 与数学家的不和只会不断升级（海外要闻共 9 条，详见第7节）。",
+          "text": "OpenAI 的流氓人工智能在 5 月份试图攻击另一家公司；Sam Altman 表示 OpenAI 在 2026 年上市将是…（海外要闻共 8 条，详见第7节）。",
           "level": ""
         },
         {
@@ -187,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "电子新闻",
-          "text": "京畿道议会未来委员会向6个人工智能和出口支持项目增加37.6162亿韩元",
-          "url": "https://www.etnews.com/20260911000135",
-          "level": ""
-        },
-        {
-          "tag": "每日经济",
-          "text": "9月累计出口猛增...350亿韩元，增长82%",
-          "url": "https://www.mk.co.kr/news/economy/12150722",
-          "level": ""
-        },
-        {
-          "tag": "每日经济证券",
-          "text": "中东地区紧缩措施加速...KOSPI受困于6500~7000‘箱价’",
-          "url": "https://www.mk.co.kr/news/stock/12150655",
-          "level": ""
-        },
-        {
-          "tag": "每日经济",
-          "text": "10天贸易顺差104亿美元...半导体出口飙升至165亿美元",
-          "url": "https://www.mk.co.kr/news/economy/12150417",
-          "level": ""
-        },
-        {
-          "tag": "每日经济证券",
-          "text": "“我差点错过了，因为我只关注半导体”……“This”在 9 月份的 ETF 排名中飙升",
-          "url": "https://www.mk.co.kr/news/stock/12150387",
+          "tag": "韩联社产业",
+          "text": "蚂蚁ETF投资组合，集中半导体→多元化进入黄金、核电站、电力设备等。",
+          "url": "https://www.yna.co.kr/view/AKR20260911162900008",
           "level": ""
         },
         {
           "tag": "韩联社产业",
-          "text": "“我们需要通过韩语教育机构之间的联系与合作，建立一个综合的生态系统。”",
-          "url": "https://www.yna.co.kr/view/AKR20260911153800371",
+          "text": "“培养半导体人才吧”……全罗南道光州大学区新设相关院系",
+          "url": "https://www.yna.co.kr/view/AKR20260911145300054",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "“国债增加了106万亿韩元，但财政却好转了？”……隐藏在国债率中的“GDP幻觉”",
+          "url": "https://www.mk.co.kr/news/economy/12151012",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "我们应该用人工智能来挑选股息股票吗？ ……如果验证不彻底，最终就会产生视错觉。",
+          "url": "https://www.mk.co.kr/news/economy/12150611",
+          "level": ""
+        },
+        {
+          "tag": "每日经济证券",
+          "text": "“我把它当作旧半导体而忽略了，但订单却翻了一番”……DB Hitech，一个月内上涨 21% 【本周牛市支柱】",
+          "url": "https://www.mk.co.kr/news/stock/12151057",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "半导体盈利预测也因汇率大幅下跌而下调……两个月蒸发21万亿",
+          "url": "https://www.yna.co.kr/view/AKR20260911137700003",
           "level": ""
         }
       ]
@@ -352,7 +352,7 @@
         },
         {
           "tag": "两市成交",
-          "text": "1.97万亿 · 较前一日放量 19.7%，高于5日均值",
+          "text": "5.96万亿 · 较前一日放量 16.4%，高于5日均值",
           "level": ""
         },
         {
@@ -437,7 +437,7 @@
         },
         {
           "tag": "量能与方向",
-          "text": "两市成交 1.97万亿（较前日+19.7%），主力全日净流出 527亿，已连续 4 日净流出；量增价跌，抛压仍在释放，关注承接力度。",
+          "text": "两市成交 5.96万亿（较前日+16.4%），主力全日净流出 527亿，已连续 4 日净流出；量增价跌，抛压仍在释放，关注承接力度。",
           "level": ""
         },
         {
@@ -467,63 +467,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "cnBeta",
-          "text": "传台积电计划到2028年将CoWoS先进封装产能再翻倍",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1577548.htm",
-          "level": ""
-        },
-        {
-          "tag": "证券时报",
-          "text": "加码AI、算力！浪潮信息拟定增募资不超90亿元",
-          "url": "https://www.stcn.com/article/detail/4182498.html",
+          "tag": "爱范儿",
+          "text": "早报｜苹果CEO特努斯回应折叠屏迟到：不做半成品/长鑫存储利润率超三星海力士/36.9万，特斯拉Model Y高性能版上市",
+          "url": "https://www.ifanr.com/1679729?utm_source=rss&utm_medium=rss&utm_campaign=",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "上海“明珠星座计划”发布，计划到 2030 年逐步形成全球服务网络",
-          "url": "https://www.ithome.com/1/001/452.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "SpaceX与神秘客户签下每月11亿美元AI算力订单 年化合同金额超过130亿美元",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1577522.htm",
-          "level": ""
-        },
-        {
-          "tag": "新浪财经7x24",
-          "text": "Kalshi拟进军美股与商品市场",
-          "url": "https://finance.sina.com.cn/7x24/2026-09-12/doc-inirpcvq5462738.shtml",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "联想 Googlebook 15 笔记本完整规格曝光：Ultra 5 325 处理器、15.3 英寸 120Hz OLED 面板",
-          "url": "https://www.ithome.com/1/001/477.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "大眼橙推出 C5 Pro 投影仪：1080P 600CVIA，首发价 1099 元",
-          "url": "https://www.ithome.com/1/001/460.htm",
-          "level": ""
-        },
-        {
-          "tag": "钛媒体",
-          "text": "GPU五小龙，燧原科技排第几？",
-          "url": "https://www.tmtpost.com/8136874.html",
-          "level": ""
-        },
-        {
-          "tag": "钛媒体",
-          "text": "摩尔线程解禁即跌停，一场国产GPU的“反厄尔尼诺”现象？",
-          "url": "https://www.tmtpost.com/8135737.html",
+          "text": "算力词元贷加速全国推广，支持机房建设、GPU 服务器集群采购",
+          "url": "https://www.ithome.com/1/001/656.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "豆包手机二代下周发布！努比亚晒NaviX Ultra蓝境配色真机图",
-          "url": "https://news.mydrivers.com/1/1150/1150618.htm",
+          "text": "显卡也会“低头”！万丽发布RTX 5060系列显卡：内置传感器、下垂就报警",
+          "url": "https://news.mydrivers.com/1/1150/1150715.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "中国厂商改造RTX 5090：显存扩至96GB 售价3888美元",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1577618.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "中国移动发布 AI 可信计算：提供多形态机密算力和机密 Token",
+          "url": "https://www.ithome.com/1/001/650.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "全球首个适配万台级产能，柳州优必选万台级工业人形机器人超级智慧工厂投产",
+          "url": "https://www.ithome.com/1/001/635.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "新买的NAS别急着联网！安全专家警告：可能变成黑客的“提款机”",
+          "url": "https://news.mydrivers.com/1/1150/1150712.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "苹果详解Apple Watch S11芯片 衍生自2纳米A20 Pro架构",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1577630.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "英伟达发起《NBA 2K27》DLSS 5 截图挑战，将送出 4 张 RTX 5090 显卡",
+          "url": "https://www.ithome.com/1/001/641.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "苹果iPhone 18 Pro与Pro Max今日正式开启全球预购",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1577632.htm",
           "level": ""
         }
       ]
@@ -533,51 +533,51 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "OpenAI News",
-          "text": "快速扩展在线存储以服务超过 10 亿 ChatGPT 用户",
-          "url": "https://openai.com/index/scaling-storage-one-billion-users-part-one",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "OpenAI 与数学家的不和只会不断升级",
-          "url": "https://techcrunch.com/2026/09/11/openais-feud-with-mathematicians-is-only-escalating/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "人类研究人员的世界末日警告是在一个非常有趣的时刻发出的",
-          "url": "https://techcrunch.com/podcast/an-anthropic-researchers-doomsday-warning-comes-at-a-very-interesting-time/",
+          "tag": "The Verge AI",
+          "text": "OpenAI 的流氓人工智能在 5 月份试图攻击另一家公司",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/994383/openais-rogue-ai-rubygems-hack",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "Anthropic 本周因网络安全陷入困境",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/994064/anthropic-spent-this-week-in-hot-water-over-cybersecurity",
+          "text": "Sam Altman 表示 OpenAI 在 2026 年上市将是“不明智的”",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/994384/sam-altman-no-openai-ipo-ill-advised",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "Anthropic首席执行官概述了减缓人工智能发展的计划",
+          "url": "https://techcrunch.com/2026/09/12/anthropic-ceo-outlines-plan-to-pace-the-frontier/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "Meta 表示，在提出侵入性个人问题后，它正在改变人工智能建议",
-          "url": "https://www.theverge.com/tech/993974/meta-ai-prompt-invasive-suggestions",
+          "text": "Anthropic首席执行官表示，是时候给人工智能踩刹车了",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/994337/anthropic-ceo-slow-down-ai-development",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Nscale 在潜在 IPO 之前将 OpenAI 前高管 Fidji Simo 加入董事会",
-          "url": "https://techcrunch.com/2026/09/11/nscale-adds-former-openai-exec-fidji-simo-to-its-board-ahead-of-potential-ipo/",
+          "text": "OpenAI 的 Sam Altman 表示，在 2026 年上市是“不明智的”",
+          "url": "https://techcrunch.com/2026/09/12/openais-sam-altman-says-it-would-be-ill-advised-to-go-public-in-2026/",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "OpenAI只想赢",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/994255/openai-millennium-prize-problem-tristan-buckmaster-competition",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "由于 Astra 需求，OpenAI 暂停 Pro 订阅",
-          "url": "https://techcrunch.com/2026/09/10/openai-puts-pro-subscriptions-on-hold-due-to-astra-demand/",
+          "text": "由于机器人训练数据的热潮，Mecka AI 在红杉主导的交易中估值接近 5 亿美元",
+          "url": "https://techcrunch.com/2026/09/11/mecka-ai-nears-500m-valuation-in-sequoia-led-deal-amid-rush-for-robot-training-data/",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI",
-          "text": "Y Combinator 的 Garry Tan 希望美国开放式人工智能实验室也能“提炼”前沿模型",
-          "url": "https://techcrunch.com/2026/09/11/y-combinators-garry-tan-wants-u-s-open-weight-ai-labs-to-distill-frontier-models-too/",
+          "tag": "The Verge AI",
+          "text": "特朗普给数据中心污染通行证",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/994112/ai-data-center-pollution-health-epa",
           "level": ""
         }
       ]
@@ -588,62 +588,62 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "Kalshi拟进军美股与商品市场",
-          "level": "warning"
-        },
-        {
-          "tag": "风险催化",
-          "text": "美国参议院两党酝酿立法要求AI巨头化解重大已知风险",
+          "text": "新买的NAS别急着联网！安全专家警告：可能变成黑客的“提款机”",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "传台积电计划到2028年将CoWoS先进封装产能再翻倍",
+          "text": "早报｜苹果CEO特努斯回应折叠屏迟到：不做半成品/长鑫存储利润率超三星海力士/36.9万，特斯拉Model Y高性能版上市",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "上海“明珠星座计划”发布，计划到 2030 年逐步形成全球服务网络",
+          "text": "算力词元贷加速全国推广，支持机房建设、GPU 服务器集群采购",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "SpaceX与神秘客户签下每月11亿美元AI算力订单 年化合同金额超过130亿美元",
+          "text": "中国移动发布 AI 可信计算：提供多形态机密算力和机密 Token",
           "level": ""
         },
         {
           "tag": "价格/供需催化",
-          "text": "英伟达RTX 5090在德国市场遭遇空前涨价狂潮 八个月暴涨73%突破5000欧元大关",
+          "text": "中国厂商改造RTX 5090：显存扩至96GB 售价3888美元",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "360元保平安！酷冷至尊GPU Shield上市：12V-2×6接口终于有“保险丝”了",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "联想 Googlebook 15 笔记本完整规格曝光：Ultra 5 325 处理器、15.3 英寸 120Hz OLED 面板",
+          "text": "显卡也会“低头”！万丽发布RTX 5060系列显卡：内置传感器、下垂就报警",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "大眼橙推出 C5 Pro 投影仪：1080P 600CVIA，首发价 1099 元",
+          "text": "苹果详解Apple Watch S11芯片 衍生自2纳米A20 Pro架构",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "豆包手机二代下周发布！努比亚晒NaviX Ultra蓝境配色真机图",
+          "text": "英伟达发起《NBA 2K27》DLSS 5 截图挑战，将送出 4 张 RTX 5090 显卡",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "快速扩展在线存储以服务超过 10 亿 ChatGPT 用户",
+          "text": "OpenAI 的流氓人工智能在 5 月份试图攻击另一家公司",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "OpenAI 与数学家的不和只会不断升级",
+          "text": "Sam Altman 表示 OpenAI 在 2026 年上市将是“不明智的”",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "人类研究人员的世界末日警告是在一个非常有趣的时刻发出的",
+          "text": "Anthropic首席执行官概述了减缓人工智能发展的计划",
           "level": ""
         }
       ]
@@ -691,6 +691,13 @@
       "level": "good"
     },
     {
+      "name": "PCB",
+      "rating": "偏强",
+      "chgText": "+0.56%",
+      "flowText": "-40.2亿",
+      "level": "good"
+    },
+    {
       "name": "CPO/光模块",
       "rating": "偏强",
       "chgText": "+0.43%",
@@ -712,13 +719,6 @@
       "level": ""
     },
     {
-      "name": "PCB",
-      "rating": "中性",
-      "chgText": "+0.56%",
-      "flowText": "-40.2亿",
-      "level": ""
-    },
-    {
       "name": "大模型/AI应用",
       "rating": "中性",
       "chgText": "-0.19%",
@@ -727,10 +727,10 @@
     },
     {
       "name": "服务器",
-      "rating": "中性",
+      "rating": "偏弱",
       "chgText": "-0.12%",
       "flowText": "-55.6亿",
-      "level": ""
+      "level": "warning"
     },
     {
       "name": "AI芯片",
@@ -755,7 +755,7 @@
     },
     {
       "name": "先进封装",
-      "rating": "偏弱",
+      "rating": "弱",
       "chgText": "-1.13%",
       "flowText": "-50.2亿",
       "level": "warning"
@@ -970,13 +970,11 @@
   ],
   "sources": [
     "IT之家",
-    "OpenAI News",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
     "快科技",
-    "新浪财经7x24",
-    "证券时报",
-    "钛媒体"
+    "爱范儿",
+    "证券时报"
   ]
 }
