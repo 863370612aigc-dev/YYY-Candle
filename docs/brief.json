@@ -1,8 +1,8 @@
 {
-  "date": "2026-09-13",
-  "generatedAt": "2026-09-13T06:31:25+08:00",
+  "date": "2026-09-14",
+  "generatedAt": "2026-09-14T06:35:39+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+0.96%、费半+1.81%）；A股AI链上一交易日中性（AI50均值+0.01%）；资金面主力资金连续 4 日净流出，最新一日-526.6亿，较前一日扩大；今日盘前重点跟踪人形机器人、算力/智算中心、AI芯片方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+0.96%、费半+1.81%）；A股AI链上一交易日中性（AI50均值+0.01%）；资金面主力资金连续 4 日净流出，最新一日-526.6亿，较前一日扩大；今日盘前重点跟踪算力/智算中心、AI芯片、人形机器人方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -25,7 +25,7 @@
         },
         {
           "tag": "作战地图",
-          "text": "综合评级偏强：MLCC、电子布/玻纤、PCB、CPO/光模块；偏弱回避：服务器、AI芯片、人形机器人、存储（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "综合评级偏强：MLCC、电子布/玻纤、PCB、CPO/光模块；偏弱回避：AI芯片、人形机器人、存储、先进封装（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
@@ -35,12 +35,12 @@
         },
         {
           "tag": "产业焦点",
-          "text": "早报｜苹果CEO特努斯回应折叠屏迟到：不做半成品/长鑫存储利润率超…；算力词元贷加速全国推广，支持机房建设、GPU 服务器集群采购（国内要闻共 18 条，详见第6节）。",
+          "text": "创全球最低传输损耗新纪录，长飞反谐振空芯光纤衰减突破至 0.032…；又有一家半导体公司要搞内存了：非常神秘 但不是Intel（国内要闻共 23 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "OpenAI 的流氓人工智能在 5 月份试图攻击另一家公司；Sam Altman 表示 OpenAI 在 2026 年上市将是…（海外要闻共 8 条，详见第7节）。",
+          "text": "特朗普和迈克·约翰逊认为人工智能行业反应过度；人工智能行业最新的厄运警告背后的原因是什么？（海外要闻共 3 条，详见第7节）。",
           "level": ""
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,341.1（-0.53%） · 韩元走强，利于外资流入",
+          "text": "1,343.0（-0.39%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -187,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "韩联社产业",
-          "text": "蚂蚁ETF投资组合，集中半导体→多元化进入黄金、核电站、电力设备等。",
-          "url": "https://www.yna.co.kr/view/AKR20260911162900008",
+          "tag": "每日经济证券",
+          "text": "“卖Samchunix ETF，买黄金和核电站”……蚂蚁们的目光投向调解大厅",
+          "url": "https://www.mk.co.kr/news/stock/12151267",
           "level": ""
         },
         {
-          "tag": "韩联社产业",
-          "text": "“培养半导体人才吧”……全罗南道光州大学区新设相关院系",
-          "url": "https://www.yna.co.kr/view/AKR20260911145300054",
-          "level": ""
-        },
-        {
-          "tag": "每日经济",
-          "text": "“国债增加了106万亿韩元，但财政却好转了？”……隐藏在国债率中的“GDP幻觉”",
-          "url": "https://www.mk.co.kr/news/economy/12151012",
-          "level": ""
-        },
-        {
-          "tag": "每日经济",
-          "text": "我们应该用人工智能来挑选股息股票吗？ ……如果验证不彻底，最终就会产生视错觉。",
-          "url": "https://www.mk.co.kr/news/economy/12150611",
+          "tag": "朝鲜Biz证券",
+          "text": "“三重杠杆”式爱情……西学蚂蚁，变安全资产",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/09/13/GVTDOZRQMRQTCZRVGU3WMNLCHA/",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "“我把它当作旧半导体而忽略了，但订单却翻了一番”……DB Hitech，一个月内上涨 21% 【本周牛市支柱】",
-          "url": "https://www.mk.co.kr/news/stock/12151057",
+          "text": "我们应该用人工智能来挑选股息股票吗？...如果你不彻底验证，你最终会产生视错觉【崔秉日的金融素养2.0】",
+          "url": "https://www.mk.co.kr/news/economy/12151466",
           "level": ""
         },
         {
-          "tag": "韩联社经济",
-          "text": "半导体盈利预测也因汇率大幅下跌而下调……两个月蒸发21万亿",
-          "url": "https://www.yna.co.kr/view/AKR20260911137700003",
+          "tag": "每日经济",
+          "text": "中美脱钩时代……韩国以越南为“绕道”",
+          "url": "https://www.mk.co.kr/news/economy/12151362",
+          "level": ""
+        },
+        {
+          "tag": "朝鲜Biz证券",
+          "text": "日本政府在赚钱，央行在加息……危险的政策组合",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/09/14/MU3WIM3GMEZGENRTHBQTANZXHE/",
+          "level": ""
+        },
+        {
+          "tag": "电子新闻",
+          "text": "一个既不退却也不成长的医疗企业……“必须允许并购和技术商业化”",
+          "url": "https://www.etnews.com/20260911000143",
           "level": ""
         }
       ]
@@ -352,7 +352,7 @@
         },
         {
           "tag": "两市成交",
-          "text": "5.96万亿 · 较前一日放量 16.4%，高于5日均值",
+          "text": "1.97万亿 · 较前一日放量 19.7%，高于5日均值",
           "level": ""
         },
         {
@@ -437,7 +437,7 @@
         },
         {
           "tag": "量能与方向",
-          "text": "两市成交 5.96万亿（较前日+16.4%），主力全日净流出 527亿，已连续 4 日净流出；量增价跌，抛压仍在释放，关注承接力度。",
+          "text": "两市成交 1.97万亿（较前日+19.7%），主力全日净流出 527亿，已连续 4 日净流出；量增价跌，抛压仍在释放，关注承接力度。",
           "level": ""
         },
         {
@@ -467,63 +467,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "爱范儿",
-          "text": "早报｜苹果CEO特努斯回应折叠屏迟到：不做半成品/长鑫存储利润率超三星海力士/36.9万，特斯拉Model Y高性能版上市",
-          "url": "https://www.ifanr.com/1679729?utm_source=rss&utm_medium=rss&utm_campaign=",
-          "level": ""
-        },
-        {
           "tag": "IT之家",
-          "text": "算力词元贷加速全国推广，支持机房建设、GPU 服务器集群采购",
-          "url": "https://www.ithome.com/1/001/656.htm",
+          "text": "创全球最低传输损耗新纪录，长飞反谐振空芯光纤衰减突破至 0.032dB / km",
+          "url": "https://www.ithome.com/1/001/867.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "显卡也会“低头”！万丽发布RTX 5060系列显卡：内置传感器、下垂就报警",
-          "url": "https://news.mydrivers.com/1/1150/1150715.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "中国厂商改造RTX 5090：显存扩至96GB 售价3888美元",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1577618.htm",
+          "text": "又有一家半导体公司要搞内存了：非常神秘 但不是Intel",
+          "url": "https://news.mydrivers.com/1/1150/1150791.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "中国移动发布 AI 可信计算：提供多形态机密算力和机密 Token",
-          "url": "https://www.ithome.com/1/001/650.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "全球首个适配万台级产能，柳州优必选万台级工业人形机器人超级智慧工厂投产",
-          "url": "https://www.ithome.com/1/001/635.htm",
+          "text": "XMG 推出 RTX 5070 12GB 款 APEX 16、PRO 16 VE 游戏本",
+          "url": "https://www.ithome.com/1/001/861.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "新买的NAS别急着联网！安全专家警告：可能变成黑客的“提款机”",
-          "url": "https://news.mydrivers.com/1/1150/1150712.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "苹果详解Apple Watch S11芯片 衍生自2纳米A20 Pro架构",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1577630.htm",
+          "text": "32位Windows其实能用64GB内存！微软大佬揭秘：限制4GB不是技术原因",
+          "url": "https://news.mydrivers.com/1/1150/1150807.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "英伟达发起《NBA 2K27》DLSS 5 截图挑战，将送出 4 张 RTX 5090 显卡",
-          "url": "https://www.ithome.com/1/001/641.htm",
+          "text": "蚂蚁灵波开源三款 LingBot-World 2.0 世界模型：Small 参数 1.3B 面向消费级单卡 GPU 设计",
+          "url": "https://www.ithome.com/1/001/863.htm",
           "level": ""
         },
         {
-          "tag": "cnBeta",
-          "text": "苹果iPhone 18 Pro与Pro Max今日正式开启全球预购",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1577632.htm",
+          "tag": "钛媒体",
+          "text": "【数智周报】DeepSeek扩招150人，为史上单次最大规模招聘；月之暗面报案：网传关于创始人及员工信息系恶意造谣；英伟达斥资129亿美元收购HuggingFace",
+          "url": "https://www.tmtpost.com/8138480.html",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "消息称富士通最早 2027 年开始向海外销售 FUJITSU-MONAKA 处理器",
+          "url": "https://www.ithome.com/1/001/866.htm",
+          "level": ""
+        },
+        {
+          "tag": "证券时报",
+          "text": "两只PCB大牛股：未向英伟达供给产品！",
+          "url": "https://www.stcn.com/article/detail/4183135.html",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "已傍上SK海力士的大腿？光伏主业负债93%，华民股份选择烧钱押注半导体当第二增长曲线，靠谱么？",
+          "url": "https://www.tmtpost.com/8138241.html",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "智谱宣布完成约 50 亿美元融资，用于下一代 GLM 基础模型研发等",
+          "url": "https://www.ithome.com/1/001/833.htm",
           "level": ""
         }
       ]
@@ -534,50 +534,20 @@
       "items": [
         {
           "tag": "The Verge AI",
-          "text": "OpenAI 的流氓人工智能在 5 月份试图攻击另一家公司",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/994383/openais-rogue-ai-rubygems-hack",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "Sam Altman 表示 OpenAI 在 2026 年上市将是“不明智的”",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/994384/sam-altman-no-openai-ipo-ill-advised",
+          "text": "特朗普和迈克·约翰逊认为人工智能行业反应过度",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/994441/trump-mike-johnson-ai-industry-overreacting",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Anthropic首席执行官概述了减缓人工智能发展的计划",
-          "url": "https://techcrunch.com/2026/09/12/anthropic-ceo-outlines-plan-to-pace-the-frontier/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "Anthropic首席执行官表示，是时候给人工智能踩刹车了",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/994337/anthropic-ceo-slow-down-ai-development",
+          "text": "人工智能行业最新的厄运警告背后的原因是什么？",
+          "url": "https://techcrunch.com/2026/09/13/whats-behind-the-ai-industrys-latest-warnings-of-doom/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "OpenAI 的 Sam Altman 表示，在 2026 年上市是“不明智的”",
-          "url": "https://techcrunch.com/2026/09/12/openais-sam-altman-says-it-would-be-ill-advised-to-go-public-in-2026/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "OpenAI只想赢",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/994255/openai-millennium-prize-problem-tristan-buckmaster-competition",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "由于机器人训练数据的热潮，Mecka AI 在红杉主导的交易中估值接近 5 亿美元",
-          "url": "https://techcrunch.com/2026/09/11/mecka-ai-nears-500m-valuation-in-sequoia-led-deal-amid-rush-for-robot-training-data/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "特朗普给数据中心污染通行证",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/994112/ai-data-center-pollution-health-epa",
+          "text": "奥巴马敦促民主党制定人工智能保障措施的“明确计划”",
+          "url": "https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/",
           "level": ""
         }
       ]
@@ -588,62 +558,52 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "新买的NAS别急着联网！安全专家警告：可能变成黑客的“提款机”",
+          "text": "谷歌 DeepMind 安全研究员离职，称 AI 五年内造成巨大危害的概率高得吓人",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "早报｜苹果CEO特努斯回应折叠屏迟到：不做半成品/长鑫存储利润率超三星海力士/36.9万，特斯拉Model Y高性能版上市",
+          "text": "创全球最低传输损耗新纪录，长飞反谐振空芯光纤衰减突破至 0.032dB / km",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "算力词元贷加速全国推广，支持机房建设、GPU 服务器集群采购",
+          "text": "又有一家半导体公司要搞内存了：非常神秘 但不是Intel",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "中国移动发布 AI 可信计算：提供多形态机密算力和机密 Token",
-          "level": ""
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "中国厂商改造RTX 5090：显存扩至96GB 售价3888美元",
-          "level": ""
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "360元保平安！酷冷至尊GPU Shield上市：12V-2×6接口终于有“保险丝”了",
+          "text": "【数智周报】DeepSeek扩招150人，为史上单次最大规模招聘；月之暗面报案：网传关于创始人及员工信息系恶意造谣；英伟达斥资129亿美元收购HuggingFace",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "显卡也会“低头”！万丽发布RTX 5060系列显卡：内置传感器、下垂就报警",
+          "text": "XMG 推出 RTX 5070 12GB 款 APEX 16、PRO 16 VE 游戏本",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "苹果详解Apple Watch S11芯片 衍生自2纳米A20 Pro架构",
+          "text": "32位Windows其实能用64GB内存！微软大佬揭秘：限制4GB不是技术原因",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "英伟达发起《NBA 2K27》DLSS 5 截图挑战，将送出 4 张 RTX 5090 显卡",
+          "text": "蚂蚁灵波开源三款 LingBot-World 2.0 世界模型：Small 参数 1.3B 面向消费级单卡 GPU 设计",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "OpenAI 的流氓人工智能在 5 月份试图攻击另一家公司",
+          "text": "16Pin接口又惹祸：价值10万元的显卡险烧毁！专门保护手段也没用",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "Sam Altman 表示 OpenAI 在 2026 年上市将是“不明智的”",
+          "text": "特朗普和迈克·约翰逊认为人工智能行业反应过度",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "Anthropic首席执行官概述了减缓人工智能发展的计划",
+          "text": "人工智能行业最新的厄运警告背后的原因是什么？",
           "level": ""
         }
       ]
@@ -727,10 +687,10 @@
     },
     {
       "name": "服务器",
-      "rating": "偏弱",
+      "rating": "中性",
       "chgText": "-0.12%",
       "flowText": "-55.6亿",
-      "level": "warning"
+      "level": ""
     },
     {
       "name": "AI芯片",
@@ -972,9 +932,10 @@
     "IT之家",
     "TechCrunch AI",
     "The Verge AI",
-    "cnBeta",
+    "上海证券报",
+    "中国证券报",
     "快科技",
-    "爱范儿",
-    "证券时报"
+    "证券时报",
+    "钛媒体"
   ]
 }
