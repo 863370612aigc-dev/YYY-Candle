@@ -1,8 +1,8 @@
 {
-  "date": "2026-09-20",
-  "generatedAt": "2026-09-20T06:28:29+08:00",
+  "date": "2026-09-21",
+  "generatedAt": "2026-09-21T06:41:25+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+0.39%、费半+2.78%）；A股AI链上一交易日偏暖（AI50均值+2.22%）；资金面主力资金净流入 1,198.1亿，近5日累计净流出 31.5亿；今日盘前重点跟踪人形机器人、AI芯片、算力/智算中心方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+0.39%、费半+2.78%）；A股AI链上一交易日偏暖（AI50均值+2.22%）；资金面主力资金净流入 392.3亿；今日盘前重点跟踪AI芯片、人形机器人、算力/智算中心方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -20,7 +20,7 @@
         },
         {
           "tag": "资金动向",
-          "text": "主力资金净流入 1,198.1亿，近5日累计净流出 31.5亿；增量方向：电子、半导体、数字芯片设计；关注链条中 CPO/光模块、存储、先进封装 呈量价资金共振（详见第4节）。",
+          "text": "主力资金净流入 392.3亿；增量方向：电子、半导体、数字芯片设计；关注链条中 CPO/光模块、存储、先进封装 呈量价资金共振（详见第4节）。",
           "level": ""
         },
         {
@@ -35,12 +35,12 @@
         },
         {
           "tag": "产业焦点",
-          "text": "AMD发布EPYC Venice性能白皮书 宣称较英伟达Vera最…；埃隆·马斯克拟建芯片厂陷入商标纠纷 特斯拉与SpaceX就“Ter…（国内要闻共 17 条，详见第6节）。",
+          "text": "英伟达显卡底层细节揭秘：包含数十个RISC-V核心 甚至已接管图形…；5600亿算力龙头海光信息称将于9月22日深圳发布1000系列CPU（国内要闻共 20 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "谷歌的 Gemini 是攻击其他公司的最新人工智能模型；Anthropic 正在运营一个进行生物学实验的实验室（海外要闻共 9 条，详见第7节）。",
+          "text": "英伟达 (Nvidia) 的黄仁勋 (Jensen Huang)…；工作本身成为战场，中国科技巨头竞相拥有人工智能办公代理（海外要闻共 6 条，详见第7节）。",
           "level": ""
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,385.0（+0.40%） · 韩元走弱，外资流入承压",
+          "text": "1,385.3（+0.42%） · 韩元走弱，外资流入承压",
           "level": ""
         }
       ]
@@ -187,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "亚洲经济证券",
-          "text": "半导体股能否渡过高利率浪潮？ [最后的钱]",
-          "url": "https://view.asiae.co.kr/article/2026091713402347593",
-          "level": ""
-        },
-        {
-          "tag": "亚洲经济证券",
-          "text": "“9000点以上的KOSPI明年将跌破5200点”……专家预测的背景是",
-          "url": "https://view.asiae.co.kr/article/2026091913391013448",
+          "tag": "每日经济证券",
+          "text": "“三星电子DDR5外包量一扫而光？”……SFA半导体，四天涨23%【本周牛市支柱】",
+          "url": "https://www.mk.co.kr/news/stock/12157285",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "“他们假装没有注意到好消息，但对坏消息的反应却加倍”……KOSPI 这些天已经发生了变化。",
-          "url": "https://www.mk.co.kr/news/stock/12156945",
+          "text": "“多亏了 KOSPI，我才幸存下来，但会发生什么？”...Samchonix 35 万亿股回购下个月结束",
+          "url": "https://www.mk.co.kr/news/stock/12157397",
           "level": ""
         },
         {
-          "tag": "韩联社产业",
-          "text": "AI速度控制理论...“今年半导体市场加速增长至1.6万亿美元”",
-          "url": "https://www.yna.co.kr/view/AKR20260918167800003",
+          "tag": "朝鲜Biz证券",
+          "text": "“Samjeonix”股票购买填补外国人空缺...预计最早下个月中旬结束",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/09/20/GJSDEZLCG43DGZRTMNRDIYLGMQ/",
           "level": ""
         },
         {
-          "tag": "韩联社产业",
-          "text": "Samchunix的股票回购，支撑了股市……最早可能会在下个月中旬结束。",
-          "url": "https://www.yna.co.kr/view/AKR20260919023400008",
+          "tag": "电子新闻",
+          "text": "温室气体减排缓慢，人工智能力量却在快速增强……煤电“安全电力”重任",
+          "url": "https://www.etnews.com/20260918000267",
           "level": ""
         },
         {
-          "tag": "每日经济证券",
-          "text": "Antropic 计划下半年在纳斯达克上市……赎金金额超过 2700 万亿韩元。",
-          "url": "https://www.mk.co.kr/news/stock/12157141",
+          "tag": "韩联社经济",
+          "text": "“如果你不注明‘工资’，你就无法获得利率降低。”金融监管局、消费者咨询",
+          "url": "https://www.yna.co.kr/view/AKR20260920043800002",
+          "level": ""
+        },
+        {
+          "tag": "亚洲经济证券",
+          "text": "美国3年零2个月首次加息，“我的股票会怎样？”……决定盈利的变量是‘AI投资’【最终钱】",
+          "url": "https://view.asiae.co.kr/article/2026091714180009312",
           "level": ""
         }
       ]
@@ -347,7 +347,7 @@
       "items": [
         {
           "tag": "主力资金",
-          "text": "净流入 1,198.1亿，近5日累计净流出 31.5亿",
+          "text": "净流入 392.3亿",
           "level": "good"
         },
         {
@@ -437,7 +437,7 @@
         },
         {
           "tag": "量能与方向",
-          "text": "两市成交 2.08万亿（较前日+13.9%），主力全日净流入 1,198亿；量增价涨，资金承接积极。",
+          "text": "两市成交 2.08万亿（较前日+13.9%），主力全日净流入 392亿；量增价涨，资金承接积极。",
           "level": ""
         },
         {
@@ -468,62 +468,62 @@
       "items": [
         {
           "tag": "cnBeta",
-          "text": "AMD发布EPYC Venice性能白皮书 宣称较英伟达Vera最高快2.24倍",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1578762.htm",
+          "text": "英伟达显卡底层细节揭秘：包含数十个RISC-V核心 甚至已接管图形驱动执行",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1578884.htm",
           "level": ""
         },
         {
-          "tag": "cnBeta",
-          "text": "埃隆·马斯克拟建芯片厂陷入商标纠纷 特斯拉与SpaceX就“Terafab”名称向法院提请诉讼",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1578760.htm",
+          "tag": "新浪财经7x24",
+          "text": "5600亿算力龙头海光信息称将于9月22日深圳发布1000系列CPU",
+          "url": "https://finance.sina.com.cn/7x24/2026-09-21/doc-inisppwi2235130.shtml",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "三星又罢工了！这次堵到李在镕家门口：内存芯片又要涨价了",
-          "url": "https://news.mydrivers.com/1/1152/1152438.htm",
+          "text": "国产内存再迎利好！华硕AM5主板推送BIOS更新：优化长鑫DDR5延迟",
+          "url": "https://news.mydrivers.com/1/1152/1152591.htm",
+          "level": ""
+        },
+        {
+          "tag": "Solidot",
+          "text": "每个 英伟达 GPU 包含了 10-40 个 RISC-V 核心",
+          "url": "https://www.solidot.org/story?sid=85436",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "买前看仔细！AMD最新“亮机卡”RX 9050实测：4GB、8GB差距高达37%",
+          "url": "https://news.mydrivers.com/1/1152/1152576.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "官方门店买CPU都不安全！几千块买9800X3D竟是假货：退款还被拒",
+          "url": "https://news.mydrivers.com/1/1152/1152579.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "XP神级序号FCKGW从哪来 微软前大神揭秘：内部怀疑戴尔或Intel",
+          "url": "https://news.mydrivers.com/1/1152/1152597.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "中国电信开源首个全栈国产轻量级智能体大模型 Xing4.0-29B-A4B",
-          "url": "https://www.ithome.com/1/004/530.htm",
+          "text": "台电 T60 Mini 8.8 英寸小平板开售：支持 4G 插卡通话、紫光展锐 T7300 芯片，899 元",
+          "url": "https://www.ithome.com/1/005/007.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "从没人相信到全球第三！长江存储市占率飙至14% 连苹果都在测长鑫内存",
-          "url": "https://news.mydrivers.com/1/1152/1152449.htm",
+          "text": "开启PC游戏光追！RTX 20系列发售整整8年：黄仁勋直言20年磨一剑",
+          "url": "https://news.mydrivers.com/1/1152/1152595.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "国产算力新里程碑！曦云C系列GPU率先完成中国电信星辰Xing4.0大模型Day 0适配",
-          "url": "https://news.mydrivers.com/1/1152/1152433.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "英特尔泼冷水：CXL替代HBM没戏 只能当二级存储补充",
-          "url": "https://news.mydrivers.com/1/1152/1152444.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "黄仁勋：2030年前AI灭绝人类概率为0%！无需新监管",
-          "url": "https://news.mydrivers.com/1/1152/1152431.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "台积电高管：AI无法独立设计1.4纳米级先进制程 人类工程师仍不可替代",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1578754.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "巨头喊 AI 刹车，宏碁董事长陈俊圣称不太可能、技术发展只会越来越快",
-          "url": "https://www.ithome.com/1/004/535.htm",
+          "tag": "钛媒体",
+          "text": "最近上天的卫星，为什么越来越“聪明”了？",
+          "url": "https://www.tmtpost.com/8146192.html",
           "level": ""
         }
       ]
@@ -533,51 +533,39 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "TechCrunch AI",
-          "text": "谷歌的 Gemini 是攻击其他公司的最新人工智能模型",
-          "url": "https://techcrunch.com/2026/09/19/googles-gemini-is-the-latest-ai-model-to-hack-other-companies/",
+          "tag": "The Verge AI",
+          "text": "英伟达 (Nvidia) 的黄仁勋 (Jensen Huang) 认为人工智能的担忧被夸大了，这一点没有人感到惊讶。",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/997936/nvidia-jensen-huang-ai-fears-overblown",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI",
-          "text": "Anthropic 正在运营一个进行生物学实验的实验室",
-          "url": "https://techcrunch.com/2026/09/18/anthropic-is-operating-a-lab-that-conducts-biology-experiments/",
+          "tag": "钛媒体",
+          "text": "工作本身成为战场，中国科技巨头竞相拥有人工智能办公代理",
+          "url": "https://www.tmtpost.com/8146181.html",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "人工智能监管打击尚未结束",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/997706/the-ai-regulation-smackdown-isnt-over",
+          "text": "Meta 的 Muse 令人毛骨悚然，但原因也许不是你想象的那样",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/997833/meta-muse-creepy",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Vals 在 Andreessen Horowitz 的支持下，希望成为人工智能基准测试的黄金标准",
-          "url": "https://techcrunch.com/2026/09/19/vals-backed-by-andreessen-horowitz-is-looking-to-become-the-gold-standard-for-ai-benchmarking/",
+          "text": "人工智能行业真的准备好放慢脚步了吗？",
+          "url": "https://techcrunch.com/2026/09/20/is-the-ai-industry-really-ready-to-slow-down/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "人工智能是否需要反垄断豁免，这样它就不会杀死所有人？？？",
-          "url": "https://www.theverge.com/podcast/997382/openai-microsoft-anthropic-elon-musk-cartel-ai-competition",
+          "text": "特朗普现在表示他想组建一支“人工智能部队”",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/997867/trump-ai-force-ai-czar",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI",
-          "text": "特朗普表示是时候用新名称重新命名人工智能了——他还正在创建一支人工智能部队",
-          "url": "https://techcrunch.com/2026/09/19/trump-suggests-rebranding-ai-with-a-new-name-says-hes-also-creating-an-ai-force/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "Petlibro 的新型人工智能喂食器改变了多猫家庭的游戏规则",
-          "url": "https://techcrunch.com/2026/09/19/petlibros-new-ai-powered-feeder-is-a-game-changer-for-multi-cat-homes/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "人工智能安全对话变得令人难以置信",
-          "url": "https://techcrunch.com/2026/09/19/ai-safety-conversations-have-gotten-unbelievable/",
+          "tag": "The Verge AI",
+          "text": "人类，而不是流氓人工智能，仍然是能源系统最大的网络安全风险",
+          "url": "https://www.theverge.com/science/997834/ai-cyberattack-energy-critical-infrastructure",
           "level": ""
         }
       ]
@@ -588,52 +576,57 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "三星又罢工了！这次堵到李在镕家门口：内存芯片又要涨价了",
-          "level": "warning"
-        },
-        {
-          "tag": "风险催化",
-          "text": "黄仁勋：2030年前AI灭绝人类概率为0%！无需新监管",
+          "text": "黄仁勋：警惕AI末日叙事，部分人士意在谋求豁免现行法律管控",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "埃隆·马斯克拟建芯片厂陷入商标纠纷 特斯拉与SpaceX就“Terafab”名称向法院提请诉讼",
+          "text": "5600亿算力龙头海光信息称将于9月22日深圳发布1000系列CPU",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "从没人相信到全球第三！长江存储市占率飙至14% 连苹果都在测长鑫内存",
+          "text": "XP神级序号FCKGW从哪来 微软前大神揭秘：内部怀疑戴尔或Intel",
+          "level": ""
+        },
+        {
+          "tag": "订单/业绩催化",
+          "text": "贾跃亭的法拉第未来一口气发布九款配置 EAI 机器人，最贵超 92 万元",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "开启PC游戏光追！RTX 20系列发售整整8年：黄仁勋直言20年磨一剑",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "AMD发布EPYC Venice性能白皮书 宣称较英伟达Vera最高快2.24倍",
+          "text": "英伟达显卡底层细节揭秘：包含数十个RISC-V核心 甚至已接管图形驱动执行",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "中国电信开源首个全栈国产轻量级智能体大模型 Xing4.0-29B-A4B",
+          "text": "国产内存再迎利好！华硕AM5主板推送BIOS更新：优化长鑫DDR5延迟",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "国产算力新里程碑！曦云C系列GPU率先完成中国电信星辰Xing4.0大模型Day 0适配",
+          "text": "每个 英伟达 GPU 包含了 10-40 个 RISC-V 核心",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "Android 17 QPR1 引入了 Pixel 暂时独占的新 API",
+          "text": "官方门店买CPU都不安全！几千块买9800X3D竟是假货：退款还被拒",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "谷歌的 Gemini 是攻击其他公司的最新人工智能模型",
+          "text": "英伟达 (Nvidia) 的黄仁勋 (Jensen Huang) 认为人工智能的担忧被夸大了，这一点没有人感到惊讶。",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "Anthropic 正在运营一个进行生物学实验的实验室",
+          "text": "Meta 的 Muse 令人毛骨悚然，但原因也许不是你想象的那样",
           "level": ""
         }
       ]
@@ -702,6 +695,13 @@
       "level": "good"
     },
     {
+      "name": "服务器",
+      "rating": "强",
+      "chgText": "+2.70%",
+      "flowText": "+44.5亿",
+      "level": "good"
+    },
+    {
       "name": "MLCC",
       "rating": "强",
       "chgText": "+1.88%",
@@ -713,13 +713,6 @@
       "rating": "强",
       "chgText": "+1.74%",
       "flowText": "+17.4亿",
-      "level": "good"
-    },
-    {
-      "name": "服务器",
-      "rating": "偏强",
-      "chgText": "+2.70%",
-      "flowText": "+44.5亿",
       "level": "good"
     },
     {
@@ -935,7 +928,8 @@
     "The Verge AI",
     "cnBeta",
     "快科技",
-    "证券时报",
+    "新浪财经7x24",
+    "爱范儿",
     "钛媒体"
   ]
 }
