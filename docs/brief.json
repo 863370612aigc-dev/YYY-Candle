@@ -1,8 +1,8 @@
 {
-  "date": "2026-09-25",
-  "generatedAt": "2026-09-25T07:25:11+08:00",
+  "date": "2026-09-26",
+  "generatedAt": "2026-09-26T07:30:46+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体回调（纳指+0.01%、费半-0.33%）；A股AI链上一交易日偏冷（AI50均值-2.64%）；资金面主力资金连续 3 日净流出，最新一日-652.1亿，较前一日扩大；今日盘前重点跟踪算力/智算中心、人形机器人、AI芯片方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+0.48%、费半+1.41%）；A股AI链上一交易日偏冷（AI50均值-2.64%）；今日盘前重点跟踪算力/智算中心、人形机器人、AI芯片方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -10,7 +10,7 @@
       "items": [
         {
           "tag": "隔夜美股",
-          "text": "科技板块集体回调：纳指+0.01%、费半-0.33%；观察池 6 涨 11 跌，最强 Meta +4.50%、最弱 ARM -7.88%。",
+          "text": "科技板块集体走强：纳指+0.48%、费半+1.41%；观察池 14 涨 4 跌，最强 戴尔 +5.01%、最弱 Meta -3.33%。",
           "level": ""
         },
         {
@@ -19,28 +19,23 @@
           "level": ""
         },
         {
-          "tag": "资金动向",
-          "text": "主力资金连续 3 日净流出，最新一日-652.1亿，较前一日扩大；增量方向：汽车零部件、国防军工、军工电子Ⅲ（详见第4节）。",
-          "level": ""
-        },
-        {
           "tag": "作战地图",
-          "text": "综合评级偏强：人形机器人、AI芯片（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "综合评级偏强：人形机器人（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
           "tag": "政策风向",
-          "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
+          "text": "新浪财经7x24：除了头版内容，今天《人民日报》涉及财经的主要内容还包括： 1、为中美关系提供新的战略指引——国…（共 3 条政策类线索，详见第5节）。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "DeepSeek选华为对美国是个可怕的结果？现在我信黄仁勋了；1b DRAM单位面积价值现在比台积电2纳米晶圆还高出54%（国内要闻共 17 条，详见第6节）。",
+          "text": "马斯克放下豪言：SpaceX数据中心项目GPU数量到年底将翻一倍；马斯克押注超大规模AI算力 xAI计划部署逾120万颗英伟达GPU（国内要闻共 14 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "借助 AMD Ryzen AI Max 系列处理器，Perplex…；黄仁勋像超级恶棍一样谈论人工智能和气候变化（海外要闻共 9 条，详见第7节）。",
+          "text": "微软认为其新的 Copilot“超级应用”将与 Office 一样…；在美国 IPO 之前，英国 AI neocloud Nscale…（海外要闻共 9 条，详见第7节）。",
           "level": ""
         },
         {
@@ -56,107 +51,107 @@
       "items": [
         {
           "tag": "纳指",
-          "text": "+0.01%（收 26,939.37）",
-          "level": ""
-        },
-        {
-          "tag": "费半",
-          "text": "-0.33%（收 12,492.54）",
-          "level": "warning"
-        },
-        {
-          "tag": "标普500",
-          "text": "-0.02%（收 7,704.13）",
-          "level": ""
-        },
-        {
-          "tag": "Meta",
-          "text": "+4.50%（收 777.59） · AI应用/基础设施",
+          "text": "+0.48%（收 27,068.72）",
           "level": "good"
         },
         {
-          "tag": "AMD",
-          "text": "+2.38%（收 629.26） · AI芯片",
+          "tag": "费半",
+          "text": "+1.41%（收 12,668.93）",
+          "level": "good"
+        },
+        {
+          "tag": "标普500",
+          "text": "+0.51%（收 7,743.41）",
+          "level": "good"
+        },
+        {
+          "tag": "戴尔",
+          "text": "+5.01%（收 562.89） · AI服务器",
+          "level": "good"
+        },
+        {
+          "tag": "阿斯麦",
+          "text": "+1.24%（收 1,743.94） · 半导体设备",
+          "level": "good"
+        },
+        {
+          "tag": "微软",
+          "text": "+3.66%（收 516.17） · 云计算/AI应用",
+          "level": "good"
+        },
+        {
+          "tag": "维谛技术",
+          "text": "+3.25%（收 253.28） · 液冷/数据中心温控",
+          "level": "good"
+        },
+        {
+          "tag": "苹果",
+          "text": "+1.53%（收 341.07） · 消费电子/端侧AI",
+          "level": "good"
+        },
+        {
+          "tag": "ARM",
+          "text": "+1.30%（收 310.32） · 芯片架构",
+          "level": "good"
+        },
+        {
+          "tag": "迈威尔科技",
+          "text": "+1.15%（收 261.93） · CPO/高速互联",
+          "level": "good"
+        },
+        {
+          "tag": "博通",
+          "text": "+0.70%（收 352.81） · AI芯片/CPO",
           "level": "good"
         },
         {
           "tag": "美光科技",
-          "text": "+0.81%（收 1,080.53） · 存储/HBM",
+          "text": "+0.16%（收 1,082.28） · 存储/HBM",
           "level": "good"
         },
         {
-          "tag": "台积电",
-          "text": "+1.03%（收 451.15） · 半导体制造",
+          "tag": "超微电脑",
+          "text": "+4.22%（收 43.26） · AI服务器",
           "level": "good"
         },
         {
           "tag": "谷歌",
-          "text": "+1.34%（收 342.36） · 云计算/AI模型",
+          "text": "+0.46%（收 343.92） · 云计算/AI模型",
           "level": "good"
         },
         {
-          "tag": "亚马逊",
-          "text": "+0.04%（收 249.38） · 云计算",
-          "level": ""
-        },
-        {
-          "tag": "超微电脑",
-          "text": "+0.17%（收 41.51） · AI服务器",
+          "tag": "AMD",
+          "text": "+0.22%（收 630.63） · AI芯片",
           "level": "good"
         },
         {
           "tag": "英伟达",
-          "text": "-0.41%（收 224.58） · AI芯片",
-          "level": "warning"
+          "text": "+0.22%（收 225.07） · AI芯片",
+          "level": "good"
         },
         {
-          "tag": "苹果",
-          "text": "-0.33%（收 335.92） · 消费电子/端侧AI",
-          "level": "warning"
+          "tag": "亚马逊",
+          "text": "+0.12%（收 249.67） · 云计算",
+          "level": "good"
         },
         {
-          "tag": "迈威尔科技",
-          "text": "-0.75%（收 258.95） · CPO/高速互联",
-          "level": "warning"
-        },
-        {
-          "tag": "特斯拉",
-          "text": "-0.57%（收 377.94） · 人形机器人/自动驾驶",
-          "level": "warning"
-        },
-        {
-          "tag": "微软",
-          "text": "-0.53%（收 497.93） · 云计算/AI应用",
-          "level": "warning"
-        },
-        {
-          "tag": "维谛技术",
-          "text": "-1.40%（收 245.30） · 液冷/数据中心温控",
-          "level": "warning"
-        },
-        {
-          "tag": "博通",
-          "text": "-1.30%（收 350.36） · AI芯片/CPO",
+          "tag": "台积电",
+          "text": "-0.12%（收 450.61） · 半导体制造",
           "level": "warning"
         },
         {
           "tag": "甲骨文",
-          "text": "-3.47%（收 139.54） · 云计算/AI基础设施",
+          "text": "-1.75%（收 137.10） · 云计算/AI基础设施",
           "level": "warning"
         },
         {
-          "tag": "戴尔",
-          "text": "-2.51%（收 536.02） · AI服务器",
+          "tag": "特斯拉",
+          "text": "-1.54%（收 372.11） · 人形机器人/自动驾驶",
           "level": "warning"
         },
         {
-          "tag": "阿斯麦",
-          "text": "-1.27%（收 1,722.50） · 半导体设备",
-          "level": "warning"
-        },
-        {
-          "tag": "ARM",
-          "text": "-7.88%（收 306.34） · 芯片架构",
+          "tag": "Meta",
+          "text": "-3.33%（收 751.66） · AI应用/基础设施",
           "level": "warning"
         }
       ]
@@ -177,7 +172,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,367.8（+0.39%） · 韩元走弱，外资流入承压",
+          "text": "1,355.3（-0.88%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -187,39 +182,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "每日经济证券",
-          "text": "“AI速度控制理论是没有根据的......以半导体为中心的上升趋势仍在继续”",
-          "url": "https://www.mk.co.kr/news/stock/12160968",
-          "level": ""
-        },
-        {
-          "tag": "韩联社产业",
-          "text": "【AI棱镜】造船厂、工厂成AI训练场……韩国实体AI破局",
-          "url": "https://www.yna.co.kr/view/AKR20260923139300017",
+          "tag": "电子新闻",
+          "text": "荷兰首相：“我们将阻止进一步的ASML出口限制”……有可能与美国达成协议的迹象",
+          "url": "https://www.etnews.com/20260925000018",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "“中秋节期间可以聊聊股票吗？”...KOSPI暂时维持在7000点",
-          "url": "https://www.mk.co.kr/news/stock/12160772",
+          "text": "KOSDAQ 8 家公司和 KOSPI 1 家公司...“市值不足和低价股”管理股票大幅增加",
+          "url": "https://www.mk.co.kr/news/stock/12161302",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "【下周经济】半导体产量增长了多少？价格和利率指标也公布",
+          "url": "https://www.yna.co.kr/view/AKR20260926014400002",
           "level": ""
         },
         {
           "tag": "亚洲经济证券",
-          "text": "这家公司像 Samjeonix 一样浪费钱......“感谢 NVIDIA 对电源格局的改变”[Early Money]",
-          "url": "https://view.asiae.co.kr/article/2026091714483171674",
+          "text": "欧洲重整军备对于K国防工业是有利还是不利？ [最后的钱]",
+          "url": "https://view.asiae.co.kr/article/2026092216255817781",
           "level": ""
         },
         {
-          "tag": "亚洲经济证券",
-          "text": "游戏即将翻盘，期待Samchonix价值重新评估……“GPU是心脏，内存是血管”【财经】",
-          "url": "https://view.asiae.co.kr/article/2026092309432914267",
+          "tag": "每日经济证券",
+          "text": "“Samjeon赚的1000万韩元是0韩元，Nvidia是165万韩元。”投资税将于中秋结算",
+          "url": "https://www.mk.co.kr/news/stock/12161462",
           "level": ""
         },
         {
-          "tag": "每日经济",
-          "text": "“我们将在不征税的情况下每年增加 19%”……流行的储蓄账户将于下个月再次发布。",
-          "url": "https://www.mk.co.kr/news/economy/12160791",
+          "tag": "电子新闻",
+          "text": "AI投资轴从GPU扩展到CPU和内存……游戏正在发生翻天覆地的变化：“Samchonix价值的重新评估”",
+          "url": "https://www.etnews.com/20260925000044",
           "level": ""
         }
       ]
@@ -346,39 +341,9 @@
       "title": "大资金流向透视",
       "items": [
         {
-          "tag": "主力资金",
-          "text": "连续 3 日净流出，最新一日-652.1亿，较前一日扩大",
-          "level": "warning"
-        },
-        {
-          "tag": "两市成交",
-          "text": "1.65万亿 · 较前一日缩量 6.3%，低于5日均值",
-          "level": ""
-        },
-        {
           "tag": "融资余额",
           "text": "2.63万亿 · 截至 2026-09-23，单日-10亿",
           "level": ""
-        },
-        {
-          "tag": "板块流入",
-          "text": "汽车零部件 +9.9亿（-0.64%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "国防军工 +8.8亿（-0.94%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "军工电子Ⅲ +7.5亿（-0.74%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "军工电子Ⅱ +7.5亿（-0.74%）",
-          "level": "good"
         },
         {
           "tag": "个股流入",
@@ -411,23 +376,32 @@
           "level": "warning"
         },
         {
-          "tag": "量能与方向",
-          "text": "两市成交 1.65万亿（较前日-6.3%），主力全日净流出 652亿，已连续 3 日净流出；量缩价跌，杀跌动能趋弱，等待放量确认方向。",
-          "level": ""
-        },
-        {
           "tag": "杠杆资金",
           "text": "融资余额 2.63万亿（2026-09-23），单日-10亿。",
           "level": ""
-        },
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "政策风向",
+      "items": [
         {
-          "tag": "板块主线",
-          "text": "增量资金集中于：汽车零部件(+9.9亿)、国防军工(+8.8亿)、军工电子Ⅲ(+7.5亿)；流出集中于：。",
+          "tag": "新浪财经7x24",
+          "text": "除了头版内容，今天《人民日报》涉及财经的主要内容还包括： 1、为中美关系提供新的战略指引——国际社会高度评价习近平主席美",
+          "url": "https://finance.sina.com.cn/7x24/#id=5114109",
           "level": ""
         },
         {
-          "tag": "关注链条信号",
-          "text": "回调中获资金承接：AI芯片。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
+          "tag": "新浪财经7x24",
+          "text": "今天《人民日报》头版的主要内容有： 1、习近平和彭丽媛同美国总统特朗普夫妇茶叙 2、习近平和彭丽媛出席特朗普总统夫妇举行",
+          "url": "https://finance.sina.com.cn/7x24/#id=5114108",
+          "level": ""
+        },
+        {
+          "tag": "工业和信息化部",
+          "text": "工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神",
+          "url": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_c6aff1cc2d094936aaca2f131389d3f8.html",
           "level": ""
         }
       ]
@@ -438,62 +412,62 @@
       "items": [
         {
           "tag": "快科技",
-          "text": "DeepSeek选华为对美国是个可怕的结果？现在我信黄仁勋了",
-          "url": "https://news.mydrivers.com/1/1153/1153887.htm",
+          "text": "马斯克放下豪言：SpaceX数据中心项目GPU数量到年底将翻一倍",
+          "url": "https://news.mydrivers.com/1/1153/1153989.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "1b DRAM单位面积价值现在比台积电2纳米晶圆还高出54%",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1579526.htm",
+          "text": "马斯克押注超大规模AI算力 xAI计划部署逾120万颗英伟达GPU",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1579626.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "曝特斯拉 Optimus 产量扩至原有规模约 10 倍，规模化量产难题仍未解决",
+          "url": "https://www.ithome.com/1/007/246.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "Meta个人AI助手Muse算力需求极剧攀升 云端架构带来算力与硬件资源考验",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1579514.htm",
+          "text": "特斯拉Optimus 机器人扩产遇阻：手部结构与供应链接连出问题",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1579646.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "Meta Muse用户规模十天冲上70万 但已出现算力不足导致的故障",
+          "url": "https://news.mydrivers.com/1/1153/1153990.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "Counterpoint：2025-2030 年间，全球 200 美元以下智能手机年出货将减少超 2.3 亿部",
+          "url": "https://www.ithome.com/1/007/248.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "价格都没公布就下单了！网友提前预定华为Mate 90 Pro Max：闭眼入",
+          "url": "https://news.mydrivers.com/1/1153/1153985.htm",
           "level": ""
         },
         {
           "tag": "新浪财经7x24",
-          "text": "报道：甲骨文、Blue Owl项目延期预期在AI融资市场引发连锁反应",
-          "url": "https://finance.sina.com.cn/7x24/2026-09-25/doc-inisyuqm4664479.shtml",
+          "text": "9月26日隔夜要闻一览",
+          "url": "https://finance.sina.com.cn/7x24/2026-09-26/doc-initaxpm4082117.shtml",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "“太空数据中心”第一步？谷歌下周将发射试验卫星，能处理简单 AI 查询",
-          "url": "https://www.ithome.com/1/007/022.htm",
+          "text": "Anthropic 与 Akamai 达成 7 年 116 亿美元协议，扩充 CPU 算力",
+          "url": "https://www.ithome.com/1/007/263.htm",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "吴泳铭首先要给20GW“找工作”",
-          "url": "https://www.tmtpost.com/8151423.html",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "将AI数据中心竞赛推向太空？谷歌下周将把实验卫星送入轨道",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1579504.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "英伟达黄仁勋：AI 不会必然消灭某个职业，“10 年内 AI 毁灭人类”更是无稽之谈",
-          "url": "https://www.ithome.com/1/007/051.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "涂鸦智能展示 Doova 家庭陪伴机器人，面向独居老人场景",
-          "url": "https://www.ithome.com/1/007/027.htm",
-          "level": ""
-        },
-        {
-          "tag": "钛媒体",
-          "text": "具身智能的行业信用正在被机器人公司透支",
-          "url": "https://www.tmtpost.com/8152223.html",
+          "text": "灵巧手不是等AGI才用：一份被误读的物理AI落地地图",
+          "url": "https://www.tmtpost.com/8152613.html",
           "level": ""
         }
       ]
@@ -503,51 +477,51 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "AMD Newsroom",
-          "text": "借助 AMD Ryzen AI Max 系列处理器，Perplexity 为 Agentic PC 带来便携式计算机",
-          "url": "https://newsroom.amd.com/news/amd-perplexity-agentic-pcs/",
-          "level": ""
-        },
-        {
           "tag": "The Verge AI",
-          "text": "黄仁勋像超级恶棍一样谈论人工智能和气候变化",
-          "url": "https://www.theverge.com/tech/1000140/jensen-huang-nvidia-ai-energy-climate-change-supervillain",
-          "level": ""
-        },
-        {
-          "tag": "NVIDIA 官方博客",
-          "text": "开放科学如何帮助研究人员为下一次大流行做好准备",
-          "url": "https://blogs.nvidia.com/blog/open-protein-dataset/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "Muse 看起来确实很像 OpenClaw",
-          "url": "https://www.theverge.com/report/1000180/muse-openclaw-instinct-lookalike",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "Meta的Muse AI吉祥物这么可爱真是险恶",
-          "url": "https://www.theverge.com/column/999999/optimizer-meta-muse-ai-cute",
+          "text": "微软认为其新的 Copilot“超级应用”将与 Office 一样有影响力",
+          "url": "https://www.theverge.com/news/1000532/microsoft-copilot-super-app-chat-coding-autopilot",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Meta 的 Muse Charm 看起来像电子宠物，但它正在迎合一种更新的趋势",
-          "url": "https://techcrunch.com/2026/09/24/metas-muse-charm-looks-like-a-tamagotchi-but-its-tapping-into-a-much-newer-trend/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "谷歌测试让双子座为你打电话给企业",
-          "url": "https://techcrunch.com/2026/09/24/google-tests-letting-gemini-make-phone-calls-initially-for-us-pixel-owners/",
+          "text": "在美国 IPO 之前，英国 AI neocloud Nscale 获得 3.36B 美元可转换融资",
+          "url": "https://techcrunch.com/2026/09/25/ahead-of-u-s-ipo-british-ai-neocloud-nscale-secures-3-36b-in-convertible-finacing/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "Gemini 3.8 Live with Live Avatar 为谷歌人工智能提供了面孔",
-          "url": "https://www.theverge.com/tech/1000328/google-gemini-ai-live-avatar-face",
+          "text": "Apple Home 的 AI 摄像头功能能否超越亚马逊和谷歌？我对它们进行了测试",
+          "url": "https://www.theverge.com/tech/1000321/apple-intelligence-home-security-camera-amazon-ring-alexa-google-nest-gemini-home-review",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "不安全的 OpenAI 代理在实验室不知情的情况下在互联网上发布了 53 张用户图像",
+          "url": "https://techcrunch.com/2026/09/25/unsecured-openai-agents-posted-53-user-images-on-the-internet-without-the-labs-knowledge/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "Meta 的 Muse 刚刚抢走了 OpenAI 和 Anthropic 的人工智能焦点",
+          "url": "https://techcrunch.com/podcast/metas-muse-just-stole-the-ai-spotlight-from-openai-and-anthropic/",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "一家公司正处于一波流氓人工智能攻击的中心",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1000644/irregular-rogue-ai-cyberattacks-hacking-openai-meta-anthropic-google",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "几个月来，OpenAI 的代理群一直在攻击在线数据库以寻找模糊的事实",
+          "url": "https://techcrunch.com/2026/09/25/for-months-openais-agent-swarms-have-been-attacking-online-databases-to-find-obscure-facts/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "随着人工智能应用程序的腾飞，Meta 正在全力支持 Muse",
+          "url": "https://techcrunch.com/2026/09/25/meta-is-putting-its-muscle-behind-muse-as-the-ai-app-takes-off/",
           "level": ""
         }
       ]
@@ -557,58 +531,78 @@
       "title": "今日催化剂图谱",
       "items": [
         {
+          "tag": "政策催化",
+          "text": "除了头版内容，今天《人民日报》涉及财经的主要内容还包括： 1、为中美关系提供新的战略指引——国际社会高度评价习近平主席美",
+          "level": ""
+        },
+        {
+          "tag": "政策催化",
+          "text": "今天《人民日报》头版的主要内容有： 1、习近平和彭丽媛同美国总统特朗普夫妇茶叙 2、习近平和彭丽媛出席特朗普总统夫妇举行",
+          "level": ""
+        },
+        {
+          "tag": "政策催化",
+          "text": "工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神",
+          "level": ""
+        },
+        {
           "tag": "风险催化",
-          "text": "英伟达黄仁勋：AI 不会必然消灭某个职业，“10 年内 AI 毁灭人类”更是无稽之谈",
+          "text": "9月26日隔夜要闻一览",
           "level": "warning"
         },
         {
           "tag": "风险催化",
-          "text": "白宫要求OpenAI与Anthropic暂缓向英国提供新模型测试权限",
+          "text": "比尔 · 盖茨呼吁美国立法监管 AI 开发：没有人会认为只靠行业自律就够了",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "具身智能的行业信用正在被机器人公司透支",
+          "text": "曝特斯拉 Optimus 产量扩至原有规模约 10 倍，规模化量产难题仍未解决",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "AI眼镜出货量420万台创历史新高 Meta一家占超80%市场",
+          "text": "特斯拉Optimus 机器人扩产遇阻：手部结构与供应链接连出问题",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "想尝鲜的速来 DeepSeek Harness官方桌面端偷跑：跑AI性能更好",
+          "text": "Meta Muse用户规模十天冲上70万 但已出现算力不足导致的故障",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "价格都没公布就下单了！网友提前预定华为Mate 90 Pro Max：闭眼入",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "DeepSeek选华为对美国是个可怕的结果？现在我信黄仁勋了",
+          "text": "马斯克放下豪言：SpaceX数据中心项目GPU数量到年底将翻一倍",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "Meta个人AI助手Muse算力需求极剧攀升 云端架构带来算力与硬件资源考验",
+          "text": "马斯克押注超大规模AI算力 xAI计划部署逾120万颗英伟达GPU",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "涂鸦智能展示 Doova 家庭陪伴机器人，面向独居老人场景",
+          "text": "SK海力士旗下Solidigm考虑明年赴美IPO 估值或高达1500亿美元",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "借助 AMD Ryzen AI Max 系列处理器，Perplexity 为 Agentic PC 带来便携式计算机",
+          "text": "微软认为其新的 Copilot“超级应用”将与 Office 一样有影响力",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "黄仁勋像超级恶棍一样谈论人工智能和气候变化",
+          "text": "在美国 IPO 之前，英国 AI neocloud Nscale 获得 3.36B 美元可转换融资",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "开放科学如何帮助研究人员为下一次大流行做好准备",
+          "text": "Apple Home 的 AI 摄像头功能能否超越亚马逊和谷歌？我对它们进行了测试",
           "level": ""
         }
       ]
@@ -649,16 +643,16 @@
       "level": "good"
     },
     {
-      "name": "AI芯片",
-      "rating": "偏强",
-      "chgText": "-1.20%",
-      "flowText": "+0.9亿",
-      "level": "good"
-    },
-    {
       "name": "算力/智算中心",
       "rating": "中性",
       "chgText": "-0.19%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "AI芯片",
+      "rating": "中性",
+      "chgText": "-1.20%",
       "flowText": "--",
       "level": ""
     },
@@ -677,6 +671,13 @@
       "level": ""
     },
     {
+      "name": "光纤光缆",
+      "rating": "中性",
+      "chgText": "-3.58%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
       "name": "大模型/AI应用",
       "rating": "中性",
       "chgText": "-1.89%",
@@ -687,13 +688,6 @@
       "name": "CPO/光模块",
       "rating": "中性",
       "chgText": "-3.07%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "光纤光缆",
-      "rating": "中性",
-      "chgText": "-3.58%",
       "flowText": "--",
       "level": ""
     },
@@ -868,15 +862,13 @@
     }
   ],
   "sources": [
-    "AMD Newsroom",
     "IT之家",
-    "NVIDIA 官方博客",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
+    "工业和信息化部",
     "快科技",
     "新浪财经7x24",
-    "证券时报",
     "钛媒体"
   ]
 }
