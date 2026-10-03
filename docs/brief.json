@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-03",
-  "generatedAt": "2026-10-03T07:58:58+08:00",
+  "date": "2026-10-04",
+  "generatedAt": "2026-10-04T07:19:57+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+1.19%、费半+2.40%）；A股AI链上一交易日偏冷（AI50均值-2.05%）；资金面主力资金净流出 136.3亿；今日盘前重点跟踪人形机器人、算力/智算中心、AI芯片方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+1.19%、费半+2.40%）；A股AI链上一交易日偏冷（AI50均值-2.05%）；资金面主力资金净流出 136.3亿；今日盘前重点跟踪AI芯片、存储、人形机器人方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -20,28 +20,23 @@
         },
         {
           "tag": "资金动向",
-          "text": "主力资金净流出 136.3亿；增量方向：医药生物、医疗服务、医疗研发外包（详见第4节）。",
+          "text": "主力资金净流出 136.3亿（详见第4节）。",
           "level": ""
         },
         {
           "tag": "政策风向",
-          "text": "工业和信息化部：工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神（共 1 条政策类线索，详见第5节）。",
+          "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "桌面 AI 超算新选择：英伟达 NVIDIA DGX Spark…；英伟达DGX Spark 64GB桌面AI超算发布：4999美元起…（国内要闻共 16 条，详见第6节）。",
+          "text": "华硕2026无畏16锐龙版首发5999元：锐龙7 H 260、16…；AMD公布EPYC 9006系列服务器处理器规格：最高256核心…（国内要闻共 20 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "NVIDIA DGX Spark 64GB 为开发人员提供了更多构…；人工智能的幻觉让有资格的客户变得更糟（海外要闻共 9 条，详见第7节）。",
+          "text": "OpenAI 安全员工辞职，声称公司“文化被破坏”；所有可以存在于你的短信中的人工智能代理（海外要闻共 6 条，详见第7节）。",
           "level": ""
-        },
-        {
-          "tag": "风险提示",
-          "text": "今日情报中含监管、出口管制或供需变化类风险线索，建议优先核验原文后再做决策。",
-          "level": "warning"
         }
       ]
     },
@@ -194,27 +189,27 @@
           "level": ""
         },
         {
-          "tag": "电子新闻",
-          "text": "KEPCO首次应用国产AI半导体评估指数...与Rebellion和TTA合作",
-          "url": "https://www.etnews.com/20261002000009",
+          "tag": "韩联社产业",
+          "text": "SK 海力士正忙着前往 HBM 和 Honam…Solidigm 融资困难",
+          "url": "https://www.yna.co.kr/view/AKR20261002140900003",
           "level": ""
         },
         {
-          "tag": "每日经济",
-          "text": "不受人为控制，渗透政府和金融网络……人工智能自主入侵紧急情况",
-          "url": "https://www.mk.co.kr/news/economy/12167400",
+          "tag": "韩联社产业",
+          "text": "半导体热潮带动业绩奖金增加……三大存储器公司业绩出现“补偿成本”变数",
+          "url": "https://www.yna.co.kr/view/AKR20261002151000003",
           "level": ""
         },
         {
-          "tag": "电子新闻",
-          "text": "Samchon Nix的“458万亿”举动……汇率倒挂背后的“半导体美元”",
-          "url": "https://www.etnews.com/20261002000190",
+          "tag": "韩联社经济",
+          "text": "政府6年内支出1.3万亿韩元支持农畜产品折扣……预算增加25倍",
+          "url": "https://www.yna.co.kr/view/AKR20261003032900030",
           "level": ""
         },
         {
           "tag": "朝鲜Biz证券",
-          "text": "Samchonix 库存股涨至 6,900 点...个人、外国人和机构都“抛售”",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/10/02/OPWZU6CECZHG5INQZW2BCCBY4U/",
+          "text": "美国国债收益率再创历史新高...资金涌向CD和债券ETF",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/10/03/GE3TSNZZHBSTANTGGVRWKMBQGE/",
           "level": ""
         }
       ]
@@ -346,34 +341,9 @@
           "level": "warning"
         },
         {
-          "tag": "两市成交",
-          "text": "1.44万亿 · 较前一日放量 2.0%，低于5日均值",
-          "level": ""
-        },
-        {
           "tag": "融资余额",
           "text": "2.58万亿 · 截至 2026-09-29，单日-20亿，连续 4 日减少",
           "level": ""
-        },
-        {
-          "tag": "板块流入",
-          "text": "医药生物 +61.9亿（+2.03%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "医疗服务 +26.0亿（+3.09%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "医疗研发外包 +22.3亿（+4.22%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "化学制药 +19.5亿（+2.10%）",
-          "level": "good"
         },
         {
           "tag": "个股流入",
@@ -406,30 +376,8 @@
           "level": "warning"
         },
         {
-          "tag": "量能与方向",
-          "text": "两市成交 1.44万亿（较前日+2.0%），主力全日净流出 136亿；量增价涨，资金承接积极。",
-          "level": ""
-        },
-        {
           "tag": "杠杆资金",
           "text": "融资余额 2.58万亿（2026-09-29），单日-20亿，连续 4 日减少；杠杆资金连续离场，风险偏好收缩。",
-          "level": ""
-        },
-        {
-          "tag": "板块主线",
-          "text": "增量资金集中于：医药生物(+61.9亿)、医疗服务(+26.0亿)、医疗研发外包(+22.3亿)；流出集中于：。",
-          "level": ""
-        }
-      ]
-    },
-    {
-      "id": "policy",
-      "title": "政策风向",
-      "items": [
-        {
-          "tag": "工业和信息化部",
-          "text": "工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神",
-          "url": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_c6aff1cc2d094936aaca2f131389d3f8.html",
           "level": ""
         }
       ]
@@ -439,63 +387,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "IT之家",
-          "text": "桌面 AI 超算新选择：英伟达 NVIDIA DGX Spark 64GB 内存版正式发布，4999 美元",
-          "url": "https://www.ithome.com/1/009/359.htm",
+          "tag": "快科技",
+          "text": "华硕2026无畏16锐龙版首发5999元：锐龙7 H 260、16G+512G组合",
+          "url": "https://news.mydrivers.com/1/1155/1155289.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "英伟达DGX Spark 64GB桌面AI超算发布：4999美元起！10月23日发售",
-          "url": "https://news.mydrivers.com/1/1155/1155190.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "亚马逊拟将约80亿美元英伟达芯片转入融资载体 华尔街审视GPU抵押价值",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1580500.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "继 AMD 后，高通、英特尔、英伟达硬件本月将全面支持微软高级着色器交付",
-          "url": "https://www.ithome.com/1/009/373.htm",
+          "text": "AMD公布EPYC 9006系列服务器处理器规格：最高256核心 价格高达14904美元",
+          "url": "https://news.mydrivers.com/1/1155/1155277.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "英伟达新王炸投产！Vera Rubin NVL72跑出4.8倍Token吞吐",
-          "url": "https://news.mydrivers.com/1/1155/1155203.htm",
+          "text": "DRAM价格疯涨！特斯拉下一代AI芯片不再盲目堆内存",
+          "url": "https://news.mydrivers.com/1/1155/1155276.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "当内存比黄金还贵时、NVIDIA如何守住人人桌上有超算的承诺！DGX Spark 64GB深度解析",
-          "url": "https://news.mydrivers.com/1/1155/1155186.htm",
+          "text": "台积电被指参与马斯克的TeraFab芯片厂：难以理解 何故给他人做嫁衣",
+          "url": "https://news.mydrivers.com/1/1155/1155275.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "焕新极氪 007GT 色彩上新：推出“河谷绿”车色、“墨绿”内饰",
-          "url": "https://www.ithome.com/1/009/364.htm",
+          "text": "马斯克改口：特斯拉 AI5 芯片内存由 72GB 上调至 96GB",
+          "url": "https://www.ithome.com/1/009/584.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "马斯克先将特斯拉AI5芯片内存砍半 随后又上调至96GB",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1580578.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "估值2万亿美元有望超越SpaceX！史上最大IPO要来",
-          "url": "https://news.mydrivers.com/1/1155/1155193.htm",
+          "text": "中科曙光8000助力攻克火箭回收技术难题：国产异构计算平台再创纪录",
+          "url": "https://news.mydrivers.com/1/1155/1155287.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "亚马逊大力争取社会支持 推进数据中心建设",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1580506.htm",
+          "text": "华为：昇腾AI芯片中国份额已超过英伟达",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1580586.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "英伟达推出64GB版DGX Spark：售价4999美元 128GB版本价格已突破6000美元",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1580496.htm",
+          "text": "技嘉发布AI TOP 100 B850桌面AI工作站：双Radeon AI PRO显卡可运行2350亿参数模型",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1580590.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "开发者将iPhone 17 Pro Max变成MacBook Pro的第二块GPU",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1580600.htm",
           "level": ""
         }
       ]
@@ -505,51 +453,39 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "NVIDIA 官方博客",
-          "text": "NVIDIA DGX Spark 64GB 为开发人员提供了更多构建和扩展本地 AI 的方法",
-          "url": "https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "人工智能的幻觉让有资格的客户变得更糟",
-          "url": "https://www.theverge.com/report/1002963/ai-hallucinations-customer-service-jobs-agents",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "亚马逊写可怕的博客警告社区不要封锁数据中心",
-          "url": "https://www.theverge.com/tech/1003929/amazon-ai-data-center-blog-warning",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "OpenAI 的 Dot Agent 是一款企业软件，也可以为你订餐",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1004096/openai-chatgpt-dots-hands-on-agent",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "Meta 开源代码可让您制作 Muse AI 小工具",
-          "url": "https://www.theverge.com/tech/1004330/meta-muse-ai-gadgets-home-link",
+          "tag": "TechCrunch AI",
+          "text": "OpenAI 安全员工辞职，声称公司“文化被破坏”",
+          "url": "https://techcrunch.com/2026/10/03/openai-safety-employee-resigns-claiming-the-companys-culture-is-broken/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "苹果表示，由于人工智能代理带来的新风险，它正在加强 macOS 的“全磁盘访问”控制",
-          "url": "https://techcrunch.com/2026/10/02/apple-says-its-tightening-macos-full-disk-access-controls-due-to-new-risks-from-ai-agents/",
+          "text": "所有可以存在于你的短信中的人工智能代理",
+          "url": "https://techcrunch.com/2026/10/03/all-the-ai-agents-that-can-live-in-your-text-messages/",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "OpenAI 安全员工辞职并敲响警钟",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1004408/openai-safety-quits-sounding-the-alarm",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "叫它AI，叫它超级智能，只有2%的消费者买账",
-          "url": "https://techcrunch.com/podcast/call-it-ai-call-it-super-intelligence-only-2-of-consumers-are-buying-it/",
+          "text": "Meta 希望您的下一个小工具融入 Muse",
+          "url": "https://techcrunch.com/2026/10/02/meta-wants-you-to-build-your-own-muse-gadget/",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI",
-          "text": "这不再是人工智能，而是“超级智能”（根据白宫的说法）",
-          "url": "https://techcrunch.com/video/its-not-ai-anymore-its-super-intelligence-according-to-the-white-house/",
+          "tag": "The Verge AI",
+          "text": "卡普空正在为“我们与人工智能一起创造游戏的未来”做准备",
+          "url": "https://www.theverge.com/games/1004418/capcom-ai-game-development",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "Splice 首席执行官 Kakul Srivastava 认为人工智能电子邮件正在扼杀对话",
+          "url": "https://www.theverge.com/entertainment/1004162/splice-ceo-kakul-srivastava-ai-interview",
           "level": ""
         }
       ]
@@ -559,68 +495,58 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "政策催化",
-          "text": "工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神",
-          "level": ""
-        },
-        {
-          "tag": "风险催化",
-          "text": "亚马逊拟将约80亿美元英伟达芯片转入融资载体 华尔街审视GPU抵押价值",
-          "level": "warning"
-        },
-        {
           "tag": "订单/业绩催化",
-          "text": "英伟达新王炸投产！Vera Rubin NVL72跑出4.8倍Token吞吐",
+          "text": "台积电被指参与马斯克的TeraFab芯片厂：难以理解 何故给他人做嫁衣",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "当内存比黄金还贵时、NVIDIA如何守住人人桌上有超算的承诺！DGX Spark 64GB深度解析",
-          "level": ""
-        },
-        {
-          "tag": "订单/业绩催化",
-          "text": "估值2万亿美元有望超越SpaceX！史上最大IPO要来",
+          "text": "英伟达7年前老电视盒子突然涨价：涨100美元仍处于缺货状态",
           "level": ""
         },
         {
           "tag": "价格/供需催化",
-          "text": "英伟达推出64GB版DGX Spark：售价4999美元 128GB版本价格已突破6000美元",
+          "text": "AMD公布EPYC 9006系列服务器处理器规格：最高256核心 价格高达14904美元",
           "level": ""
         },
         {
           "tag": "价格/供需催化",
-          "text": "英伟达停产标准版Shield TV Shield TV Pro涨价至299美元",
+          "text": "DRAM价格疯涨！特斯拉下一代AI芯片不再盲目堆内存",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "联力上架刃界 EDGE Platinum V2 白金全模组电源：可选 1000/1200/1350W 版本、十年质保，979 元起",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "桌面 AI 超算新选择：英伟达 NVIDIA DGX Spark 64GB 内存版正式发布，4999 美元",
+          "text": "华硕2026无畏16锐龙版首发5999元：锐龙7 H 260、16G+512G组合",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "英伟达DGX Spark 64GB桌面AI超算发布：4999美元起！10月23日发售",
+          "text": "马斯克改口：特斯拉 AI5 芯片内存由 72GB 上调至 96GB",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "继 AMD 后，高通、英特尔、英伟达硬件本月将全面支持微软高级着色器交付",
+          "text": "马斯克先将特斯拉AI5芯片内存砍半 随后又上调至96GB",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "NVIDIA DGX Spark 64GB 为开发人员提供了更多构建和扩展本地 AI 的方法",
+          "text": "华硕上架 2026 款无畏 16 锐龙版笔记本：R7 H 260 + 16G + 512G 售 5999 元",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "人工智能的幻觉让有资格的客户变得更糟",
+          "text": "OpenAI 安全员工辞职，声称公司“文化被破坏”",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "亚马逊写可怕的博客警告社区不要封锁数据中心",
+          "text": "所有可以存在于你的短信中的人工智能代理",
           "level": ""
         }
       ]
@@ -629,11 +555,6 @@
       "id": "risks",
       "title": "风险提示",
       "items": [
-        {
-          "tag": "风险",
-          "text": "今日存在监管、出口管制、供需变化或信息真实性相关风险线索，请优先核验原文。",
-          "level": "warning"
-        },
         {
           "tag": "风险",
           "text": "本邮件仅做公开信息整理和产业链映射，不构成交易指令、价格判断或收益预测。",
@@ -675,13 +596,6 @@
       "level": ""
     },
     {
-      "name": "服务器",
-      "rating": "中性",
-      "chgText": "-1.24%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
       "name": "算力/智算中心",
       "rating": "中性",
       "chgText": "-1.45%",
@@ -703,6 +617,27 @@
       "level": ""
     },
     {
+      "name": "服务器",
+      "rating": "中性",
+      "chgText": "-1.24%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "MLCC",
+      "rating": "中性",
+      "chgText": "-2.20%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "先进封装",
+      "rating": "中性",
+      "chgText": "-3.99%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
       "name": "光纤光缆",
       "rating": "中性",
       "chgText": "-1.26%",
@@ -717,23 +652,9 @@
       "level": ""
     },
     {
-      "name": "MLCC",
-      "rating": "中性",
-      "chgText": "-2.20%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
       "name": "电子布/玻纤",
       "rating": "中性",
       "chgText": "-3.36%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "先进封装",
-      "rating": "中性",
-      "chgText": "-3.99%",
       "flowText": "--",
       "level": ""
     },
@@ -935,12 +856,10 @@
   ],
   "sources": [
     "IT之家",
-    "NVIDIA 官方博客",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
-    "工业和信息化部",
     "快科技",
-    "新浪财经7x24"
+    "证券时报"
   ]
 }
