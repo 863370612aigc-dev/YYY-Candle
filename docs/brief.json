@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-04",
-  "generatedAt": "2026-10-04T07:19:57+08:00",
+  "date": "2026-10-05",
+  "generatedAt": "2026-10-05T07:34:38+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+1.19%、费半+2.40%）；A股AI链上一交易日偏冷（AI50均值-2.05%）；资金面主力资金净流出 136.3亿；今日盘前重点跟踪AI芯片、存储、人形机器人方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+1.19%、费半+2.40%）；A股AI链上一交易日偏冷（AI50均值-2.05%）；资金面主力资金净流出 136.3亿；今日盘前重点跟踪人形机器人、算力/智算中心、AI芯片方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -20,7 +20,7 @@
         },
         {
           "tag": "资金动向",
-          "text": "主力资金净流出 136.3亿（详见第4节）。",
+          "text": "主力资金净流出 136.3亿；增量方向：医药生物、医疗服务、医疗研发外包（详见第4节）。",
           "level": ""
         },
         {
@@ -30,13 +30,18 @@
         },
         {
           "tag": "产业焦点",
-          "text": "华硕2026无畏16锐龙版首发5999元：锐龙7 H 260、16…；AMD公布EPYC 9006系列服务器处理器规格：最高256核心…（国内要闻共 20 条，详见第6节）。",
+          "text": "【数智周报】中国大模型首次进入OpenAI企业付费结算体系；AMD…；再涨价！消息称台积电先进晶圆价格 2027Q1 拟计划再上调 6%…（国内要闻共 21 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "OpenAI 安全员工辞职，声称公司“文化被破坏”；所有可以存在于你的短信中的人工智能代理（海外要闻共 6 条，详见第7节）。",
+          "text": "人工智能无法在星际争霸中击败人类，所以它决定作弊；由于人工智能提交量“显着增加”，谷歌冻结了其开源漏洞赏金计划（海外要闻共 5 条，详见第7节）。",
           "level": ""
+        },
+        {
+          "tag": "风险提示",
+          "text": "今日情报中含监管、出口管制或供需变化类风险线索，建议优先核验原文后再做决策。",
+          "level": "warning"
         }
       ]
     },
@@ -167,7 +172,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,342.5（-1.33%） · 韩元走强，利于外资流入",
+          "text": "1,343.0（-1.30%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -177,39 +182,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "每日经济证券",
-          "text": "“我不敢打破它，所以我保留了它”……科斯达克在半导体部门的头顶上反弹",
-          "url": "https://www.mk.co.kr/news/stock/12167670",
-          "level": ""
-        },
-        {
-          "tag": "每日经济证券",
-          "text": "尽管有270万亿韩元的有利投资消息，但核电股却萎靡不振……首先，还有其他赚钱的地方吗？",
-          "url": "https://www.mk.co.kr/news/stock/12167669",
-          "level": ""
-        },
-        {
-          "tag": "韩联社产业",
-          "text": "SK 海力士正忙着前往 HBM 和 Honam…Solidigm 融资困难",
-          "url": "https://www.yna.co.kr/view/AKR20261002140900003",
-          "level": ""
-        },
-        {
-          "tag": "韩联社产业",
-          "text": "半导体热潮带动业绩奖金增加……三大存储器公司业绩出现“补偿成本”变数",
-          "url": "https://www.yna.co.kr/view/AKR20261002151000003",
+          "tag": "朝鲜Biz证券",
+          "text": "【每周股市展望】股市受美国国债收益率拖累...关注三星电子第三季度业绩",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/10/05/IRBAXQQMMJBJTK7FSGUNEXCHKI/",
           "level": ""
         },
         {
           "tag": "韩联社经济",
-          "text": "政府6年内支出1.3万亿韩元支持农畜产品折扣……预算增加25倍",
-          "url": "https://www.yna.co.kr/view/AKR20261003032900030",
+          "text": "科斯达克上个月最差回报有限...直接受到利率和半导体关注的打击",
+          "url": "https://www.yna.co.kr/view/AKR20261003033300008",
           "level": ""
         },
         {
-          "tag": "朝鲜Biz证券",
-          "text": "美国国债收益率再创历史新高...资金涌向CD和债券ETF",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/10/03/GE3TSNZZHBSTANTGGVRWKMBQGE/",
+          "tag": "亚洲经济证券",
+          "text": "[Market ING] KOSPI 试探7000点关口 关注三星电子业绩",
+          "url": "https://view.asiae.co.kr/article/2026100414175270994",
+          "level": ""
+        },
+        {
+          "tag": "亚洲经济证券",
+          "text": "“我买了美国股票，因为他们说它们总是会上涨”......“这只ETF”关注对人工智能和高利率的焦虑[每周货币]",
+          "url": "https://view.asiae.co.kr/article/2026100115481403073",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "“6 年来，60 万亿韩元的无汞、无担保买方融资......战略出口融资基金仍然存在。”",
+          "url": "https://www.yna.co.kr/view/AKR20261004025400001",
+          "level": ""
+        },
+        {
+          "tag": "每日经济证券",
+          "text": "外国人一个月卖出17万亿韩元...Samchonix比率创年内最低",
+          "url": "https://www.mk.co.kr/news/stock/12168126",
           "level": ""
         }
       ]
@@ -341,9 +346,54 @@
           "level": "warning"
         },
         {
+          "tag": "两市成交",
+          "text": "1.44万亿 · 较前一日放量 2.0%，低于5日均值",
+          "level": ""
+        },
+        {
           "tag": "融资余额",
           "text": "2.58万亿 · 截至 2026-09-29，单日-20亿，连续 4 日减少",
           "level": ""
+        },
+        {
+          "tag": "板块流入",
+          "text": "医药生物 +61.9亿（+2.03%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "医疗服务 +26.0亿（+3.09%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "医疗研发外包 +22.3亿（+4.22%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "化学制药 +19.5亿（+2.10%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流出",
+          "text": "纺织制造 -1.1亿（-0.81%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "无机盐 -1.1亿（-0.54%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "医药商业 -1.1亿（+1.15%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "房地产服务 -1.0亿（+0.08%）",
+          "level": "warning"
         },
         {
           "tag": "个股流入",
@@ -376,8 +426,18 @@
           "level": "warning"
         },
         {
+          "tag": "量能与方向",
+          "text": "两市成交 1.44万亿（较前日+2.0%），主力全日净流出 136亿；量增价涨，资金承接积极。",
+          "level": ""
+        },
+        {
           "tag": "杠杆资金",
           "text": "融资余额 2.58万亿（2026-09-29），单日-20亿，连续 4 日减少；杠杆资金连续离场，风险偏好收缩。",
+          "level": ""
+        },
+        {
+          "tag": "板块主线",
+          "text": "增量资金集中于：医药生物(+61.9亿)、医疗服务(+26.0亿)、医疗研发外包(+22.3亿)；流出集中于：纺织制造(-1.1亿)、无机盐(-1.1亿)、医药商业(-1.1亿)。",
           "level": ""
         }
       ]
@@ -387,63 +447,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "快科技",
-          "text": "华硕2026无畏16锐龙版首发5999元：锐龙7 H 260、16G+512G组合",
-          "url": "https://news.mydrivers.com/1/1155/1155289.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "AMD公布EPYC 9006系列服务器处理器规格：最高256核心 价格高达14904美元",
-          "url": "https://news.mydrivers.com/1/1155/1155277.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "DRAM价格疯涨！特斯拉下一代AI芯片不再盲目堆内存",
-          "url": "https://news.mydrivers.com/1/1155/1155276.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "台积电被指参与马斯克的TeraFab芯片厂：难以理解 何故给他人做嫁衣",
-          "url": "https://news.mydrivers.com/1/1155/1155275.htm",
+          "tag": "钛媒体",
+          "text": "【数智周报】中国大模型首次进入OpenAI企业付费结算体系；AMD斥资82亿美元收购李飞飞世界模型公司；Anthropic上市文件披露对亚马逊、谷歌依赖加深，2025年营收近46亿美元……",
+          "url": "https://www.tmtpost.com/8158700.html",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "马斯克改口：特斯拉 AI5 芯片内存由 72GB 上调至 96GB",
-          "url": "https://www.ithome.com/1/009/584.htm",
+          "text": "再涨价！消息称台积电先进晶圆价格 2027Q1 拟计划再上调 6%~8%",
+          "url": "https://www.ithome.com/1/009/740.htm",
           "level": ""
         },
         {
-          "tag": "cnBeta",
-          "text": "马斯克先将特斯拉AI5芯片内存砍半 随后又上调至96GB",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1580578.htm",
+          "tag": "IT之家",
+          "text": "消息称微软为 20 多个数据中心建设项目引入“仿生”计划：修复湿地生态、种植本土植物以降低环境影响",
+          "url": "https://www.ithome.com/1/009/734.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "机器人格斗公司 REK 举办真人与机器人笼斗赛被叫停：未取得许可组织活动",
+          "url": "https://www.ithome.com/1/009/736.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "中科曙光8000助力攻克火箭回收技术难题：国产异构计算平台再创纪录",
-          "url": "https://news.mydrivers.com/1/1155/1155287.htm",
+          "text": "国产女伴侣机器人能做各种动作！机器人女友或指日可待",
+          "url": "https://news.mydrivers.com/1/1155/1155372.htm",
+          "level": ""
+        },
+        {
+          "tag": "新浪财经7x24",
+          "text": "松下菲律宾制造公司：于9月23日与菲律宾经济区管理局签署协议，达成针对面向数据中心的新型存储设备研发新项目的交易。",
+          "url": "https://finance.sina.com.cn/7x24/2026-10-05/doc-iniucpwr6553115.shtml",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "特朗普将“人工智能”改为“超级智能”后，马斯克确认 SpaceXAI 将更名为 SpaceXSI",
+          "url": "https://www.ithome.com/1/009/688.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "免费更新了10多年 NVIDIA停售2GB版Shield TV：又是内存涨价的坑",
+          "url": "https://news.mydrivers.com/1/1155/1155375.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "具身大脑榜单出炉：GPT全球第一、阿里与中兴并列国内第一",
+          "url": "https://news.mydrivers.com/1/1155/1155380.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "华为：昇腾AI芯片中国份额已超过英伟达",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1580586.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "技嘉发布AI TOP 100 B850桌面AI工作站：双Radeon AI PRO显卡可运行2350亿参数模型",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1580590.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "开发者将iPhone 17 Pro Max变成MacBook Pro的第二块GPU",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1580600.htm",
+          "text": "佛州女子把Claude当日记 Anthropic审核记录发现其遭遇枪击威胁后报警",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1580684.htm",
           "level": ""
         }
       ]
@@ -453,39 +513,33 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "TechCrunch AI",
-          "text": "OpenAI 安全员工辞职，声称公司“文化被破坏”",
-          "url": "https://techcrunch.com/2026/10/03/openai-safety-employee-resigns-claiming-the-companys-culture-is-broken/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "所有可以存在于你的短信中的人工智能代理",
-          "url": "https://techcrunch.com/2026/10/03/all-the-ai-agents-that-can-live-in-your-text-messages/",
-          "level": ""
-        },
-        {
           "tag": "The Verge AI",
-          "text": "OpenAI 安全员工辞职并敲响警钟",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1004408/openai-safety-quits-sounding-the-alarm",
+          "text": "人工智能无法在星际争霸中击败人类，所以它决定作弊",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1004543/openai-gpt-cheat-starcraft",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Meta 希望您的下一个小工具融入 Muse",
-          "url": "https://techcrunch.com/2026/10/02/meta-wants-you-to-build-your-own-muse-gadget/",
+          "text": "由于人工智能提交量“显着增加”，谷歌冻结了其开源漏洞赏金计划",
+          "url": "https://techcrunch.com/2026/10/04/google-froze-its-open-source-bug-bounty-program-due-to-a-significant-rise-in-ai-submissions/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "“超级智能”和不具约束力的安全协议能否解决人工智能的形象问题？",
+          "url": "https://techcrunch.com/2026/10/04/can-super-intelligence-and-a-non-binding-safety-pact-solve-ais-image-problem/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "特朗普推出新的超级情报部队",
+          "url": "https://techcrunch.com/2026/10/04/trump-unveils-his-new-super-intelligence-force/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "卡普空正在为“我们与人工智能一起创造游戏的未来”做准备",
-          "url": "https://www.theverge.com/games/1004418/capcom-ai-game-development",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "Splice 首席执行官 Kakul Srivastava 认为人工智能电子邮件正在扼杀对话",
-          "url": "https://www.theverge.com/entertainment/1004162/splice-ceo-kakul-srivastava-ai-interview",
+          "text": "新泽西州前副州长正在使用人工智能说他没有性骚扰",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1004549/well-if-ai-said-it-it-must-be-true",
           "level": ""
         }
       ]
@@ -495,58 +549,63 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "订单/业绩催化",
-          "text": "台积电被指参与马斯克的TeraFab芯片厂：难以理解 何故给他人做嫁衣",
-          "level": ""
+          "tag": "风险催化",
+          "text": "再涨价！消息称台积电先进晶圆价格 2027Q1 拟计划再上调 6%~8%",
+          "level": "warning"
+        },
+        {
+          "tag": "风险催化",
+          "text": "机器人格斗公司 REK 举办真人与机器人笼斗赛被叫停：未取得许可组织活动",
+          "level": "warning"
+        },
+        {
+          "tag": "风险催化",
+          "text": "佛州女子把Claude当日记 Anthropic审核记录发现其遭遇枪击威胁后报警",
+          "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "英伟达7年前老电视盒子突然涨价：涨100美元仍处于缺货状态",
+          "text": "【数智周报】中国大模型首次进入OpenAI企业付费结算体系；AMD斥资82亿美元收购李飞飞世界模型公司；Anthropic上市文件披露对亚马逊、谷歌依赖加深，2025年营收近46亿美元……",
           "level": ""
         },
         {
-          "tag": "价格/供需催化",
-          "text": "AMD公布EPYC 9006系列服务器处理器规格：最高256核心 价格高达14904美元",
+          "tag": "订单/业绩催化",
+          "text": "消息称微软为 20 多个数据中心建设项目引入“仿生”计划：修复湿地生态、种植本土植物以降低环境影响",
           "level": ""
         },
         {
-          "tag": "价格/供需催化",
-          "text": "DRAM价格疯涨！特斯拉下一代AI芯片不再盲目堆内存",
-          "level": ""
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "联力上架刃界 EDGE Platinum V2 白金全模组电源：可选 1000/1200/1350W 版本、十年质保，979 元起",
+          "tag": "订单/业绩催化",
+          "text": "免费更新了10多年 NVIDIA停售2GB版Shield TV：又是内存涨价的坑",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "华硕2026无畏16锐龙版首发5999元：锐龙7 H 260、16G+512G组合",
+          "text": "国产女伴侣机器人能做各种动作！机器人女友或指日可待",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "马斯克改口：特斯拉 AI5 芯片内存由 72GB 上调至 96GB",
+          "text": "特朗普将“人工智能”改为“超级智能”后，马斯克确认 SpaceXAI 将更名为 SpaceXSI",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "马斯克先将特斯拉AI5芯片内存砍半 随后又上调至96GB",
+          "text": "具身大脑榜单出炉：GPT全球第一、阿里与中兴并列国内第一",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "华硕上架 2026 款无畏 16 锐龙版笔记本：R7 H 260 + 16G + 512G 售 5999 元",
+          "text": "人工智能无法在星际争霸中击败人类，所以它决定作弊",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "OpenAI 安全员工辞职，声称公司“文化被破坏”",
+          "text": "由于人工智能提交量“显着增加”，谷歌冻结了其开源漏洞赏金计划",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "所有可以存在于你的短信中的人工智能代理",
+          "text": "“超级智能”和不具约束力的安全协议能否解决人工智能的形象问题？",
           "level": ""
         }
       ]
@@ -555,6 +614,11 @@
       "id": "risks",
       "title": "风险提示",
       "items": [
+        {
+          "tag": "风险",
+          "text": "今日存在监管、出口管制、供需变化或信息真实性相关风险线索，请优先核验原文。",
+          "level": "warning"
+        },
         {
           "tag": "风险",
           "text": "本邮件仅做公开信息整理和产业链映射，不构成交易指令、价格判断或收益预测。",
@@ -575,16 +639,16 @@
   ],
   "sectors": [
     {
-      "name": "大模型/AI应用",
+      "name": "CPO/光模块",
       "rating": "中性",
-      "chgText": "-0.40%",
+      "chgText": "-0.49%",
       "flowText": "--",
       "level": ""
     },
     {
-      "name": "CPO/光模块",
+      "name": "大模型/AI应用",
       "rating": "中性",
-      "chgText": "-0.49%",
+      "chgText": "-0.40%",
       "flowText": "--",
       "level": ""
     },
@@ -624,20 +688,6 @@
       "level": ""
     },
     {
-      "name": "MLCC",
-      "rating": "中性",
-      "chgText": "-2.20%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "先进封装",
-      "rating": "中性",
-      "chgText": "-3.99%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
       "name": "光纤光缆",
       "rating": "中性",
       "chgText": "-1.26%",
@@ -652,9 +702,23 @@
       "level": ""
     },
     {
+      "name": "MLCC",
+      "rating": "中性",
+      "chgText": "-2.20%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
       "name": "电子布/玻纤",
       "rating": "中性",
       "chgText": "-3.36%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "先进封装",
+      "rating": "中性",
+      "chgText": "-3.99%",
       "flowText": "--",
       "level": ""
     },
@@ -860,6 +924,7 @@
     "The Verge AI",
     "cnBeta",
     "快科技",
-    "证券时报"
+    "新浪财经7x24",
+    "钛媒体"
   ]
 }
