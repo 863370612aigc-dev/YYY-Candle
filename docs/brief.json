@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-05",
-  "generatedAt": "2026-10-05T07:34:38+08:00",
+  "date": "2026-10-06",
+  "generatedAt": "2026-10-06T09:25:35+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+1.19%、费半+2.40%）；A股AI链上一交易日偏冷（AI50均值-2.05%）；资金面主力资金净流出 136.3亿；今日盘前重点跟踪人形机器人、算力/智算中心、AI芯片方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+1.05%、费半+0.27%）；A股AI链上一交易日偏冷（AI50均值-2.05%）；资金面主力资金净流出 136.3亿；今日盘前重点跟踪算力/智算中心、人形机器人、AI芯片方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -10,7 +10,7 @@
       "items": [
         {
           "tag": "隔夜美股",
-          "text": "科技板块集体走强：纳指+1.19%、费半+2.40%；观察池 17 涨 1 跌，最强 ARM +5.18%、最弱 美光科技 -2.05%。",
+          "text": "科技板块集体走强：纳指+1.05%、费半+0.27%；观察池 17 涨 1 跌，最强 ARM +5.18%、最弱 美光科技 -2.05%。",
           "level": ""
         },
         {
@@ -24,18 +24,23 @@
           "level": ""
         },
         {
+          "tag": "作战地图",
+          "text": "偏弱回避：AI芯片、MLCC、电子布/玻纤、先进封装（行情×资金×消息三维交叉，详见下方地图）。",
+          "level": ""
+        },
+        {
           "tag": "政策风向",
           "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "【数智周报】中国大模型首次进入OpenAI企业付费结算体系；AMD…；再涨价！消息称台积电先进晶圆价格 2027Q1 拟计划再上调 6%…（国内要闻共 21 条，详见第6节）。",
+          "text": "高盛上调台积电目标价至 3300 新台币，预示约 28% 上涨空间；最高192GB统一内存！AMD锐龙AI Max Pro 495亮相（国内要闻共 17 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "人工智能无法在星际争霸中击败人类，所以它决定作弊；由于人工智能提交量“显着增加”，谷歌冻结了其开源漏洞赏金计划（海外要闻共 5 条，详见第7节）。",
+          "text": "为人们使用人工智能的方式制作广告；OpenAI 将开始在欧盟为 ChatGPT 的文本添加水印（海外要闻共 9 条，详见第7节）。",
           "level": ""
         },
         {
@@ -51,17 +56,17 @@
       "items": [
         {
           "tag": "纳指",
-          "text": "+1.19%（收 27,190.86）",
+          "text": "+1.05%（收 27,477.31）",
           "level": "good"
         },
         {
           "tag": "费半",
-          "text": "+2.40%（收 13,136.67）",
+          "text": "+0.27%（收 13,172.74）",
           "level": "good"
         },
         {
           "tag": "标普500",
-          "text": "+0.73%（收 7,722.72）",
+          "text": "+0.66%（收 7,773.95）",
           "level": "good"
         },
         {
@@ -162,17 +167,17 @@
       "items": [
         {
           "tag": "KOSPI",
-          "text": "+0.46%（收盘 7,004）",
-          "level": "good"
-        },
-        {
-          "tag": "KOSDAQ",
-          "text": "-0.11%（收盘 893）",
+          "text": "-0.37%（盘中快照 6,978）",
           "level": "warning"
         },
         {
+          "tag": "KOSDAQ",
+          "text": "+2.26%（盘中快照 914）",
+          "level": "good"
+        },
+        {
           "tag": "美元/韩元",
-          "text": "1,343.0（-1.30%） · 韩元走强，利于外资流入",
+          "text": "1,344.4（+0.14%） · 韩元走弱，外资流入承压",
           "level": ""
         }
       ]
@@ -182,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
+          "tag": "每日经济证券",
+          "text": "“如果KOSPI触及7100万，就会上涨到7700”……乐观前景的基础是什么？ 【今天发布的报告】",
+          "url": "https://www.mk.co.kr/news/stock/12168863",
+          "level": ""
+        },
+        {
+          "tag": "亚洲经济证券",
+          "text": "【早安股市】美国国内封城期间持续走强…韩国关注利率和SAM表现",
+          "url": "https://view.asiae.co.kr/article/2026100608315095633",
+          "level": ""
+        },
+        {
           "tag": "朝鲜Biz证券",
-          "text": "【每周股市展望】股市受美国国债收益率拖累...关注三星电子第三季度业绩",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/10/05/IRBAXQQMMJBJTK7FSGUNEXCHKI/",
-          "level": ""
-        },
-        {
-          "tag": "韩联社经济",
-          "text": "科斯达克上个月最差回报有限...直接受到利率和半导体关注的打击",
-          "url": "https://www.yna.co.kr/view/AKR20261003033300008",
-          "level": ""
-        },
-        {
-          "tag": "亚洲经济证券",
-          "text": "[Market ING] KOSPI 试探7000点关口 关注三星电子业绩",
-          "url": "https://view.asiae.co.kr/article/2026100414175270994",
-          "level": ""
-        },
-        {
-          "tag": "亚洲经济证券",
-          "text": "“我买了美国股票，因为他们说它们总是会上涨”......“这只ETF”关注对人工智能和高利率的焦虑[每周货币]",
-          "url": "https://view.asiae.co.kr/article/2026100115481403073",
-          "level": ""
-        },
-        {
-          "tag": "韩联社经济",
-          "text": "“6 年来，60 万亿韩元的无汞、无担保买方融资......战略出口融资基金仍然存在。”",
-          "url": "https://www.yna.co.kr/view/AKR20261004025400001",
+          "text": "“明年三星电子股价可能上涨50万韩元。”",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/10/06/GUZTMZJZMEYGINDEGQYDKNZYHE/",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "外国人一个月卖出17万亿韩元...Samchonix比率创年内最低",
-          "url": "https://www.mk.co.kr/news/stock/12168126",
+          "text": "AI Network 正在喘口气……美国生物 ETF 顺风",
+          "url": "https://www.mk.co.kr/news/stock/12168504",
+          "level": ""
+        },
+        {
+          "tag": "电子新闻",
+          "text": "庆尚南道TP的主轴——岭南地区制造业人工智能咨询团作为土耳其的桥头堡，在全球合作中迈出了“一大步”",
+          "url": "https://www.etnews.com/20261004000025",
+          "level": ""
+        },
+        {
+          "tag": "朝鲜Biz证券",
+          "text": "科斯达克一个月飙升11%...股市：“我们应该关注半导体股”",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/10/06/GEZGCZLEMFRDQNBUMQZDQMZXMQ/",
           "level": ""
         }
       ]
@@ -377,52 +382,22 @@
         },
         {
           "tag": "板块流出",
-          "text": "纺织制造 -1.1亿（-0.81%）",
+          "text": "电子 -150.2亿（-2.29%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "无机盐 -1.1亿（-0.54%）",
+          "text": "半导体 -101.9亿（-2.97%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "医药商业 -1.1亿（+1.15%）",
+          "text": "数字芯片设计 -51.7亿（-2.43%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "房地产服务 -1.0亿（+0.08%）",
-          "level": "warning"
-        },
-        {
-          "tag": "个股流入",
-          "text": "天孚通信 +7.6亿（+1.87%） · 净占比+9.9%",
-          "level": "good"
-        },
-        {
-          "tag": "个股流入",
-          "text": "长飞光纤 +1.8亿（+0.79%）",
-          "level": "good"
-        },
-        {
-          "tag": "个股流入",
-          "text": "拓普集团 +0.7亿（-1.75%）",
-          "level": "good"
-        },
-        {
-          "tag": "个股流出",
-          "text": "兆易创新 -9.8亿（-3.72%） · 净占比-11.4%",
-          "level": "warning"
-        },
-        {
-          "tag": "个股流出",
-          "text": "亨通光电 -8.5亿（-3.94%） · 净占比-9.5%",
-          "level": "warning"
-        },
-        {
-          "tag": "个股流出",
-          "text": "通富微电 -6.8亿（-5.73%） · 净占比-15.9%",
+          "text": "元件 -39.3亿（-4.01%）",
           "level": "warning"
         },
         {
@@ -437,7 +412,12 @@
         },
         {
           "tag": "板块主线",
-          "text": "增量资金集中于：医药生物(+61.9亿)、医疗服务(+26.0亿)、医疗研发外包(+22.3亿)；流出集中于：纺织制造(-1.1亿)、无机盐(-1.1亿)、医药商业(-1.1亿)。",
+          "text": "增量资金集中于：医药生物(+61.9亿)、医疗服务(+26.0亿)、医疗研发外包(+22.3亿)；流出集中于：电子(-150.2亿)、半导体(-101.9亿)、数字芯片设计(-51.7亿)。",
+          "level": ""
+        },
+        {
+          "tag": "关注链条信号",
+          "text": "客户关注链条今日全线资金净流出，短线以防守观察为主，等待缩量企稳或资金回补信号。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         }
       ]
@@ -447,63 +427,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "钛媒体",
-          "text": "【数智周报】中国大模型首次进入OpenAI企业付费结算体系；AMD斥资82亿美元收购李飞飞世界模型公司；Anthropic上市文件披露对亚马逊、谷歌依赖加深，2025年营收近46亿美元……",
-          "url": "https://www.tmtpost.com/8158700.html",
-          "level": ""
-        },
-        {
           "tag": "IT之家",
-          "text": "再涨价！消息称台积电先进晶圆价格 2027Q1 拟计划再上调 6%~8%",
-          "url": "https://www.ithome.com/1/009/740.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "消息称微软为 20 多个数据中心建设项目引入“仿生”计划：修复湿地生态、种植本土植物以降低环境影响",
-          "url": "https://www.ithome.com/1/009/734.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "机器人格斗公司 REK 举办真人与机器人笼斗赛被叫停：未取得许可组织活动",
-          "url": "https://www.ithome.com/1/009/736.htm",
+          "text": "高盛上调台积电目标价至 3300 新台币，预示约 28% 上涨空间",
+          "url": "https://www.ithome.com/1/009/937.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "国产女伴侣机器人能做各种动作！机器人女友或指日可待",
-          "url": "https://news.mydrivers.com/1/1155/1155372.htm",
-          "level": ""
-        },
-        {
-          "tag": "新浪财经7x24",
-          "text": "松下菲律宾制造公司：于9月23日与菲律宾经济区管理局签署协议，达成针对面向数据中心的新型存储设备研发新项目的交易。",
-          "url": "https://finance.sina.com.cn/7x24/2026-10-05/doc-iniucpwr6553115.shtml",
+          "text": "最高192GB统一内存！AMD锐龙AI Max Pro 495亮相",
+          "url": "https://news.mydrivers.com/1/1155/1155473.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "特朗普将“人工智能”改为“超级智能”后，马斯克确认 SpaceXAI 将更名为 SpaceXSI",
-          "url": "https://www.ithome.com/1/009/688.htm",
+          "text": "我国应用下一代通信关键技术空心光纤，AI 算力时代给光信号造出“磁悬浮”高速轨道",
+          "url": "https://www.ithome.com/1/009/941.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "免费更新了10多年 NVIDIA停售2GB版Shield TV：又是内存涨价的坑",
-          "url": "https://news.mydrivers.com/1/1155/1155375.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "具身大脑榜单出炉：GPT全球第一、阿里与中兴并列国内第一",
-          "url": "https://news.mydrivers.com/1/1155/1155380.htm",
+          "text": "离谱倒挂！RX 9070 XT比RTX 5060 Ti还便宜：价差仅35元",
+          "url": "https://news.mydrivers.com/1/1155/1155456.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "佛州女子把Claude当日记 Anthropic审核记录发现其遭遇枪击威胁后报警",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1580684.htm",
+          "text": "SpaceX据称考虑自制光纤设备 延续火箭业务的垂直整合策略",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1580808.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "报告称中国已储备343台浸没式DUV光刻机 或具备持续推进7纳米芯片生产能力",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1580810.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "长江存储预计全球NAND闪存短缺还将持续三年 AI需求或继续挤压消费级存储市场",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1580820.htm",
+          "level": ""
+        },
+        {
+          "tag": "新浪财经7x24",
+          "text": "从“单点建网”转向“系统组网” 六网协同如何释放乘数效应",
+          "url": "https://finance.sina.com.cn/7x24/2026-10-06/doc-iniufxcp5824582.shtml",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "英伟达苹果微软集体上门！英特尔14A工艺被曝接受评估：正面硬刚台积电",
+          "url": "https://news.mydrivers.com/1/1155/1155453.htm",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "机房紧缺，资本反而开始“挑剔”数据中心？",
+          "url": "https://www.tmtpost.com/8159481.html",
           "level": ""
         }
       ]
@@ -513,33 +493,51 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "The Verge AI",
-          "text": "人工智能无法在星际争霸中击败人类，所以它决定作弊",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1004543/openai-gpt-cheat-starcraft",
+          "tag": "OpenAI News",
+          "text": "为人们使用人工智能的方式制作广告",
+          "url": "https://openai.com/index/new-chatgpt-ads-format-and-measurement",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "由于人工智能提交量“显着增加”，谷歌冻结了其开源漏洞赏金计划",
-          "url": "https://techcrunch.com/2026/10/04/google-froze-its-open-source-bug-bounty-program-due-to-a-significant-rise-in-ai-submissions/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "“超级智能”和不具约束力的安全协议能否解决人工智能的形象问题？",
-          "url": "https://techcrunch.com/2026/10/04/can-super-intelligence-and-a-non-binding-safety-pact-solve-ais-image-problem/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "特朗普推出新的超级情报部队",
-          "url": "https://techcrunch.com/2026/10/04/trump-unveils-his-new-super-intelligence-force/",
+          "text": "OpenAI 将开始在欧盟为 ChatGPT 的文本添加水印",
+          "url": "https://techcrunch.com/2026/10/05/openai-will-start-watermarking-chatgpts-text-in-the-eu/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "新泽西州前副州长正在使用人工智能说他没有性骚扰",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1004549/well-if-ai-said-it-it-must-be-true",
+          "text": "所有围绕人工智能接管数学的戏剧",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1004933/ai-math-openai-breakthrough-solution",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "维基百科运营商表示 OpenAI 的“流氓”机器人可能与 5 月份的一次服务中断有关",
+          "url": "https://www.theverge.com/news/1004929/wikipedia-openai-rogue-bots-wikimedia-foundation-outage",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "OpenAI 正在 ChatGPT 和 Codex 中添加文本水印",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1004880/openai-chatgpt-text-watermarks-eu-ai-act",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "OpenAI PR 在向 Sam Altman 询问 ChatGPT 用户自杀事件时告诉记者“继续前进”",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1004827/openai-sam-altman-vanity-fair-interview-pr",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "萨姆·奥尔特曼表示“一些不好的事情”将会发生，但人工智能是完全值得的",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1004811/openai-altman-bad-things-ai-tradeoff",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "Instinct 将其人工智能代理引入群聊，即使是没有帐户的朋友",
+          "url": "https://techcrunch.com/2026/10/05/instinct-brings-its-ai-agent-to-group-chats-even-for-friends-without-an-account/",
           "level": ""
         }
       ]
@@ -550,62 +548,67 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "再涨价！消息称台积电先进晶圆价格 2027Q1 拟计划再上调 6%~8%",
+          "text": "报告称中国已储备343台浸没式DUV光刻机 或具备持续推进7纳米芯片生产能力",
           "level": "warning"
         },
         {
           "tag": "风险催化",
-          "text": "机器人格斗公司 REK 举办真人与机器人笼斗赛被叫停：未取得许可组织活动",
+          "text": "Anthropic、OpenAI、谷歌与Meta高管将出席纽约市议会AI风险听证会",
           "level": "warning"
         },
         {
           "tag": "风险催化",
-          "text": "佛州女子把Claude当日记 Anthropic审核记录发现其遭遇枪击威胁后报警",
+          "text": "加州叫停真人大战人形机器人赛事 网红遭机器人拳脚击倒引发监管介入",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "【数智周报】中国大模型首次进入OpenAI企业付费结算体系；AMD斥资82亿美元收购李飞飞世界模型公司；Anthropic上市文件披露对亚马逊、谷歌依赖加深，2025年营收近46亿美元……",
+          "text": "高盛上调台积电目标价至 3300 新台币，预示约 28% 上涨空间",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "消息称微软为 20 多个数据中心建设项目引入“仿生”计划：修复湿地生态、种植本土植物以降低环境影响",
+          "text": "SpaceX据称考虑自制光纤设备 延续火箭业务的垂直整合策略",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "免费更新了10多年 NVIDIA停售2GB版Shield TV：又是内存涨价的坑",
+          "text": "长江存储预计全球NAND闪存短缺还将持续三年 AI需求或继续挤压消费级存储市场",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "离谱倒挂！RX 9070 XT比RTX 5060 Ti还便宜：价差仅35元",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "国产女伴侣机器人能做各种动作！机器人女友或指日可待",
+          "text": "最高192GB统一内存！AMD锐龙AI Max Pro 495亮相",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "特朗普将“人工智能”改为“超级智能”后，马斯克确认 SpaceXAI 将更名为 SpaceXSI",
+          "text": "我国应用下一代通信关键技术空心光纤，AI 算力时代给光信号造出“磁悬浮”高速轨道",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "具身大脑榜单出炉：GPT全球第一、阿里与中兴并列国内第一",
+          "text": "叫板 DeepSeek、Kimi，英伟达投资的 Reflection AI 发布旗下首款开放权重 AI 模型 Beam",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "人工智能无法在星际争霸中击败人类，所以它决定作弊",
+          "text": "为人们使用人工智能的方式制作广告",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "由于人工智能提交量“显着增加”，谷歌冻结了其开源漏洞赏金计划",
+          "text": "OpenAI 将开始在欧盟为 ChatGPT 的文本添加水印",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "“超级智能”和不具约束力的安全协议能否解决人工智能的形象问题？",
+          "text": "所有围绕人工智能接管数学的戏剧",
           "level": ""
         }
       ]
@@ -660,16 +663,16 @@
       "level": ""
     },
     {
-      "name": "算力/智算中心",
+      "name": "光纤光缆",
       "rating": "中性",
-      "chgText": "-1.45%",
+      "chgText": "-1.26%",
       "flowText": "--",
       "level": ""
     },
     {
-      "name": "AI芯片",
+      "name": "算力/智算中心",
       "rating": "中性",
-      "chgText": "-2.75%",
+      "chgText": "-1.45%",
       "flowText": "--",
       "level": ""
     },
@@ -688,37 +691,9 @@
       "level": ""
     },
     {
-      "name": "光纤光缆",
-      "rating": "中性",
-      "chgText": "-1.26%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
       "name": "PCB",
       "rating": "中性",
       "chgText": "-1.82%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "MLCC",
-      "rating": "中性",
-      "chgText": "-2.20%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "电子布/玻纤",
-      "rating": "中性",
-      "chgText": "-3.36%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "先进封装",
-      "rating": "中性",
-      "chgText": "-3.99%",
       "flowText": "--",
       "level": ""
     },
@@ -728,6 +703,34 @@
       "chgText": "-4.20%",
       "flowText": "--",
       "level": ""
+    },
+    {
+      "name": "AI芯片",
+      "rating": "偏弱",
+      "chgText": "-2.75%",
+      "flowText": "-8.3亿",
+      "level": "warning"
+    },
+    {
+      "name": "MLCC",
+      "rating": "弱",
+      "chgText": "-2.20%",
+      "flowText": "-7.7亿",
+      "level": "warning"
+    },
+    {
+      "name": "电子布/玻纤",
+      "rating": "弱",
+      "chgText": "-3.36%",
+      "flowText": "-6.8亿",
+      "level": "warning"
+    },
+    {
+      "name": "先进封装",
+      "rating": "弱",
+      "chgText": "-3.99%",
+      "flowText": "-17.1亿",
+      "level": "warning"
     }
   ],
   "stocks": [
@@ -920,6 +923,7 @@
   ],
   "sources": [
     "IT之家",
+    "OpenAI News",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
