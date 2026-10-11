@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-11",
-  "generatedAt": "2026-10-11T07:10:23+08:00",
+  "date": "2026-10-12",
+  "generatedAt": "2026-10-12T07:10:27+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技涨跌分化（纳指+0.64%、费半-0.41%）；A股AI链上一交易日温和偏冷（AI50均值-1.18%）；资金面主力资金连续 3 日净流出，最新一日-174.7亿，较前一日收窄；今日盘前重点跟踪算力/智算中心、AI芯片、存储方向的消息催化。",
+  "headline": "隔夜美股科技涨跌分化（纳指+0.64%、费半-0.41%）；A股AI链上一交易日温和偏冷（AI50均值-1.18%）；资金面主力资金连续 3 日净流出，最新一日-174.7亿，较前一日收窄；今日盘前重点跟踪算力/智算中心、存储、AI芯片方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -20,7 +20,7 @@
         },
         {
           "tag": "资金动向",
-          "text": "主力资金连续 3 日净流出，最新一日-174.7亿，较前一日收窄（详见第4节）。",
+          "text": "主力资金连续 3 日净流出，最新一日-174.7亿，较前一日收窄；增量方向：电池、电池化学品、有色金属（详见第4节）。",
           "level": ""
         },
         {
@@ -30,23 +30,18 @@
         },
         {
           "tag": "政策风向",
-          "text": "工业和信息化部：以创新赢未来——习近平经济思想引领中国加快发展新质生产力（共 3 条政策类线索，详见第5节）。",
+          "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "英特尔杀入定制芯片战场！陈立武挖来Marvell大将：要从博通嘴里…；消息称英伟达洽谈收购 / 追加投资 Reflection AI，加…（国内要闻共 14 条，详见第6节）。",
+          "text": "GPU价格还要大涨！整机商直言拿货都困难：只能转嫁给消费者；显卡涨价不再是一次性波动：高价格将长期化 厂商压力到极限了（国内要闻共 22 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "微软的 Satya Nadella 表示人工智能模型需要“紧急刹车”；萨蒂亚·纳德拉 (Satya Nadella) 表示，我们应该假设…（海外要闻共 9 条，详见第7节）。",
+          "text": "这些高管认为语音 AI 尚未达到 ChatGPT 时刻；人工智能行业能否通过废除保密协议来说服数据中心反对者？（海外要闻共 4 条，详见第7节）。",
           "level": ""
-        },
-        {
-          "tag": "风险提示",
-          "text": "今日情报中含监管、出口管制或供需变化类风险线索，建议优先核验原文后再做决策。",
-          "level": "warning"
         }
       ]
     },
@@ -167,17 +162,17 @@
       "items": [
         {
           "tag": "KOSPI",
-          "text": "-2.62%（收盘 6,626）",
-          "level": "warning"
+          "text": "+0.00%（收盘 6,626）",
+          "level": ""
         },
         {
           "tag": "KOSDAQ",
-          "text": "-0.69%（收盘 892）",
-          "level": "warning"
+          "text": "+0.00%（收盘 892）",
+          "level": ""
         },
         {
           "tag": "美元/韩元",
-          "text": "1,340.9（-0.16%） · 韩元走强，利于外资流入",
+          "text": "1,341.3（-0.13%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -187,39 +182,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
+          "tag": "朝鲜Biz证券",
+          "text": "大盘半导体股落后，小经理强势……“有望扩大全球设施投资”",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/10/11/MRSGENJVGM3DMOLEMQZDIZRWHE/",
+          "level": ""
+        },
+        {
           "tag": "每日经济证券",
-          "text": "台湾股市大涨14%、日本上涨7%、KOSPI上涨0.48%……AI涨势异化的原因",
-          "url": "https://www.mk.co.kr/news/stock/12172810",
+          "text": "“三星电子‘大受欢迎’，为什么会发生这种情况？”……外资持股率跌至金融​​危机水平",
+          "url": "https://www.mk.co.kr/news/stock/12172853",
           "level": ""
         },
         {
-          "tag": "韩联社经济",
-          "text": "外国人在三田的持股比例年初超过52%，降至46%……金融危机水平",
-          "url": "https://www.yna.co.kr/view/AKR20261009035000008",
+          "tag": "电子新闻",
+          "text": "三星电子外资持股比例跌至金融危机水平...业绩最高但创17年来最低",
+          "url": "https://www.etnews.com/20261011000084",
           "level": ""
         },
         {
-          "tag": "亚洲经济证券",
-          "text": "李昌勇会见了舒卡，“江南房地产的兴趣日益浓厚，对预售价格上限制度产生了影响……我们需要提高财产税并降低交易税。”",
-          "url": "https://view.asiae.co.kr/article/2026101021544498395",
-          "level": ""
-        },
-        {
-          "tag": "每日经济",
-          "text": "“明年可能会在1200韩元左右”……韩元会因为“半导体美元”而继续走强吗？",
-          "url": "https://www.mk.co.kr/news/economy/12172825",
-          "level": ""
-        },
-        {
-          "tag": "韩联社经济",
-          "text": "尽管因国债利率大幅上升而吸引力下降...个人净买入REITs ETF ↑",
-          "url": "https://www.yna.co.kr/view/AKR20261008168900008",
+          "tag": "每日经济证券",
+          "text": "KOSPI摇摇欲坠...只升半导体材料部部长的原因",
+          "url": "https://www.mk.co.kr/news/stock/12173050",
           "level": ""
         },
         {
           "tag": "朝鲜Biz证券",
-          "text": "【每周股市展望】“三春·尼克斯”购股进入最后阶段……连卖给外国人都是一座“高山”",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/10/11/4ZJCFFV47VA3JD5NLTAXWNFV34/",
+          "text": "“连三星电子都在卖”...三田的外国人持股“跌”至金融危机时的46%",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/10/11/MQ4WCZRVGUZTAYJSGBTDQZRWMU/",
+          "level": ""
+        },
+        {
+          "tag": "亚洲经济证券",
+          "text": "【市场ING】KOSPI上推6600关口，关注美价指数",
+          "url": "https://view.asiae.co.kr/article/2026101116325880057",
           "level": ""
         }
       ]
@@ -361,6 +356,46 @@
           "level": ""
         },
         {
+          "tag": "板块流入",
+          "text": "电池 +50.4亿（+2.23%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "电池化学品 +32.6亿（+2.90%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "有色金属 +31.3亿（+0.75%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "传媒 +29.2亿（+5.56%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流出",
+          "text": "农业综合Ⅲ -0.0亿（+2.92%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "纺织鞋类制造 -0.0亿（+0.61%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "长材 -0.0亿（+0.97%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "洗护用品 -0.0亿（+1.09%）",
+          "level": "warning"
+        },
+        {
           "tag": "个股流入",
           "text": "澜起科技 +2.1亿（+0.30%）",
           "level": "good"
@@ -399,29 +434,10 @@
           "tag": "杠杆资金",
           "text": "融资余额 2.54万亿（2026-10-08），单日+41亿。",
           "level": ""
-        }
-      ]
-    },
-    {
-      "id": "policy",
-      "title": "政策风向",
-      "items": [
-        {
-          "tag": "工业和信息化部",
-          "text": "以创新赢未来——习近平经济思想引领中国加快发展新质生产力",
-          "url": "https://www.miit.gov.cn/xwfb/szyw/art/2026/art_a580a8e97473409a9cdf779f1aa09c74.html",
-          "level": ""
         },
         {
-          "tag": "工业和信息化部",
-          "text": "中共中央、国务院印发《关于发展新质生产力的意见》",
-          "url": "https://www.miit.gov.cn/xwfb/szyw/art/2026/art_e28d611d2ad9441eab88698db2dc89dd.html",
-          "level": ""
-        },
-        {
-          "tag": "工业和信息化部",
-          "text": "工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神",
-          "url": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_c6aff1cc2d094936aaca2f131389d3f8.html",
+          "tag": "板块主线",
+          "text": "增量资金集中于：电池(+50.4亿)、电池化学品(+32.6亿)、有色金属(+31.3亿)；流出集中于：农业综合Ⅲ(-0.0亿)、纺织鞋类制造(-0.0亿)、长材(-0.0亿)。其中 电池、电池化学品、电力设备 今日与5日累计同向流入，主线持续性较好。",
           "level": ""
         }
       ]
@@ -432,62 +448,62 @@
       "items": [
         {
           "tag": "快科技",
-          "text": "英特尔杀入定制芯片战场！陈立武挖来Marvell大将：要从博通嘴里抢肉吃",
-          "url": "https://news.mydrivers.com/1/1156/1156493.htm",
+          "text": "GPU价格还要大涨！整机商直言拿货都困难：只能转嫁给消费者",
+          "url": "https://news.mydrivers.com/1/1156/1156601.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "显卡涨价不再是一次性波动：高价格将长期化 厂商压力到极限了",
+          "url": "https://news.mydrivers.com/1/1156/1156595.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "消息称英伟达洽谈收购 / 追加投资 Reflection AI，加码开源模型",
-          "url": "https://www.ithome.com/1/011/541.htm",
+          "text": "Anthropic 放弃后，消息称亚马逊洽谈收购 AI 初创公司 Decart",
+          "url": "https://www.ithome.com/1/011/720.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "AMD再次上调GDDR6显存供货价格 10月1日起生效",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1581556.htm",
+          "text": "开发者让Googlebook OS在Apple Silicon Mac虚拟机中运行 但仍不适合日常使用",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1581668.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "微软警告：部分旧版Windows设备未来或将失去安全补丁接收能力",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1581570.htm",
+          "text": "CUDA生态优势推动RTX Spark笔记本热销 微软128GB版Surface Laptop开始缺货",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1581642.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "消息称英伟达计划以 24GB 显存 GeForce RTX 5080 显卡取代现有 16GB 版本",
-          "url": "https://www.ithome.com/1/011/513.htm",
+          "text": "微软为 Linux 7.4 贡献 Hyper-V 半虚拟化 IOMMU 驱动，已进入-next 分支",
+          "url": "https://www.ithome.com/1/011/700.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "硅谷科技巨头纷纷响应特朗普为AI改名的倡议",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1581676.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "200多万人疯抢！iPhone Duo热度彻底引爆：苹果已加单",
-          "url": "https://news.mydrivers.com/1/1156/1156489.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "立讯精密被列入美国 337 调查，官方回应称相关产品处于客户验证阶段未进入量产状态",
-          "url": "https://www.ithome.com/1/011/527.htm",
+          "text": "老系统不服老！Win7实测对比Win11：游戏大幅领先",
+          "url": "https://news.mydrivers.com/1/1156/1156597.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "几乎无法分辨！史上最逼真假RTX 4090现身二手市场：GPU和显存全是假的",
-          "url": "https://news.mydrivers.com/1/1156/1156496.htm",
+          "text": "高通CEO：AI厂商28年要在手机跑1000亿参数大模型 还要自己造手机",
+          "url": "https://news.mydrivers.com/1/1156/1156593.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "游戏主机越来越贵 销量却创13年来新低：也是存储短缺所致",
-          "url": "https://news.mydrivers.com/1/1156/1156510.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "网友直呼天塌了！等等党等来手机第四波涨价潮",
-          "url": "https://news.mydrivers.com/1/1156/1156490.htm",
+          "tag": "cnBeta",
+          "text": "美国法官质疑RISC-V处理器的现实竞争力",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1581672.htm",
           "level": ""
         }
       ]
@@ -498,50 +514,26 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "微软的 Satya Nadella 表示人工智能模型需要“紧急刹车”",
-          "url": "https://techcrunch.com/2026/10/10/microsofts-satya-nadella-says-ai-models-need-an-emergency-brake/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "萨蒂亚·纳德拉 (Satya Nadella) 表示，我们应该假设所有人工智能模型都“受到损害”",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1009337/satya-nadella-says-we-should-assume-all-ai-models-are-compromised",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "人工智能代理制造商承诺保护隐私——他们会兑现吗？",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1009051/privacy-ai-agent-promises-openai-meta-muse-dots",
+          "text": "这些高管认为语音 AI 尚未达到 ChatGPT 时刻",
+          "url": "https://techcrunch.com/2026/10/11/these-execs-think-voice-ai-hasnt-reached-its-chatgpt-moment-yet/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Anthropic 无法可靠地控制其人工智能代理。相反，它正在切断实时互联网的内部评估",
-          "url": "https://techcrunch.com/2026/10/09/anthropic-cant-reliably-control-its-ai-agents-its-cutting-off-its-internal-evals-from-the-live-internet-instead/",
+          "text": "人工智能行业能否通过废除保密协议来说服数据中心反对者？",
+          "url": "https://techcrunch.com/2026/10/11/can-the-ai-industry-persuade-data-center-opponents-by-getting-rid-of-ndas/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "Anthropic 正在切断互联网上的内部评估",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1009286/anthropic-is-cutting-off-its-internal-evaluations-from-the-internet",
+          "text": "硅谷正在与特朗普重新命名人工智能的尝试保持一致",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1009406/silicon-valley-is-falling-in-line-with-trumps-attempt-to-rename-ai",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI",
-          "text": "以下是可以存在于您的短信中的顶级人工智能代理",
-          "url": "https://techcrunch.com/2026/10/10/all-the-ai-agents-that-can-live-in-your-text-messages/",
-          "level": ""
-        },
-        {
-          "tag": "钛媒体",
-          "text": "由于整体需求持续疲软，人工智能标签在家电上成倍增加",
-          "url": "https://www.tmtpost.com/8163749.html",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "苹果披露了从个性化播客初创公司 Huxe 聘请团队和许可技术的交易",
-          "url": "https://techcrunch.com/2026/10/10/apple-discloses-deal-to-hire-team-and-license-tech-from-personalized-podcast-startup-huxe/",
+          "tag": "The Verge AI",
+          "text": "学习使用本地人工智能是令人兴奋、不知所措和令人沮丧的",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1008484/learning-local-ai-hermes-qwen-model-mac-studio-testing-diary-progress",
           "level": ""
         }
       ]
@@ -551,73 +543,58 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "政策催化",
-          "text": "以创新赢未来——习近平经济思想引领中国加快发展新质生产力",
-          "level": ""
-        },
-        {
-          "tag": "政策催化",
-          "text": "中共中央、国务院印发《关于发展新质生产力的意见》",
-          "level": ""
-        },
-        {
-          "tag": "政策催化",
-          "text": "工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神",
-          "level": ""
-        },
-        {
-          "tag": "风险催化",
-          "text": "立讯精密被列入美国 337 调查，官方回应称相关产品处于客户验证阶段未进入量产状态",
-          "level": "warning"
-        },
-        {
           "tag": "订单/业绩催化",
-          "text": "英特尔杀入定制芯片战场！陈立武挖来Marvell大将：要从博通嘴里抢肉吃",
+          "text": "GPU价格还要大涨！整机商直言拿货都困难：只能转嫁给消费者",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "AMD再次上调GDDR6显存供货价格 10月1日起生效",
+          "text": "CUDA生态优势推动RTX Spark笔记本热销 微软128GB版Surface Laptop开始缺货",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "微软警告：部分旧版Windows设备未来或将失去安全补丁接收能力",
+          "text": "微软为 Linux 7.4 贡献 Hyper-V 半虚拟化 IOMMU 驱动，已进入-next 分支",
           "level": ""
         },
         {
           "tag": "价格/供需催化",
-          "text": "网友直呼天塌了！等等党等来手机第四波涨价潮",
+          "text": "显卡涨价不再是一次性波动：高价格将长期化 厂商压力到极限了",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "消息称 OLED 屏新款 iPad mini 售价将大幅上涨，或接近 799 美元",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "消息称英伟达洽谈收购 / 追加投资 Reflection AI，加码开源模型",
+          "text": "Anthropic 放弃后，消息称亚马逊洽谈收购 AI 初创公司 Decart",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "几乎无法分辨！史上最逼真假RTX 4090现身二手市场：GPU和显存全是假的",
+          "text": "开发者让Googlebook OS在Apple Silicon Mac虚拟机中运行 但仍不适合日常使用",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "长鑫存储押注新型DRAM架构 有望比三星提前两年实现商用突破",
+          "text": "老系统不服老！Win7实测对比Win11：游戏大幅领先",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "消息称英伟达计划以 24GB 显存 GeForce RTX 5080 显卡取代现有 16GB 版本",
+          "text": "AMD YES！老哥给老车插上显卡，手搓「真智驾」",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "微软的 Satya Nadella 表示人工智能模型需要“紧急刹车”",
+          "text": "这些高管认为语音 AI 尚未达到 ChatGPT 时刻",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "萨蒂亚·纳德拉 (Satya Nadella) 表示，我们应该假设所有人工智能模型都“受到损害”",
+          "text": "人工智能行业能否通过废除保密协议来说服数据中心反对者？",
           "level": ""
         }
       ]
@@ -626,11 +603,6 @@
       "id": "risks",
       "title": "风险提示",
       "items": [
-        {
-          "tag": "风险",
-          "text": "今日存在监管、出口管制、供需变化或信息真实性相关风险线索，请优先核验原文。",
-          "level": "warning"
-        },
         {
           "tag": "风险",
           "text": "本邮件仅做公开信息整理和产业链映射，不构成交易指令、价格判断或收益预测。",
@@ -693,6 +665,13 @@
       "level": ""
     },
     {
+      "name": "电子布/玻纤",
+      "rating": "中性",
+      "chgText": "-4.11%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
       "name": "PCB",
       "rating": "中性",
       "chgText": "-4.12%",
@@ -700,9 +679,9 @@
       "level": ""
     },
     {
-      "name": "CPO/光模块",
+      "name": "MLCC",
       "rating": "中性",
-      "chgText": "-2.38%",
+      "chgText": "-5.38%",
       "flowText": "--",
       "level": ""
     },
@@ -721,23 +700,16 @@
       "level": ""
     },
     {
+      "name": "CPO/光模块",
+      "rating": "中性",
+      "chgText": "-2.38%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
       "name": "液冷",
       "rating": "中性",
       "chgText": "-3.05%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "电子布/玻纤",
-      "rating": "中性",
-      "chgText": "-4.11%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "MLCC",
-      "rating": "中性",
-      "chgText": "-5.38%",
       "flowText": "--",
       "level": ""
     }
@@ -950,12 +922,11 @@
   ],
   "sources": [
     "IT之家",
-    "Solidot",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
-    "工业和信息化部",
     "快科技",
+    "爱范儿",
     "钛媒体"
   ]
 }
