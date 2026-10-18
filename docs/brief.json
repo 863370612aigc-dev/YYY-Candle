@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-18",
-  "generatedAt": "2026-10-18T06:37:56+08:00",
+  "date": "2026-10-19",
+  "generatedAt": "2026-10-19T06:34:53+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体回调（纳指-2.15%、费半-3.83%）；A股AI链上一交易日中性（AI50均值-0.16%）；资金面主力资金连续 8 日净流出，最新一日-49.4亿，较前一日收窄；今日盘前重点跟踪AI芯片、人形机器人、存储方向的消息催化。",
+  "headline": "隔夜美股科技集体回调（纳指-2.15%、费半-3.83%）；A股AI链上一交易日中性（AI50均值-0.16%）；资金面主力资金连续 8 日净流出，最新一日-49.4亿，较前一日收窄；今日盘前重点跟踪人形机器人、AI芯片、算力/智算中心方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -20,28 +20,33 @@
         },
         {
           "tag": "资金动向",
-          "text": "主力资金连续 8 日净流出，最新一日-49.4亿，较前一日收窄；增量方向：半导体、国防军工、汽车（详见第4节）。",
+          "text": "主力资金连续 8 日净流出，最新一日-49.4亿，较前一日收窄（详见第4节）。",
           "level": ""
         },
         {
           "tag": "作战地图",
-          "text": "综合评级偏强：人形机器人、服务器、存储、AI芯片（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "综合评级偏强：人形机器人、存储、服务器（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
           "tag": "政策风向",
-          "text": "国家发展改革委：国家发展改革委有关负责同志就《关于发展新质生产力的意见》答记者问（共 1 条政策类线索，详见第5节）。",
+          "text": "工业和信息化部：工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神（共 1 条政策类线索，详见第5节）。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "分销龙头赚麻了！深圳华强净利预增90%：存储产品线出货额飙升330%；戴尔CEO警告AI服务器内存短缺将进一步恶化 950亿美元积压订单…（国内要闻共 19 条，详见第6节）。",
+          "text": "三星将采用台积电 3nm 工艺为英伟达生产下一代 HBM 基底裸片；中美AI竞争的新变量：开源、算力与产业生态（国内要闻共 23 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "随着新 Windows PC 的到来，RTX Spark 引发全球…；Replit 首席执行官表示，将 OpenAI 设为默认值，而不是…（海外要闻共 6 条，详见第7节）。",
+          "text": "Anthropic 表示将把 5% 的股份捐给“公益基金”；迪士尼同意雇用 Character.AI 的大部分员工（海外要闻共 2 条，详见第7节）。",
           "level": ""
+        },
+        {
+          "tag": "风险提示",
+          "text": "今日情报中含监管、出口管制或供需变化类风险线索，建议优先核验原文后再做决策。",
+          "level": "warning"
         }
       ]
     },
@@ -172,7 +177,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,329.6（-0.85%） · 韩元走强，利于外资流入",
+          "text": "1,334.7（-0.47%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -182,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "韩联社经济",
-          "text": "Samchonix，自金融危机以来最严重的单周跌幅……反弹势头强劲",
-          "url": "https://www.yna.co.kr/view/AKR20261016177800008",
-          "level": ""
-        },
-        {
-          "tag": "韩联社经济",
-          "text": "暴跌后出现反弹，但坏消息依然持续……本周KOSPI香调",
-          "url": "https://www.yna.co.kr/view/AKR20261016179400008",
-          "level": ""
-        },
-        {
-          "tag": "韩联社产业",
-          "text": "【会议】DeepX Kim Nok-won“与Intel的技术合作如火如荼...与AMD的讨论”",
-          "url": "https://www.yna.co.kr/view/AKR20261016157300017",
+          "tag": "亚洲经济证券",
+          "text": "“三星和海力士怎么样？”……股东“担心”KOSPI是否会受到中国消息的打击",
+          "url": "https://view.asiae.co.kr/article/2026101818325549369",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "“在这中间，我像野兽一样骑着‘杠杆’”……回来的是‘-33%的眼泪’",
-          "url": "https://www.mk.co.kr/news/stock/12178618",
+          "text": "今年扔200万亿韩元的外国人什么时候回来？券商选择反弹的分水岭",
+          "url": "https://www.mk.co.kr/news/stock/12178723",
           "level": ""
         },
         {
-          "tag": "韩联社产业",
-          "text": "加快Solidigm美国上市准备工作……选定主办公司后加强租金",
-          "url": "https://www.yna.co.kr/view/AKR20261017046600003",
+          "tag": "亚洲经济证券",
+          "text": "“Samjeonix救援队什么时候到达？”股价处于金融危机期间的水平……拐点是什么？ [最后的钱]",
+          "url": "https://view.asiae.co.kr/article/2026101608480863243",
           "level": ""
         },
         {
-          "tag": "朝鲜Biz证券",
-          "text": "【每周股市展望】KOSPI从低迷中反弹...美国大型科技公司公布财报",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/10/18/POGNW3NP2RFQDARKRD5G5LKVOI/",
+          "tag": "每日经济证券",
+          "text": "随着 KOSPI 暴跌，我求助于泥水匠……排名第一的净买家半导体 3x ETF 暴跌 40%。",
+          "url": "https://www.mk.co.kr/news/stock/12178768",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "Shin Hyun-song“经济下行风险取决于大型科技投资”",
+          "url": "https://www.mk.co.kr/news/economy/12179061",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "国际货币基金组织总裁崔智英（Jiyoung Choi）表示：“只有韩国的财政空间在增加......人工智能热潮不会很快停止”",
+          "url": "https://www.yna.co.kr/view/AKR20261016170600002",
           "level": ""
         }
       ]
@@ -356,76 +361,6 @@
           "level": ""
         },
         {
-          "tag": "板块流入",
-          "text": "半导体 +34.2亿（-0.76%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "国防军工 +29.3亿（+4.46%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "汽车 +28.1亿（+2.13%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "电子 +23.4亿（-0.85%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流出",
-          "text": "食用菌 -0.1亿（+1.49%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "清洁小家电 -0.0亿（+0.34%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "熟食 -0.0亿（+0.34%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "学历教育 -0.0亿（+1.19%）",
-          "level": "warning"
-        },
-        {
-          "tag": "个股流入",
-          "text": "中际旭创 +6.3亿（+1.99%）",
-          "level": "good"
-        },
-        {
-          "tag": "个股流入",
-          "text": "兆易创新 +5.1亿（+1.31%）",
-          "level": "good"
-        },
-        {
-          "tag": "个股流入",
-          "text": "澜起科技 +4.3亿（+3.80%）",
-          "level": "good"
-        },
-        {
-          "tag": "个股流出",
-          "text": "天孚通信 -7.0亿（-4.71%） · 净占比-9.7%",
-          "level": "warning"
-        },
-        {
-          "tag": "个股流出",
-          "text": "胜宏科技 -2.9亿（-2.15%）",
-          "level": "warning"
-        },
-        {
-          "tag": "个股流出",
-          "text": "深南电路 -2.8亿（-2.76%） · 净占比-9.0%",
-          "level": "warning"
-        },
-        {
           "tag": "量能与方向",
           "text": "两市成交 1.56万亿（较前日-4.8%），主力全日净流出 49亿，已连续 8 日净流出；量缩价涨，上行动能有限，谨慎追高。",
           "level": ""
@@ -433,16 +368,6 @@
         {
           "tag": "杠杆资金",
           "text": "融资余额 2.47万亿（2026-10-15），单日-314亿，连续 5 日减少；杠杆资金连续离场，风险偏好收缩。",
-          "level": ""
-        },
-        {
-          "tag": "板块主线",
-          "text": "增量资金集中于：半导体(+34.2亿)、国防军工(+29.3亿)、汽车(+28.1亿)；流出集中于：食用菌(-0.1亿)、清洁小家电(-0.0亿)、熟食(-0.0亿)。",
-          "level": ""
-        },
-        {
-          "tag": "关注链条信号",
-          "text": "回调中获资金承接：AI芯片。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         }
       ]
@@ -452,9 +377,9 @@
       "title": "政策风向",
       "items": [
         {
-          "tag": "国家发展改革委",
-          "text": "国家发展改革委有关负责同志就《关于发展新质生产力的意见》答记者问",
-          "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202610/t20261009_1408037.html",
+          "tag": "工业和信息化部",
+          "text": "工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神",
+          "url": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_c6aff1cc2d094936aaca2f131389d3f8.html",
           "level": ""
         }
       ]
@@ -464,63 +389,63 @@
       "title": "国内产业要闻",
       "items": [
         {
+          "tag": "IT之家",
+          "text": "三星将采用台积电 3nm 工艺为英伟达生产下一代 HBM 基底裸片",
+          "url": "https://www.ithome.com/1/014/612.htm",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "中美AI竞争的新变量：开源、算力与产业生态",
+          "url": "https://www.tmtpost.com/8172534.html",
+          "level": ""
+        },
+        {
           "tag": "快科技",
-          "text": "分销龙头赚麻了！深圳华强净利预增90%：存储产品线出货额飙升330%",
-          "url": "https://news.mydrivers.com/1/1158/1158294.htm",
+          "text": "中国公司跃居全球第二 日本闪存芯片独苗铠侠股价暴跌2/3",
+          "url": "https://news.mydrivers.com/1/1158/1158403.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "DDR5内存价格终于涨不动了：但DDR3/4和显卡价格还在猛涨",
+          "url": "https://news.mydrivers.com/1/1158/1158395.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "显卡价格还要涨！RTX 5090、5080都没了：微星华硕齐喊断货",
+          "url": "https://news.mydrivers.com/1/1158/1158408.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "戴尔CEO警告AI服务器内存短缺将进一步恶化 950亿美元积压订单面临供应挑战",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1582676.htm",
+          "text": "英特尔将硅光子视为下一代系统“黄金之锤” 独家量产300毫米磷化铟晶圆",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1582770.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "叫板英伟达！Bolt Zeus GPU测试芯片零缺陷：路径追踪性能号称超RTX 5090十倍",
-          "url": "https://news.mydrivers.com/1/1158/1158300.htm",
+          "text": "Intel首款！官方确认Razor Lake-AX 2028年登场：目标算力翻四倍",
+          "url": "https://news.mydrivers.com/1/1158/1158393.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "海光CPU+DCU双芯立功！平陆运河通航：算法排档取代人工 年省50亿",
-          "url": "https://news.mydrivers.com/1/1158/1158302.htm",
+          "tag": "Solidot",
+          "text": "Meta 新增条款允许其抓取客户内容并用于训练 AI",
+          "url": "https://www.solidot.org/story?sid=85640",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "国产HBM内存终有出头日：良率惊喜提升、价格也接近三星",
-          "url": "https://news.mydrivers.com/1/1158/1158296.htm",
+          "tag": "cnBeta",
+          "text": "迪士尼大举吸纳Character.AI人才团队 计划聘用多数员工",
+          "url": "https://www.cnbeta.com.tw/articles/movie/1582784.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "开发者将破解后的索尼 PS5 当作本地 AI 服务器：利用 GPU 加速运行 27B 参数 Qwen3.8-27B 模型，速度达 20.9 token/s",
-          "url": "https://www.ithome.com/1/014/372.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "美光为机器人研发EIM内存 目标是兼顾LPDDR低功耗与高带宽",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1582696.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "华硕推出旗下首款英特尔 Arc Pro B70 显卡：32GB ECC 显存，AI 算力达 367 TOPS",
-          "url": "https://www.ithome.com/1/014/390.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "一年半才等到！日本品牌Crowxis首发AMD RX 9000：结果LOGO看笑了",
-          "url": "https://news.mydrivers.com/1/1158/1158298.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "英特尔高级副总裁确认Razor Lake-AX 算力将达700TOPS",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1582688.htm",
+          "text": "DeepSeek API 已支持网页搜索和抓取，单价为每 1000 次成功请求 5 元",
+          "url": "https://www.ithome.com/1/014/587.htm",
           "level": ""
         }
       ]
@@ -530,39 +455,15 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "NVIDIA 官方博客",
-          "text": "随着新 Windows PC 的到来，RTX Spark 引发全球庆祝",
-          "url": "https://blogs.nvidia.com/blog/local-ai-rtx-spark-windows-laptops-celebration/",
+          "tag": "TechCrunch AI",
+          "text": "Anthropic 表示将把 5% 的股份捐给“公益基金”",
+          "url": "https://techcrunch.com/2026/10/18/anthropic-says-its-committing-5-of-its-shares-to-a-public-benefit-fund/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Replit 首席执行官表示，将 OpenAI 设为默认值，而不是 Anthropic",
-          "url": "https://techcrunch.com/2026/10/17/replit-is-no-longer-working-with-anthropic-ceo-says/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "网站正在向人工智能代理关闭大门",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1013195/ai-agents-blocked-web",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "Meta 删除了引起抓取和人工智能培训问题的语言",
-          "url": "https://techcrunch.com/2026/10/17/meta-removes-language-that-raised-scraping-and-ai-training-concerns/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "Meta 删除了可能允许其抓取新闻网站的语言",
-          "url": "https://www.theverge.com/tech/1013409/meta-removes-language-that-may-have-allowed-it-to-scrape-news-sites",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "Anthropic 表示，其员工队伍的初级人员数量已有所减少，花在会议上的时间也越来越多",
-          "url": "https://techcrunch.com/2026/10/17/anthropic-says-its-workforce-has-become-less-junior-and-is-spending-more-time-in-meetings/",
+          "text": "迪士尼同意雇用 Character.AI 的大部分员工",
+          "url": "https://techcrunch.com/2026/10/18/disney-agrees-to-hire-the-majority-of-character-ais-workforce/",
           "level": ""
         }
       ]
@@ -573,52 +474,62 @@
       "items": [
         {
           "tag": "政策催化",
-          "text": "国家发展改革委有关负责同志就《关于发展新质生产力的意见》答记者问",
+          "text": "工业和信息化部召开党组会议和干部大会 学习贯彻习近平总书记重要指示和全国先进制造业大会精神",
+          "level": ""
+        },
+        {
+          "tag": "风险催化",
+          "text": "中美AI竞争的新变量：开源、算力与产业生态",
+          "level": "warning"
+        },
+        {
+          "tag": "风险催化",
+          "text": "研究人员让 6 款 AI 智能体尝试“追回火车票退款”，暴露模型使用激进方式执行任务风险",
+          "level": "warning"
+        },
+        {
+          "tag": "订单/业绩催化",
+          "text": "三星将采用台积电 3nm 工艺为英伟达生产下一代 HBM 基底裸片",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "分销龙头赚麻了！深圳华强净利预增90%：存储产品线出货额飙升330%",
+          "text": "中国公司跃居全球第二 日本闪存芯片独苗铠侠股价暴跌2/3",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "戴尔CEO警告AI服务器内存短缺将进一步恶化 950亿美元积压订单面临供应挑战",
+          "text": "显卡价格还要涨！RTX 5090、5080都没了：微星华硕齐喊断货",
           "level": ""
         },
         {
-          "tag": "订单/业绩催化",
-          "text": "海光CPU+DCU双芯立功！平陆运河通航：算法排档取代人工 年省50亿",
-          "level": ""
-        },
-        {
-          "tag": "技术/产品催化",
-          "text": "叫板英伟达！Bolt Zeus GPU测试芯片零缺陷：路径追踪性能号称超RTX 5090十倍",
+          "tag": "价格/供需催化",
+          "text": "DDR5内存价格终于涨不动了：但DDR3/4和显卡价格还在猛涨",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "开发者将破解后的索尼 PS5 当作本地 AI 服务器：利用 GPU 加速运行 27B 参数 Qwen3.8-27B 模型，速度达 20.9 token/s",
+          "text": "Intel首款！官方确认Razor Lake-AX 2028年登场：目标算力翻四倍",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "华硕推出旗下首款英特尔 Arc Pro B70 显卡：32GB ECC 显存，AI 算力达 367 TOPS",
+          "text": "DeepSeek API 已支持网页搜索和抓取，单价为每 1000 次成功请求 5 元",
+          "level": ""
+        },
+        {
+          "tag": "技术/产品催化",
+          "text": "白云电器发布智算中心SST一体化电源及解决方案",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "机械革命 imini P700 迷你电脑主机新增 AMD R7 H255 + 16G + 512G 配置，4399 元",
+          "text": "Anthropic 表示将把 5% 的股份捐给“公益基金”",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "随着新 Windows PC 的到来，RTX Spark 引发全球庆祝",
-          "level": ""
-        },
-        {
-          "tag": "海外映射",
-          "text": "Replit 首席执行官表示，将 OpenAI 设为默认值，而不是 Anthropic",
+          "text": "迪士尼同意雇用 Character.AI 的大部分员工",
           "level": ""
         }
       ]
@@ -627,6 +538,11 @@
       "id": "risks",
       "title": "风险提示",
       "items": [
+        {
+          "tag": "风险",
+          "text": "今日存在监管、出口管制、供需变化或信息真实性相关风险线索，请优先核验原文。",
+          "level": "warning"
+        },
         {
           "tag": "风险",
           "text": "本邮件仅做公开信息整理和产业链映射，不构成交易指令、价格判断或收益预测。",
@@ -654,13 +570,6 @@
       "level": "good"
     },
     {
-      "name": "服务器",
-      "rating": "偏强",
-      "chgText": "+1.10%",
-      "flowText": "--",
-      "level": "good"
-    },
-    {
       "name": "存储",
       "rating": "偏强",
       "chgText": "+0.76%",
@@ -668,16 +577,23 @@
       "level": "good"
     },
     {
-      "name": "AI芯片",
+      "name": "服务器",
       "rating": "偏强",
-      "chgText": "-0.22%",
-      "flowText": "+34.2亿",
+      "chgText": "+1.10%",
+      "flowText": "--",
       "level": "good"
     },
     {
       "name": "算力/智算中心",
       "rating": "中性",
       "chgText": "+0.28%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "AI芯片",
+      "rating": "中性",
+      "chgText": "-0.22%",
       "flowText": "--",
       "level": ""
     },
@@ -703,9 +619,9 @@
       "level": ""
     },
     {
-      "name": "先进封装",
+      "name": "CPO/光模块",
       "rating": "中性",
-      "chgText": "-1.02%",
+      "chgText": "-1.08%",
       "flowText": "--",
       "level": ""
     },
@@ -717,16 +633,16 @@
       "level": ""
     },
     {
-      "name": "MLCC",
+      "name": "先进封装",
       "rating": "中性",
-      "chgText": "-1.03%",
+      "chgText": "-1.02%",
       "flowText": "--",
       "level": ""
     },
     {
-      "name": "CPO/光模块",
+      "name": "MLCC",
       "rating": "中性",
-      "chgText": "-1.08%",
+      "chgText": "-1.03%",
       "flowText": "--",
       "level": ""
     },
@@ -892,11 +808,11 @@
   ],
   "sources": [
     "IT之家",
-    "NVIDIA 官方博客",
+    "Solidot",
     "TechCrunch AI",
-    "The Verge AI",
     "cnBeta",
-    "国家发展改革委",
+    "中国证券报",
+    "工业和信息化部",
     "快科技",
     "钛媒体"
   ]
