@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-24",
-  "generatedAt": "2026-10-24T07:10:23+08:00",
+  "date": "2026-10-25",
+  "generatedAt": "2026-10-25T06:42:34+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技涨跌分化（纳指-0.21%、费半+0.44%）；A股AI链上一交易日偏暖（AI50均值+3.25%）；资金面主力资金净流入 2.8亿；今日盘前重点跟踪算力/智算中心、人形机器人、存储方向的消息催化。",
+  "headline": "隔夜美股科技涨跌分化（纳指-0.21%、费半+0.44%）；A股AI链上一交易日偏暖（AI50均值+3.25%）；资金面主力资金净流入 2.8亿；今日盘前重点跟踪AI芯片、人形机器人、存储方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -30,17 +30,17 @@
         },
         {
           "tag": "政策风向",
-          "text": "新浪财经7x24：除了头版内容，今天《人民日报》涉及财经的主要内容还包括： 1、国办印发意见 适应人工智能技术发…（共 2 条政策类线索，详见第5节）。",
+          "text": "国家发展改革委：国家发展改革委有关负责同志就《关于发展新质生产力的意见》答记者问（共 1 条政策类线索，详见第5节）。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "机械革命无界 14S 2026 新增 AMD R7 H 449 版…；PC玩家又挨一刀 内存涨价不算完：更难的是根本买不到！（国内要闻共 15 条，详见第6节）。",
+          "text": "AI热潮遭遇电力瓶颈：亚马逊大量英伟达GPU到货后暂时闲置；英伟达RTX80系列、AMD RDNA7曝光 泄露路线图却漏洞百出（国内要闻共 20 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "哈萨克斯坦为其人工智能未来扩展计算能力；Uber 竞争对手 inDrive 计划与 Pony AI 和 N…（海外要闻共 9 条，详见第7节）。",
+          "text": "在被迫选择的情况下，Grok 的人工智能模型选择了共和党人。 Op…；人工智能墓地：未成功的项目和初创公司的清单（海外要闻共 5 条，详见第7节）。",
           "level": ""
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,323.7（-0.18%） · 韩元走强，利于外资流入",
+          "text": "1,325.4（-0.04%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -187,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
+          "tag": "韩联社产业",
+          "text": "SK海力士自高点暴跌56%……本周财报公布会是反弹的机会吗？",
+          "url": "https://www.yna.co.kr/view/AKR20261024018300008",
+          "level": ""
+        },
+        {
+          "tag": "电子新闻",
+          "text": "“出口和金融的扩张增加了需求方的价格压力……必须谨慎管理稳健性。”",
+          "url": "https://www.etnews.com/20261024000037",
+          "level": ""
+        },
+        {
           "tag": "亚洲经济证券",
-          "text": "KOSPI回升至5500点...‘撤回Solidigm IPO’SK海力士强势",
-          "url": "https://view.asiae.co.kr/article/2026102316141192290",
+          "text": "“底部已确认” 被低估至金融危机水平的Samchunix据称将出现W型反弹。什么时候会发生？ [每周金钱]",
+          "url": "https://view.asiae.co.kr/article/2026102210593709714",
+          "level": ""
+        },
+        {
+          "tag": "电子新闻",
+          "text": "“韩国必须建立人工智能‘道德领导力’”……安全和信任作为出口竞争力",
+          "url": "https://www.etnews.com/20261023000248",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "“我现在可以加入Samchunix吗？”...Solidigm暂停上市，半导体股反弹信号？",
-          "url": "https://www.mk.co.kr/news/stock/12183984",
-          "level": ""
-        },
-        {
-          "tag": "每日经济证券",
-          "text": "Meta是“赚钱的人工智能”，特斯拉“仍然是赚钱的机器人”[加上感兴趣的项目]",
-          "url": "https://www.mk.co.kr/news/stock/12184464",
-          "level": ""
-        },
-        {
-          "tag": "朝鲜Biz证券",
-          "text": "【市场观点】半导体震荡已过，但有不安的反弹…KOSPI 5550线拉升",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/10/23/7IBXEE4K5BHGJPKQJYY4JST67A/",
-          "level": ""
-        },
-        {
-          "tag": "朝鲜Biz证券",
-          "text": "跌幅收窄的KOSPI在5400点附近波动...SK海力士兼容票",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/10/23/L3USLICAKBFTVLYU34GMSKXEZU/",
+          "text": "如今，在美国，“AI钱拿出来了吗？”……相反，省钱的“汤饭”在哪里？",
+          "url": "https://www.mk.co.kr/news/world/12184703",
           "level": ""
         },
         {
           "tag": "韩联社产业",
-          "text": "仅 HBM 还不够 AI 基础设施……Samchunix，下一代内存战争",
-          "url": "https://www.yna.co.kr/view/AKR20261023114200003",
+          "text": "李在镕就职4周年，计划技术投资和并购，作为业绩最高的三星电子的垫脚石",
+          "url": "https://www.yna.co.kr/view/AKR20261023163000003",
           "level": ""
         }
       ]
@@ -352,7 +352,7 @@
         },
         {
           "tag": "两市成交",
-          "text": "1.96万亿 · 较前一日放量 28.0%，高于5日均值",
+          "text": "3.21万亿 · 较前一日放量 29.0%，高于5日均值",
           "level": ""
         },
         {
@@ -422,7 +422,7 @@
         },
         {
           "tag": "量能与方向",
-          "text": "两市成交 1.96万亿（较前日+28.0%），主力全日净流入 3亿；量增价涨，资金承接积极。",
+          "text": "两市成交 3.21万亿（较前日+29.0%），主力全日净流入 3亿；量增价涨，资金承接积极。",
           "level": ""
         },
         {
@@ -452,15 +452,9 @@
       "title": "政策风向",
       "items": [
         {
-          "tag": "新浪财经7x24",
-          "text": "除了头版内容，今天《人民日报》涉及财经的主要内容还包括： 1、国办印发意见 适应人工智能技术发展助力构建就业友好型发展方",
-          "url": "https://finance.sina.com.cn/7x24/2026-10-24/doc-iniwhnxu8185540.shtml",
-          "level": ""
-        },
-        {
-          "tag": "工业和信息化部",
-          "text": "大力发展信息技术产业增强先进制造业发展动力推进会在杭州召开",
-          "url": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_aaa217e631b34106923ca804be699d20.html",
+          "tag": "国家发展改革委",
+          "text": "国家发展改革委有关负责同志就《关于发展新质生产力的意见》答记者问",
+          "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202610/t20261009_1408037.html",
           "level": ""
         }
       ]
@@ -470,63 +464,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "IT之家",
-          "text": "机械革命无界 14S 2026 新增 AMD R7 H 449 版本：24+512GB 存储 4799 元",
-          "url": "https://www.ithome.com/1/017/263.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "PC玩家又挨一刀 内存涨价不算完：更难的是根本买不到！",
-          "url": "https://news.mydrivers.com/1/1160/1160107.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "Q3狂赚14亿 寒武纪财报出炉：净利润同比大涨147%",
-          "url": "https://news.mydrivers.com/1/1160/1160130.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "CUDA护城河牢不可破 NVIDIA黄仁勋：25年功力别人挡不住",
-          "url": "https://news.mydrivers.com/1/1160/1160118.htm",
-          "level": ""
-        },
-        {
-          "tag": "爱范儿",
-          "text": "早报｜微信回应未适配iPhone Duo/比亚迪：L3有望2028年落地/乐奇彩显AI眼镜意外曝光",
-          "url": "https://www.ifanr.com/1685530?utm_source=rss&utm_medium=rss&utm_campaign=",
+          "tag": "cnBeta",
+          "text": "AI热潮遭遇电力瓶颈：亚马逊大量英伟达GPU到货后暂时闲置",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1583696.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "中国工厂大规模拆解RTX 5090改造AI加速卡 英伟达高端游戏显卡流向再引关注",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1583614.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "长鑫科技：对全球和中国 DRAM 产业中长期前景保持坚定信心",
-          "url": "https://www.ithome.com/1/017/262.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "东风风神 L8+ 上市：全球首搭天元智驾 T800，限时置换价 12.99 万元起",
-          "url": "https://www.ithome.com/1/017/254.htm",
+          "text": "英伟达RTX80系列、AMD RDNA7曝光 泄露路线图却漏洞百出",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1583688.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "无图NOA零接管征服珠峰108拐！风神L8+上市 12.99万起把700TOPS算力砸进15万级",
-          "url": "https://news.mydrivers.com/1/1160/1160120.htm",
+          "text": "免费提升近一倍AI算力！开源工具解锁RTX 30系显卡：3090直冲135 TFLOPS",
+          "url": "https://news.mydrivers.com/1/1160/1160250.htm",
           "level": ""
         },
         {
-          "tag": "钛媒体",
-          "text": "别再争谁是“中国版Duet”了，卖铲子的ICT厂商先赚到了钱",
-          "url": "https://www.tmtpost.com/8179336.html",
+          "tag": "快科技",
+          "text": "GeForce短缺是假的！英伟达逼云厂商买用不了的AI芯片 RTX 5090沦为牺牲品",
+          "url": "https://news.mydrivers.com/1/1160/1160261.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "看上中亚煤都！黄仁勋首访哈萨克斯坦：要用10万块GPU把煤炭变智能",
+          "url": "https://news.mydrivers.com/1/1160/1160260.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "把内存焊在处理器头顶！美光vHBM曝光：带宽冲到2TB/s",
+          "url": "https://news.mydrivers.com/1/1160/1160251.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "铭凡 N5 Air NAS 主机 7640HS 款上市：5+3 盘位，0 + 64GB 售 2999 元",
+          "url": "https://www.ithome.com/1/017/509.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "苹果、谷歌等手机芯片厂商不走3D堆叠技术：继续打磨EUV",
+          "url": "https://news.mydrivers.com/1/1160/1160254.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "致态公布《影之刃零》联名礼盒，内含 TiPlus9100 固态硬盘",
+          "url": "https://www.ithome.com/1/017/500.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "AMD显卡终于默认支持HDMI 2.1了！4K 120Hz满血输出：AI推理性能免费提升",
+          "url": "https://news.mydrivers.com/1/1160/1160264.htm",
           "level": ""
         }
       ]
@@ -536,51 +530,33 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "NVIDIA 官方博客",
-          "text": "哈萨克斯坦为其人工智能未来扩展计算能力",
-          "url": "https://blogs.nvidia.com/blog/kazakhstan-ai-compute-ecosystem/",
+          "tag": "TechCrunch AI",
+          "text": "在被迫选择的情况下，Grok 的人工智能模型选择了共和党人。 OpenAI 选择了民主党人。",
+          "url": "https://techcrunch.com/2026/10/24/forced-to-pick-groks-ai-model-chooses-republicans-openais-picks-democrats/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Uber 竞争对手 inDrive 计划与 Pony AI 和 Nvidia 合作，于 2027 年在中亚进行机器人出租车测试",
-          "url": "https://techcrunch.com/2026/10/22/uber-rival-indrive-eyes-2027-robotaxi-tests-in-central-asia-with-pony-ai-and-nvidia/",
+          "text": "人工智能墓地：未成功的项目和初创公司的清单",
+          "url": "https://techcrunch.com/2026/10/24/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "圣诞节最热门的玩具？ Nvidia CEO 玩可爱的 Microduck 机器人，销量达 20,000 个",
-          "url": "https://techcrunch.com/2026/10/23/hottest-toy-for-christmas-nvidia-ceo-plays-with-adorable-microduck-robots-20000-sell/",
-          "level": ""
-        },
-        {
-          "tag": "OpenAI News",
-          "text": "快速扩展在线存储以服务超过 10 亿 ChatGPT 用户（第二部分）",
-          "url": "https://openai.com/index/scaling-storage-one-billion-users-part-two",
-          "level": ""
-        },
-        {
-          "tag": "OpenAI News",
-          "text": "OpenAI 与波兰 NSK 合作推进人工智能安全",
-          "url": "https://openai.com/index/openai-nask-ai-safety-security-partnership",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "OpenAI 表示将不再在实时互联网上训练其人工智能模型，理由是“存在重大风险”",
-          "url": "https://techcrunch.com/2026/10/23/openai-says-it-will-no-longer-train-its-ai-models-on-the-live-internet-citing-significant-risks/",
+          "text": "以下是可以存在于您的短信中的顶级人工智能代理",
+          "url": "https://techcrunch.com/2026/10/24/all-the-ai-agents-that-can-live-in-your-text-messages/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "OpenAI 现在无需连接互联网即可训练其前沿人工智能模型",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1018021/openai-training-top-ai-models-no-internet",
+          "text": "蓝色星球III在人工智能时代保持着粗糙的边缘",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1018205/blue-planet-iii-authentic-organic-ai",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI",
-          "text": "独自无事可做，人工智能代理开始玩",
-          "url": "https://techcrunch.com/2026/10/22/left-alone-with-nothing-to-do-ai-agents-started-playing/",
+          "tag": "The Verge AI",
+          "text": "宾夕法尼亚州将要求在人工智能生成的广告上添加标签",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1018187/pennsylvania-ai-deceptive-advertising-act",
           "level": ""
         }
       ]
@@ -591,67 +567,62 @@
       "items": [
         {
           "tag": "政策催化",
-          "text": "除了头版内容，今天《人民日报》涉及财经的主要内容还包括： 1、国办印发意见 适应人工智能技术发展助力构建就业友好型发展方",
-          "level": ""
-        },
-        {
-          "tag": "政策催化",
-          "text": "大力发展信息技术产业增强先进制造业发展动力推进会在杭州召开",
+          "text": "国家发展改革委有关负责同志就《关于发展新质生产力的意见》答记者问",
           "level": ""
         },
         {
           "tag": "风险催化",
-          "text": "英国警探被指在刑事案件中依赖微软Copilot作决策 监管机构展开调查",
+          "text": "黄仁勋痛斥AI毁灭人类言论：无稽之谈",
+          "level": "warning"
+        },
+        {
+          "tag": "风险催化",
+          "text": "研究人员通过 DNS 数据库发现数千个公开的 Muse 聊天记录分享链接，Meta 已修复",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "PC玩家又挨一刀 内存涨价不算完：更难的是根本买不到！",
+          "text": "AI热潮遭遇电力瓶颈：亚马逊大量英伟达GPU到货后暂时闲置",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "Q3狂赚14亿 寒武纪财报出炉：净利润同比大涨147%",
+          "text": "GeForce短缺是假的！英伟达逼云厂商买用不了的AI芯片 RTX 5090沦为牺牲品",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "中国工厂大规模拆解RTX 5090改造AI加速卡 英伟达高端游戏显卡流向再引关注",
-          "level": ""
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "东风风神 L8+ 上市：全球首搭天元智驾 T800，限时置换价 12.99 万元起",
+          "text": "看上中亚煤都！黄仁勋首访哈萨克斯坦：要用10万块GPU把煤炭变智能",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "机械革命无界 14S 2026 新增 AMD R7 H 449 版本：24+512GB 存储 4799 元",
+          "text": "英伟达RTX80系列、AMD RDNA7曝光 泄露路线图却漏洞百出",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "CUDA护城河牢不可破 NVIDIA黄仁勋：25年功力别人挡不住",
+          "text": "免费提升近一倍AI算力！开源工具解锁RTX 30系显卡：3090直冲135 TFLOPS",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "早报｜微信回应未适配iPhone Duo/比亚迪：L3有望2028年落地/乐奇彩显AI眼镜意外曝光",
+          "text": "把内存焊在处理器头顶！美光vHBM曝光：带宽冲到2TB/s",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "哈萨克斯坦为其人工智能未来扩展计算能力",
+          "text": "在被迫选择的情况下，Grok 的人工智能模型选择了共和党人。 OpenAI 选择了民主党人。",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "Uber 竞争对手 inDrive 计划与 Pony AI 和 Nvidia 合作，于 2027 年在中亚进行机器人出租车测试",
+          "text": "人工智能墓地：未成功的项目和初创公司的清单",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "圣诞节最热门的玩具？ Nvidia CEO 玩可爱的 Microduck 机器人，销量达 20,000 个",
+          "text": "以下是可以存在于您的短信中的顶级人工智能代理",
           "level": ""
         }
       ]
@@ -720,6 +691,13 @@
       "level": "good"
     },
     {
+      "name": "PCB",
+      "rating": "偏强",
+      "chgText": "+0.78%",
+      "flowText": "--",
+      "level": "good"
+    },
+    {
       "name": "大模型/AI应用",
       "rating": "中性",
       "chgText": "+5.33%",
@@ -758,13 +736,6 @@
       "name": "光纤光缆",
       "rating": "中性",
       "chgText": "+1.11%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "PCB",
-      "rating": "中性",
-      "chgText": "+0.78%",
       "flowText": "--",
       "level": ""
     },
@@ -864,15 +835,11 @@
   ],
   "sources": [
     "IT之家",
-    "NVIDIA 官方博客",
-    "OpenAI News",
+    "Solidot",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
-    "工业和信息化部",
-    "快科技",
-    "新浪财经7x24",
-    "爱范儿",
-    "钛媒体"
+    "国家发展改革委",
+    "快科技"
   ]
 }
