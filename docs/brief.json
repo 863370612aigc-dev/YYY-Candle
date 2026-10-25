@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-25",
-  "generatedAt": "2026-10-25T06:42:34+08:00",
+  "date": "2026-10-26",
+  "generatedAt": "2026-10-26T06:47:29+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技涨跌分化（纳指-0.21%、费半+0.44%）；A股AI链上一交易日偏暖（AI50均值+3.25%）；资金面主力资金净流入 2.8亿；今日盘前重点跟踪AI芯片、人形机器人、存储方向的消息催化。",
+  "headline": "隔夜美股科技涨跌分化（纳指-0.21%、费半+0.44%）；A股AI链上一交易日偏暖（AI50均值+3.25%）；资金面主力资金净流入 2.8亿；今日盘前重点跟踪算力/智算中心、人形机器人、存储方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -20,27 +20,27 @@
         },
         {
           "tag": "资金动向",
-          "text": "主力资金净流入 2.8亿；增量方向：半导体、电子、数字芯片设计；关注链条中 AI芯片、先进封装 呈量价资金共振（详见第4节）。",
+          "text": "主力资金净流入 2.8亿（详见第4节）。",
           "level": ""
         },
         {
           "tag": "作战地图",
-          "text": "综合评级偏强：AI芯片、先进封装、人形机器人、存储（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "综合评级偏强：人形机器人、AI芯片、存储、算力/智算中心（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
           "tag": "政策风向",
-          "text": "国家发展改革委：国家发展改革委有关负责同志就《关于发展新质生产力的意见》答记者问（共 1 条政策类线索，详见第5节）。",
+          "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "AI热潮遭遇电力瓶颈：亚马逊大量英伟达GPU到货后暂时闲置；英伟达RTX80系列、AMD RDNA7曝光 泄露路线图却漏洞百出（国内要闻共 20 条，详见第6节）。",
+          "text": "力积电 2026Q3 净利润环比几乎翻倍，新产能将与客户共同投资；不靠低价抢市 长鑫目标跻身全球前三！十年做到国内自给自足（国内要闻共 21 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "在被迫选择的情况下，Grok 的人工智能模型选择了共和党人。 Op…；人工智能墓地：未成功的项目和初创公司的清单（海外要闻共 5 条，详见第7节）。",
+          "text": "Grok 发布了人工智能生成的“奥德赛”的前七分钟；阿波罗经济学家表示，人工智能为大多数公司带来了“零财务回报”（海外要闻共 5 条，详见第7节）。",
           "level": ""
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,325.4（-0.04%） · 韩元走强，利于外资流入",
+          "text": "1,323.4（-0.19%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -187,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "韩联社产业",
-          "text": "SK海力士自高点暴跌56%……本周财报公布会是反弹的机会吗？",
-          "url": "https://www.yna.co.kr/view/AKR20261024018300008",
+          "tag": "电子新闻",
+          "text": "“韩国股市是世界上最便宜的，和金融危机期间一样便宜”……股价回报4倍，印尼的一半",
+          "url": "https://www.etnews.com/20261025000081",
           "level": ""
         },
         {
-          "tag": "电子新闻",
-          "text": "“出口和金融的扩张增加了需求方的价格压力……必须谨慎管理稳健性。”",
-          "url": "https://www.etnews.com/20261024000037",
+          "tag": "朝鲜Biz证券",
+          "text": "前10大集团市值一个月减少1101万亿韩元...SK暴跌30%",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/10/25/MEYWEODFGQYWEOLCGBSGGN3FGQ/",
           "level": ""
         },
         {
           "tag": "亚洲经济证券",
-          "text": "“底部已确认” 被低估至金融危机水平的Samchunix据称将出现W型反弹。什么时候会发生？ [每周金钱]",
-          "url": "https://view.asiae.co.kr/article/2026102210593709714",
+          "text": "【本周IPO】10月第五周需求预测及认购时间表",
+          "url": "https://view.asiae.co.kr/article/2026102308234710912",
           "level": ""
         },
         {
           "tag": "电子新闻",
-          "text": "“韩国必须建立人工智能‘道德领导力’”……安全和信任作为出口竞争力",
-          "url": "https://www.etnews.com/20261023000248",
+          "text": "半导体推动韩国经常账户盈余首次超过德国和日本总和",
+          "url": "https://www.etnews.com/20261025000066",
           "level": ""
         },
         {
-          "tag": "每日经济证券",
-          "text": "如今，在美国，“AI钱拿出来了吗？”……相反，省钱的“汤饭”在哪里？",
-          "url": "https://www.mk.co.kr/news/world/12184703",
+          "tag": "朝鲜Biz证券",
+          "text": "蚂蚁回购单一股票杠杆...“Soxul”净买入4.7万亿韩元，是美国船舶的3倍",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/10/25/MJRTQMJRMFQTAMZVMQ3TMMRSHA/",
           "level": ""
         },
         {
-          "tag": "韩联社产业",
-          "text": "李在镕就职4周年，计划技术投资和并购，作为业绩最高的三星电子的垫脚石",
-          "url": "https://www.yna.co.kr/view/AKR20261023163000003",
+          "tag": "亚洲经济证券",
+          "text": "[最终资金]“如果汇率下降100韩元，利润就会增加......是时候增加食品库存了。”",
+          "url": "https://view.asiae.co.kr/article/2026102217214689496",
           "level": ""
         }
       ]
@@ -352,33 +352,13 @@
         },
         {
           "tag": "两市成交",
-          "text": "3.21万亿 · 较前一日放量 29.0%，高于5日均值",
+          "text": "1.96万亿 · 较前一日放量 28.0%，高于5日均值",
           "level": ""
         },
         {
           "tag": "融资余额",
           "text": "2.43万亿 · 截至 2026-10-22，单日-234亿，连续 5 日减少",
           "level": ""
-        },
-        {
-          "tag": "板块流入",
-          "text": "半导体 +68.7亿（+3.70%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "电子 +66.5亿（+2.72%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "数字芯片设计 +62.5亿（+5.27%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "计算机 +40.8亿（+4.08%）",
-          "level": "good"
         },
         {
           "tag": "个股流入",
@@ -422,22 +402,12 @@
         },
         {
           "tag": "量能与方向",
-          "text": "两市成交 3.21万亿（较前日+29.0%），主力全日净流入 3亿；量增价涨，资金承接积极。",
+          "text": "两市成交 1.96万亿（较前日+28.0%），主力全日净流入 3亿；量增价涨，资金承接积极。",
           "level": ""
         },
         {
           "tag": "杠杆资金",
           "text": "融资余额 2.43万亿（2026-10-22），单日-234亿，连续 5 日减少；杠杆资金连续离场，风险偏好收缩。",
-          "level": ""
-        },
-        {
-          "tag": "板块主线",
-          "text": "增量资金集中于：半导体(+68.7亿)、电子(+66.5亿)、数字芯片设计(+62.5亿)；流出集中于：。其中 半导体、数字芯片设计、消费电子零部件及组装 今日与5日累计同向流入，主线持续性较好。",
-          "level": ""
-        },
-        {
-          "tag": "关注链条信号",
-          "text": "量价资金共振：AI芯片、先进封装。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         },
         {
@@ -448,79 +418,67 @@
       ]
     },
     {
-      "id": "policy",
-      "title": "政策风向",
-      "items": [
-        {
-          "tag": "国家发展改革委",
-          "text": "国家发展改革委有关负责同志就《关于发展新质生产力的意见》答记者问",
-          "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202610/t20261009_1408037.html",
-          "level": ""
-        }
-      ]
-    },
-    {
       "id": "domestic",
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "cnBeta",
-          "text": "AI热潮遭遇电力瓶颈：亚马逊大量英伟达GPU到货后暂时闲置",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1583696.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "英伟达RTX80系列、AMD RDNA7曝光 泄露路线图却漏洞百出",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1583688.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "免费提升近一倍AI算力！开源工具解锁RTX 30系显卡：3090直冲135 TFLOPS",
-          "url": "https://news.mydrivers.com/1/1160/1160250.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "GeForce短缺是假的！英伟达逼云厂商买用不了的AI芯片 RTX 5090沦为牺牲品",
-          "url": "https://news.mydrivers.com/1/1160/1160261.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "看上中亚煤都！黄仁勋首访哈萨克斯坦：要用10万块GPU把煤炭变智能",
-          "url": "https://news.mydrivers.com/1/1160/1160260.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "把内存焊在处理器头顶！美光vHBM曝光：带宽冲到2TB/s",
-          "url": "https://news.mydrivers.com/1/1160/1160251.htm",
-          "level": ""
-        },
-        {
           "tag": "IT之家",
-          "text": "铭凡 N5 Air NAS 主机 7640HS 款上市：5+3 盘位，0 + 64GB 售 2999 元",
-          "url": "https://www.ithome.com/1/017/509.htm",
+          "text": "力积电 2026Q3 净利润环比几乎翻倍，新产能将与客户共同投资",
+          "url": "https://www.ithome.com/1/017/690.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "苹果、谷歌等手机芯片厂商不走3D堆叠技术：继续打磨EUV",
-          "url": "https://news.mydrivers.com/1/1160/1160254.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "致态公布《影之刃零》联名礼盒，内含 TiPlus9100 固态硬盘",
-          "url": "https://www.ithome.com/1/017/500.htm",
+          "text": "不靠低价抢市 长鑫目标跻身全球前三！十年做到国内自给自足",
+          "url": "https://news.mydrivers.com/1/1160/1160389.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "AMD显卡终于默认支持HDMI 2.1了！4K 120Hz满血输出：AI推理性能免费提升",
-          "url": "https://news.mydrivers.com/1/1160/1160264.htm",
+          "text": "不走光伏、电池老路 国产内存拒绝内卷式杀价：价格不输三星",
+          "url": "https://news.mydrivers.com/1/1160/1160374.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "三星HBM供应吃紧 数据中心客户愿为长期保障支付溢价",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1583796.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "英伟达瞄准GPU软件订阅收入 黄仁勋提出每块GPU每年约2000美元",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1583810.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "Google在芬兰为建设数据中心砍伐约1300英亩森林 当地居民发现狼群进入附近村庄觅食",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1583812.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "国产连接标准迎重大更新！星闪3.0正式发布：AI、无源、毫米波全上",
+          "url": "https://news.mydrivers.com/1/1160/1160375.htm",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "价值判断：涨停板的投资机会和风险提示（10月23日）｜上市公司观察",
+          "url": "https://www.tmtpost.com/8181241.html",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "价格太高了 用户回归1996年老PC！只用32MB内存",
+          "url": "https://news.mydrivers.com/1/1160/1160387.htm",
+          "level": ""
+        },
+        {
+          "tag": "Solidot",
+          "text": "在 Google 砍伐了上千英亩树后野狼来到芬兰的村庄",
+          "url": "https://www.solidot.org/story?sid=85706",
           "level": ""
         }
       ]
@@ -531,32 +489,32 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "在被迫选择的情况下，Grok 的人工智能模型选择了共和党人。 OpenAI 选择了民主党人。",
-          "url": "https://techcrunch.com/2026/10/24/forced-to-pick-groks-ai-model-chooses-republicans-openais-picks-democrats/",
+          "text": "Grok 发布了人工智能生成的“奥德赛”的前七分钟",
+          "url": "https://techcrunch.com/2026/10/25/grok-releases-the-first-seven-minutes-of-its-ai-generated-odyssey/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "人工智能墓地：未成功的项目和初创公司的清单",
-          "url": "https://techcrunch.com/2026/10/24/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "text": "阿波罗经济学家表示，人工智能为大多数公司带来了“零财务回报”",
+          "url": "https://techcrunch.com/2026/10/25/ai-delivers-zero-financial-payoff-to-most-companies-according-to-apollo-economist/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "以下是可以存在于您的短信中的顶级人工智能代理",
-          "url": "https://techcrunch.com/2026/10/24/all-the-ai-agents-that-can-live-in-your-text-messages/",
+          "text": "您应该了解的最热门的人工智能可穿戴设备和小工具",
+          "url": "https://techcrunch.com/2026/10/25/the-hottest-ai-wearables-and-gadgets-you-should-know-about/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "蓝色星球III在人工智能时代保持着粗糙的边缘",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1018205/blue-planet-iii-authentic-organic-ai",
+          "text": "r/opensource 刚刚禁止了人工智能、非英语使用者等",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1018217/reddit-opensource-ai-ban",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "宾夕法尼亚州将要求在人工智能生成的广告上添加标签",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1018187/pennsylvania-ai-deceptive-advertising-act",
+          "text": "谷歌的人工智能搜索变革颠覆了在线出版",
+          "url": "https://www.theverge.com/column/1017983/google-ai-search-online-publishing",
           "level": ""
         }
       ]
@@ -566,63 +524,73 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "政策催化",
-          "text": "国家发展改革委有关负责同志就《关于发展新质生产力的意见》答记者问",
-          "level": ""
-        },
-        {
           "tag": "风险催化",
-          "text": "黄仁勋痛斥AI毁灭人类言论：无稽之谈",
+          "text": "Google在芬兰为建设数据中心砍伐约1300英亩森林 当地居民发现狼群进入附近村庄觅食",
           "level": "warning"
         },
         {
           "tag": "风险催化",
-          "text": "研究人员通过 DNS 数据库发现数千个公开的 Muse 聊天记录分享链接，Meta 已修复",
+          "text": "价值判断：涨停板的投资机会和风险提示（10月23日）｜上市公司观察",
+          "level": "warning"
+        },
+        {
+          "tag": "风险催化",
+          "text": "在 Google 砍伐了上千英亩树后野狼来到芬兰的村庄",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "AI热潮遭遇电力瓶颈：亚马逊大量英伟达GPU到货后暂时闲置",
+          "text": "力积电 2026Q3 净利润环比几乎翻倍，新产能将与客户共同投资",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "GeForce短缺是假的！英伟达逼云厂商买用不了的AI芯片 RTX 5090沦为牺牲品",
+          "text": "不靠低价抢市 长鑫目标跻身全球前三！十年做到国内自给自足",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "看上中亚煤都！黄仁勋首访哈萨克斯坦：要用10万块GPU把煤炭变智能",
+          "text": "不走光伏、电池老路 国产内存拒绝内卷式杀价：价格不输三星",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "英伟达瞄准GPU软件订阅收入 黄仁勋提出每块GPU每年约2000美元",
+          "level": ""
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "价格太高了 用户回归1996年老PC！只用32MB内存",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "英伟达RTX80系列、AMD RDNA7曝光 泄露路线图却漏洞百出",
+          "text": "别急着更新！NVIDIA确认621.01驱动有Bug：画面黑屏卡死",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "免费提升近一倍AI算力！开源工具解锁RTX 30系显卡：3090直冲135 TFLOPS",
+          "text": "消息称星闪大带宽 SLB 2.0 预计 2026 年底商用，星闪路由即将问世",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "把内存焊在处理器头顶！美光vHBM曝光：带宽冲到2TB/s",
+          "text": "Windows用上32GB内存照样崩溃！答案藏在一个优化技巧里",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "在被迫选择的情况下，Grok 的人工智能模型选择了共和党人。 OpenAI 选择了民主党人。",
+          "text": "Grok 发布了人工智能生成的“奥德赛”的前七分钟",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "人工智能墓地：未成功的项目和初创公司的清单",
+          "text": "阿波罗经济学家表示，人工智能为大多数公司带来了“零财务回报”",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "以下是可以存在于您的短信中的顶级人工智能代理",
+          "text": "您应该了解的最热门的人工智能可穿戴设备和小工具",
           "level": ""
         }
       ]
@@ -656,23 +624,16 @@
   ],
   "sectors": [
     {
-      "name": "AI芯片",
-      "rating": "强",
-      "chgText": "+5.30%",
-      "flowText": "+68.7亿",
-      "level": "good"
-    },
-    {
-      "name": "先进封装",
-      "rating": "强",
-      "chgText": "+2.10%",
-      "flowText": "+4.7亿",
-      "level": "good"
-    },
-    {
       "name": "人形机器人",
       "rating": "偏强",
       "chgText": "+8.60%",
+      "flowText": "--",
+      "level": "good"
+    },
+    {
+      "name": "AI芯片",
+      "rating": "偏强",
+      "chgText": "+5.30%",
       "flowText": "--",
       "level": "good"
     },
@@ -687,6 +648,13 @@
       "name": "算力/智算中心",
       "rating": "偏强",
       "chgText": "+2.63%",
+      "flowText": "--",
+      "level": "good"
+    },
+    {
+      "name": "MLCC",
+      "rating": "偏强",
+      "chgText": "+1.76%",
       "flowText": "--",
       "level": "good"
     },
@@ -719,9 +687,9 @@
       "level": ""
     },
     {
-      "name": "MLCC",
+      "name": "先进封装",
       "rating": "中性",
-      "chgText": "+1.76%",
+      "chgText": "+2.10%",
       "flowText": "--",
       "level": ""
     },
@@ -839,7 +807,7 @@
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
-    "国家发展改革委",
-    "快科技"
+    "快科技",
+    "钛媒体"
   ]
 }
