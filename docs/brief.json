@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-01",
-  "generatedAt": "2026-11-01T07:10:20+08:00",
+  "date": "2026-11-02",
+  "generatedAt": "2026-11-02T07:10:22+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体回调（纳指-2.86%、费半-7.20%）；A股AI链上一交易日偏冷（AI50均值-6.04%）；资金面主力资金连续 2 日净流出，最新一日-396.7亿，较前一日收窄；今日盘前重点跟踪存储、算力/智算中心、人形机器人方向的消息催化。",
+  "headline": "隔夜美股科技集体回调（纳指-2.86%、费半-7.20%）；A股AI链上一交易日偏冷（AI50均值-6.04%）；资金面主力资金连续 2 日净流出，最新一日-396.7亿，较前一日收窄；今日盘前重点跟踪算力/智算中心、存储、服务器方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -24,18 +24,23 @@
           "level": ""
         },
         {
+          "tag": "作战地图",
+          "text": "偏弱回避：AI芯片、电子布/玻纤（行情×资金×消息三维交叉，详见下方地图）。",
+          "level": ""
+        },
+        {
           "tag": "政策风向",
           "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "AI 基建掀起军备竞赛：微软、谷歌、甲骨文等巨头承诺投入超 3 万…；数据显示，“存储五巨头”上季度营业利润及净利总额首超美国科技五巨头（国内要闻共 20 条，详见第6节）。",
+          "text": "Agent改写算力账本，CPU不再是AI服务器的配角？；2499元 REDMI M100 Pro发布：天玑7300 Ult…（国内要闻共 24 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "Nvidia 考虑担任 Nscale 位于西弗吉尼亚州的人工智能数…；法官允许全国有色人种协进会继续推进有关 xAI 数据中心污染的诉讼（海外要闻共 6 条，详见第7节）。",
+          "text": "OpenAI 可能会将其数据中心重新命名为“AI 计算园区”；人工智能可以让科技首席执行官的生活变得更轻松。其他人呢？（海外要闻共 2 条，详见第7节）。",
           "level": ""
         },
         {
@@ -162,17 +167,17 @@
       "items": [
         {
           "tag": "KOSPI",
-          "text": "-3.48%（收盘 5,731）",
-          "level": "warning"
+          "text": "+0.00%（收盘 5,731）",
+          "level": ""
         },
         {
           "tag": "KOSDAQ",
-          "text": "-3.83%（收盘 724）",
-          "level": "warning"
+          "text": "+0.00%（收盘 724）",
+          "level": ""
         },
         {
           "tag": "美元/韩元",
-          "text": "1,335.1（-0.22%） · 韩元走强，利于外资流入",
+          "text": "1,332.6（-0.40%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -182,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
+          "tag": "韩联社经济",
+          "text": "【市场观点】KOSPI是否会延续美股低迷，包括英特尔的暴跌？",
+          "url": "https://www.yna.co.kr/view/AKR20261102015000008",
+          "level": ""
+        },
+        {
+          "tag": "朝鲜Biz证券",
+          "text": "BNK证“如果排除半导体，营业利润就会下降……KOSPI表现两极分化”",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/11/02/KRFVIRWM75HV5MJHNZKEDS43KU/",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "在出口达到1万亿韩元的时代，原来49%都是半导体……出了问题，国家就会动摇。",
+          "url": "https://www.mk.co.kr/news/economy/12193048",
+          "level": ""
+        },
+        {
           "tag": "亚洲经济证券",
           "text": "“受半导体推动的韩国经济……今年可能增长 4%” [Weekly Money]",
           "url": "https://view.asiae.co.kr/article/2026102916303124991",
           "level": ""
         },
         {
-          "tag": "亚洲经济证券",
-          "text": "“如果现在扔，我会落地后悔”……券商眼中的美国科技股“反弹日”【周末财经】",
-          "url": "https://view.asiae.co.kr/article/2026102915250130490",
-          "level": ""
-        },
-        {
-          "tag": "电子新闻",
-          "text": "【半导体新星】<8>Cosmoke、下一代存储器和传感器的无损分析……“产线设备开发速度”",
-          "url": "https://www.etnews.com/20261030000209",
+          "tag": "每日经济证券",
+          "text": "KOSPI 会恢复 6,000 pi 吗？关注人工智能表现和美国中期选举",
+          "url": "https://www.mk.co.kr/news/stock/12193071",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "“摔得越多，就越要三倍的钱去弥补。” Seohak Ant 在 SOXL 上押注超过 4 万亿韩元",
-          "url": "https://www.mk.co.kr/news/stock/12192523",
-          "level": ""
-        },
-        {
-          "tag": "朝鲜Biz证券",
-          "text": "KOSPI之所以受“人工智能泡沫论”困扰……“价格繁荣”的阴影",
-          "url": "https://biz.chosun.com/stock/analysis-prospect/2026/10/31/HVND64KQCJBYTDHERU3XCTG66M/",
-          "level": ""
-        },
-        {
-          "tag": "韩联社产业",
-          "text": "‘洗完了衣服~’从漂白剂到艾滋病新药……136家企业与政府的合作关系诞生于此。",
-          "url": "https://www.yna.co.kr/view/AKR20261030154600063",
+          "text": "现在连 6000 点都太多了……上个月暴跌 16% 的 KOSPI 本周将上涨",
+          "url": "https://www.mk.co.kr/news/stock/12192995",
           "level": ""
         }
       ]
@@ -376,6 +381,26 @@
           "level": "good"
         },
         {
+          "tag": "板块流出",
+          "text": "玻璃玻纤 -3.3亿（-2.31%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "工程机械整机 -3.3亿（-1.99%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "玻纤制造 -3.3亿（-2.26%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "建筑材料 -3.2亿（-2.00%）",
+          "level": "warning"
+        },
+        {
           "tag": "个股流入",
           "text": "埃斯顿 +5.3亿（+2.96%） · 净占比+17.1%",
           "level": "good"
@@ -422,7 +447,12 @@
         },
         {
           "tag": "板块主线",
-          "text": "增量资金集中于：食品饮料(+30.0亿)、医药生物(+26.5亿)、白酒Ⅲ(+25.0亿)；流出集中于：。其中 食品饮料、白酒Ⅲ、白酒Ⅱ 今日与5日累计同向流入，主线持续性较好。",
+          "text": "增量资金集中于：食品饮料(+30.0亿)、医药生物(+26.5亿)、白酒Ⅲ(+25.0亿)；流出集中于：玻璃玻纤(-3.3亿)、工程机械整机(-3.3亿)、玻纤制造(-3.3亿)。其中 食品饮料、白酒Ⅲ、白酒Ⅱ 今日与5日累计同向流入，主线持续性较好。",
+          "level": ""
+        },
+        {
+          "tag": "关注链条信号",
+          "text": "客户关注链条今日全线资金净流出，短线以防守观察为主，等待缩量企稳或资金回补信号。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         },
         {
@@ -437,63 +467,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "IT之家",
-          "text": "AI 基建掀起军备竞赛：微软、谷歌、甲骨文等巨头承诺投入超 3 万亿美元",
-          "url": "https://www.ithome.com/1/020/632.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "数据显示，“存储五巨头”上季度营业利润及净利总额首超美国科技五巨头",
-          "url": "https://www.ithome.com/1/020/617.htm",
+          "tag": "钛媒体",
+          "text": "Agent改写算力账本，CPU不再是AI服务器的配角？",
+          "url": "https://www.tmtpost.com/8189082.html",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "AI造富神话：美光中国台湾700名员工喜提5年薪水！",
-          "url": "https://news.mydrivers.com/1/1162/1162162.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "美光看衰长鑫新架构！长鑫科技：基于该架构第六代DRAM完成工程样片验证",
-          "url": "https://news.mydrivers.com/1/1162/1162160.htm",
-          "level": ""
-        },
-        {
-          "tag": "Solidot",
-          "text": "Sam Altman 认为 PC 内存闲置太糟糕",
-          "url": "https://www.solidot.org/story?sid=85763",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "内存技术史上首次 国产内存率先量产4F2架构：长鑫回应",
-          "url": "https://news.mydrivers.com/1/1162/1162173.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "AMD Zen 6底层驱动已就绪！Linux 7.4 x86更新落地：惠普华硕微星等集体受益",
-          "url": "https://news.mydrivers.com/1/1162/1162159.htm",
+          "text": "2499元 REDMI M100 Pro发布：天玑7300 Ultra、电池四年耐用",
+          "url": "https://news.mydrivers.com/1/1162/1162285.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "英特尔、Reddit 双双暴跌近三成，美股 10 月最后一个交易日以“惨烈”告终",
-          "url": "https://www.ithome.com/1/020/613.htm",
+          "text": "HMD 诺基亚 2360 Flip 翻盖功能机曝光：紫光展锐 T127 芯片，1.8 英寸外屏",
+          "url": "https://www.ithome.com/1/020/834.htm",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "【数智周报】张一鸣以6700亿元登顶中国首富，刷新中国首富财富纪录；阿里巴巴与Apple达成合作，将千问集成至Apple智能；Anthropic提交IPO注册文件，拟以“ANT”为代码在纳斯达克上市",
+          "url": "https://www.tmtpost.com/8188997.html",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "一个几乎没人访问的网站，如何成为AI的信息来源？",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1584542.htm",
+          "text": "欧洲与加拿大建立AI算力合作联盟 共享14台超级计算机、10台量子计算机和19座AI工厂",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1584604.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "闪存终于要停止涨价了！铠侠罕见松口：2027年价格有望企稳",
-          "url": "https://news.mydrivers.com/1/1162/1162171.htm",
+          "tag": "IT之家",
+          "text": "OpenAI 即将启动大规模公关宣传，考虑将数据中心重新包装为“AI 算力园区”",
+          "url": "https://www.ithome.com/1/020/844.htm",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "人形机器人的第一份公账，Agility Robotics 上市前夜的深度解析",
+          "url": "https://www.tmtpost.com/8188901.html",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "OpenAI考虑将数据中心重新包装为“AI算力园区”",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1584632.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "OpenAI在美国中期选举后的政治布局",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1584614.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "AI数据中心能源需求激增 或抹平美国15年减排成果",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1584610.htm",
           "level": ""
         }
       ]
@@ -504,38 +534,14 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "Nvidia 考虑担任 Nscale 位于西弗吉尼亚州的人工智能数据中心的联合签署人",
-          "url": "https://techcrunch.com/2026/10/30/nvidia-weighs-playing-the-cosigner-for-nscales-ai-data-center-in-west-virginia/",
+          "text": "OpenAI 可能会将其数据中心重新命名为“AI 计算园区”",
+          "url": "https://techcrunch.com/2026/11/01/openai-might-rebrand-its-data-centers-as-ai-compute-campuses/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "法官允许全国有色人种协进会继续推进有关 xAI 数据中心污染的诉讼",
-          "url": "https://techcrunch.com/2026/10/31/judge-allows-naacp-lawsuit-over-xai-data-center-pollution-to-move-forward/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "在 Meta 之前我就已经制作了一个 AI Tamagotchi",
-          "url": "https://www.theverge.com/gadgets/1013375/muse-charm-gadgets-preview-waveshare-esp32-claude-vibe-code",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "据报道 OpenAI 降低了新一轮融资目标",
-          "url": "https://techcrunch.com/2026/10/31/openai-reportedly-lowers-funding-target-for-new-round/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "英特尔股价暴跌，政府持股损失 12B 美元",
-          "url": "https://techcrunch.com/2026/10/30/intels-stock-crashes-knocking-12b-from-governments-stake/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "苹果首席执行官表示公司不想“为了人工智能而推出人工智能”",
-          "url": "https://techcrunch.com/2026/10/31/apple-ceo-says-the-company-doesnt-want-to-ship-ai-for-ais-sake/",
+          "text": "人工智能可以让科技首席执行官的生活变得更轻松。其他人呢？",
+          "url": "https://techcrunch.com/2026/11/01/ai-can-make-tech-ceos-lives-easier-what-about-everyone-else/",
           "level": ""
         }
       ]
@@ -546,42 +552,57 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "AI 基建掀起军备竞赛：微软、谷歌、甲骨文等巨头承诺投入超 3 万亿美元",
+          "text": "【数智周报】张一鸣以6700亿元登顶中国首富，刷新中国首富财富纪录；阿里巴巴与Apple达成合作，将千问集成至Apple智能；Anthropic提交IPO注册文件，拟以“ANT”为代码在纳斯达克上市",
+          "level": "warning"
+        },
+        {
+          "tag": "风险催化",
+          "text": "市场监管总局发布钢铁智能制造相关国家标准：破设计口径不一、数据互通难题",
+          "level": "warning"
+        },
+        {
+          "tag": "风险催化",
+          "text": "“幽灵学生”借助AI骗取助学金 美国调查揭露跨国教育欺诈网络",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "数据显示，“存储五巨头”上季度营业利润及净利总额首超美国科技五巨头",
+          "text": "Agent改写算力账本，CPU不再是AI服务器的配角？",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "AI造富神话：美光中国台湾700名员工喜提5年薪水！",
+          "text": "欧洲与加拿大建立AI算力合作联盟 共享14台超级计算机、10台量子计算机和19座AI工厂",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "美光看衰长鑫新架构！长鑫科技：基于该架构第六代DRAM完成工程样片验证",
+          "text": "OpenAI 即将启动大规模公关宣传，考虑将数据中心重新包装为“AI 算力园区”",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "小米19 Fold明年登场：正常迭代 或首发下一代玄戒芯片",
+          "text": "2499元 REDMI M100 Pro发布：天玑7300 Ultra、电池四年耐用",
+          "level": ""
+        },
+        {
+          "tag": "技术/产品催化",
+          "text": "HMD 诺基亚 2360 Flip 翻盖功能机曝光：紫光展锐 T127 芯片，1.8 英寸外屏",
+          "level": ""
+        },
+        {
+          "tag": "技术/产品催化",
+          "text": "原装散热无硬改：RX 9070 GRE超到3.9GHz！比官方频率高40%",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "Nvidia 考虑担任 Nscale 位于西弗吉尼亚州的人工智能数据中心的联合签署人",
+          "text": "OpenAI 可能会将其数据中心重新命名为“AI 计算园区”",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "法官允许全国有色人种协进会继续推进有关 xAI 数据中心污染的诉讼",
-          "level": ""
-        },
-        {
-          "tag": "海外映射",
-          "text": "在 Meta 之前我就已经制作了一个 AI Tamagotchi",
+          "text": "人工智能可以让科技首席执行官的生活变得更轻松。其他人呢？",
           "level": ""
         }
       ]
@@ -622,16 +643,16 @@
       "level": ""
     },
     {
-      "name": "存储",
+      "name": "服务器",
       "rating": "中性",
-      "chgText": "-4.61%",
+      "chgText": "-3.39%",
       "flowText": "--",
       "level": ""
     },
     {
-      "name": "AI芯片",
+      "name": "存储",
       "rating": "中性",
-      "chgText": "-6.19%",
+      "chgText": "-4.61%",
       "flowText": "--",
       "level": ""
     },
@@ -643,30 +664,16 @@
       "level": ""
     },
     {
-      "name": "先进封装",
-      "rating": "中性",
-      "chgText": "-4.75%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "服务器",
-      "rating": "中性",
-      "chgText": "-3.39%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "电子布/玻纤",
-      "rating": "中性",
-      "chgText": "-5.39%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
       "name": "MLCC",
       "rating": "中性",
       "chgText": "-5.88%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "先进封装",
+      "rating": "中性",
+      "chgText": "-4.75%",
       "flowText": "--",
       "level": ""
     },
@@ -704,6 +711,20 @@
       "chgText": "-9.09%",
       "flowText": "--",
       "level": ""
+    },
+    {
+      "name": "AI芯片",
+      "rating": "偏弱",
+      "chgText": "-6.19%",
+      "flowText": "-2.7亿",
+      "level": "warning"
+    },
+    {
+      "name": "电子布/玻纤",
+      "rating": "弱",
+      "chgText": "-5.39%",
+      "flowText": "-3.3亿",
+      "level": "warning"
     }
   ],
   "stocks": [
@@ -970,10 +991,9 @@
     "IT之家",
     "Solidot",
     "TechCrunch AI",
-    "The Verge AI",
     "cnBeta",
+    "中国证券报",
     "快科技",
-    "爱范儿",
     "钛媒体"
   ]
 }
