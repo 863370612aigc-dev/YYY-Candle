@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-06",
-  "generatedAt": "2026-11-06T07:10:19+08:00",
+  "date": "2026-11-07",
+  "generatedAt": "2026-11-07T07:10:18+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体回调（纳指-5.52%、费半-12.25%）；A股AI链上一交易日中性（AI50均值+0.26%）；资金面主力资金连续 2 日净流入，最新一日+85.4亿，较前一日收窄；今日盘前重点跟踪AI芯片、人形机器人、算力/智算中心方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+1.09%、费半+4.21%）；A股AI链上一交易日偏冷（AI50均值-4.92%）；资金面主力资金净流出 525.0亿；今日盘前重点跟踪算力/智算中心、人形机器人、存储方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -10,37 +10,37 @@
       "items": [
         {
           "tag": "隔夜美股",
-          "text": "科技板块集体回调：纳指-5.52%、费半-12.25%；观察池 0 涨 18 跌，最强 苹果 -1.53%、最弱 美光科技 -17.46%。",
+          "text": "科技板块集体走强：纳指+1.09%、费半+4.21%；观察池 15 涨 3 跌，最强 AMD +11.04%、最弱 微软 -0.99%。",
           "level": ""
         },
         {
           "tag": "A股温度",
-          "text": "中国AI50上一交易日均值 +0.26%，30 涨 20 跌，整体中性；最强板块 算力/智算中心（+5.79%），最弱 CPO/光模块（-3.97%）。",
+          "text": "中国AI50上一交易日均值 -4.92%，0 涨 50 跌，整体偏冷；最强板块 AI芯片（-2.37%），最弱 PCB（-8.43%）。",
           "level": ""
         },
         {
           "tag": "资金动向",
-          "text": "主力资金连续 2 日净流入，最新一日+85.4亿，较前一日收窄；增量方向：电力设备、半导体、半导体设备；关注链条中 先进封装、人形机器人、存储 呈量价资金共振（详见第4节）。",
+          "text": "主力资金净流出 525.0亿；增量方向：公用事业、电力、银行（详见第4节）。",
           "level": ""
         },
         {
           "tag": "作战地图",
-          "text": "综合评级偏强：先进封装、人形机器人、AI芯片、液冷；偏弱回避：CPO/光模块、光纤光缆、MLCC、PCB（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "偏弱回避：算力/智算中心、先进封装、人形机器人、服务器（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
           "tag": "政策风向",
-          "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
+          "text": "国家发展改革委：国家发展改革委举行奋进“十五五”系列新闻发布会 介绍筑牢安全底座有关情况（共 2 条政策类线索，详见第5节）。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "美股AI硬件产业链全线重挫：闪迪、西数、美光等大跌；AI 时代最强“芯脏”：英伟达实测 Vera CPU，较最快 x8…（国内要闻共 17 条，详见第6节）。",
+          "text": "消息称微软不再续签甲骨文 AI 算力租赁协议，重新评估超 800…；NVIDIA护城河太深 足以躺赢20年：GPU利润很快超5000亿…（国内要闻共 15 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "每个字节的性能更高：全栈协同设计如何解决人工智能的内存挑战；AMD 为量子未来奠定经典基础（海外要闻共 9 条，详见第7节）。",
+          "text": "数百个 Artex AI 黑客工具被发现公开暴露在网络上；人工智能数据中心的所有最新更新（海外要闻共 9 条，详见第7节）。",
           "level": ""
         },
         {
@@ -56,107 +56,107 @@
       "items": [
         {
           "tag": "纳指",
-          "text": "-5.52%（收 24,315.00）",
-          "level": "warning"
+          "text": "+1.09%（收 24,579.42）",
+          "level": "good"
         },
         {
           "tag": "费半",
-          "text": "-12.25%（收 9,011.14）",
-          "level": "warning"
+          "text": "+4.21%（收 9,390.25）",
+          "level": "good"
         },
         {
           "tag": "标普500",
-          "text": "-4.36%（收 7,353.73）",
-          "level": "warning"
+          "text": "+0.31%（收 7,376.86）",
+          "level": "good"
+        },
+        {
+          "tag": "阿斯麦",
+          "text": "+5.02%（收 1,424.75） · 半导体设备",
+          "level": "good"
+        },
+        {
+          "tag": "AMD",
+          "text": "+11.04%（收 449.04） · AI芯片",
+          "level": "good"
+        },
+        {
+          "tag": "美光科技",
+          "text": "+5.12%（收 690.00） · 存储/HBM",
+          "level": "good"
+        },
+        {
+          "tag": "台积电",
+          "text": "+6.33%（收 375.44） · 半导体制造",
+          "level": "good"
+        },
+        {
+          "tag": "特斯拉",
+          "text": "+4.23%（收 358.22） · 人形机器人/自动驾驶",
+          "level": "good"
+        },
+        {
+          "tag": "戴尔",
+          "text": "+3.67%（收 328.53） · AI服务器",
+          "level": "good"
+        },
+        {
+          "tag": "ARM",
+          "text": "+4.74%（收 174.62） · 芯片架构",
+          "level": "good"
+        },
+        {
+          "tag": "迈威尔科技",
+          "text": "+5.73%（收 141.20） · CPO/高速互联",
+          "level": "good"
+        },
+        {
+          "tag": "维谛技术",
+          "text": "+3.47%（收 182.86） · 液冷/数据中心温控",
+          "level": "good"
+        },
+        {
+          "tag": "Meta",
+          "text": "+0.84%（收 610.15） · AI应用/基础设施",
+          "level": "good"
+        },
+        {
+          "tag": "英伟达",
+          "text": "+2.78%（收 186.64） · AI芯片",
+          "level": "good"
+        },
+        {
+          "tag": "谷歌",
+          "text": "+0.78%（收 284.78） · 云计算/AI模型",
+          "level": "good"
+        },
+        {
+          "tag": "博通",
+          "text": "+0.74%（收 293.69） · AI芯片/CPO",
+          "level": "good"
         },
         {
           "tag": "超微电脑",
-          "text": "-8.51%（收 27.08） · AI服务器",
+          "text": "+6.20%（收 28.76） · AI服务器",
+          "level": "good"
+        },
+        {
+          "tag": "甲骨文",
+          "text": "+0.82%（收 116.10） · 云计算/AI基础设施",
+          "level": "good"
+        },
+        {
+          "tag": "亚马逊",
+          "text": "-0.35%（收 259.30） · 云计算",
           "level": "warning"
         },
         {
           "tag": "苹果",
-          "text": "-1.53%（收 344.17） · 消费电子/端侧AI",
-          "level": "warning"
-        },
-        {
-          "tag": "亚马逊",
-          "text": "-2.19%（收 260.21） · 云计算",
-          "level": "warning"
-        },
-        {
-          "tag": "谷歌",
-          "text": "-2.20%（收 282.57） · 云计算/AI模型",
-          "level": "warning"
-        },
-        {
-          "tag": "甲骨文",
-          "text": "-6.93%（收 115.16） · 云计算/AI基础设施",
-          "level": "warning"
-        },
-        {
-          "tag": "英伟达",
-          "text": "-9.26%（收 181.60） · AI芯片",
+          "text": "-0.52%（收 342.37） · 消费电子/端侧AI",
           "level": "warning"
         },
         {
           "tag": "微软",
-          "text": "-3.58%（收 535.93） · 云计算/AI应用",
-          "level": "warning"
-        },
-        {
-          "tag": "Meta",
-          "text": "-3.96%（收 605.08） · AI应用/基础设施",
-          "level": "warning"
-        },
-        {
-          "tag": "ARM",
-          "text": "-13.08%（收 166.72） · 芯片架构",
-          "level": "warning"
-        },
-        {
-          "tag": "迈威尔科技",
-          "text": "-16.43%（收 133.55） · CPO/高速互联",
-          "level": "warning"
-        },
-        {
-          "tag": "维谛技术",
-          "text": "-14.02%（收 176.73） · 液冷/数据中心温控",
-          "level": "warning"
-        },
-        {
-          "tag": "博通",
-          "text": "-10.43%（收 291.53） · AI芯片/CPO",
-          "level": "warning"
-        },
-        {
-          "tag": "特斯拉",
-          "text": "-10.77%（收 343.69） · 人形机器人/自动驾驶",
-          "level": "warning"
-        },
-        {
-          "tag": "台积电",
-          "text": "-10.78%（收 353.10） · 半导体制造",
-          "level": "warning"
-        },
-        {
-          "tag": "戴尔",
-          "text": "-14.89%（收 316.91） · AI服务器",
-          "level": "warning"
-        },
-        {
-          "tag": "AMD",
-          "text": "-17.26%（收 404.40） · AI芯片",
-          "level": "warning"
-        },
-        {
-          "tag": "美光科技",
-          "text": "-17.46%（收 656.39） · 存储/HBM",
-          "level": "warning"
-        },
-        {
-          "tag": "阿斯麦",
-          "text": "-9.33%（收 1,356.65） · 半导体设备",
+          "text": "-0.99%（收 530.61） · 云计算/AI应用",
           "level": "warning"
         }
       ]
@@ -167,17 +167,17 @@
       "items": [
         {
           "tag": "KOSPI",
-          "text": "+0.00%（收盘 5,384）",
-          "level": ""
+          "text": "-6.02%（收盘 5,060）",
+          "level": "warning"
         },
         {
           "tag": "KOSDAQ",
-          "text": "+0.00%（收盘 678）",
-          "level": ""
+          "text": "-5.03%（收盘 644）",
+          "level": "warning"
         },
         {
           "tag": "美元/韩元",
-          "text": "1,357.1（+1.06%） · 韩元走弱，外资流入承压",
+          "text": "1,363.7（+1.76%） · 韩元走弱，外资流入承压",
           "level": ""
         }
       ]
@@ -187,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "每日经济证券",
-          "text": "担心AI数据中心突然刹车...外国人抛售内存股，接近3万亿韩元",
-          "url": "https://www.mk.co.kr/news/stock/12198725",
-          "level": ""
-        },
-        {
-          "tag": "每日经济证券",
-          "text": "【突发新闻】受美国蓝潮冲击，KOSPI、科斯达克指数暴跌5%区间",
-          "url": "https://www.mk.co.kr/news/stock/12198408",
+          "tag": "韩联社经济",
+          "text": "‘半导体零部件制造’东元零部件在科斯达克新上市…10日开始交易",
+          "url": "https://www.yna.co.kr/view/AKR20261106175700008",
           "level": ""
         },
         {
           "tag": "朝鲜Biz证券",
-          "text": "外国人抛弃了Samchunix，但包括了生物、美容和国防工业。",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/11/06/GVSWKZRQGUZDAZDCGVQWIZJUHE/",
+          "text": "纳斯达克因“蓝色海啸”而崩盘……市值一日达3355万亿韩元，创历史最大蒸发量",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/11/07/MJQTCYZSGI3TQMJWMM3TCYJYGQ/",
+          "level": ""
+        },
+        {
+          "tag": "亚洲经济证券",
+          "text": "“原来你是个股票专家？”今天我也赚到了……在市场低迷的情况下投资1000万韩元的朴龙镇",
+          "url": "https://view.asiae.co.kr/article/2026110618330678789",
           "level": ""
         },
         {
           "tag": "电子新闻",
-          "text": "美国“蓝色浪潮”后KOSPI暴跌5%……对AI数据中心行业监管的担忧蔓延",
-          "url": "https://www.etnews.com/20261105000437",
+          "text": "野，KOSPI 5000指数崩溃的“强制刺激的代价”......攻击政府责任",
+          "url": "https://www.etnews.com/20261106000159",
           "level": ""
         },
         {
           "tag": "每日经济",
-          "text": "进出口银行贷款1.7亿美元在坦桑尼亚建设人工智能教育设施",
-          "url": "https://www.mk.co.kr/news/economy/12198333",
+          "text": "Takaichi“利用出售日本银行ETF的利润投资半导体和人工智能”",
+          "url": "https://www.mk.co.kr/news/world/12200962",
           "level": ""
         },
         {
-          "tag": "朝鲜Biz证券",
-          "text": "KOSPI收盘下跌5.28%...三星电子下跌7%，SK海力士下跌9%。",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/11/05/HA4GCNRRGVSTEZRTGRRDIMLBGU/",
+          "tag": "亚洲经济证券",
+          "text": "美国经济迷雾正在散去……国债和油价同步企稳下行 [财经]",
+          "url": "https://view.asiae.co.kr/article/2026110514195299567",
           "level": ""
         }
       ]
@@ -230,42 +230,42 @@
       "items": [
         {
           "tag": "50只均值",
-          "text": "+0.26% · 中性（涨跌互现，观望情绪为主）",
-          "level": "good"
+          "text": "-4.92% · 偏冷（板块整体回调，注意控制节奏）",
+          "level": "warning"
         },
         {
           "tag": "涨跌家数",
-          "text": "30 涨 / 20 跌 / 0 平",
+          "text": "0 涨 / 50 跌 / 0 平",
           "level": ""
         },
         {
           "tag": "领涨",
-          "text": "润泽科技 +11.59% · 算力/智算中心",
-          "level": "good"
+          "text": "景嘉微 -0.37% · AI芯片",
+          "level": "warning"
         },
         {
           "tag": "领涨",
-          "text": "通富微电 +6.90% · 先进封装",
-          "level": "good"
+          "text": "海光信息 -1.71% · AI芯片",
+          "level": "warning"
         },
         {
           "tag": "领涨",
-          "text": "甬矽电子 +5.20% · 先进封装",
-          "level": "good"
-        },
-        {
-          "tag": "领跌",
-          "text": "中际旭创 -7.51% · CPO/光模块",
+          "text": "中科曙光 -1.88% · 服务器",
           "level": "warning"
         },
         {
           "tag": "领跌",
-          "text": "沪电股份 -5.76% · PCB",
+          "text": "沪电股份 -9.62% · PCB",
           "level": "warning"
         },
         {
           "tag": "领跌",
-          "text": "新易盛 -5.54% · CPO/光模块",
+          "text": "生益科技 -9.37% · PCB",
+          "level": "warning"
+        },
+        {
+          "tag": "领跌",
+          "text": "中际旭创 -9.19% · CPO/光模块",
           "level": "warning"
         }
       ]
@@ -276,68 +276,68 @@
       "items": [
         {
           "tag": "整体",
-          "text": "21 涨 / 18 跌 / 0 平",
+          "text": "0 涨 / 39 跌 / 0 平",
           "level": ""
         },
         {
           "tag": "人形机器人",
-          "text": "三花智控 +0.90%、拓普集团 +0.62%、鸣志电器 -0.53%、绿的谐波 +2.62%",
-          "level": ""
+          "text": "三花智控 -3.47%、拓普集团 -2.36%、鸣志电器 -2.21%、绿的谐波 -2.88%",
+          "level": "warning"
         },
         {
           "tag": "CPO/光模块",
-          "text": "中际旭创 -7.51%、新易盛 -5.54%、天孚通信 -4.78%、光迅科技 -0.96%",
+          "text": "中际旭创 -9.19%、新易盛 -7.28%、天孚通信 -5.79%、光迅科技 -6.16%",
           "level": "warning"
         },
         {
           "tag": "MLCC",
-          "text": "风华高科 +0.06%、三环集团 -3.08%、火炬电子 +0.90%",
-          "level": ""
+          "text": "风华高科 -4.92%、三环集团 -4.92%、火炬电子 -3.34%",
+          "level": "warning"
         },
         {
           "tag": "PCB",
-          "text": "沪电股份 -5.76%、深南电路 -4.26%、生益科技 -3.83%、鹏鼎控股 -3.56%",
+          "text": "沪电股份 -9.62%、深南电路 -7.44%、生益科技 -9.37%、鹏鼎控股 -7.80%",
           "level": "warning"
         },
         {
           "tag": "AI芯片",
-          "text": "寒武纪 -0.31%、海光信息 +2.83%、龙芯中科 +0.61%",
-          "level": ""
+          "text": "寒武纪 -4.98%、海光信息 -1.71%、龙芯中科 -2.41%",
+          "level": "warning"
         },
         {
           "tag": "服务器",
-          "text": "浪潮信息 +1.18%、工业富联 -2.12%、中科曙光 -0.08%",
-          "level": ""
+          "text": "浪潮信息 -2.29%、工业富联 -8.08%、中科曙光 -1.88%",
+          "level": "warning"
         },
         {
           "tag": "存储",
-          "text": "兆易创新 -3.03%、北京君正 -3.57%、江波龙 +1.24%",
-          "level": ""
+          "text": "兆易创新 -8.99%、北京君正 -6.92%、江波龙 -4.87%",
+          "level": "warning"
         },
         {
           "tag": "先进封装",
-          "text": "长电科技 +3.65%、通富微电 +6.90%、华天科技 +0.47%",
-          "level": "good"
+          "text": "长电科技 -2.09%、通富微电 -2.87%、华天科技 -4.32%",
+          "level": "warning"
         },
         {
           "tag": "光纤光缆",
-          "text": "长飞光纤 -3.19%、中天科技 +0.71%、亨通光电 +0.44%",
-          "level": ""
+          "text": "长飞光纤 -8.69%、中天科技 -4.42%、亨通光电 -6.43%",
+          "level": "warning"
         },
         {
           "tag": "电子布/玻纤",
-          "text": "中国巨石 +0.35%、宏和科技 +1.51%、生益科技 -3.83%",
-          "level": ""
+          "text": "中国巨石 -5.44%、宏和科技 -4.26%、生益科技 -9.37%",
+          "level": "warning"
         },
         {
           "tag": "液冷",
-          "text": "英维克 +1.96%、申菱环境 +0.71%、高澜股份 +1.88%",
-          "level": "good"
+          "text": "英维克 -5.68%、申菱环境 -5.98%、高澜股份 -4.87%",
+          "level": "warning"
         },
         {
           "tag": "算力/智算中心",
-          "text": "中科曙光 -0.08%、浪潮信息 +1.18%、宝信软件 +2.40%",
-          "level": ""
+          "text": "中科曙光 -1.88%、浪潮信息 -2.29%、宝信软件 -2.06%",
+          "level": "warning"
         }
       ]
     },
@@ -347,107 +347,125 @@
       "items": [
         {
           "tag": "主力资金",
-          "text": "连续 2 日净流入，最新一日+85.4亿，较前一日收窄",
-          "level": "good"
+          "text": "净流出 525.0亿",
+          "level": "warning"
         },
         {
           "tag": "两市成交",
-          "text": "2.12万亿 · 较前一日放量 3.9%，高于5日均值",
+          "text": "1.66万亿 · 较前一日缩量 21.7%，低于5日均值",
           "level": ""
         },
         {
           "tag": "融资余额",
-          "text": "2.27万亿 · 截至 2026-11-04，单日+13亿",
+          "text": "2.28万亿 · 截至 2026-11-05，单日+67亿，连续 2 日增加",
           "level": ""
         },
         {
           "tag": "板块流入",
-          "text": "电力设备 +63.1亿（+3.79%）",
+          "text": "公用事业 +9.6亿（+0.55%）",
           "level": "good"
         },
         {
           "tag": "板块流入",
-          "text": "半导体 +61.0亿（+2.78%）",
+          "text": "电力 +9.4亿（+0.76%）",
           "level": "good"
         },
         {
           "tag": "板块流入",
-          "text": "半导体设备 +54.3亿（+4.33%）",
+          "text": "银行 +8.5亿（+0.99%）",
           "level": "good"
         },
         {
           "tag": "板块流入",
-          "text": "传媒 +34.9亿（+3.86%）",
+          "text": "银行Ⅱ +8.5亿（+0.99%）",
           "level": "good"
         },
         {
           "tag": "板块流出",
-          "text": "元件 -66.7亿（-0.27%）",
+          "text": "电子 -138.6亿（-3.40%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "印制电路板 -61.0亿（-0.79%）",
+          "text": "机械设备 -58.6亿（-2.49%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "通信设备 -56.4亿（+1.23%）",
+          "text": "元件 -54.4亿（-5.13%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "通信网络设备及器件 -49.0亿（+0.40%）",
+          "text": "电力设备 -50.1亿（-1.75%）",
           "level": "warning"
         },
         {
           "tag": "个股流入",
-          "text": "通富微电 +3.7亿（+6.90%） · 量比2.2 放量",
+          "text": "寒武纪 +2.9亿（-4.98%）",
           "level": "good"
         },
         {
           "tag": "个股流入",
-          "text": "寒武纪 +2.9亿（-0.31%）",
+          "text": "海光信息 +0.3亿（-1.71%）",
           "level": "good"
         },
         {
           "tag": "个股流入",
-          "text": "海光信息 +2.6亿（+2.83%）",
+          "text": "浪潮信息 +0.2亿（-2.29%）",
           "level": "good"
         },
         {
           "tag": "个股流出",
-          "text": "中际旭创 -22.6亿（-7.51%）",
+          "text": "兆易创新 -13.4亿（-8.99%） · 净占比-13.4%",
           "level": "warning"
         },
         {
           "tag": "个股流出",
-          "text": "新易盛 -17.5亿（-5.54%） · 净占比-8.0%",
+          "text": "中际旭创 -7.7亿（-9.19%）",
           "level": "warning"
         },
         {
           "tag": "个股流出",
-          "text": "沪电股份 -11.4亿（-5.76%） · 量比1.5 放量，净占比-13.4%",
+          "text": "工业富联 -7.5亿（-8.08%） · 净占比-12.4%",
           "level": "warning"
         },
         {
           "tag": "量能与方向",
-          "text": "两市成交 2.12万亿（较前日+3.9%），主力全日净流入 85亿，已连续 2 日净流入；量增价涨，资金承接积极。",
+          "text": "两市成交 1.66万亿（较前日-21.7%），主力全日净流出 525亿；量缩价跌，杀跌动能趋弱，等待放量确认方向。",
           "level": ""
         },
         {
           "tag": "杠杆资金",
-          "text": "融资余额 2.27万亿（2026-11-04），单日+13亿。",
+          "text": "融资余额 2.28万亿（2026-11-05），单日+67亿，连续 2 日增加；杠杆资金持续加仓，风险偏好偏暖。",
           "level": ""
         },
         {
           "tag": "板块主线",
-          "text": "增量资金集中于：电力设备(+63.1亿)、半导体(+61.0亿)、半导体设备(+54.3亿)；流出集中于：元件(-66.7亿)、印制电路板(-61.0亿)、通信设备(-56.4亿)。其中 电力设备、半导体、半导体设备 今日与5日累计同向流入，主线持续性较好。",
+          "text": "增量资金集中于：公用事业(+9.6亿)、电力(+9.4亿)、银行(+8.5亿)；流出集中于：电子(-138.6亿)、机械设备(-58.6亿)、元件(-54.4亿)。其中 半导体设备 今日与5日累计同向流入，主线持续性较好。",
           "level": ""
         },
         {
           "tag": "关注链条信号",
-          "text": "量价资金共振：先进封装、人形机器人、存储、AI芯片；今日流出但5日累计仍为净流入（中线主线未破坏）：电子布/玻纤；上涨但主力流出（警惕兑现）：MLCC、电子布/玻纤、算力/智算中心。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
+          "text": "今日流出但5日累计仍为净流入（中线主线未破坏）：电子布/玻纤、AI芯片、先进封装。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
+          "level": ""
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "政策风向",
+      "items": [
+        {
+          "tag": "国家发展改革委",
+          "text": "国家发展改革委举行奋进“十五五”系列新闻发布会 介绍筑牢安全底座有关情况",
+          "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261106_1408664.html",
+          "level": ""
+        },
+        {
+          "tag": "国家发展改革委",
+          "text": "国家发展改革委召开“六张网”重大项目建设总体调度会议",
+          "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261106_1408663.html",
           "level": ""
         }
       ]
@@ -457,63 +475,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "快科技",
-          "text": "美股AI硬件产业链全线重挫：闪迪、西数、美光等大跌",
-          "url": "https://news.mydrivers.com/1/1163/1163574.htm",
-          "level": ""
-        },
-        {
           "tag": "IT之家",
-          "text": "AI 时代最强“芯脏”：英伟达实测 Vera CPU，较最快 x86 CPU 每瓦多跑 60% 智能体",
-          "url": "https://www.ithome.com/1/023/029.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "中国AI需求旺盛却迟迟未放开大规模进口 60万颗英伟达H200滞留香港",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1585188.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "全球DRAM市场第三季度收入暴增369% AI浪潮推动存储产业进入新周期",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1585178.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "英伟达庆祝首款支持 CUDA 显卡 GeForce 8800 GTX 诞生 20 周年，同步推出纪念游戏带 PC 玩家重返 2006 年",
-          "url": "https://www.ithome.com/1/023/017.htm",
+          "text": "消息称微软不再续签甲骨文 AI 算力租赁协议，重新评估超 800 亿美元云合作",
+          "url": "https://www.ithome.com/1/023/606.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "iPad mini 8正式开卖：苹果最强芯片搭配60Hz屏 5499元起",
-          "url": "https://news.mydrivers.com/1/1163/1163573.htm",
+          "text": "NVIDIA护城河太深 足以躺赢20年：GPU利润很快超5000亿美元",
+          "url": "https://news.mydrivers.com/1/1163/1163889.htm",
           "level": ""
         },
         {
-          "tag": "Solidot",
-          "text": "Bazzite 45 释出",
-          "url": "https://www.solidot.org/story?sid=85805",
+          "tag": "快科技",
+          "text": "内存巨头美光暂停45亿美元新厂：未来要么AI崩要么内存还得涨价",
+          "url": "https://news.mydrivers.com/1/1163/1163881.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "AMD Zen7+RDNA5组合用到2031年：大核显锐龙APU暴力提升",
+          "url": "https://news.mydrivers.com/1/1163/1163886.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "Meta警告数据中心建设阻力上升 政治反弹或影响AI未来扩张计划",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1585182.htm",
+          "text": "中国存储芯片厂商长鑫存储三季度市场份额回落至9%",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1585308.htm",
           "level": ""
         },
         {
-          "tag": "钛媒体",
-          "text": "1亿卖“闲置”预增利5500万，康惠股份用存量资产换转型时间",
-          "url": "https://www.tmtpost.com/8195129.html",
+          "tag": "cnBeta",
+          "text": "微软阿姆斯特丹数据中心工地遭示威者闯入 约百人参与抗议",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1585302.htm",
           "level": ""
         },
         {
           "tag": "爱范儿",
-          "text": "MacBook Pro 能触屏了，但这只是它最小的升级｜附选购指南",
-          "url": "https://www.ifanr.com/1687989?utm_source=rss&utm_medium=rss&utm_campaign=",
+          "text": "早报｜首款触屏MacBook Pro开卖/2027年放假安排公布，调休减少/GPT-6 Cyber发布，复现1724项漏洞",
+          "url": "https://www.ifanr.com/1688032?utm_source=rss&utm_medium=rss&utm_campaign=",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "美股 AI 硬件股集体反弹，费城半导体指数涨 6.5%",
+          "url": "https://www.ithome.com/1/023/564.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "AMD游戏业务收入暴跌40% 苏姿丰宣布公司转向“数据中心优先”",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1585316.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "Meta警告美国中期选举结果或拖慢数据中心建设步伐 AI扩张面临更大阻力",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1585296.htm",
           "level": ""
         }
       ]
@@ -523,51 +541,51 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "NVIDIA 官方博客",
-          "text": "每个字节的性能更高：全栈协同设计如何解决人工智能的内存挑战",
-          "url": "https://blogs.nvidia.com/blog/memory-full-stack-codesign/",
+          "tag": "TechCrunch AI",
+          "text": "数百个 Artex AI 黑客工具被发现公开暴露在网络上",
+          "url": "https://techcrunch.com/2026/11/06/hundreds-of-artex-ai-hacking-tools-found-publicly-exposed-to-the-web/",
           "level": ""
         },
         {
-          "tag": "AMD Newsroom",
-          "text": "AMD 为量子未来奠定经典基础",
-          "url": "https://newsroom.amd.com/news/amd-builds-classical-foundation-quantum-future/",
+          "tag": "The Verge AI",
+          "text": "人工智能数据中心的所有最新更新",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/902546/data-centers-ai-energy-power-grids-controversy",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "据报道，中国招募人工智能高管来监视黄仁勋",
+          "url": "https://www.theverge.com/tech/1029338/nvidia-ceo-jensen-huang-china-spy",
+          "level": ""
+        },
+        {
+          "tag": "NVIDIA 官方博客",
+          "text": "NVIDIA 开源工具如何帮助研究人员构建下一代 6G 网络",
+          "url": "https://blogs.nvidia.com/blog/telco-open-source-tools-research-6g-networks/",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "亚马逊将允许你向 Alexa 发送购物清单短信",
+          "url": "https://www.theverge.com/tech/1028587/amazon-alexa-shopping-ai-text-orders",
           "level": ""
         },
         {
           "tag": "OpenAI News",
-          "text": "为负责任的人工智能基础设施设定新标准",
-          "url": "https://openai.com/index/setting-new-standard-responsible-ai-infrastructure",
+          "text": "衡量人工智能代理如何处理日常湿实验室科学",
+          "url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science",
           "level": ""
         },
         {
-          "tag": "NVIDIA 官方博客",
-          "text": "Vera 提供两全其美：最高的吞吐量和最快的代理",
-          "url": "https://blogs.nvidia.com/blog/vera-cpu-highest-throughput-fastest-agents/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "Dropbox 以 3.5 亿美元收购 Tigris Data，以加强其人工智能基础设施",
-          "url": "https://techcrunch.com/2026/11/05/dropbox-acquires-tigris-data-for-350m-to-bolster-its-ai-iinfrastructure/",
-          "level": ""
-        },
-        {
-          "tag": "NVIDIA 官方博客",
-          "text": "开放权重向导：Chris Alexiuk 通过开放模型让人工智能变得简单",
-          "url": "https://blogs.nvidia.com/blog/nvidia-life-chris-alexiuk/",
+          "tag": "OpenAI News",
+          "text": "与 Hacktron 合作寻找 OpenAI 系统中的漏洞",
+          "url": "https://openai.com/index/partnering-with-hacktron",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Box 利用 Nvidia 的 Nemotron 开发新的代理优先内容检索系统",
-          "url": "https://techcrunch.com/2026/11/05/box-taps-nvidias-nemotron-for-new-agent-first-content-retrieval-system/",
-          "level": ""
-        },
-        {
-          "tag": "NVIDIA 官方博客",
-          "text": "《霍格沃茨遗产》在 GeForce NOW 上获得神奇的 NVIDIA DLSS 5 升级",
-          "url": "https://blogs.nvidia.com/blog/geforce-now-thursday-hogwarts-legacy-dlss-5/",
+          "text": "Meta 推出 Spaces，这是一种与 Muse 代理协作的新方式",
+          "url": "https://techcrunch.com/2026/11/06/meta-introduces-spaces-a-new-way-to-collaborate-with-your-muse-agent/",
           "level": ""
         }
       ]
@@ -577,58 +595,63 @@
       "title": "今日催化剂图谱",
       "items": [
         {
+          "tag": "政策催化",
+          "text": "国家发展改革委举行奋进“十五五”系列新闻发布会 介绍筑牢安全底座有关情况",
+          "level": ""
+        },
+        {
+          "tag": "政策催化",
+          "text": "国家发展改革委召开“六张网”重大项目建设总体调度会议",
+          "level": ""
+        },
+        {
           "tag": "风险催化",
-          "text": "早报｜苹果收紧员工Token预算/手机越卖越贵，全球手机出货量降19%/雷军：小米机器人在工厂「实习」8小时",
+          "text": "最高投资 100 亿美元：SK 海力士设立美国 AI 投资子公司 Hyaico，崔泰源掌舵",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "全球DRAM市场第三季度收入暴增369% AI浪潮推动存储产业进入新周期",
+          "text": "NVIDIA护城河太深 足以躺赢20年：GPU利润很快超5000亿美元",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "Meta警告数据中心建设阻力上升 政治反弹或影响AI未来扩张计划",
+          "text": "内存巨头美光暂停45亿美元新厂：未来要么AI崩要么内存还得涨价",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "1亿卖“闲置”预增利5500万，康惠股份用存量资产换转型时间",
+          "text": "中国存储芯片厂商长鑫存储三季度市场份额回落至9%",
           "level": ""
         },
         {
           "tag": "价格/供需催化",
-          "text": "美国股指期货下跌行情持续，预示亚洲市场开盘将表现低迷",
+          "text": "消息称微软不再续签甲骨文 AI 算力租赁协议，重新评估超 800 亿美元云合作",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "美股AI硬件产业链全线重挫：闪迪、西数、美光等大跌",
+          "text": "AMD Zen7+RDNA5组合用到2031年：大核显锐龙APU暴力提升",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "AI 时代最强“芯脏”：英伟达实测 Vera CPU，较最快 x86 CPU 每瓦多跑 60% 智能体",
-          "level": ""
-        },
-        {
-          "tag": "技术/产品催化",
-          "text": "中国AI需求旺盛却迟迟未放开大规模进口 60万颗英伟达H200滞留香港",
+          "text": "AMD游戏业务收入暴跌40% 苏姿丰宣布公司转向“数据中心优先”",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "每个字节的性能更高：全栈协同设计如何解决人工智能的内存挑战",
+          "text": "美股 AI 硬件股集体反弹，费城半导体指数涨 6.5%",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "AMD 为量子未来奠定经典基础",
+          "text": "数百个 Artex AI 黑客工具被发现公开暴露在网络上",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "Bazzite 45 释出",
+          "text": "人工智能数据中心的所有最新更新",
           "level": ""
         }
       ]
@@ -662,158 +685,206 @@
   ],
   "sectors": [
     {
-      "name": "先进封装",
-      "rating": "强",
-      "chgText": "+4.06%",
-      "flowText": "+56.9亿",
-      "level": "good"
-    },
-    {
-      "name": "人形机器人",
-      "rating": "强",
-      "chgText": "+1.42%",
-      "flowText": "+27.2亿",
-      "level": "good"
-    },
-    {
       "name": "AI芯片",
-      "rating": "强",
-      "chgText": "+0.78%",
-      "flowText": "+9.6亿",
-      "level": "good"
-    },
-    {
-      "name": "液冷",
-      "rating": "偏强",
-      "chgText": "+1.52%",
-      "flowText": "+4.6亿",
-      "level": "good"
+      "rating": "中性",
+      "chgText": "-2.37%",
+      "flowText": "-10.3亿",
+      "level": ""
     },
     {
       "name": "存储",
-      "rating": "偏强",
-      "chgText": "-1.52%",
-      "flowText": "+12.8亿",
-      "level": "good"
+      "rating": "中性",
+      "chgText": "-7.01%",
+      "flowText": "-64.2亿",
+      "level": ""
     },
     {
       "name": "大模型/AI应用",
       "rating": "中性",
-      "chgText": "+3.30%",
+      "chgText": "-2.45%",
       "flowText": "--",
       "level": ""
     },
     {
       "name": "算力/智算中心",
-      "rating": "中性",
-      "chgText": "+5.79%",
-      "flowText": "-21.4亿",
-      "level": ""
+      "rating": "偏弱",
+      "chgText": "-3.03%",
+      "flowText": "-50.9亿",
+      "level": "warning"
     },
     {
-      "name": "电子布/玻纤",
-      "rating": "中性",
-      "chgText": "+0.93%",
-      "flowText": "-5.1亿",
-      "level": ""
+      "name": "先进封装",
+      "rating": "偏弱",
+      "chgText": "-3.16%",
+      "flowText": "-23.4亿",
+      "level": "warning"
+    },
+    {
+      "name": "人形机器人",
+      "rating": "偏弱",
+      "chgText": "-3.23%",
+      "flowText": "-66.4亿",
+      "level": "warning"
     },
     {
       "name": "服务器",
-      "rating": "中性",
-      "chgText": "+0.21%",
-      "flowText": "+4.6亿",
-      "level": ""
+      "rating": "偏弱",
+      "chgText": "-3.80%",
+      "flowText": "-67.1亿",
+      "level": "warning"
+    },
+    {
+      "name": "电子布/玻纤",
+      "rating": "偏弱",
+      "chgText": "-4.85%",
+      "flowText": "-6.7亿",
+      "level": "warning"
     },
     {
       "name": "CPO/光模块",
       "rating": "偏弱",
-      "chgText": "-3.97%",
-      "flowText": "-85.5亿",
-      "level": "warning"
-    },
-    {
-      "name": "光纤光缆",
-      "rating": "弱",
-      "chgText": "-0.68%",
-      "flowText": "-63.1亿",
+      "chgText": "-7.37%",
+      "flowText": "-90.3亿",
       "level": "warning"
     },
     {
       "name": "MLCC",
       "rating": "弱",
-      "chgText": "-0.71%",
-      "flowText": "-2.2亿",
+      "chgText": "-4.39%",
+      "flowText": "-16.7亿",
+      "level": "warning"
+    },
+    {
+      "name": "液冷",
+      "rating": "弱",
+      "chgText": "-5.51%",
+      "flowText": "-67.1亿",
+      "level": "warning"
+    },
+    {
+      "name": "光纤光缆",
+      "rating": "弱",
+      "chgText": "-6.51%",
+      "flowText": "-56.6亿",
       "level": "warning"
     },
     {
       "name": "PCB",
       "rating": "弱",
-      "chgText": "-3.52%",
-      "flowText": "-61.9亿",
+      "chgText": "-8.43%",
+      "flowText": "-95.6亿",
       "level": "warning"
     }
   ],
   "stocks": [
     {
-      "code": "sh688017",
-      "name": "绿的谐波",
-      "text": "20日新高",
-      "level": "good"
+      "code": "sz300308",
+      "name": "中际旭创",
+      "text": "20日新低",
+      "level": "warning"
     },
     {
-      "code": "sz300442",
-      "name": "润泽科技",
-      "text": "20日新高",
-      "level": "good"
+      "code": "sz300502",
+      "name": "新易盛",
+      "text": "20日新低",
+      "level": "warning"
     },
     {
-      "code": "sz002230",
-      "name": "科大讯飞",
-      "text": "20日新高",
-      "level": "good"
+      "code": "sz300394",
+      "name": "天孚通信",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sz002281",
+      "name": "光迅科技",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sh688498",
+      "name": "源杰科技",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sh601138",
+      "name": "工业富联",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sh603986",
+      "name": "兆易创新",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sz002463",
+      "name": "沪电股份",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sz002916",
+      "name": "深南电路",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sh600183",
+      "name": "生益科技",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sz002938",
+      "name": "鹏鼎控股",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sh601869",
+      "name": "长飞光纤",
+      "text": "20日新低",
+      "level": "warning"
+    },
+    {
+      "code": "sz300223",
+      "name": "北京君正",
+      "text": "跌破20日线",
+      "level": "warning"
     },
     {
       "code": "sz002185",
       "name": "华天科技",
-      "text": "上穿20日线",
-      "level": "good"
+      "text": "跌破20日线",
+      "level": "warning"
     },
     {
       "code": "sh600845",
       "name": "宝信软件",
-      "text": "上穿20日线",
-      "level": "good"
-    },
-    {
-      "code": "sh688111",
-      "name": "金山办公",
-      "text": "上穿20日线",
-      "level": "good"
+      "text": "跌破20日线",
+      "level": "warning"
     },
     {
       "code": "sz300418",
       "name": "昆仑万维",
-      "text": "上穿20日线",
-      "level": "good"
-    },
-    {
-      "code": "sh688047",
-      "name": "龙芯中科",
-      "text": "连涨· 连涨4日",
-      "level": "good"
+      "text": "跌破20日线",
+      "level": "warning"
     }
   ],
   "sources": [
-    "AMD Newsroom",
     "IT之家",
     "NVIDIA 官方博客",
     "OpenAI News",
     "Solidot",
     "TechCrunch AI",
+    "The Verge AI",
     "cnBeta",
+    "国家发展改革委",
     "快科技",
     "新浪财经7x24",
-    "爱范儿",
-    "钛媒体"
+    "爱范儿"
   ]
 }
