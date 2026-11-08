@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-08",
-  "generatedAt": "2026-11-08T07:10:20+08:00",
+  "date": "2026-11-09",
+  "generatedAt": "2026-11-09T07:10:30+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+1.09%、费半+4.21%）；A股AI链上一交易日偏冷（AI50均值-4.92%）；资金面主力资金净流出 525.0亿；今日盘前重点跟踪算力/智算中心、人形机器人、存储方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+1.09%、费半+4.21%）；A股AI链上一交易日偏冷（AI50均值-4.92%）；资金面主力资金净流出 525.0亿；今日盘前重点跟踪人形机器人、算力/智算中心、AI芯片方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
@@ -25,22 +25,22 @@
         },
         {
           "tag": "作战地图",
-          "text": "综合评级偏强：AI芯片（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "偏弱回避：算力/智算中心、人形机器人、服务器、电子布/玻纤（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
           "tag": "政策风向",
-          "text": "新浪财经7x24：除了头版内容，今天《人民日报》涉及财经的主要内容还包括： 1、开放链全球 智造启新程（进博会观…（共 2 条政策类线索，详见第5节）。",
+          "text": "今日暂无新增高相关科技产业政策，持续跟踪“十五五”规划、人工智能+等主线的落地文件。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "【数智周报】 2026年世界互联网大会乌镇峰会举办；摩根大通副董事…；消息称因台积电产能吃紧，英伟达提供数十亿美元支持日月光扩产 CoW…（国内要闻共 16 条，详见第6节）。",
+          "text": "台积电考虑进入内存行业；台积电被传评估生产3D DRAM的可能 随后重申专注晶圆代工（国内要闻共 21 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "美国允许英伟达向中国空置办公室出售芯片；根据美国情报备忘录，Megaspeed 高管被招募来监视 Nvid…（海外要闻共 8 条，详见第7节）。",
+          "text": "以下是黄仁勋给 Nvidia 的备忘录全文；英伟达将调查首席执行官黄仁勋与可能的中国间谍的关系（海外要闻共 5 条，详见第7节）。",
           "level": ""
         },
         {
@@ -167,17 +167,17 @@
       "items": [
         {
           "tag": "KOSPI",
-          "text": "-6.02%（收盘 5,060）",
-          "level": "warning"
+          "text": "+0.00%（收盘 5,060）",
+          "level": ""
         },
         {
           "tag": "KOSDAQ",
-          "text": "-5.03%（收盘 644）",
-          "level": "warning"
+          "text": "+0.00%（收盘 644）",
+          "level": ""
         },
         {
           "tag": "美元/韩元",
-          "text": "1,356.3（+1.21%） · 韩元走弱，外资流入承压",
+          "text": "1,363.4（+0.52%） · 韩元走弱，外资流入承压",
           "level": ""
         }
       ]
@@ -187,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
+          "tag": "朝鲜Biz证券",
+          "text": "由于半导体繁荣，大额存款一年内激增138万亿韩元...三星电子214万亿韩元",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/11/08/GYZDAZJVGI2TGNJWGJRDQM3DGQ/",
+          "level": ""
+        },
+        {
+          "tag": "朝鲜Biz证券",
+          "text": "三星电子外资持股率创金融危机17年来最低",
+          "url": "https://biz.chosun.com/stock/market_trend/2026/11/08/2WY5ILXSF5C4NGLQ3NEHZHDHSY/",
+          "level": ""
+        },
+        {
           "tag": "每日经济证券",
-          "text": "“从美价到期权到期”……为下周股市变数提前做好准备",
+          "text": "“从美价到期权到期”……下周股市变数，如何提前做好准备",
           "url": "https://www.mk.co.kr/news/stock/12201573",
           "level": ""
         },
         {
-          "tag": "韩联社产业",
-          "text": "行业状况参差不齐，投资计算复杂……NAND行业系列上市叫停",
-          "url": "https://www.yna.co.kr/view/AKR20261106167400003",
+          "tag": "韩联社经济",
+          "text": "首尔博物馆，巴塞罗那智慧城市展352万美元出口咨询",
+          "url": "https://www.yna.co.kr/view/AKR20261108039200004",
           "level": ""
         },
         {
-          "tag": "韩联社经济",
-          "text": "外国人上周在Samchunix扔了7.6万亿韩元...保留率是几年来最低的",
-          "url": "https://www.yna.co.kr/view/AKR20261107026400008",
-          "level": ""
-        },
-        {
-          "tag": "韩联社经济",
-          "text": "遭受“蓝色海啸”打击的KOSPI能否从美国股市反弹的冲击中恢复过来？",
-          "url": "https://www.yna.co.kr/view/AKR20261107025700008",
+          "tag": "每日经济证券",
+          "text": "美国费城指数成功反弹...K股市场会平静下来吗？",
+          "url": "https://www.mk.co.kr/news/stock/12201814",
           "level": ""
         },
         {
           "tag": "每日经济",
-          "text": "【独家】银行在财务评估上给予半导体、电池企业优惠",
-          "url": "https://www.mk.co.kr/news/economy/12201384",
-          "level": ""
-        },
-        {
-          "tag": "每日经济",
-          "text": "“美国中期选举的后遗症，给数据中心踩刹车”……13.6万亿韩元核电站“预付款”引发争议",
-          "url": "https://www.mk.co.kr/news/economy/12201386",
+          "text": "本月的《数字资产法》政府法案可能会推迟对大股东股份的限制。",
+          "url": "https://www.mk.co.kr/news/economy/12201848",
           "level": ""
         }
       ]
@@ -382,22 +382,22 @@
         },
         {
           "tag": "板块流出",
-          "text": "黑色家电 -0.3亿（-1.68%）",
+          "text": "电子 -138.6亿（-3.40%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "商业地产 -0.3亿（-0.84%）",
+          "text": "机械设备 -58.6亿（-2.49%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "综合环境治理 -0.3亿（-1.34%）",
+          "text": "元件 -54.4亿（-5.13%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "铁矿石 -0.3亿（-2.47%）",
+          "text": "电力设备 -50.1亿（-1.75%）",
           "level": "warning"
         },
         {
@@ -442,30 +442,12 @@
         },
         {
           "tag": "板块主线",
-          "text": "增量资金集中于：公用事业(+9.6亿)、电力(+9.4亿)、银行(+8.5亿)；流出集中于：黑色家电(-0.3亿)、商业地产(-0.3亿)、综合环境治理(-0.3亿)。其中 半导体设备 今日与5日累计同向流入，主线持续性较好。",
+          "text": "增量资金集中于：公用事业(+9.6亿)、电力(+9.4亿)、银行(+8.5亿)；流出集中于：电子(-138.6亿)、机械设备(-58.6亿)、元件(-54.4亿)。其中 半导体设备 今日与5日累计同向流入，主线持续性较好。",
           "level": ""
         },
         {
           "tag": "关注链条信号",
-          "text": "回调中获资金承接：AI芯片。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
-          "level": ""
-        }
-      ]
-    },
-    {
-      "id": "policy",
-      "title": "政策风向",
-      "items": [
-        {
-          "tag": "新浪财经7x24",
-          "text": "除了头版内容，今天《人民日报》涉及财经的主要内容还包括： 1、开放链全球 智造启新程（进博会观察）——从进博会看先进制造",
-          "url": "https://finance.sina.com.cn/7x24/2026-11-08/doc-inixymrn4368432.shtml",
-          "level": ""
-        },
-        {
-          "tag": "工业和信息化部",
-          "text": "大力发展信息技术产业增强先进制造业发展动力推进会在杭州召开",
-          "url": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_aaa217e631b34106923ca804be699d20.html",
+          "text": "今日流出但5日累计仍为净流入（中线主线未破坏）：电子布/玻纤、AI芯片、先进封装。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         }
       ]
@@ -475,63 +457,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "钛媒体",
-          "text": "【数智周报】 2026年世界互联网大会乌镇峰会举办；摩根大通副董事长：AI板块估值仍高，预计将出现回调；游族网络拟42亿买GPU；微软收缩AI算力租赁，据称逐步退出甲骨文云协议",
-          "url": "https://www.tmtpost.com/8197131.html",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "消息称因台积电产能吃紧，英伟达提供数十亿美元支持日月光扩产 CoWoS 先进封装",
-          "url": "https://www.ithome.com/1/023/814.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "存储风暴压顶 小众手机在劫难逃",
-          "url": "https://news.mydrivers.com/1/1164/1164025.htm",
+          "tag": "Solidot",
+          "text": "台积电考虑进入内存行业",
+          "url": "https://www.solidot.org/story?sid=85826",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "美国再发生NVIDIA AI硬件失窃案：价值1140万美元设备运输途中神秘消失",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1585414.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "马斯克再次表白中国，称赞中国汽车工业水平高",
-          "url": "https://www.ithome.com/1/023/822.htm",
+          "text": "台积电被传评估生产3D DRAM的可能 随后重申专注晶圆代工",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1585504.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "长鑫科技砸9亿成立投资公司！百亿级平台扩容：国产存储版图再扩张",
-          "url": "https://news.mydrivers.com/1/1164/1164019.htm",
+          "text": "泡沫破裂不耽误高价！内存降价遥遥无期：产业链已被AI永久性改造",
+          "url": "https://news.mydrivers.com/1/1164/1164117.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "调查发现美国批准向中国空壳企业供应英伟达H200芯片 注册地址空无一人",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1585514.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "AMD芯变天！Zen 6被曝弃用ARM：全面拥抱RISC-V安全核",
-          "url": "https://news.mydrivers.com/1/1164/1164021.htm",
-          "level": ""
-        },
-        {
-          "tag": "Solidot",
-          "text": "抗议者闯入微软在欧洲的一处数据中心工地",
-          "url": "https://www.solidot.org/story?sid=85823",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "GitHub 推出新 Git 存储架构：内部测试单个代码仓库支持 5000 个智能体同时协作，每秒处理 7200 次推送",
-          "url": "https://www.ithome.com/1/023/823.htm",
+          "text": "微软副总裁开源GPU任务管理器！显存负载一目了然：有望原生进Windows",
+          "url": "https://news.mydrivers.com/1/1164/1164118.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "国产光刻机里程碑！上海微电子前道干式光刻机落地：流片破千万片",
-          "url": "https://news.mydrivers.com/1/1164/1164011.htm",
+          "text": "领先中国数年！黄仁勋反对全面限制对华AI芯片出口：美国应以竞争而非退出市场取胜",
+          "url": "https://news.mydrivers.com/1/1164/1164133.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "​黄仁勋反对全面限制对华AI芯片出口 强调美国应以竞争而非退出市场取胜",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1585500.htm",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "从资本密集到人力密集：全球AI的瓶颈，卡在缺乏“电工”",
+          "url": "https://www.tmtpost.com/8194549.html",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "微软：现在Windows 8GB内存能当16GB用！",
+          "url": "https://news.mydrivers.com/1/1164/1164128.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "亚马逊已成立新的家用机器人团队 正开发一款“世界首创的机器人产品”",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1585506.htm",
           "level": ""
         }
       ]
@@ -542,50 +524,32 @@
       "items": [
         {
           "tag": "The Verge AI",
-          "text": "美国允许英伟达向中国空置办公室出售芯片",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1029483/nvidia-ai-chips-china-blacklist-government",
+          "text": "以下是黄仁勋给 Nvidia 的备忘录全文",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1029595/full-text-jensen-huang-affair-memo-nvidia",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "根据美国情报备忘录，Megaspeed 高管被招募来监视 Nvidia 首席执行官",
-          "url": "https://techcrunch.com/2026/11/07/chinese-exec-was-recruited-to-spy-on-nvidia-ceo-according-to-us-intelligence-memo/",
+          "text": "英伟达将调查首席执行官黄仁勋与可能的中国间谍的关系",
+          "url": "https://techcrunch.com/2026/11/08/nvidia-says-its-investigating-ceo-jensen-huangs-relationship-with-possible-chinese-spy/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "竞争对手 Anthropic 即将 IPO，OpenAI 估值达 1.25 万亿美元",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1029380/openai-1-25-trillion-investment-valuation",
+          "text": "英伟达正在调查黄仁勋与中国间谍的关系",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1029562/nvidia-investigating-jensen-huang-relationship-chinese-spy",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "为什么关于人择自动化人工智能开发的新报告令研究人员感到震惊",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1029126/anthropic-metr-report-accelerating-ai-development",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "据报道 OpenAI 额外融资 110 亿美元，估值 1.25 万亿美元",
-          "url": "https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "Crusoe 将陷入困境的怀俄明州数据中心项目出售给谷歌",
-          "url": "https://techcrunch.com/2026/11/06/crusoe-sells-troubled-wyoming-data-center-project-to-google/",
+          "text": "苹果正在竞相让 Siri 变得更加代理",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1029552/apple-siri-ai-agentic",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "纽约时报烹饪的人工智能助手救了我的周末鸡肉，但差点毁了我的蛋糕",
-          "url": "https://www.theverge.com/tech/1029489/nyt-cooking-ai-assistant-review",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "人工智能打破了网络安全世界。接下来是什么？",
-          "url": "https://www.theverge.com/podcast/1029038/ai-cybersecurity-hackers-data-breach-dark-age-alex-stamos",
+          "text": "猫王和阿姆的权利持有者正在起诉苏诺",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1029533/elvis-eminem-suno-ai-music-clone-lawsuit",
           "level": ""
         }
       ]
@@ -595,63 +559,58 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "政策催化",
-          "text": "除了头版内容，今天《人民日报》涉及财经的主要内容还包括： 1、开放链全球 智造启新程（进博会观察）——从进博会看先进制造",
-          "level": ""
-        },
-        {
-          "tag": "政策催化",
-          "text": "大力发展信息技术产业增强先进制造业发展动力推进会在杭州召开",
-          "level": ""
+          "tag": "风险催化",
+          "text": "调查发现美国批准向中国空壳企业供应英伟达H200芯片 注册地址空无一人",
+          "level": "warning"
         },
         {
           "tag": "风险催化",
-          "text": "美国再发生NVIDIA AI硬件失窃案：价值1140万美元设备运输途中神秘消失",
+          "text": "PC历史首次！内存涨价逼出配置全面倒退：64GB暴跌18%",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "消息称因台积电产能吃紧，英伟达提供数十亿美元支持日月光扩产 CoWoS 先进封装",
+          "text": "台积电考虑进入内存行业",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "存储风暴压顶 小众手机在劫难逃",
+          "text": "台积电被传评估生产3D DRAM的可能 随后重申专注晶圆代工",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "长鑫科技砸9亿成立投资公司！百亿级平台扩容：国产存储版图再扩张",
+          "text": "泡沫破裂不耽误高价！内存降价遥遥无期：产业链已被AI永久性改造",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "马斯克再次表白中国，称赞中国汽车工业水平高",
+          "text": "微软副总裁开源GPU任务管理器！显存负载一目了然：有望原生进Windows",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "当芯片抢着上太空，半导体下一轮增量有了？",
+          "text": "领先中国数年！黄仁勋反对全面限制对华AI芯片出口：美国应以竞争而非退出市场取胜",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "安卓阵营首款阔直板手机酷派 COOL X Wide 今日开售：999~1399 元，搭载联发科曦力 G99 芯片 + 720p 屏幕",
+          "text": "​黄仁勋反对全面限制对华AI芯片出口 强调美国应以竞争而非退出市场取胜",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "美国允许英伟达向中国空置办公室出售芯片",
+          "text": "以下是黄仁勋给 Nvidia 的备忘录全文",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "根据美国情报备忘录，Megaspeed 高管被招募来监视 Nvidia 首席执行官",
+          "text": "英伟达将调查首席执行官黄仁勋与可能的中国间谍的关系",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "竞争对手 Anthropic 即将 IPO，OpenAI 估值达 1.25 万亿美元",
+          "text": "英伟达正在调查黄仁勋与中国间谍的关系",
           "level": ""
         }
       ]
@@ -686,44 +645,23 @@
   "sectors": [
     {
       "name": "AI芯片",
-      "rating": "偏强",
-      "chgText": "-2.37%",
-      "flowText": "+7.4亿",
-      "level": "good"
-    },
-    {
-      "name": "算力/智算中心",
       "rating": "中性",
-      "chgText": "-3.03%",
-      "flowText": "--",
+      "chgText": "-2.37%",
+      "flowText": "-10.3亿",
       "level": ""
     },
     {
       "name": "先进封装",
       "rating": "中性",
       "chgText": "-3.16%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "人形机器人",
-      "rating": "中性",
-      "chgText": "-3.23%",
-      "flowText": "--",
+      "flowText": "-23.4亿",
       "level": ""
     },
     {
       "name": "存储",
       "rating": "中性",
       "chgText": "-7.01%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "服务器",
-      "rating": "中性",
-      "chgText": "-3.80%",
-      "flowText": "--",
+      "flowText": "-64.2亿",
       "level": ""
     },
     {
@@ -734,46 +672,67 @@
       "level": ""
     },
     {
-      "name": "MLCC",
-      "rating": "中性",
-      "chgText": "-4.39%",
-      "flowText": "--",
-      "level": ""
+      "name": "算力/智算中心",
+      "rating": "偏弱",
+      "chgText": "-3.03%",
+      "flowText": "-50.9亿",
+      "level": "warning"
+    },
+    {
+      "name": "人形机器人",
+      "rating": "偏弱",
+      "chgText": "-3.23%",
+      "flowText": "-66.4亿",
+      "level": "warning"
+    },
+    {
+      "name": "服务器",
+      "rating": "偏弱",
+      "chgText": "-3.80%",
+      "flowText": "-67.1亿",
+      "level": "warning"
     },
     {
       "name": "电子布/玻纤",
-      "rating": "中性",
+      "rating": "偏弱",
       "chgText": "-4.85%",
-      "flowText": "--",
-      "level": ""
+      "flowText": "-6.7亿",
+      "level": "warning"
+    },
+    {
+      "name": "MLCC",
+      "rating": "弱",
+      "chgText": "-4.39%",
+      "flowText": "-16.7亿",
+      "level": "warning"
     },
     {
       "name": "液冷",
-      "rating": "中性",
+      "rating": "弱",
       "chgText": "-5.51%",
-      "flowText": "--",
-      "level": ""
+      "flowText": "-67.1亿",
+      "level": "warning"
     },
     {
       "name": "光纤光缆",
-      "rating": "中性",
+      "rating": "弱",
       "chgText": "-6.51%",
-      "flowText": "--",
-      "level": ""
+      "flowText": "-56.6亿",
+      "level": "warning"
     },
     {
       "name": "CPO/光模块",
-      "rating": "中性",
+      "rating": "弱",
       "chgText": "-7.37%",
-      "flowText": "--",
-      "level": ""
+      "flowText": "-90.3亿",
+      "level": "warning"
     },
     {
       "name": "PCB",
-      "rating": "中性",
+      "rating": "弱",
       "chgText": "-8.43%",
-      "flowText": "--",
-      "level": ""
+      "flowText": "-95.6亿",
+      "level": "warning"
     }
   ],
   "stocks": [
@@ -880,7 +839,6 @@
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
-    "工业和信息化部",
     "快科技",
     "新浪财经7x24",
     "钛媒体"
