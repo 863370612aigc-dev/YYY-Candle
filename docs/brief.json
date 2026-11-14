@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-14",
-  "generatedAt": "2026-11-14T07:10:27+08:00",
+  "date": "2026-11-15",
+  "generatedAt": "2026-11-15T07:10:26+08:00",
   "title": "AI产业链盘前情报",
   "headline": "隔夜美股科技集体回调（纳指-0.91%、费半-3.43%）；A股AI链上一交易日偏冷（AI50均值-4.21%）；资金面主力资金连续 2 日净流出，最新一日-600.2亿，较前一日扩大；今日盘前重点跟踪人形机器人、AI芯片、算力/智算中心方向的消息催化。",
   "sections": [
@@ -25,22 +25,22 @@
         },
         {
           "tag": "作战地图",
-          "text": "综合评级偏强：AI芯片、算力/智算中心（行情×资金×消息三维交叉，详见下方地图）。",
+          "text": "综合评级偏强：算力/智算中心；偏弱回避：先进封装、MLCC、电子布/玻纤（行情×资金×消息三维交叉，详见下方地图）。",
           "level": ""
         },
         {
           "tag": "政策风向",
-          "text": "国家发展改革委：国家发展改革委举行奋进“十五五”系列新闻发布会 介绍筑牢安全底座有关情况（共 2 条政策类线索，详见第5节）。",
+          "text": "工业和信息化部：大力发展信息技术产业增强先进制造业发展动力推进会在杭州召开（共 1 条政策类线索，详见第5节）。",
           "level": ""
         },
         {
           "tag": "产业焦点",
-          "text": "英伟达等美股半导体集体大跌！苹果逆势上涨：5.23万亿美元市值刷新…；中国AI模型被发现英伟达Blackwell芯片“指纹” 研究推算部…（国内要闻共 15 条，详见第6节）。",
+          "text": "黄仁勋离职影响有多大 马斯克警告：英伟达恐失去关键交易；Intel与NVIDIA继续合作开发超级芯片：耐心等双方官宣（国内要闻共 20 条，详见第6节）。",
           "level": ""
         },
         {
           "tag": "海外风向",
-          "text": "正在展开的黄仁勋丑闻：时间表；被禁止出口的 Nvidia 芯片是中国最强大的人工智能模型的背后—…（海外要闻共 9 条，详见第7节）。",
+          "text": "埃隆·马斯克 (Elon Musk) 和其他科技高管签署请愿书，呼…；亚洲各国政府对英伟达首席执行官黄仁勋的退出做出反应（海外要闻共 5 条，详见第7节）。",
           "level": ""
         },
         {
@@ -86,7 +86,7 @@
         },
         {
           "tag": "超微电脑",
-          "text": "-0.46%（收 26.86） · AI服务器",
+          "text": "-0.44%（收 26.87） · AI服务器",
           "level": "warning"
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,335.1（-0.09%） · 韩元走强，利于外资流入",
+          "text": "1,336.2（+0.18%） · 韩元走弱，外资流入承压",
           "level": ""
         }
       ]
@@ -187,39 +187,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "每日经济证券",
-          "text": "即使英伟达下跌，“Samjeonix”仍会上涨……“关键是人工智能投资是否会继续”",
-          "url": "https://www.mk.co.kr/news/stock/12207941",
-          "level": ""
-        },
-        {
-          "tag": "亚洲经济证券",
-          "text": "SFC扭转生物过剩，开始量产半导体材料...中长期增长战略公布",
-          "url": "https://view.asiae.co.kr/article/2026111312070084161",
-          "level": ""
-        },
-        {
-          "tag": "亚洲经济证券",
-          "text": "Intops “今年第三季度我们的业绩得到了调整……但我们正在寻求新业务的反弹。”",
-          "url": "https://view.asiae.co.kr/article/2026111315062816544",
-          "level": ""
-        },
-        {
           "tag": "电子新闻",
-          "text": "日本政府正在关注英伟达的情况……担心“物理人工智能”的影响",
-          "url": "https://www.etnews.com/20261113000155",
+          "text": "路透社：“价值超过 4.6 万亿韩元的中国人工智能项目依赖 NVIDIA”",
+          "url": "https://www.etnews.com/20261114000015",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "“黄仁勋丑闻”令股市承压……关注英伟达业绩和 Antropic 上市",
+          "url": "https://www.yna.co.kr/view/AKR20261113177200008",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "半导体很热，但消费却冷淡……韩国央行确定的“涓滴”限制因素",
+          "url": "https://www.yna.co.kr/view/AKR20261114030200002",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "韩国加快《数字资产框架法》立法...正式开始向企业和机构投资者开放市场 [MBloc 信函]",
-          "url": "https://www.mk.co.kr/news/stock/12208192",
+          "text": "“黄仁勋丑闻”中，西学蚂蚁以1000亿韩元“买入”的股票是",
+          "url": "https://www.mk.co.kr/news/stock/12208780",
           "level": ""
         },
         {
-          "tag": "每日经济",
-          "text": "So-young Lee“半导体主要公司与中国之间10倍的营业利润差距......需要解决”",
-          "url": "https://www.mk.co.kr/news/business/12208033",
+          "tag": "每日经济证券",
+          "text": "人工智能不会停止……对冲基金恐慌创造的机会",
+          "url": "https://www.mk.co.kr/news/stock/12208238",
+          "level": ""
+        },
+        {
+          "tag": "亚洲经济证券",
+          "text": "“我以前见过它，它是朝上的，对吧？我以很高的售价买下了它”……Seohak Ant，4000亿韩元收购Nvidia",
+          "url": "https://view.asiae.co.kr/article/2026111417365591912",
           "level": ""
         }
       ]
@@ -382,22 +382,22 @@
         },
         {
           "tag": "板块流出",
-          "text": "其他金属新材料 -0.9亿（-3.35%）",
+          "text": "电子 -235.1亿（-3.52%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "水务及水治理 -0.9亿（-1.38%）",
+          "text": "元件 -104.2亿（-6.31%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "汽车综合服务 -0.9亿（-2.62%）",
+          "text": "通信设备 -100.0亿（-3.25%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "培训教育 -0.9亿（-1.11%）",
+          "text": "通信 -95.5亿（-2.44%）",
           "level": "warning"
         },
         {
@@ -447,12 +447,12 @@
         },
         {
           "tag": "板块主线",
-          "text": "增量资金集中于：影视院线(+13.9亿)、银行(+12.3亿)、银行Ⅱ(+12.3亿)；流出集中于：其他金属新材料(-0.9亿)、水务及水治理(-0.9亿)、汽车综合服务(-0.9亿)。其中 影视院线、银行、银行Ⅱ 今日与5日累计同向流入，主线持续性较好。",
+          "text": "增量资金集中于：影视院线(+13.9亿)、银行(+12.3亿)、银行Ⅱ(+12.3亿)；流出集中于：电子(-235.1亿)、元件(-104.2亿)、通信设备(-100.0亿)。其中 影视院线、银行、银行Ⅱ 今日与5日累计同向流入，主线持续性较好。",
           "level": ""
         },
         {
           "tag": "关注链条信号",
-          "text": "回调中获资金承接：AI芯片。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
+          "text": "今日流出但5日累计仍为净流入（中线主线未破坏）：先进封装。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         },
         {
@@ -467,15 +467,9 @@
       "title": "政策风向",
       "items": [
         {
-          "tag": "国家发展改革委",
-          "text": "国家发展改革委举行奋进“十五五”系列新闻发布会 介绍筑牢安全底座有关情况",
-          "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261106_1408664.html",
-          "level": ""
-        },
-        {
-          "tag": "国家发展改革委",
-          "text": "关于印发《“十五五”新型储能实施方案》的通知",
-          "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202611/t20261113_1408811.html",
+          "tag": "工业和信息化部",
+          "text": "大力发展信息技术产业增强先进制造业发展动力推进会在杭州召开",
+          "url": "http://www.miit.gov.cn/xwfb/bldhd/art/2026/art_aaa217e631b34106923ca804be699d20.html",
           "level": ""
         }
       ]
@@ -486,62 +480,62 @@
       "items": [
         {
           "tag": "快科技",
-          "text": "英伟达等美股半导体集体大跌！苹果逆势上涨：5.23万亿美元市值刷新最高记录",
-          "url": "https://news.mydrivers.com/1/1165/1165728.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "中国AI模型被发现英伟达Blackwell芯片“指纹” 研究推算部分训练集群规模达3000至4500颗",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1586310.htm",
-          "level": ""
-        },
-        {
-          "tag": "Solidot",
-          "text": "台积电内部员工数据泄露",
-          "url": "https://www.solidot.org/story?sid=85881",
+          "text": "黄仁勋离职影响有多大 马斯克警告：英伟达恐失去关键交易",
+          "url": "https://news.mydrivers.com/1/1165/1165843.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "PC玩家大喜 AMD有望公开卖Xbox主机芯片：超大核显APU普及",
-          "url": "https://news.mydrivers.com/1/1165/1165715.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "传与黄仁勋关系密切人士涉足中国AI产业链 报告称其关联企业曾接触受限英伟达芯片",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1586312.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "寻找“下一个英伟达”：台积电拟设立 5 亿美元创投基金",
-          "url": "https://www.ithome.com/1/026/953.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "韩企雄心勃勃规划吉瓦级数据中心，但目前仅有兆瓦级规模设施落地",
-          "url": "https://www.ithome.com/1/026/951.htm",
+          "text": "Intel与NVIDIA继续合作开发超级芯片：耐心等双方官宣",
+          "url": "https://news.mydrivers.com/1/1165/1165827.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "480GB显存 Intel最畅销显卡Crescent Island订单超20亿美元：但PC玩家别急",
-          "url": "https://news.mydrivers.com/1/1165/1165724.htm",
+          "text": "英伟达GPU市占率若跌至38% 未来5年增长恐腰斩至25%",
+          "url": "https://news.mydrivers.com/1/1165/1165824.htm",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "Anthropic想给算力债“找下家”",
-          "url": "https://www.tmtpost.com/8203967.html",
+          "text": "价值判断：跌停板的投资机会和风险提示（11月13日）｜上市公司观察",
+          "url": "https://www.tmtpost.com/8205442.html",
           "level": ""
         },
         {
-          "tag": "cnBeta",
-          "text": "OpenAI撤销独立机器人研究团队 人员并入核心研究与应用部门",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1586318.htm",
+          "tag": "IT之家",
+          "text": "马斯克再度力挺黄仁勋：没有他，英伟达将失去部分关键合作",
+          "url": "https://www.ithome.com/1/027/247.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "金灿荣：大陆一旦有了先进设备 台积电就没几年好日子了！",
+          "url": "https://news.mydrivers.com/1/1165/1165822.htm",
+          "level": ""
+        },
+        {
+          "tag": "Solidot",
+          "text": "微软云服务宕机持续逾 24 小时",
+          "url": "https://www.solidot.org/story?sid=85886",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "微软大规模宕机后，开源办公套件 LibreOffice 单日收到超 1000 笔捐款创历史新高",
+          "url": "https://www.ithome.com/1/027/225.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "前 Anthropic 研究员考克森：当今若要重新训练 Mythos，只需初始的一小部分算力",
+          "url": "https://www.ithome.com/1/027/221.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "苏姿丰仅持股0.26%且无超级投票权！揭秘AMD换帅决定权到底在谁手里",
+          "url": "https://news.mydrivers.com/1/1165/1165833.htm",
           "level": ""
         }
       ]
@@ -552,50 +546,32 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "正在展开的黄仁勋丑闻：时间表",
-          "url": "https://techcrunch.com/2026/11/13/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
+          "text": "埃隆·马斯克 (Elon Musk) 和其他科技高管签署请愿书，呼吁 Nvidia 恢复黄仁勋 (Jensen Huang) 的职位",
+          "url": "https://techcrunch.com/2026/11/14/elon-musk-other-tech-execs-sign-petition-calling-on-nvidia-to-reinstate-jensen-huang/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "被禁止出口的 Nvidia 芯片是中国最强大的人工智能模型的背后——呃，詹森！",
-          "url": "https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-jensen/",
+          "text": "亚洲各国政府对英伟达首席执行官黄仁勋的退出做出反应",
+          "url": "https://techcrunch.com/2026/11/14/asian-governments-react-to-nvidia-ceo-jensen-huangs-exit/",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "黄仁勋与富有远见的表演家创始人CEO的衰落",
+          "url": "https://www.theverge.com/tech/1033781/nvidia-jensen-huang-last-visionary-showman-founder-ceo",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "解雇萨姆·奥尔特曼 (Sam Altman) 的 OpenAI 董事会成员表示，我们仍然不能信任人工智能首席执行官",
+          "url": "https://www.theverge.com/podcast/1032907/helen-toner-openai-cset-ai-safety-policy-interview",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "以色列风险投资公司在英伟达的动荡中看到了挑战者的机会",
-          "url": "https://techcrunch.com/2026/11/13/israels-vcs-see-opportunity-for-challengers-in-nvidias-turmoil/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "黄仁勋传奇真正的利害关系是什么",
-          "url": "https://www.theverge.com/podcast/1032866/jensen-huang-nvidia-china-trump-vergecast",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "风险投资家和创始人表示，黄仁勋的离职导致人工智能初创公司资金出现巨大缺口",
-          "url": "https://techcrunch.com/2026/11/13/jensen-huangs-departure-blasts-big-hole-in-ai-startup-funding-vcs-and-founders-say/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "来说说黄仁勋的诸多事情吧！",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1032339/lets-talk-about-the-nvidia-shitshow",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "ChatGPT 钱包可让 OpenAI 的 Dots 代理为您进行购买",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1033425/openai-chatgpt-wallet",
-          "level": ""
-        },
-        {
-          "tag": "OpenAI News",
-          "text": "ChatGPT 钱包简介",
-          "url": "https://openai.com/index/introducing-chatgpt-wallet",
+          "text": "人工智能墓地：未成功的项目和初创公司的清单",
+          "url": "https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
           "level": ""
         }
       ]
@@ -606,77 +582,67 @@
       "items": [
         {
           "tag": "政策催化",
-          "text": "国家发展改革委举行奋进“十五五”系列新闻发布会 介绍筑牢安全底座有关情况",
-          "level": ""
-        },
-        {
-          "tag": "政策催化",
-          "text": "关于印发《“十五五”新型储能实施方案》的通知",
+          "text": "大力发展信息技术产业增强先进制造业发展动力推进会在杭州召开",
           "level": ""
         },
         {
           "tag": "风险催化",
-          "text": "中国AI模型被发现英伟达Blackwell芯片“指纹” 研究推算部分训练集群规模达3000至4500颗",
+          "text": "价值判断：跌停板的投资机会和风险提示（11月13日）｜上市公司观察",
           "level": "warning"
         },
         {
           "tag": "风险催化",
-          "text": "台积电内部员工数据泄露",
+          "text": "前 Anthropic 研究员考克森：当今若要重新训练 Mythos，只需初始的一小部分算力",
           "level": "warning"
         },
         {
           "tag": "风险催化",
-          "text": "传与黄仁勋关系密切人士涉足中国AI产业链 报告称其关联企业曾接触受限英伟达芯片",
+          "text": "​新加坡澄清未调查黄乐涉间谍案 但曾调查她在Megaspeed相关案件中的角色",
           "level": "warning"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "寻找“下一个英伟达”：台积电拟设立 5 亿美元创投基金",
+          "text": "黄仁勋离职影响有多大 马斯克警告：英伟达恐失去关键交易",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "韩企雄心勃勃规划吉瓦级数据中心，但目前仅有兆瓦级规模设施落地",
+          "text": "英伟达GPU市占率若跌至38% 未来5年增长恐腰斩至25%",
           "level": ""
         },
         {
           "tag": "订单/业绩催化",
-          "text": "480GB显存 Intel最畅销显卡Crescent Island订单超20亿美元：但PC玩家别急",
-          "level": ""
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "亚马逊秘密构想曝光：欲打造“世界商品图谱”，包揽全网商品数据",
+          "text": "马斯克再度力挺黄仁勋：没有他，英伟达将失去部分关键合作",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "PC玩家大喜 AMD有望公开卖Xbox主机芯片：超大核显APU普及",
+          "text": "Intel与NVIDIA继续合作开发超级芯片：耐心等双方官宣",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "OpenAI撤销独立机器人研究团队 人员并入核心研究与应用部门",
+          "text": "苏姿丰仅持股0.26%且无超级投票权！揭秘AMD换帅决定权到底在谁手里",
           "level": ""
         },
         {
           "tag": "技术/产品催化",
-          "text": "英伟达董事会澄清：尚未选定 CEO 招聘猎头，也未正式接触候选人",
+          "text": "“黑苹果”有望卷土重来，新项目探索将 macOS 搬上骁龙和 x86 架构电脑",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "英伟达等美股半导体集体大跌！苹果逆势上涨：5.23万亿美元市值刷新最高记录",
+          "text": "早报｜英伟达员工请愿黄仁勋回归/余承东重申华为与赛力斯分工/Microsoft 365故障延续至48小时",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "正在展开的黄仁勋丑闻：时间表",
+          "text": "埃隆·马斯克 (Elon Musk) 和其他科技高管签署请愿书，呼吁 Nvidia 恢复黄仁勋 (Jensen Huang) 的职位",
           "level": ""
         },
         {
           "tag": "海外映射",
-          "text": "微软大规模宕机持续数小时！OpenAI和Anthropic遭波及 日本、新加坡受影响",
+          "text": "亚洲各国政府对英伟达首席执行官黄仁勋的退出做出反应",
           "level": ""
         }
       ]
@@ -710,18 +676,18 @@
   ],
   "sectors": [
     {
-      "name": "AI芯片",
-      "rating": "强",
-      "chgText": "+1.13%",
-      "flowText": "+10.4亿",
-      "level": "good"
-    },
-    {
       "name": "算力/智算中心",
       "rating": "偏强",
       "chgText": "+1.79%",
       "flowText": "--",
       "level": "good"
+    },
+    {
+      "name": "AI芯片",
+      "rating": "中性",
+      "chgText": "+1.13%",
+      "flowText": "-0.4亿",
+      "level": ""
     },
     {
       "name": "人形机器人",
@@ -745,6 +711,13 @@
       "level": ""
     },
     {
+      "name": "PCB",
+      "rating": "中性",
+      "chgText": "-9.81%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
       "name": "大模型/AI应用",
       "rating": "中性",
       "chgText": "-0.85%",
@@ -755,13 +728,6 @@
       "name": "服务器",
       "rating": "中性",
       "chgText": "-2.35%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "先进封装",
-      "rating": "中性",
-      "chgText": "-3.04%",
       "flowText": "--",
       "level": ""
     },
@@ -780,25 +746,25 @@
       "level": ""
     },
     {
+      "name": "先进封装",
+      "rating": "偏弱",
+      "chgText": "-3.04%",
+      "flowText": "-8.5亿",
+      "level": "warning"
+    },
+    {
       "name": "MLCC",
-      "rating": "中性",
+      "rating": "弱",
       "chgText": "-6.57%",
-      "flowText": "--",
-      "level": ""
+      "flowText": "-13.8亿",
+      "level": "warning"
     },
     {
       "name": "电子布/玻纤",
-      "rating": "中性",
+      "rating": "弱",
       "chgText": "-7.62%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "PCB",
-      "rating": "中性",
-      "chgText": "-9.81%",
-      "flowText": "--",
-      "level": ""
+      "flowText": "-12.3亿",
+      "level": "warning"
     }
   ],
   "stocks": [
@@ -871,13 +837,13 @@
   ],
   "sources": [
     "IT之家",
-    "OpenAI News",
     "Solidot",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
-    "国家发展改革委",
+    "工业和信息化部",
     "快科技",
+    "爱范儿",
     "钛媒体"
   ]
 }
