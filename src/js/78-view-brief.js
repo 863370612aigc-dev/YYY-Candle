@@ -54,9 +54,23 @@ function briefItem(it) {
   const text = String(it.text || it.title);
   const tag = it.tag ? `<span class="bi-tag">${esc(String(it.tag))}</span>` : '';
   const href = safeUrl(it.url);
+  const articleLink = (url, label, css = '') =>
+    `<a class="${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
   const body = href
-    ? `<a class="bi-text" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+    ? articleLink(href, text, 'bi-text')
     : `<span class="bi-text">${esc(text)}</span>`;
+  const seen = new Set([href]);
+  const otherLinks = [];
+  for (const article of Array.isArray(it.related_sources) ? it.related_sources : []) {
+    const url = safeUrl(article?.url);
+    if (!url || seen.has(url) || !article?.source) continue;
+    seen.add(url);
+    otherLinks.push(articleLink(url, String(article.source)));
+  }
+  if (otherLinks.length) {
+    const primary = it.source ? esc(String(it.source)) + ' · ' : '';
+    return `<li class="bi bi-${esc(it.level || 'plain')}">${tag}<div>${body}<div class="muted">报道来源 · ${primary}${otherLinks.join(' · ')}</div></div></li>`;
+  }
   return `<li class="bi bi-${esc(it.level || 'plain')}">${tag}${body}</li>`;
 }
 

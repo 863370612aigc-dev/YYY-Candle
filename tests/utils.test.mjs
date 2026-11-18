@@ -147,6 +147,22 @@ test('briefItem：正常外链照常可点', () => {
   assert.match(html, /rel="noopener noreferrer"/);
 });
 
+test('同一事件占一行，两家媒体各有原文链接', () => {
+  const app = loadApp(['00-config.js', '10-i18n.js', '20-store.js', '45-utils.js', '78-view-brief.js']);
+  const main = 'https://www.ithome.com/1/028/545.htm';
+  const other = 'https://news.mydrivers.com/1/1166/1166538.htm';
+  const html = app.briefItem({
+    text: '英伟达董事会设立国家安全与出口管制监督委员会', source: 'IT之家', url: main,
+    related_sources: [{source: '快科技', url: other}, {source: '重复链接', url: main},
+                      {source: '无效地址', url: '/relative'}],
+  });
+  assert.equal((html.match(/<li /g) || []).length, 1);
+  assert.equal((html.match(/<a /g) || []).length, 2);
+  for (const link of [main, other]) assert.ok(html.includes(link));
+  for (const source of ['快科技', 'IT之家']) assert.ok(html.includes(source));
+  assert.ok(!html.includes('重复链接') && !html.includes('无效地址'));
+});
+
 /**
  * 源码护栏：拼进 href 的地址必须走白名单。
  *
