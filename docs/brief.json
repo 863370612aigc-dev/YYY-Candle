@@ -1,29 +1,29 @@
 {
-  "date": "2026-11-22",
-  "generatedAt": "2026-11-22T05:55:24+08:00",
+  "date": "2026-11-23",
+  "generatedAt": "2026-11-23T05:55:21+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体回调（纳指-5.28%、费半-10.73%）；A股AI链上一交易日偏冷（AI50均值-5.09%）；资金面主力资金连续 7 日净流出，最新一日-520.9亿，较前一日扩大；今日盘前重点跟踪算力/智算中心、存储、AI芯片方向的消息催化。",
+  "headline": "隔夜美股科技集体回调（纳指-5.28%、费半-10.73%）；A股AI链上一交易日偏冷（AI50均值-5.09%）；资金面主力资金连续 7 日净流出，最新一日-520.9亿，较前一日扩大；今日盘前重点跟踪算力/智算中心、人形机器人、AI芯片方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
       "title": "盘前要闻",
       "items": [
         {
-          "tag": "快科技 · 2026-11-22 03:24 北京时间",
-          "text": "ASML总裁急了：切断光刻机售后也没用 中国工厂依然能造芯 — 快科技11月21日消息， 针对西方不断收紧光刻机售后维护限制的举措，ASML总裁兼CEO克里斯托夫·富凯近日公开表达了反对意见。他直言，切断技术维护服务不仅无法阻止中国工厂制造芯片，反而会让ASML彻底失去对已售设备的…",
-          "url": "https://news.mydrivers.com/1/1167/1167560.htm",
+          "tag": "IT之家 · 2026-11-22 22:00 北京时间",
+          "text": "签约后也能涨价：消息称 AI 服务器厂商交付前提价，涨幅最高达 45% — IT之家 11 月 22 日消息，据金融时报报道，随着人工智能基础设施成本飙升并向下游客户传导，销售数据中心设备的科技公司正在与买家签署合同数月后，大幅上调搭载英伟达芯片的人工智能服务器价格。 包括戴尔、慧与科技（HP…",
+          "url": "https://www.ithome.com/1/030/713.htm",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI · 2026-11-22 05:07 北京时间",
-          "text": "两个 Nvidia 的故事 — 我们看到了英伟达两种截然不同的景象——该公司最新的盈利报告与大声呼吁黄仁勋回归的科技高管。",
-          "url": "https://techcrunch.com/2026/11/21/a-tale-of-two-nvidias/",
+          "tag": "TechCrunch AI · 2026-11-23 05:14 北京时间",
+          "text": "OpenAI首席科学家对如何限制AI发展有思考 — 要确定人工智能开发的速度限制，您需要就如何衡量速度达成一致。",
+          "url": "https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/",
           "level": ""
         },
         {
-          "tag": "cnBeta · 2026-11-22 00:58 北京时间",
-          "text": "台积电收紧对大陆代工业务 16nm以下先进芯片订单被叫停 — 伴随美国商务部11月19日生效的出口管制新规，台积电正式收紧对中国大陆芯片设计公司的代工限制，部分此前已经获批的先进制程订单被暂停，国产高性能AI芯片的海外代工通道进一步收窄。 阅读全文",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1587418.htm",
+          "tag": "cnBeta · 2026-11-23 02:31 北京时间",
+          "text": "马斯克称存储芯片涨价使特斯拉AI4车载电脑成本翻倍 — 特斯拉首席执行官埃隆·马斯克近日表示，受全球DRAM内存和NAND闪存价格上涨影响，特斯拉AI4车载计算机的物料成本已经翻倍。他在X平台上回应有关特斯拉最新版完全自动驾驶（FSD）监督版v15.0.1计算需求的讨论时称…",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1587502.htm",
           "level": ""
         }
       ]
@@ -155,7 +155,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,334.8（+0.33%） · 韩元走弱，外资流入承压",
+          "text": "1,346.0（+0.84%） · 韩元走弱，外资流入承压",
           "level": ""
         }
       ]
@@ -165,39 +165,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "电子新闻",
-          "text": "9000→4900崩盘，接下来……KOSPI，有底吗？有什么转折吗？",
-          "url": "https://www.etnews.com/20261121000019",
-          "level": ""
-        },
-        {
-          "tag": "韩联社产业",
-          "text": "Samchonix，第三季度派息率上升...较上半年增长21倍",
-          "url": "https://www.yna.co.kr/view/AKR20261120152600003",
+          "tag": "每日经济证券",
+          "text": "“里面已经是黑色的了，但这又是一个黑色星期一吗？”……周末美股抛售导致“惩罚”",
+          "url": "https://www.mk.co.kr/news/stock/12215714",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "“Antropic上市了，我的股票也会上涨吗？”……看看受益者",
-          "url": "https://www.mk.co.kr/news/stock/12215326",
+          "text": "KOSPI也因美股抛售而“惩罚”……“我害怕周一”",
+          "url": "https://www.mk.co.kr/news/stock/12215685",
           "level": ""
         },
         {
           "tag": "亚洲经济证券",
-          "text": "Samjeon Nix 离开，Samgi Elec 来？...我看了“王位更迭”场景 [最后的钱]",
-          "url": "https://view.asiae.co.kr/article/2026111916125816241",
+          "text": "【本周IPO】11月第四周需求预测及认购时间表",
+          "url": "https://view.asiae.co.kr/article/2026112117171448904",
           "level": ""
         },
         {
-          "tag": "每日经济证券",
-          "text": "英伟达业绩好势不可挡……科技股抛售纳斯达克暴跌5.3%",
-          "url": "https://www.mk.co.kr/news/stock/12215112",
+          "tag": "韩联社产业",
+          "text": "即使股价大幅下跌，半导体仍然是退休基金的首选……ETF净买入仍在继续",
+          "url": "https://www.yna.co.kr/view/AKR20261122010200002",
           "level": ""
         },
         {
-          "tag": "电子新闻",
-          "text": "难道就因为AI作弊没有发生就结束了吗？……“高考中心的Wi-Fi和蓝牙会记住你做过的事。”",
-          "url": "https://www.etnews.com/20261121000039",
+          "tag": "亚洲经济证券",
+          "text": "“Samjeonix，明年再次微笑”......蚂蚁被穆迪的前景“吸引”",
+          "url": "https://view.asiae.co.kr/article/2026112209365192529",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "“我还以为只有韩国是半导体大奖”……中国出口也猛增108%",
+          "url": "https://www.mk.co.kr/news/economy/12215487",
           "level": ""
         }
       ]
@@ -360,22 +360,22 @@
         },
         {
           "tag": "板块流出",
-          "text": "锂 -4.1亿（-4.47%）",
+          "text": "医药商业 -1.3亿（-3.38%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "锂电池 -4.0亿（-4.65%）",
+          "text": "轨交设备Ⅲ -1.3亿（-4.25%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "广告营销 -4.0亿（-4.59%）",
+          "text": "轨交设备Ⅱ -1.3亿（-4.25%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "体外诊断 -4.0亿（-4.68%）",
+          "text": "氯碱 -1.3亿（-3.56%）",
           "level": "warning"
         },
         {
@@ -425,7 +425,7 @@
         },
         {
           "tag": "板块主线",
-          "text": "增量资金集中于：印制电路板(+20.4亿)、元件(+18.7亿)、制冷空调设备(+7.1亿)；流出集中于：锂(-4.1亿)、锂电池(-4.0亿)、广告营销(-4.0亿)。其中 制冷空调设备、其他农产品加工 今日与5日累计同向流入，主线持续性较好。",
+          "text": "增量资金集中于：印制电路板(+20.4亿)、元件(+18.7亿)、制冷空调设备(+7.1亿)；流出集中于：医药商业(-1.3亿)、轨交设备Ⅲ(-1.3亿)、轨交设备Ⅱ(-1.3亿)。其中 制冷空调设备、其他农产品加工 今日与5日累计同向流入，主线持续性较好。",
           "level": ""
         },
         {
@@ -446,62 +446,62 @@
       "items": [
         {
           "tag": "IT之家",
-          "text": "曝三星未来三年大部分存储芯片产能已被锁定，有客户希望供货保障至 2031 年",
-          "url": "https://www.ithome.com/1/030/475.htm",
+          "text": "签约后也能涨价：消息称 AI 服务器厂商交付前提价，涨幅最高达 45%",
+          "url": "https://www.ithome.com/1/030/713.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "郭明錤：谷歌削减 2027 年博通设计的 TPU 8i 系列出货量约 100 万颗",
+          "url": "https://www.ithome.com/1/030/698.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "马斯克称存储芯片涨价使特斯拉AI4车载电脑成本翻倍",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1587502.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "Oracle：已确保履行与 OpenAI 合同全部所需资金",
+          "url": "https://www.ithome.com/1/030/715.htm",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "【数智周报】 Anthropic敲响纳斯达克开市钟，创史上最大规模IPO纪录；美国限制远程获取AI算力，海外数据中心出租算力须许可；DeepSeek第二轮融资落地",
-          "url": "https://www.tmtpost.com/8213535.html",
+          "text": "将靶材卖进台积电，江丰电子布局A+H，第二增长曲线成色待考",
+          "url": "https://www.tmtpost.com/8213764.html",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "ASML总裁急了：切断光刻机售后也没用 中国工厂依然能造芯",
-          "url": "https://news.mydrivers.com/1/1167/1167560.htm",
+          "text": "SMT多线程回归、14A工艺硬刚A14：Intel称将追赶并超越AMD",
+          "url": "https://news.mydrivers.com/1/1167/1167661.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "台积电收紧对大陆代工业务 16nm以下先进芯片订单被叫停",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1587418.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "英伟达才说H200芯片不卖中国 美财长突喊：不用再限",
-          "url": "https://news.mydrivers.com/1/1167/1167569.htm",
+          "text": "高通汽车芯片业务加速扩张 预计2027年有望登顶全球汽车半导体市场",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1587506.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "群联展示内置NPU与64GB内存的智能SSD方案 可直接运行AI模型",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1587420.htm",
+          "text": "微软实现多台Windows PC通过USB4或Thunderbolt连接协同工作",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1587498.htm",
           "level": ""
         },
         {
-          "tag": "IT之家",
-          "text": "韩国总统李在明：速度在 AI 竞赛中至关重要",
-          "url": "https://www.ithome.com/1/030/506.htm",
+          "tag": "钛媒体",
+          "text": "拆解大厂财报：谁最舍得为AI花钱？",
+          "url": "https://www.tmtpost.com/8212870.html",
           "level": ""
         },
         {
-          "tag": "cnBeta",
-          "text": "英伟达发布显卡热修复驱动 修复SSD过度写入问题",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1587396.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "AI造芯真能成 一年的活5个月干完：AMD已经拿去送厂流片",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1587388.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "天钡 G-FLIP 带屏迷你主机新增 AMD R7 H 255 + 24G + 1T 版本，4599 元",
-          "url": "https://www.ithome.com/1/030/465.htm",
+          "tag": "Solidot",
+          "text": "Anthropic 到 2028 年使用的电力 98% 来自化石燃料",
+          "url": "https://www.solidot.org/story?sid=85959",
           "level": ""
         }
       ]
@@ -512,32 +512,20 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "两个 Nvidia 的故事",
-          "url": "https://techcrunch.com/2026/11/21/a-tale-of-two-nvidias/",
+          "text": "OpenAI首席科学家对如何限制AI发展有思考",
+          "url": "https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/",
+          "level": ""
+        },
+        {
+          "tag": "OpenAI News",
+          "text": "困惑与智慧",
+          "url": "https://openai.com/index/perplexity-and-intelligence",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "Anthropic 能否将安全放在第一位？",
-          "url": "https://www.theverge.com/podcast/1038701/anthropic-ipo-ai-safety-openai-nvidia-structure",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "以下是可以存在于您的短信中的顶级人工智能代理",
-          "url": "https://techcrunch.com/2026/11/21/all-the-ai-agents-that-can-live-in-your-text-messages/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "Signal 限制移动屏幕截图，因为它面临人工智能监控的“生存威胁”",
-          "url": "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "向这家微剧初创公司出售人工智能版本的脸会是好莱坞的未来吗？",
-          "url": "https://techcrunch.com/2026/11/21/is-selling-an-ai-version-of-your-face-to-this-microdrama-startup-the-future-of-hollywood/",
+          "text": "振动编码革命即将席卷所有电子设备",
+          "url": "https://www.theverge.com/column/1039139/vibe-coding-gadgets-tv-camera",
           "level": ""
         }
       ]
@@ -548,69 +536,81 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "ASML总裁急了：切断光刻机售后也没用 中国工厂依然能造芯",
+          "text": "郭明錤：谷歌削减 2027 年博通设计的 TPU 8i 系列出货量约 100 万颗",
           "level": "warning",
-          "url": "https://news.mydrivers.com/1/1167/1167560.htm"
+          "url": "https://www.ithome.com/1/030/698.htm"
         },
         {
           "tag": "风险催化",
-          "text": "台积电收紧对大陆代工业务 16nm以下先进芯片订单被叫停",
+          "text": "Anthropic 到 2028 年使用的电力 98% 来自化石燃料",
           "level": "warning",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1587418.htm"
+          "url": "https://www.solidot.org/story?sid=85959"
+        },
+        {
+          "tag": "风险催化",
+          "text": "价值判断：涨停板的投资机会和风险提示（11月20日）｜上市公司观察",
+          "level": "warning",
+          "url": "https://www.tmtpost.com/8214137.html"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "曝三星未来三年大部分存储芯片产能已被锁定，有客户希望供货保障至 2031 年",
+          "text": "签约后也能涨价：消息称 AI 服务器厂商交付前提价，涨幅最高达 45%",
           "level": "",
-          "url": "https://www.ithome.com/1/030/475.htm"
+          "url": "https://www.ithome.com/1/030/713.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "【数智周报】 Anthropic敲响纳斯达克开市钟，创史上最大规模IPO纪录；美国限制远程获取AI算力，海外数据中心出租算力须许可；DeepSeek第二轮融资落地",
+          "text": "Oracle：已确保履行与 OpenAI 合同全部所需资金",
           "level": "",
-          "url": "https://www.tmtpost.com/8213535.html"
+          "url": "https://www.ithome.com/1/030/715.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "英伟达才说H200芯片不卖中国 美财长突喊：不用再限",
+          "text": "将靶材卖进台积电，江丰电子布局A+H，第二增长曲线成色待考",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1167/1167569.htm"
+          "url": "https://www.tmtpost.com/8213764.html"
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "马斯克称存储芯片涨价使特斯拉AI4车载电脑成本翻倍",
+          "level": "",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1587502.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "群联展示内置NPU与64GB内存的智能SSD方案 可直接运行AI模型",
+          "text": "微软实现多台Windows PC通过USB4或Thunderbolt连接协同工作",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1587420.htm"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1587498.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "英伟达发布显卡热修复驱动 修复SSD过度写入问题",
+          "text": "大五座变六座！新款理想L7谍照曝光：将搭载自研芯片",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1587396.htm"
+          "url": "https://news.mydrivers.com/1/1167/1167653.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "AI造芯真能成 一年的活5个月干完：AMD已经拿去送厂流片",
+          "text": "开发者将微型 Transformer 模型塞进软盘，让 486 老电脑也能用上 AI",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1587388.htm"
+          "url": "https://www.ithome.com/1/030/699.htm"
         },
         {
           "tag": "海外映射",
-          "text": "天钡 G-FLIP 带屏迷你主机新增 AMD R7 H 255 + 24G + 1T 版本，4599 元",
+          "text": "为了给笔记本降温拼了！玩家搬来大型鼓风机：风力大到把电脑都吹起来",
           "level": "",
-          "url": "https://www.ithome.com/1/030/465.htm"
+          "url": "https://news.mydrivers.com/1/1167/1167654.htm"
         },
         {
           "tag": "海外映射",
-          "text": "两个 Nvidia 的故事",
+          "text": "OpenAI首席科学家对如何限制AI发展有思考",
           "level": "",
-          "url": "https://techcrunch.com/2026/11/21/a-tale-of-two-nvidias/"
+          "url": "https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/"
         },
         {
           "tag": "海外映射",
-          "text": "Anthropic 能否将安全放在第一位？",
+          "text": "困惑与智慧",
           "level": "",
-          "url": "https://www.theverge.com/podcast/1038701/anthropic-ipo-ai-safety-openai-nvidia-structure"
+          "url": "https://openai.com/index/perplexity-and-intelligence"
         }
       ]
     },
@@ -657,6 +657,13 @@
       "level": ""
     },
     {
+      "name": "服务器",
+      "rating": "中性",
+      "chgText": "-5.50%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
       "name": "存储",
       "rating": "中性",
       "chgText": "-6.77%",
@@ -692,16 +699,16 @@
       "level": ""
     },
     {
-      "name": "光纤光缆",
+      "name": "MLCC",
       "rating": "中性",
-      "chgText": "-5.42%",
+      "chgText": "-5.09%",
       "flowText": "--",
       "level": ""
     },
     {
-      "name": "服务器",
+      "name": "光纤光缆",
       "rating": "中性",
-      "chgText": "-5.50%",
+      "chgText": "-5.42%",
       "flowText": "--",
       "level": ""
     },
@@ -721,16 +728,9 @@
     },
     {
       "name": "电子布/玻纤",
-      "rating": "弱",
+      "rating": "偏弱",
       "chgText": "-4.16%",
       "flowText": "-0.6亿",
-      "level": "warning"
-    },
-    {
-      "name": "MLCC",
-      "rating": "弱",
-      "chgText": "-5.09%",
-      "flowText": "-1.7亿",
       "level": "warning"
     }
   ],
@@ -966,11 +966,14 @@
   ],
   "sources": [
     "IT之家",
+    "OpenAI News",
+    "Solidot",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
+    "中国证券报",
     "快科技",
-    "爱范儿",
+    "新浪财经7x24",
     "钛媒体"
   ]
 }
