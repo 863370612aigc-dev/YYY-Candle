@@ -1,29 +1,29 @@
 {
-  "date": "2026-11-28",
-  "generatedAt": "2026-11-28T05:56:30+08:00",
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T05:56:26+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+2.31%、费半+4.69%）；A股AI链上一交易日偏暖（AI50均值+12.26%）；资金面主力资金连续 2 日净流入，最新一日+1,076.7亿，较前一日扩大；今日盘前重点跟踪AI芯片、算力/智算中心、人形机器人方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+2.31%、费半+4.69%）；A股AI链上一交易日偏暖（AI50均值+12.26%）；资金面主力资金连续 2 日净流入，最新一日+1,076.7亿，较前一日扩大；今日盘前重点跟踪算力/智算中心、人形机器人、AI芯片方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
       "title": "盘前要闻",
       "items": [
         {
-          "tag": "cnBeta · 2026-11-28 00:18 北京时间",
-          "text": "华为预告其高带宽内存设计可超越三星、SK海力士与美光 但实际验证仍待时日 — 华为将在一场国际学术会议上发布有关其自研高带宽内存（HBM）芯片设计的白皮书。一些业内人士推测，该设计可能优于目前由三星、SK海力士和美光主导的现有产品。这场发布会定于2027年2月16日在旧金山举行的国际固态电路会议…",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1588246.htm",
+          "tag": "快科技 · 2026-11-29 05:32 北京时间",
+          "text": "英伟达B300被炒至2300万元！8颗GPU堪比上海一套房 — 快科技11月28日消息， 随着高端AI算力硬件供应进一步收紧，英伟达B300服务器在国内市场的报价大幅上涨。有直播账号甚至喊出2300万元的高价，堪比上海一套房产的价值。 据外媒报道，目前国内搭载8颗Blackwell…",
+          "url": "https://news.mydrivers.com/1/1169/1169341.htm",
           "level": ""
         },
         {
-          "tag": "The Verge AI · 2026-11-27 22:00 北京时间",
-          "text": "Android 的 DIY 小部件带有一点氛围编码的乐趣 — 除了处理我的日历之外，我还想让人工智能做一件事：告诉我我是否会错过公共汽车。我需要的是一个小部件。它需要告诉我我家附近公交车站的实时到达情况。在我的手机屏幕上点击打开正确的应用程序，然后 [...]",
-          "url": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
+          "tag": "钛媒体 · 2026-11-28 15:51 北京时间",
+          "text": "Nvidia 停止向四个东南亚国家运送人工智能服务器 — 在美国新的出口规则生效后，英伟达已命令合作伙伴停止向马来西亚、新加坡、泰国和印度尼西亚运送装有芯片的服务器。此举旨在阻止中国公司通过区域数据中心接触受限制的处理器。目前还不清楚冻结会持续多久。",
+          "url": "https://www.tmtpost.com/8221371.html",
           "level": ""
         },
         {
-          "tag": "IT之家 · 2026-11-27 22:37 北京时间",
-          "text": "Origin Code 预告 Vortex Evo DDR5 内存模组，EXPO ULL 认证 — IT之家 11 月 27 日消息，PC 内存模组品牌 Origin Code 今日宣布， 其第二代 Vortex DDR5 产品 Vortex Evo 即将开售 。 此次的首发配置为星陨黑配色的 24GB×2 套条，基…",
-          "url": "https://www.ithome.com/1/033/766.htm",
+          "tag": "cnBeta · 2026-11-29 03:42 北京时间",
+          "text": "机构预测DRAM价格或于2027年下半年企稳 2028年回落 — 围绕DRAM短缺还将持续多久，业界此前出现了多种判断。SK海力士预计供应紧张可能延续至2030年，美光首席执行官认为2027年和2028年的情况会更糟，戴尔首席执行官也作出了类似表态。不过，最新行业预测显示，这一时间表…",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1588366.htm",
           "level": ""
         }
       ]
@@ -155,7 +155,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,333.2（-0.73%） · 韩元走强，利于外资流入",
+          "text": "1,333.9（-0.72%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -165,39 +165,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "电子新闻",
-          "text": "政府检查卖空交易和余额......“没有特殊趋势”",
-          "url": "https://www.etnews.com/20261127000248",
+          "tag": "每日经济证券",
+          "text": "“仅外国人就卖出了224万亿韩元的KOSPI，减半了，但会上升吗？”...当局、增资基金赔率",
+          "url": "https://www.mk.co.kr/news/stock/12220735",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "半导体关税风险再度浮现……三星和SK明年的计算方法“迷雾重重”",
+          "url": "https://www.yna.co.kr/view/AKR20261128000200003",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "我们纳入了上涨5%的SK海力​​士，并抛弃了上涨4.7%的三星电子……超级高层人物，Samchunix，与交易完全相反【现在股票高层领导者】",
-          "url": "https://www.mk.co.kr/news/stock/12220218",
+          "text": "股市暴跌中“上涨”30%……Rainbow Robotics在科斯达克排名第二【本周牛市支柱】",
+          "url": "https://www.mk.co.kr/news/stock/12220750",
           "level": ""
         },
         {
-          "tag": "每日经济证券",
-          "text": "SK海力士短短一天成为采购第一...超高价，卖三星电子【现在库存高价】",
-          "url": "https://www.mk.co.kr/news/stock/12220025",
-          "level": ""
-        },
-        {
-          "tag": "每日经济",
-          "text": "产业研究院：“由于半导体的繁荣，企业税进一步降低，所以我们需要投资非半导体行业。”",
-          "url": "https://www.mk.co.kr/news/economy/12220080",
+          "tag": "亚洲经济证券",
+          "text": "【尾款】从AI监管到内需……对于中国科技股来说，明年一季度将是分水岭",
+          "url": "https://view.asiae.co.kr/article/2026112716081430602",
           "level": ""
         },
         {
           "tag": "朝鲜Biz证券",
-          "text": "由于扩张资金注入预期，KOSPI 上涨 4%，KOSDAQ 上涨 8%。",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/11/28/MIZWCNZSGRRDGYZXGNQTSOBZMQ/",
+          "text": "当每个人都对半导体感到绝望时，富人正在悄悄遏制什么",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/11/29/GUYTONJSHA3TEYJXHBTGCNZUMY/",
           "level": ""
         },
         {
-          "tag": "朝鲜Biz证券",
-          "text": "韩国综合指数收盘上涨 4.3%，外国人买入 1.1 万亿韩元...科斯达克指数飙升 8%",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/11/27/G43WIOBXGIZDIMJZHFRWGNBWHA/",
+          "tag": "韩联社产业",
+          "text": "Samchon Nix 步履蹒跚，中小型股表现良好...医疗保健/消费品回报率上升↑",
+          "url": "https://www.yna.co.kr/view/AKR20261128021300008",
           "level": ""
         }
       ]
@@ -330,7 +330,7 @@
         },
         {
           "tag": "两市成交",
-          "text": "2.00万亿 · 较前一日放量 51.8%，高于5日均值",
+          "text": "6.05万亿 · 较前一日放量 39.8%，高于5日均值",
           "level": ""
         },
         {
@@ -410,7 +410,7 @@
         },
         {
           "tag": "量能与方向",
-          "text": "两市成交 2.00万亿（较前日+51.8%），主力全日净流入 1,077亿，已连续 2 日净流入；量增价涨，资金承接积极。",
+          "text": "两市成交 6.05万亿（较前日+39.8%），主力全日净流入 1,077亿，已连续 2 日净流入；量增价涨，资金承接积极。",
           "level": ""
         },
         {
@@ -440,63 +440,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "cnBeta",
-          "text": "华为预告其高带宽内存设计可超越三星、SK海力士与美光 但实际验证仍待时日",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1588246.htm",
+          "tag": "快科技",
+          "text": "英伟达B300被炒至2300万元！8颗GPU堪比上海一套房",
+          "url": "https://news.mydrivers.com/1/1169/1169341.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "英伟达最新Blackwell服务器现身上海数据中心 与Megaspeed有关",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1588260.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "Origin Code 预告 Vortex Evo DDR5 内存模组，EXPO ULL 认证",
-          "url": "https://www.ithome.com/1/033/766.htm",
+          "text": "机构预测DRAM价格或于2027年下半年企稳 2028年回落",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1588366.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "美国禁令倒逼 国产AI芯片加速崛起！两年后市占率88%、五年出货狂增6倍多",
-          "url": "https://news.mydrivers.com/1/1169/1169206.htm",
+          "text": "国产芯片IP巨头发力！芯动科技布局HBM4E、LPDDR6、GDDR7",
+          "url": "https://news.mydrivers.com/1/1169/1169339.htm",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "英伟达暂停向东南亚四国交付AI服务器，全球供给缺口或将扩大？",
-          "url": "https://www.tmtpost.com/8216813.html",
+          "text": "【数智周报】 黄仁勋回归英伟达，恢复CEO职务；Anthropic CEO以IPO发行价出售337.8万股，套现约2.8亿美元；英伟达暂停向四个东南亚国家出货服务器",
+          "url": "https://www.tmtpost.com/8221485.html",
           "level": ""
         },
         {
-          "tag": "IT之家",
-          "text": "智元：精灵 G2 机器人在龙旗科技产线正式承担喇叭 BOX 安装任务并实现并线生产",
-          "url": "https://www.ithome.com/1/033/744.htm",
-          "level": ""
-        },
-        {
-          "tag": "Solidot",
-          "text": "Kimi 向科学家提供最高 2 万美元 API 免费额度",
-          "url": "https://www.solidot.org/story?sid=86015",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "千里科技印奇：智驾业务将聚焦两至三家头部车企，从车型定义阶段参与开发",
-          "url": "https://www.ithome.com/1/033/753.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "美团王兴：与微信小微合作按计划推进，预计明年 AI 资本开支将低于今年",
-          "url": "https://www.ithome.com/1/033/748.htm",
+          "tag": "快科技",
+          "text": "HBM、DDR5大卖！SK海力士前三季度人均奖金已达249万元：全年预计390万元",
+          "url": "https://news.mydrivers.com/1/1169/1169326.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "沃尔沃工人正手把手教人形机器人上岗",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1588230.htm",
+          "text": "内存涨完电路板涨 PCB厂商抢着扩产钻头开始缺货",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1588336.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "黄仁勋又摊上事了！GTX 10系显卡挖矿旧账被翻出：英伟达拟支付19.45亿元和解",
+          "url": "https://news.mydrivers.com/1/1169/1169336.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "我国太空数据中心在轨技术试验平台上线",
+          "url": "https://www.ithome.com/1/033/983.htm",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "资本泡沫破了，AI应用与中国公司的机会就来了",
+          "url": "https://www.tmtpost.com/8221264.html",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "何小鹏的物理AI野心，已经超出了汽车行业",
+          "url": "https://www.tmtpost.com/8221505.html",
           "level": ""
         }
       ]
@@ -506,9 +506,27 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "The Verge AI",
-          "text": "Android 的 DIY 小部件带有一点氛围编码的乐趣",
-          "url": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
+          "tag": "钛媒体",
+          "text": "Nvidia 停止向四个东南亚国家运送人工智能服务器",
+          "url": "https://www.tmtpost.com/8221371.html",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "人类否认克劳德“受过破坏工作的训练”",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "OpenAI 的新反诉指控苹果“非法向供应商施压”",
+          "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "Sakana AI 首席执行官表示，其本土模型不仅仅关乎日本国家安全",
+          "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
           "level": ""
         }
       ]
@@ -519,75 +537,75 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "英伟达最新Blackwell服务器现身上海数据中心 与Megaspeed有关",
+          "text": "黄仁勋又摊上事了！GTX 10系显卡挖矿旧账被翻出：英伟达拟支付19.45亿元和解",
           "level": "warning",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1588260.htm"
+          "url": "https://news.mydrivers.com/1/1169/1169336.htm"
         },
         {
           "tag": "风险催化",
-          "text": "美国禁令倒逼 国产AI芯片加速崛起！两年后市占率88%、五年出货狂增6倍多",
+          "text": "盖茨警告：开放权重AI或引发网络攻击浪潮 呼吁美国政府决定是否放行",
           "level": "warning",
-          "url": "https://news.mydrivers.com/1/1169/1169206.htm"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1588354.htm"
         },
         {
           "tag": "风险催化",
-          "text": "活动人士要求Anthropic标注“AI可能杀死所有人” 绝食抗议进入第三天",
+          "text": "SpaceX百万数据中心卫星获FCC批准 但“绕日停放”报废方案仍被搁置",
           "level": "warning",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1588242.htm"
+          "url": "https://www.cnbeta.com.tw/articles/science/1588328.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "华为预告其高带宽内存设计可超越三星、SK海力士与美光 但实际验证仍待时日",
+          "text": "英伟达B300被炒至2300万元！8颗GPU堪比上海一套房",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1588246.htm"
+          "url": "https://news.mydrivers.com/1/1169/1169341.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "Origin Code 预告 Vortex Evo DDR5 内存模组，EXPO ULL 认证",
+          "text": "机构预测DRAM价格或于2027年下半年企稳 2028年回落",
           "level": "",
-          "url": "https://www.ithome.com/1/033/766.htm"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1588366.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "智元：精灵 G2 机器人在龙旗科技产线正式承担喇叭 BOX 安装任务并实现并线生产",
+          "text": "国产芯片IP巨头发力！芯动科技布局HBM4E、LPDDR6、GDDR7",
           "level": "",
-          "url": "https://www.ithome.com/1/033/744.htm"
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "消息称徕卡 Q3 43 Monochrom 黑白相机 12 月 3 日发布，定价 7490 欧元",
-          "level": "",
-          "url": "https://www.ithome.com/1/033/739.htm"
+          "url": "https://news.mydrivers.com/1/1169/1169339.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "英伟达暂停向东南亚四国交付AI服务器，全球供给缺口或将扩大？",
+          "text": "【数智周报】 黄仁勋回归英伟达，恢复CEO职务；Anthropic CEO以IPO发行价出售337.8万股，套现约2.8亿美元；英伟达暂停向四个东南亚国家出货服务器",
           "level": "",
-          "url": "https://www.tmtpost.com/8216813.html"
+          "url": "https://www.tmtpost.com/8221485.html"
         },
         {
           "tag": "技术/产品催化",
-          "text": "三星刷新闪存层数纪录！全球首款500层以上NAND诞生 容量提升50%",
+          "text": "首个开源鸿蒙社区打造的具身智能操作系统 RoboOH 2.0 正式发布",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1169/1169215.htm"
+          "url": "https://www.ithome.com/1/033/980.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "Take-Two 无法阻止用户利用 AI 将 GTA 6 移植到 PC 上",
+          "text": "联想来酷外骨骼机器人行者 ONE 开售：穿戴式助行设备、1.8kg 镁合金机身，6999 元",
           "level": "",
-          "url": "https://www.solidot.org/story?sid=86014"
+          "url": "https://www.ithome.com/1/034/015.htm"
         },
         {
           "tag": "海外映射",
-          "text": "中国距离EUV光刻机还有多远 ASML CEO富凯：还要追赶10至15年",
+          "text": "Nvidia 停止向四个东南亚国家运送人工智能服务器",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1588254.htm"
+          "url": "https://www.tmtpost.com/8221371.html"
         },
         {
           "tag": "海外映射",
-          "text": "Android 的 DIY 小部件带有一点氛围编码的乐趣",
+          "text": "马斯克再谈SpaceX算力租赁 嘲讽对手是“慢吞吞的伪超大规模厂商”",
           "level": "",
-          "url": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1588342.htm"
+        },
+        {
+          "tag": "海外映射",
+          "text": "人类否认克劳德“受过破坏工作的训练”",
+          "level": "",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
         }
       ]
     },
@@ -655,13 +673,6 @@
       "level": "good"
     },
     {
-      "name": "液冷",
-      "rating": "强",
-      "chgText": "+14.76%",
-      "flowText": "+134.0亿",
-      "level": "good"
-    },
-    {
       "name": "PCB",
       "rating": "强",
       "chgText": "+11.02%",
@@ -673,6 +684,13 @@
       "rating": "强",
       "chgText": "+17.95%",
       "flowText": "+310.7亿",
+      "level": "good"
+    },
+    {
+      "name": "液冷",
+      "rating": "强",
+      "chgText": "+14.76%",
+      "flowText": "+134.0亿",
       "level": "good"
     },
     {
@@ -848,7 +866,7 @@
   "sources": [
     "IT之家",
     "Solidot",
-    "The Verge AI",
+    "TechCrunch AI",
     "cnBeta",
     "快科技",
     "钛媒体"
