@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-06",
-  "generatedAt": "2026-12-06T05:55:28+08:00",
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T05:55:44+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体回调（纳指-2.37%、费半-6.40%）；A股AI链上一交易日偏冷（AI50均值-5.05%）；资金面主力资金连续 2 日净流出，最新一日-800.1亿，较前一日扩大；今日盘前重点跟踪AI芯片、人形机器人、算力/智算中心方向的消息催化。",
+  "headline": "隔夜美股科技集体回调（纳指-2.37%、费半-6.40%）；A股AI链上一交易日偏冷（AI50均值-5.05%）；资金面主力资金连续 2 日净流出，最新一日-800.1亿，较前一日扩大；今日盘前重点跟踪算力/智算中心、AI芯片、人形机器人方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
       "title": "盘前要闻",
       "items": [
         {
-          "tag": "cnBeta · 2026-12-06 03:34 北京时间",
-          "text": "美光证实已不再生产移动NAND存储器 — 美光公司证实已基本退出移动端NAND存储芯片市场，将产能和业务重心全面转向数据中心及人工智能领域。这一战略调整可能使全球存储芯片供应进一步趋紧，并推高手机、平板等消费电子产品的存储成本。 阅读全文",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1589492.htm",
+          "tag": "cnBeta · 2026-12-06 19:23 北京时间",
+          "text": "英伟达顶尖GPU价格首次“环比下跌”，需求崩了吗？ — 半导体研究机构SemiAnalysis最新数据显示，英伟达顶级芯片B300和GB300的租赁合同价格在11月出现首次环比下跌，跌幅达10%，引发市场对人工智能算力需求见顶的担忧。 阅读全文",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1589574.htm",
           "level": ""
         },
         {
-          "tag": "The Verge AI · 2026-12-05 23:00 北京时间",
-          "text": "与奥德赛首席执行官奥利弗·卡梅伦一起训练你的机器人 — 今天我们有一个有趣的 Decoder 节目 - 我们在 AWS re:Invent 会议上与 Oliver Cameron 进行了现场录音。他是 Odyssey 的首席执行官，这是一家人工智能公司，该公司构建了所谓的世界模型，可以控制现实世界中的机器人和其他机械设备。",
-          "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+          "tag": "TechCrunch AI · 2026-12-07 04:29 北京时间",
+          "text": "司法部长托德·布兰奇 (Todd Blanche) 认为 Nvidia 没有犯下任何罪行 — 美国司法部长出现在多个周日新闻节目中为英伟达辩护。",
+          "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
           "level": ""
         },
         {
-          "tag": "快科技 · 2026-12-06 04:27 北京时间",
-          "text": "继退出消费级市场后！美光退出手机NAND闪存市场：全面转向数据中心SSD",
-          "url": "https://news.mydrivers.com/1/1171/1171154.htm",
+          "tag": "快科技 · 2026-12-07 04:23 北京时间",
+          "text": "韩国忧心忡忡：内存技术领先中国仅2-3年 4F2新架构还被抢先 — 快科技12月5日消息，作为当前内存、闪存产能最大的国家，韩国是内存大涨价受益最大的国家，利润10倍增长，然而韩国上下也很担心好日子不复存在，因为中国厂商追赶的很快。 韩国媒体报道， 韩国国家工程院将韩国与中国在DRAM内存技术上的差距评估为2至3年， 韩国公司暂时是领先的，但这个差距显然不足以把中国厂商甩在后面，而且CXMT等中国公司追赶的速度也非常快。",
+          "url": "https://news.mydrivers.com/1/1171/1171263.htm",
           "level": ""
         }
       ]
@@ -155,7 +155,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,322.7（+0.48%） · 韩元走弱，外资流入承压",
+          "text": "1,318.1（+0.13%） · 韩元走弱，外资流入承压",
           "level": ""
         }
       ]
@@ -166,38 +166,38 @@
       "items": [
         {
           "tag": "电子新闻",
-          "text": "尽管股价暴涨50%，但仍被低估……外国人纷纷离开Samchunix、然后台积电的原因",
-          "url": "https://www.etnews.com/20261205000119",
-          "level": ""
-        },
-        {
-          "tag": "电子新闻",
-          "text": "Seohak Ant从Nvidia购买了超过1万亿韩元的股票，较高点下跌了30%……听证会后的波动难以预测。",
-          "url": "https://www.etnews.com/20261205000110",
+          "text": "听证会：黄仁勋，“你觉得你的指甲怎么样？”之所以会意外的受到关注",
+          "url": "https://www.etnews.com/20261206000091",
           "level": ""
         },
         {
           "tag": "亚洲经济证券",
-          "text": "明年Samchunix也要涨价了……利率可能会进一步上涨【末款】",
-          "url": "https://view.asiae.co.kr/article/2026120315253461574",
+          "text": "【最终钱】坚定不移的“半导体超级出口周期”……直到明年上半年",
+          "url": "https://view.asiae.co.kr/article/2026120316571333695",
           "level": ""
         },
         {
-          "tag": "每日经济证券",
-          "text": "由于人工智能“安全担忧”，Xgate 一周内飙升 134% [本周牛市支柱]",
-          "url": "https://www.mk.co.kr/news/stock/12226879",
+          "tag": "每日经济",
+          "text": "“明年出口1.4万亿美元”……半导体预计增长36.7%，汽车预计下降1.4%。",
+          "url": "https://www.mk.co.kr/news/economy/12227082",
           "level": ""
         },
         {
-          "tag": "韩联社经济",
-          "text": "韩国半导体出口的 14% 销往越南……东盟供应链中心的出现",
-          "url": "https://www.yna.co.kr/view/AKR20261205039900003",
+          "tag": "朝鲜Biz证券",
+          "text": "我们应该维持5000点的水平吗？ KOSPI深度诊断",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/12/07/GA3DANBQG44WKZBSMZTGCMTGGY/",
           "level": ""
         },
         {
-          "tag": "韩联社产业",
-          "text": "三星和 SK 专注于 AI 内存...中国正在挖掘旧 DRAM",
-          "url": "https://www.yna.co.kr/view/AKR20261205045300003",
+          "tag": "亚洲经济证券",
+          "text": "【每周财经】停止的IPO时钟又开始转动……等待明年“万亿级抓捕”出击",
+          "url": "https://view.asiae.co.kr/article/2026120408413415987",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "韩国央行4.1%，野村证券2.9%……明年的经济增长预测好坏参半。",
+          "url": "https://www.mk.co.kr/news/economy/12227356",
           "level": ""
         }
       ]
@@ -339,46 +339,6 @@
           "level": ""
         },
         {
-          "tag": "板块流入",
-          "text": "彩电 +11.5亿（+1.06%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "黑色家电 +11.2亿（-1.10%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "农林牧渔 +10.0亿（-2.04%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "家用电器 +9.8亿（-2.78%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流出",
-          "text": "电子 -209.4亿（-4.80%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "通信 -115.8亿（-4.78%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "通信设备 -110.6亿（-4.79%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "元件 -92.9亿（-6.50%）",
-          "level": "warning"
-        },
-        {
           "tag": "个股流入",
           "text": "寒武纪 +1.5亿（-2.40%）",
           "level": "good"
@@ -417,16 +377,6 @@
           "tag": "杠杆资金",
           "text": "融资余额 2.21万亿（2026-12-03），单日+52亿，连续 5 日增加；杠杆资金持续加仓，风险偏好偏暖。",
           "level": ""
-        },
-        {
-          "tag": "板块主线",
-          "text": "增量资金集中于：彩电(+11.5亿)、黑色家电(+11.2亿)、农林牧渔(+10.0亿)；流出集中于：电子(-209.4亿)、通信(-115.8亿)、通信设备(-110.6亿)。其中 彩电、黑色家电、农林牧渔 今日与5日累计同向流入，主线持续性较好。",
-          "level": ""
-        },
-        {
-          "tag": "关注链条信号",
-          "text": "今日流出但5日累计仍为净流入（中线主线未破坏）：MLCC。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
-          "level": ""
         }
       ]
     },
@@ -436,62 +386,62 @@
       "items": [
         {
           "tag": "cnBeta",
-          "text": "美光证实已不再生产移动NAND存储器",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1589492.htm",
+          "text": "英伟达顶尖GPU价格首次“环比下跌”，需求崩了吗？",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1589574.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "继退出消费级市场后！美光退出手机NAND闪存市场：全面转向数据中心SSD",
-          "url": "https://news.mydrivers.com/1/1171/1171154.htm",
+          "text": "韩国忧心忡忡：内存技术领先中国仅2-3年 4F2新架构还被抢先",
+          "url": "https://news.mydrivers.com/1/1171/1171263.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "国产GPU迎来重大突破！摩尔线程完成2万卡交付：大模型训练集群成功点亮",
+          "url": "https://news.mydrivers.com/1/1171/1171256.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "摩尔线程：20000卡全功能GPU产品已完成交付并集群点亮",
+          "url": "https://news.mydrivers.com/1/1171/1171252.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "玩家先别高兴 AMD RNDA5旗舰显卡首发云市场：游戏市场太尴尬",
+          "url": "https://news.mydrivers.com/1/1171/1171265.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "45年前的DOS用上USB4和NVMe！大神给老Windows续命：锐龙9000也能跑",
+          "url": "https://news.mydrivers.com/1/1171/1171264.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "业界唯一：英特尔宣布 9 倍光罩尺寸 AI 芯片封装启动生产，120×120 毫米",
-          "url": "https://www.ithome.com/1/037/539.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "Purism开源手机Librem 5 v2！升级进迭时空K3芯片 售1599美元",
-          "url": "https://news.mydrivers.com/1/1171/1171143.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "魏哲家：每次见特朗普 台积电都要追加1000亿美元投资！",
-          "url": "https://news.mydrivers.com/1/1171/1171163.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "拯救SSD还得靠国产：产能暴增50% 三星等巨头真不想多产",
-          "url": "https://news.mydrivers.com/1/1171/1171146.htm",
+          "text": "搜狐张朝阳：AI 大模型投资回报仍待验证，真人账号仍是核心",
+          "url": "https://www.ithome.com/1/037/763.htm",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "62 台燃气发电机昼夜轰鸣如“喷气发动机”：美国新泽西州居民起诉微软等公司，指控 AI 数据中心严重扰民",
-          "url": "https://www.ithome.com/1/037/556.htm",
+          "text": "黄仁勋或许只是开始：消息称美国多家科技公司成立“作战室”，模拟应对质询",
+          "url": "https://www.ithome.com/1/037/786.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "麻烦大了！美国参议员考虑将黄仁勋刑事移送司法部",
-          "url": "https://news.mydrivers.com/1/1171/1171161.htm",
+          "tag": "IT之家",
+          "text": "小鹏：预计 2027 年 1 月高阶通用人形机器人进入硬件量产阶段",
+          "url": "https://www.ithome.com/1/037/777.htm",
           "level": ""
         },
         {
-          "tag": "cnBeta",
-          "text": "开源显卡驱动NVDRIVER启动Windows版开发 拟覆盖GTX 750至RTX 50系列",
-          "url": "https://www.cnbeta.com.tw/articles/game/1589476.htm",
-          "level": ""
-        },
-        {
-          "tag": "新浪财经7x24",
-          "text": "特斯拉与英特尔磋商AI芯片代工，作为Terafab项目应急方案",
-          "url": "https://finance.sina.com.cn/7x24/2026-12-06/doc-inkccuuv7830384.shtml",
+          "tag": "钛媒体",
+          "text": "MiniMax的加减法，CEO闫俊杰首谈M4背后技术经验及工程优化",
+          "url": "https://www.tmtpost.com/8230850.html",
           "level": ""
         }
       ]
@@ -502,50 +452,32 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "在新的 SEC 文件中，随着黄的调查继续进行，英伟达指责自己的老板",
-          "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+          "text": "司法部长托德·布兰奇 (Todd Blanche) 认为 Nvidia 没有犯下任何罪行",
+          "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "与奥德赛首席执行官奥利弗·卡梅伦一起训练你的机器人",
-          "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+          "text": "苹果可以为人工智能代理建立一个应用商店",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "黄仁勋不记得了",
-          "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
-          "level": ""
-        },
-        {
-          "tag": "OpenAI News",
-          "text": "OpenAI 和 Anthropic 关于密码学最新进展的联合声明",
-          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+          "text": "Vibe-coding 初创公司 Anything 在估值达到 1 亿美元一年后关闭了其人工智能应用程序构建器",
+          "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "OpenAI 和 Anthropic 表示新发现的加密漏洞“并不是直接威胁”",
-          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+          "text": "Pangram 首席执行官表示我们“不应该假装”其人工智能探测器“绝对可靠”",
+          "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "OpenAI 和 Anthropic 发现互联网密码学的“弱点”",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "据报道 OpenAI 年化收入徘徊在 $50B",
-          "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "台积电为亚利桑那州工厂增资 100B 美元，因为每个人都渴望芯片",
-          "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+          "text": "YouTube 正在取消人工智能音乐的货币化",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
           "level": ""
         }
       ]
@@ -556,75 +488,81 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "麻烦大了！美国参议员考虑将黄仁勋刑事移送司法部",
+          "text": "特斯拉FSD翻车视频冲上热搜！律师：车主脱手脱眼实测本身就违法",
           "level": "warning",
-          "url": "https://news.mydrivers.com/1/1171/1171161.htm"
+          "url": "https://news.mydrivers.com/1/1171/1171258.htm"
+        },
+        {
+          "tag": "风险催化",
+          "text": "消息称美国国家安全局正秘密推动放缓AI研发进程",
+          "level": "warning",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1589608.htm"
+        },
+        {
+          "tag": "风险催化",
+          "text": "美司法部长布兰奇：没有证据显示黄仁勋和英伟达有犯罪行为",
+          "level": "warning",
+          "url": "https://www.ithome.com/1/037/788.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "美光证实已不再生产移动NAND存储器",
+          "text": "韩国忧心忡忡：内存技术领先中国仅2-3年 4F2新架构还被抢先",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1589492.htm"
+          "url": "https://news.mydrivers.com/1/1171/1171263.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "继退出消费级市场后！美光退出手机NAND闪存市场：全面转向数据中心SSD",
+          "text": "国产GPU迎来重大突破！摩尔线程完成2万卡交付：大模型训练集群成功点亮",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1171/1171154.htm"
+          "url": "https://news.mydrivers.com/1/1171/1171256.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "业界唯一：英特尔宣布 9 倍光罩尺寸 AI 芯片封装启动生产，120×120 毫米",
+          "text": "摩尔线程：20000卡全功能GPU产品已完成交付并集群点亮",
           "level": "",
-          "url": "https://www.ithome.com/1/037/539.htm"
+          "url": "https://news.mydrivers.com/1/1171/1171252.htm"
         },
         {
           "tag": "价格/供需催化",
-          "text": "Purism开源手机Librem 5 v2！升级进迭时空K3芯片 售1599美元",
+          "text": "英伟达顶尖GPU价格首次“环比下跌”，需求崩了吗？",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1171/1171143.htm"
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "GeForce RTX 5090显卡在美国亚马逊平台出现明显降价 部分型号降14.9%",
-          "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1589496.htm"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1589574.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "开源显卡驱动NVDRIVER启动Windows版开发 拟覆盖GTX 750至RTX 50系列",
+          "text": "玩家先别高兴 AMD RNDA5旗舰显卡首发云市场：游戏市场太尴尬",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/game/1589476.htm"
+          "url": "https://news.mydrivers.com/1/1171/1171265.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "韩国年度出口额首破万亿美元，三星、SK 海力士高管获最高产业界勋章",
+          "text": "45年前的DOS用上USB4和NVMe！大神给老Windows续命：锐龙9000也能跑",
           "level": "",
-          "url": "https://www.ithome.com/1/037/548.htm"
+          "url": "https://news.mydrivers.com/1/1171/1171264.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "首位破解苹果 iPhone 的传奇黑客乔治 · 霍兹自认编程能力不如 AI：190 天前还曾断言“智能体不会编程”，称 DeepSeek 梁文锋将成为这个时代的英雄",
+          "text": "MiniMax的加减法，CEO闫俊杰首谈M4背后技术经验及工程优化",
           "level": "",
-          "url": "https://www.ithome.com/1/037/528.htm"
+          "url": "https://www.tmtpost.com/8230850.html"
         },
         {
           "tag": "海外映射",
-          "text": "在新的 SEC 文件中，随着黄的调查继续进行，英伟达指责自己的老板",
+          "text": "黄仁勋或许只是开始：消息称美国多家科技公司成立“作战室”，模拟应对质询",
           "level": "",
-          "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"
+          "url": "https://www.ithome.com/1/037/786.htm"
         },
         {
           "tag": "海外映射",
-          "text": "与奥德赛首席执行官奥利弗·卡梅伦一起训练你的机器人",
+          "text": "司法部长托德·布兰奇 (Todd Blanche) 认为 Nvidia 没有犯下任何罪行",
           "level": "",
-          "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+          "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/"
         },
         {
           "tag": "海外映射",
-          "text": "黄仁勋不记得了",
+          "text": "苹果可以为人工智能代理建立一个应用商店",
           "level": "",
-          "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
         }
       ]
     },
@@ -657,6 +595,48 @@
   ],
   "sectors": [
     {
+      "name": "AI芯片",
+      "rating": "中性",
+      "chgText": "-0.55%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "算力/智算中心",
+      "rating": "中性",
+      "chgText": "-3.56%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "人形机器人",
+      "rating": "中性",
+      "chgText": "-3.63%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "存储",
+      "rating": "中性",
+      "chgText": "-4.63%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "服务器",
+      "rating": "中性",
+      "chgText": "-3.62%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "先进封装",
+      "rating": "中性",
+      "chgText": "-4.71%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
       "name": "大模型/AI应用",
       "rating": "中性",
       "chgText": "-1.77%",
@@ -664,88 +644,46 @@
       "level": ""
     },
     {
-      "name": "AI芯片",
-      "rating": "偏弱",
-      "chgText": "-0.55%",
-      "flowText": "-0.4亿",
-      "level": "warning"
-    },
-    {
-      "name": "算力/智算中心",
-      "rating": "偏弱",
-      "chgText": "-3.56%",
-      "flowText": "-52.6亿",
-      "level": "warning"
-    },
-    {
-      "name": "人形机器人",
-      "rating": "偏弱",
-      "chgText": "-3.63%",
-      "flowText": "-96.1亿",
-      "level": "warning"
-    },
-    {
-      "name": "存储",
-      "rating": "偏弱",
-      "chgText": "-4.63%",
-      "flowText": "-67.5亿",
-      "level": "warning"
-    },
-    {
-      "name": "先进封装",
-      "rating": "偏弱",
-      "chgText": "-4.71%",
-      "flowText": "-65.5亿",
-      "level": "warning"
-    },
-    {
-      "name": "MLCC",
-      "rating": "偏弱",
-      "chgText": "-7.57%",
-      "flowText": "-35.4亿",
-      "level": "warning"
-    },
-    {
-      "name": "服务器",
-      "rating": "弱",
-      "chgText": "-3.62%",
-      "flowText": "-87.0亿",
-      "level": "warning"
-    },
-    {
       "name": "光纤光缆",
-      "rating": "弱",
+      "rating": "中性",
       "chgText": "-6.59%",
-      "flowText": "-117.9亿",
-      "level": "warning"
+      "flowText": "--",
+      "level": ""
     },
     {
       "name": "PCB",
-      "rating": "弱",
+      "rating": "中性",
       "chgText": "-6.61%",
-      "flowText": "-156.8亿",
-      "level": "warning"
+      "flowText": "--",
+      "level": ""
     },
     {
       "name": "液冷",
-      "rating": "弱",
+      "rating": "中性",
       "chgText": "-6.81%",
-      "flowText": "-87.0亿",
-      "level": "warning"
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "MLCC",
+      "rating": "中性",
+      "chgText": "-7.57%",
+      "flowText": "--",
+      "level": ""
     },
     {
       "name": "CPO/光模块",
-      "rating": "弱",
+      "rating": "中性",
       "chgText": "-8.38%",
-      "flowText": "-154.2亿",
-      "level": "warning"
+      "flowText": "--",
+      "level": ""
     },
     {
       "name": "电子布/玻纤",
-      "rating": "弱",
+      "rating": "中性",
       "chgText": "-8.98%",
-      "flowText": "-19.0亿",
-      "level": "warning"
+      "flowText": "--",
+      "level": ""
     }
   ],
   "stocks": [
@@ -824,12 +762,10 @@
   ],
   "sources": [
     "IT之家",
-    "OpenAI News",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
     "快科技",
-    "新浪财经7x24",
     "钛媒体"
   ]
 }
