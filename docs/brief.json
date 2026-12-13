@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-13",
-  "generatedAt": "2026-12-13T01:00:42+08:00",
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T00:12:29+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+1.09%、费半+4.24%）；A股AI链上一交易日偏冷（AI50均值-2.52%）；资金面主力资金净流出 229.2亿；今日盘前重点跟踪算力/智算中心、人形机器人、存储方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+1.09%、费半+4.24%）；A股AI链上一交易日偏冷（AI50均值-2.52%）；资金面主力资金净流出 229.2亿；今日盘前重点跟踪存储、人形机器人、算力/智算中心方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
       "title": "盘前要闻",
       "items": [
         {
-          "tag": "IT之家 · 2026-12-12 21:38 北京时间",
-          "text": "消息称特斯拉 20 万美元年薪挖角三星工程师，底薪高出近 70%",
-          "url": "https://www.ithome.com/1/041/045.htm",
+          "tag": "快科技 · 2026-12-13 23:31 北京时间",
+          "text": "联想Lenovo P16v2026工作站图赏：RTX PRO Blackwell加持 断网也能跑AI — 快科技12月13日消息，联想推出Lenovo P16v2026移动工作站，面向工程设计、科研计算和专业创作用户，搭载酷睿Ultra处理器与NVIDIA RTX PRO Blackwell专业显卡，支持在本地部署大模型，断网也能使用AI。",
+          "url": "https://news.mydrivers.com/1/1172/1172937.htm",
           "level": ""
         },
         {
-          "tag": "The Verge AI · 2026-12-12 03:00 北京时间",
-          "text": "OpenAI 表示 GPT-6.3 Astra 现在可以原生理解视频和音频 — OpenAI 正在推出 GPT-6.3 Astra，这是其新的、更高效的旗舰 AI 模型，该公司表示该模型首次可以本地感知音频和视频。现在，GPT-6.3 Astra 可以直接处理这些信息，而不是首先使用将运动和声音分解为静态图像和文本记录的工具。",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+          "tag": "The Verge AI · 2026-12-13 03:13 北京时间",
+          "text": "研究人员通过视频游戏阻止人工智能网络攻击",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
           "level": ""
         },
         {
-          "tag": "cnBeta · 2026-12-12 22:13 北京时间",
-          "text": "西部数据推出TrackFlex技术 可在CMR与SMR模式间切换 让硬盘容量提升25% — 西部数据近日发布了一项名为TrackFlex的全新硬盘技术，旨在满足数据中心客户因AI模型训练和推理而产生、并不断增长的存储需求。借助TrackFlex，企业可以在不同记录模式之间进行选择，从而在最大化性能与控制成本之间取得平衡。 阅读全文",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1590528.htm",
+          "tag": "cnBeta · 2026-12-13 23:53 北京时间",
+          "text": "Google Antigravity编程工具被指过度写入 SSD数月健康值损耗高达20% — Google旗下人工智能编程工具Antigravity近日被多名开发者指存在异常严重的磁盘写入问题，可能加速固态硬盘磨损。有用户称，自己购买仅数月的SSD已经消耗了标称寿命的20%。在固态硬盘价格仍因全球存储芯片短缺而居高不下的背景下，这类可能提前损耗闪存寿命的软件问题尤其引发关注。 阅读全文",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1590612.htm",
           "level": ""
         }
       ]
@@ -166,38 +166,38 @@
       "items": [
         {
           "tag": "亚洲经济证券",
-          "text": "【每周财经】《中国股市，上半年出口见顶……下半年关注OO股》",
-          "url": "https://view.asiae.co.kr/article/2026121115014714496",
+          "text": "比去年高出5倍...Samjeonix以“历史新高”释放资金，并以“有史以来最大水平”回购上市公司股票[股票资金]",
+          "url": "https://view.asiae.co.kr/article/2026121309353719914",
+          "level": ""
+        },
+        {
+          "tag": "朝鲜Biz证券",
+          "text": "因人工智能盈利能力争议，三星电子和SK海力士市值份额创7个月以来新低",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/12/13/GE4DCYLEMRRGKNZVMUYTCZDGGA/",
+          "level": ""
+        },
+        {
+          "tag": "朝鲜Biz证券",
+          "text": "【每周股市展望】KOSPI因“AI融资”担忧而下挫……甲骨文·美光公布财报",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/12/13/ZHTMEQFM3BGK3N75WDHVBNDN6Y/",
+          "level": ""
+        },
+        {
+          "tag": "电子新闻",
+          "text": "【ET凝视】1万亿美元出口盛宴，仅受邀10家企业",
+          "url": "https://www.etnews.com/20261211000315",
           "level": ""
         },
         {
           "tag": "韩联社产业",
-          "text": "【Game With In】云游戏会成为趋势，推动芯片通胀吗？",
-          "url": "https://www.yna.co.kr/view/AKR20261211160000017",
+          "text": "三星电子考虑对国内AI半导体设计公司Rebellion进行股权投资",
+          "url": "https://www.yna.co.kr/view/AKR20261213032100003",
           "level": ""
         },
         {
-          "tag": "亚洲经济证券",
-          "text": "他们说，如果美国对半导体设置障碍，中国的一些公司会嘲笑[Early Money]",
-          "url": "https://view.asiae.co.kr/article/2026121116401624460",
-          "level": ""
-        },
-        {
-          "tag": "每日经济证券",
-          "text": "“他们说要10000血，现在却是4000血？”……决定明年KOSPI命运的三个变量",
-          "url": "https://www.mk.co.kr/news/stock/12232450",
-          "level": ""
-        },
-        {
-          "tag": "朝鲜Biz证券",
-          "text": "KOSPI因“AI债务恐惧”暴跌5%……外国人抛售2.7万亿韩元",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/12/12/GU4TKMZWMI3WENZRMI2DQODCMM/",
-          "level": ""
-        },
-        {
-          "tag": "朝鲜Biz证券",
-          "text": "“我们需要扩大金融安全监管范围，加强第三方风险控制。”",
-          "url": "https://biz.chosun.com/stock/finance/2026/12/12/MVQDHEVBXVGNZHTYCXH4UHNEEY/",
+          "tag": "韩联社产业",
+          "text": "光州、全罗南道培育与半导体、数据中心和冷却设备相关的人工智能生态系统",
+          "url": "https://www.yna.co.kr/view/AKR20261213029000054",
           "level": ""
         }
       ]
@@ -360,22 +360,22 @@
         },
         {
           "tag": "板块流出",
-          "text": "计算机 -70.7亿（-1.21%）",
+          "text": "教育出版 -2.4亿（+1.68%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "电子 -47.5亿（-1.58%）",
+          "text": "城商行Ⅲ -2.4亿（+0.12%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "IT服务Ⅲ -32.5亿（-1.22%）",
+          "text": "光学光电子 -2.4亿（-0.72%）",
           "level": "warning"
         },
         {
           "tag": "板块流出",
-          "text": "IT服务Ⅱ -32.5亿（-1.22%）",
+          "text": "环保 -2.3亿（+0.63%）",
           "level": "warning"
         },
         {
@@ -420,12 +420,12 @@
         },
         {
           "tag": "板块主线",
-          "text": "增量资金集中于：电力(+17.9亿)、半导体设备(+17.5亿)、公用事业(+16.3亿)；流出集中于：计算机(-70.7亿)、电子(-47.5亿)、IT服务Ⅲ(-32.5亿)。其中 电力、半导体设备、公用事业 今日与5日累计同向流入，主线持续性较好。",
+          "text": "增量资金集中于：电力(+17.9亿)、半导体设备(+17.5亿)、公用事业(+16.3亿)；流出集中于：教育出版(-2.4亿)、城商行Ⅲ(-2.4亿)、光学光电子(-2.4亿)。其中 电力、半导体设备、公用事业 今日与5日累计同向流入，主线持续性较好。",
           "level": ""
         },
         {
           "tag": "关注链条信号",
-          "text": "量价资金共振：电子布/玻纤；回调中获资金承接：人形机器人；今日流出但5日累计仍为净流入（中线主线未破坏）：先进封装、存储。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
+          "text": "量价资金共振：电子布/玻纤；回调中获资金承接：AI芯片。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         }
       ]
@@ -435,63 +435,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "IT之家",
-          "text": "消息称特斯拉 20 万美元年薪挖角三星工程师，底薪高出近 70%",
-          "url": "https://www.ithome.com/1/041/045.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "英特尔马来西亚槟城先进封装厂 PG18 计划 2027 年 1 月开业：计划投资 27 亿美元，EMIB-T 量产同步启动",
-          "url": "https://www.ithome.com/1/041/027.htm",
+          "tag": "快科技",
+          "text": "联想Lenovo P16v2026工作站图赏：RTX PRO Blackwell加持 断网也能跑AI",
+          "url": "https://news.mydrivers.com/1/1172/1172937.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "西部数据推出TrackFlex技术 可在CMR与SMR模式间切换 让硬盘容量提升25%",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1590528.htm",
+          "text": "Google Antigravity编程工具被指过度写入 SSD数月健康值损耗高达20%",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1590612.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "比尔·盖茨：黄仁勋并非无可替代",
-          "url": "https://news.mydrivers.com/1/1172/1172837.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "存储涨价惹祸！徐直军：明后年华为终端可能遇到暂时困难",
-          "url": "https://news.mydrivers.com/1/1172/1172840.htm",
+          "tag": "新浪财经7x24",
+          "text": "人工智能热潮推动多国电脑价格创纪录上涨",
+          "url": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkczetf4992809.shtml",
           "level": ""
         },
         {
           "tag": "IT之家",
-          "text": "微软停止向 Win10 用户推送 Microsoft 365 新功能，并计划回滚至 2608 版",
-          "url": "https://www.ithome.com/1/041/048.htm",
+          "text": "海贝 R6 III Ultimate Edition 音乐播放器上市，3298 元",
+          "url": "https://www.ithome.com/1/041/251.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "LG在CES 2027上让机器人脸不再\"恐怖\"",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1590600.htm",
+          "level": ""
+        },
+        {
+          "tag": "Solidot",
+          "text": "德州拟建数据中心项目大部分未找到客户",
+          "url": "https://www.solidot.org/story?sid=86153",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "微软 AI 产品负责人之一 Bustamante 给 React 判死刑：明年智能体会让世界 Rust、Solid 化",
+          "url": "https://www.ithome.com/1/041/245.htm",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "中国人形机器人，会重演无人机的“大疆时刻”吗？",
-          "url": "https://www.tmtpost.com/8238044.html",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "普京提议将北极废弃煤矿改造成AI数据中心 并寻求美国技术协助",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1590526.htm",
+          "text": "等等党2027也下不去手买手机电脑了",
+          "url": "https://www.tmtpost.com/8238730.html",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "想不起扔在哪的机械硬盘，还有大批人在狂买",
-          "url": "https://www.tmtpost.com/8238141.html",
+          "text": "存算一体，全球芯片厂商的路线分野",
+          "url": "https://www.tmtpost.com/8238585.html",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "前高管公开批评微软在开放权重AI问题上故技重施",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1590514.htm",
+          "text": "OpenAI大客户削减GPT-6.2 Astra支出 甲骨文财报前风险升温",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1590592.htm",
           "level": ""
         }
       ]
@@ -502,20 +502,32 @@
       "items": [
         {
           "tag": "The Verge AI",
-          "text": "OpenAI 表示 GPT-6.3 Astra 现在可以原生理解视频和音频",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+          "text": "研究人员通过视频游戏阻止人工智能网络攻击",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "前 OpenAI 和 Anthropic 安全内部人士请求立法者约束前雇主",
+          "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "人工智能粉丝电影没有其低成本前辈的人类魅力",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+          "text": "OpenAI 的新水和电力数据缺乏大局观",
+          "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
           "level": ""
         },
         {
-          "tag": "The Verge AI",
-          "text": "Google 的 SynthID 检测器现在正在检查 C2PA 元数据",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+          "tag": "TechCrunch AI",
+          "text": "据报道 OpenAI 收入大幅放缓",
+          "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "研究人员发现俄罗斯方块等视频游戏可以阻碍人工智能网络攻击",
+          "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
           "level": ""
         }
       ]
@@ -526,69 +538,87 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "中国人形机器人，会重演无人机的“大疆时刻”吗？",
+          "text": "人工智能热潮推动多国电脑价格创纪录上涨",
           "level": "warning",
-          "url": "https://www.tmtpost.com/8238044.html"
+          "url": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkczetf4992809.shtml"
         },
         {
           "tag": "风险催化",
-          "text": "特朗普下令联邦机构采用人工智能开展网络防御",
+          "text": "OpenAI大客户削减GPT-6.2 Astra支出 甲骨文财报前风险升温",
           "level": "warning",
-          "url": "https://finance.sina.com.cn/7x24/2026-12-13/doc-inkcwzty5139021.shtml"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1590592.htm"
+        },
+        {
+          "tag": "风险催化",
+          "text": "AI用久了会怎样？数学家陶哲轩警告一种潜在风险",
+          "level": "warning",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1590588.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "消息称特斯拉 20 万美元年薪挖角三星工程师，底薪高出近 70%",
+          "text": "德州拟建数据中心项目大部分未找到客户",
           "level": "",
-          "url": "https://www.ithome.com/1/041/045.htm"
+          "url": "https://www.solidot.org/story?sid=86153"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "英特尔马来西亚槟城先进封装厂 PG18 计划 2027 年 1 月开业：计划投资 27 亿美元，EMIB-T 量产同步启动",
+          "text": "OpenAI 发布扩展黎曼猜想证明",
           "level": "",
-          "url": "https://www.ithome.com/1/041/027.htm"
+          "url": "https://www.solidot.org/story?sid=86154"
         },
         {
-          "tag": "订单/业绩催化",
-          "text": "西部数据推出TrackFlex技术 可在CMR与SMR模式间切换 让硬盘容量提升25%",
+          "tag": "价格/供需催化",
+          "text": "Google Antigravity编程工具被指过度写入 SSD数月健康值损耗高达20%",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1590528.htm"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1590612.htm"
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "等等党2027也下不去手买手机电脑了",
+          "level": "",
+          "url": "https://www.tmtpost.com/8238730.html"
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "种地越来越难赚钱，美国农民开始向AI求助",
+          "level": "",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1590582.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "微软停止向 Win10 用户推送 Microsoft 365 新功能，并计划回滚至 2608 版",
+          "text": "联想Lenovo P16v2026工作站图赏：RTX PRO Blackwell加持 断网也能跑AI",
           "level": "",
-          "url": "https://www.ithome.com/1/041/048.htm"
+          "url": "https://news.mydrivers.com/1/1172/1172937.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "前高管公开批评微软在开放权重AI问题上故技重施",
+          "text": "海贝 R6 III Ultimate Edition 音乐播放器上市，3298 元",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1590514.htm"
+          "url": "https://www.ithome.com/1/041/251.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "惠普发布 Z2 Mini G3a 迷你工作站：最高搭载 AMD 锐龙 AI Max+ PRO 495、192GB 内存",
+          "text": "微软 AI 产品负责人之一 Bustamante 给 React 判死刑：明年智能体会让世界 Rust、Solid 化",
           "level": "",
-          "url": "https://www.ithome.com/1/041/033.htm"
+          "url": "https://www.ithome.com/1/041/245.htm"
         },
         {
           "tag": "海外映射",
-          "text": "OpenAI 表示 GPT-6.3 Astra 现在可以原生理解视频和音频",
+          "text": "研究人员通过视频游戏阻止人工智能网络攻击",
           "level": "",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
         },
         {
           "tag": "海外映射",
-          "text": "人工智能粉丝电影没有其低成本前辈的人类魅力",
+          "text": "前 OpenAI 和 Anthropic 安全内部人士请求立法者约束前雇主",
           "level": "",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman"
+          "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
         },
         {
           "tag": "海外映射",
-          "text": "Google 的 SynthID 检测器现在正在检查 C2PA 元数据",
+          "text": "OpenAI 的新水和电力数据缺乏大局观",
           "level": "",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video"
+          "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
         }
       ]
     },
@@ -622,10 +652,17 @@
   "sectors": [
     {
       "name": "人形机器人",
-      "rating": "强",
+      "rating": "偏强",
       "chgText": "+0.76%",
-      "flowText": "+5.2亿",
+      "flowText": "--",
       "level": "good"
+    },
+    {
+      "name": "算力/智算中心",
+      "rating": "中性",
+      "chgText": "-0.27%",
+      "flowText": "--",
+      "level": ""
     },
     {
       "name": "电子布/玻纤",
@@ -635,17 +672,24 @@
       "level": ""
     },
     {
-      "name": "算力/智算中心",
+      "name": "AI芯片",
       "rating": "中性",
-      "chgText": "-0.27%",
-      "flowText": "-19.7亿",
+      "chgText": "-5.18%",
+      "flowText": "+17.5亿",
       "level": ""
     },
     {
       "name": "存储",
       "rating": "中性",
       "chgText": "-3.43%",
-      "flowText": "-42.6亿",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "MLCC",
+      "rating": "中性",
+      "chgText": "-2.07%",
+      "flowText": "--",
       "level": ""
     },
     {
@@ -656,60 +700,46 @@
       "level": ""
     },
     {
-      "name": "先进封装",
+      "name": "PCB",
       "rating": "中性",
-      "chgText": "-4.45%",
-      "flowText": "-36.0亿",
+      "chgText": "-2.23%",
+      "flowText": "--",
       "level": ""
     },
     {
-      "name": "AI芯片",
-      "rating": "偏弱",
-      "chgText": "-5.18%",
-      "flowText": "-17.3亿",
-      "level": "warning"
-    },
-    {
-      "name": "服务器",
-      "rating": "偏弱",
-      "chgText": "-3.37%",
-      "flowText": "-53.2亿",
-      "level": "warning"
-    },
-    {
-      "name": "MLCC",
-      "rating": "弱",
-      "chgText": "-2.07%",
-      "flowText": "-10.1亿",
-      "level": "warning"
-    },
-    {
-      "name": "PCB",
-      "rating": "弱",
-      "chgText": "-2.23%",
-      "flowText": "-16.9亿",
-      "level": "warning"
-    },
-    {
       "name": "光纤光缆",
-      "rating": "弱",
+      "rating": "中性",
       "chgText": "-2.45%",
-      "flowText": "-6.9亿",
-      "level": "warning"
+      "flowText": "--",
+      "level": ""
     },
     {
       "name": "CPO/光模块",
-      "rating": "弱",
+      "rating": "中性",
       "chgText": "-2.55%",
-      "flowText": "-28.1亿",
-      "level": "warning"
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "服务器",
+      "rating": "中性",
+      "chgText": "-3.37%",
+      "flowText": "--",
+      "level": ""
     },
     {
       "name": "液冷",
-      "rating": "弱",
+      "rating": "中性",
       "chgText": "-4.21%",
-      "flowText": "-53.2亿",
-      "level": "warning"
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "先进封装",
+      "rating": "中性",
+      "chgText": "-4.45%",
+      "flowText": "--",
+      "level": ""
     }
   ],
   "stocks": [
@@ -824,6 +854,8 @@
   ],
   "sources": [
     "IT之家",
+    "Solidot",
+    "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
     "快科技",
