@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-19",
-  "generatedAt": "2026-12-19T06:10:24+08:00",
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T06:10:34+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+1.92%、费半+0.14%）；A股AI链上一交易日偏冷（AI50均值-2.02%）；资金面主力资金连续 6 日净流出，最新一日-347.8亿，较前一日扩大；今日盘前重点跟踪AI芯片、算力/智算中心、存储方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+1.92%、费半+0.14%）；A股AI链上一交易日偏冷（AI50均值-2.02%）；今日盘前重点跟踪AI芯片、存储、人形机器人方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
       "title": "盘前要闻",
       "items": [
         {
-          "tag": "IT之家 · 2026-12-18 22:39 北京时间",
-          "text": "160 块 SSD 塞进 4U 机箱：超微电脑推出 Petascale 全闪服务器，最高支持 20PB 原始容量 — IT之家 12 月 18 日消息，超微电脑（Supermicro）于当地时间 12 月 17 日宣布面向 AI 数据中心领域推出新款 Petascale 全闪存存储服务器，支持在一台 4U 机箱中提供最高 20PB 的原始容量。 据超微官方介绍，这款服务器最多支持 160 块 U.2 NVMe SSD，并额外提供 4 个 E1.S SSD 插槽。",
-          "url": "https://www.ithome.com/1/044/333.htm",
+          "tag": "快科技 · 2026-12-20 05:29 北京时间",
+          "text": "内存涨价突破天花板！美光证实市价已超过长约上限：明年HBM全部售罄",
+          "url": "https://news.mydrivers.com/1/1174/1174640.htm",
           "level": ""
         },
         {
-          "tag": "OpenAI News · 2026-12-18 16:00 北京时间",
-          "text": "我们如何在 ChatGPT 中构建智能 UI — 了解 OpenAI 如何使用新的响应格式、服务器端编译器、客户端运行时和平台本机渲染器在 ChatGPT 中构建智能 UI。",
-          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "tag": "The Verge AI · 2026-12-19 23:00 北京时间",
+          "text": "这一年人工智能变得更好，但反对声音却变得更严重 — 今天，Verge 高级人工智能记者 Hayden Field 回来参加我们的年终人工智能回顾，我们将深入探讨您对人工智能的问题以及我们如何报道它。我们有很多事情要讲。",
+          "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
           "level": ""
         },
         {
-          "tag": "快科技 · 2026-12-19 05:32 北京时间",
-          "text": "2026年全球内存市场大变局：三星重回第一 中国厂商抢肉吃",
-          "url": "https://news.mydrivers.com/1/1174/1174524.htm",
+          "tag": "钛媒体 · 2026-12-19 15:25 北京时间",
+          "text": "【数智周报】 中科曙光发布新一代旗舰超节点；DeepSeek发布V4.1-Flash-1214；豆包发布世界模型 Seed-World1.0 Preview； — （12月14日~12月20日）千问办公“应用”上线，首批上架20款SaaS软件；Anthropic为数据中心出租方分担利息；Meta计划于2027年上半年推出其Muse助手的企业版",
+          "url": "https://www.tmtpost.com/8246516.html",
           "level": ""
         }
       ]
@@ -155,7 +155,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,343.0（-0.75%） · 韩元走强，利于外资流入",
+          "text": "1,347.0（+0.61%） · 韩元走弱，外资流入承压",
           "level": ""
         }
       ]
@@ -166,38 +166,38 @@
       "items": [
         {
           "tag": "每日经济证券",
-          "text": "美光业绩好也无法重振“半导体投资”",
-          "url": "https://www.mk.co.kr/news/stock/12238026",
-          "level": ""
-        },
-        {
-          "tag": "电子新闻",
-          "text": "“我们不能卖它，因为我们没有记忆。”美光对破纪录性能的信心……“Samchunix 也不能幸免”",
-          "url": "https://www.etnews.com/20261218000472",
+          "text": "财报公布日就是股价日...KOSPI 美光收蓝",
+          "url": "https://www.mk.co.kr/news/stock/12238408",
           "level": ""
         },
         {
           "tag": "亚洲经济证券",
-          "text": "Rutnick的Jensen Huang的倡导和美光的良好表现...AI恐惧卷尺半导体股反弹",
-          "url": "https://view.asiae.co.kr/article/2026121810153164649",
+          "text": "我现在应该购买 Samchunix 吗？在过去的市场崩盘期间平均回报率为101%的行业是[Week Money]",
+          "url": "https://view.asiae.co.kr/article/2026121815562952045",
           "level": ""
         },
         {
           "tag": "韩联社经济",
-          "text": "DI Dong-I“收购了价值162亿韩元的美国企业股票……9.7%的股份”",
-          "url": "https://www.yna.co.kr/view/AKR20261218164200008",
-          "level": ""
-        },
-        {
-          "tag": "韩联社经济",
-          "text": "DI Dong-I“以 27 亿韩元收购关联公司 DI Robotics 的追加股份”",
-          "url": "https://www.yna.co.kr/view/AKR20261218164800008",
+          "text": "股票购买限制放宽1个月...仅使用5家KOSPI上市公司",
+          "url": "https://www.yna.co.kr/view/AKR20261219057400008",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "TimeX AI 完成首台半导体翻新设备的交付",
-          "url": "https://www.mk.co.kr/news/stock/12237727",
+          "text": "他们说“明年韩元将坚挺，油价将走低”……如果是这样，我们将其分为四类。",
+          "url": "https://www.mk.co.kr/news/business/12237859",
+          "level": ""
+        },
+        {
+          "tag": "韩联社经济",
+          "text": "指数和大盘股因人工智能不确定性而下跌...中小盘股嘲笑“循环抛售”",
+          "url": "https://www.yna.co.kr/view/AKR20261219000600008",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "女学生用Maratang、上班族用Chat GPT……改变了固定支出，包含消费价格",
+          "url": "https://www.mk.co.kr/news/economy/12238403",
           "level": ""
         }
       ]
@@ -324,59 +324,9 @@
       "title": "大资金流向透视",
       "items": [
         {
-          "tag": "主力资金",
-          "text": "连续 6 日净流出，最新一日-347.8亿，较前一日扩大",
-          "level": "warning"
-        },
-        {
-          "tag": "两市成交",
-          "text": "1.35万亿 · 较前一日缩量 0.4%，低于5日均值",
-          "level": ""
-        },
-        {
           "tag": "融资余额",
           "text": "2.20万亿 · 截至 2026-12-17，单日+34亿",
           "level": ""
-        },
-        {
-          "tag": "板块流入",
-          "text": "公用事业 +12.7亿（+1.09%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "电力 +11.6亿（+1.10%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "火力发电 +10.4亿（+1.51%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "半导体材料 +6.8亿（-0.43%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流出",
-          "text": "电子 -69.5亿（-1.26%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "通信 -60.7亿（-1.53%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "通信设备 -52.0亿（-1.75%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "计算机 -46.2亿（-1.17%）",
-          "level": "warning"
         },
         {
           "tag": "个股流入",
@@ -409,23 +359,8 @@
           "level": "warning"
         },
         {
-          "tag": "量能与方向",
-          "text": "两市成交 1.35万亿（较前日-0.4%），主力全日净流出 348亿，已连续 6 日净流出；量缩价涨，上行动能有限，谨慎追高。",
-          "level": ""
-        },
-        {
           "tag": "杠杆资金",
           "text": "融资余额 2.20万亿（2026-12-17），单日+34亿。",
-          "level": ""
-        },
-        {
-          "tag": "板块主线",
-          "text": "增量资金集中于：公用事业(+12.7亿)、电力(+11.6亿)、火力发电(+10.4亿)；流出集中于：电子(-69.5亿)、通信(-60.7亿)、通信设备(-52.0亿)。其中 火力发电 今日与5日累计同向流入，主线持续性较好。",
-          "level": ""
-        },
-        {
-          "tag": "关注链条信号",
-          "text": "回调中获资金承接：AI芯片。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         }
       ]
@@ -435,63 +370,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "IT之家",
-          "text": "160 块 SSD 塞进 4U 机箱：超微电脑推出 Petascale 全闪服务器，最高支持 20PB 原始容量",
-          "url": "https://www.ithome.com/1/044/333.htm",
+          "tag": "快科技",
+          "text": "内存涨价突破天花板！美光证实市价已超过长约上限：明年HBM全部售罄",
+          "url": "https://news.mydrivers.com/1/1174/1174640.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "2026年全球内存市场大变局：三星重回第一 中国厂商抢肉吃",
-          "url": "https://news.mydrivers.com/1/1174/1174524.htm",
+          "text": "美国只批12.7万颗H200！华为昇腾剑指200万颗：英伟达CUDA生态面临挑战",
+          "url": "https://news.mydrivers.com/1/1174/1174637.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "全球DRAM市场重新洗牌！三星以38%份额有望重夺第一：长鑫存储市占率升至9%",
-          "url": "https://news.mydrivers.com/1/1174/1174512.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "搭载 4 核 A78 瑞昱 RTD1501 处理器：Hardkernel 推出 ODROID-R1 单板计算机",
-          "url": "https://www.ithome.com/1/044/335.htm",
-          "level": ""
-        },
-        {
-          "tag": "cnBeta",
-          "text": "美国政府将Megaspeed印尼子公司列入贸易黑名单",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1591478.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "B站基于华为昇腾 NPU，完成 IndexTTS 2.5 语音模型原生训练",
-          "url": "https://www.ithome.com/1/044/341.htm",
+          "text": "售价1983元！AMD RX 9050 8GB半高显卡发布：三风扇设计、适配小型主机",
+          "url": "https://news.mydrivers.com/1/1174/1174624.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "小米空气净化器走过12年 销量突破2800万台",
-          "url": "https://news.mydrivers.com/1/1174/1174508.htm",
+          "text": "美国要多卖芯片给中国！美网友群嘲：中国早已下定决心发展自主芯片",
+          "url": "https://news.mydrivers.com/1/1174/1174632.htm",
           "level": ""
         },
         {
-          "tag": "IT之家",
-          "text": "联想异能者 Mini 800 5G 小平板上架：8.8 英寸 165Hz、天玑 8300",
-          "url": "https://www.ithome.com/1/044/313.htm",
+          "tag": "快科技",
+          "text": "涨价到了尾声 内存巨头美光股价大反弹：但股民该卖出股票了",
+          "url": "https://news.mydrivers.com/1/1174/1174622.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "Zen7要上A14工艺：AMD CPU将变成美国制造 不再依赖海外代工",
+          "url": "https://news.mydrivers.com/1/1174/1174642.htm",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "机器人也有补贴了，中国会迎来下一个家电时代吗？",
-          "url": "https://www.tmtpost.com/8245518.html",
+          "text": "【数智周报】 中科曙光发布新一代旗舰超节点；DeepSeek发布V4.1-Flash-1214；豆包发布世界模型 Seed-World1.0 Preview；",
+          "url": "https://www.tmtpost.com/8246516.html",
           "level": ""
         },
         {
-          "tag": "cnBeta",
-          "text": "微软用AI将老工具改用Rust重写 Teams、Outlook和Copilot仍是网页应用",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1591468.htm",
+          "tag": "快科技",
+          "text": "中国豪威跻身前十！全球十大IC设计厂商排名出炉：英伟达独占65%",
+          "url": "https://news.mydrivers.com/1/1174/1174635.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "HDD硬盘死不了 西数道出关键：闪存芯片投资贵了50倍",
+          "url": "https://news.mydrivers.com/1/1174/1174636.htm",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "人形机器人跑一场马拉松，能改进技术上千项",
+          "url": "https://www.tmtpost.com/8246636.html",
           "level": ""
         }
       ]
@@ -501,51 +436,51 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "OpenAI News",
-          "text": "我们如何在 ChatGPT 中构建智能 UI",
-          "url": "https://openai.com/index/how-we-built-intelligent-ui",
-          "level": ""
-        },
-        {
-          "tag": "AMD Newsroom",
-          "text": "由 AMD 提供支持的 Lux 超级计算机加速美国科学和主权人工智能的发展",
-          "url": "https://newsroom.amd.com/news/powered-by-amd-the-lux-supercomputer-accelerates-us-science-and-sovereign-ai/",
-          "level": ""
-        },
-        {
-          "tag": "AMD Newsroom",
-          "text": "Lux 超级计算机启用支持创世纪任务（事件重播）",
-          "url": "https://newsroom.amd.com/news/lux-supercomputer-opens-livestream-replay/",
-          "level": ""
-        },
-        {
-          "tag": "OpenAI News",
-          "text": "保持在循环中：衡量人类对代理介导的人工智能研究的监督",
-          "url": "https://openai.com/index/human-oversight-of-ai-research",
-          "level": ""
-        },
-        {
-          "tag": "OpenAI News",
-          "text": "推出具有全双工视频的 GPT-Live-1.2",
-          "url": "https://openai.com/index/introducing-gpt-live-1-2",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "OpenAI 向 ChatGPT 添加实时视频聊天",
-          "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+          "tag": "The Verge AI",
+          "text": "这一年人工智能变得更好，但反对声音却变得更严重",
+          "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "Anthropic 希望科学家测试克劳德的数千项生物学“发现”",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+          "text": "ChatGPT 的 Skydive 语音控制现已登陆 Windows",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Anthropic 希望加快人工智能的发展步伐。华尔街押注于加速发展。",
-          "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+          "text": "Anthropic 限制人工智能研究是为了安全，还是为了“压制”其竞争对手？",
+          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”",
+          "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "a16z 明星 Martin Casado 谈为什么我们不应该担心人工智能安全灾难",
+          "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+          "level": ""
+        },
+        {
+          "tag": "TechCrunch AI",
+          "text": "EFF 呼吁谷歌让所有人关闭搜索中的人工智能，并推出人工智能删除扩展程序",
+          "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "当然AI无法制作GTA VI",
+          "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+          "level": ""
+        },
+        {
+          "tag": "The Verge AI",
+          "text": "2026 年我们最喜欢的安装程序",
+          "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
           "level": ""
         }
       ]
@@ -555,64 +490,76 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "订单/业绩催化",
-          "text": "2026年全球内存市场大变局：三星重回第一 中国厂商抢肉吃",
-          "level": "",
-          "url": "https://news.mydrivers.com/1/1174/1174524.htm"
+          "tag": "风险催化",
+          "text": "美国要多卖芯片给中国！美网友群嘲：中国早已下定决心发展自主芯片",
+          "level": "warning",
+          "url": "https://news.mydrivers.com/1/1174/1174632.htm"
+        },
+        {
+          "tag": "风险催化",
+          "text": "涨价到了尾声 内存巨头美光股价大反弹：但股民该卖出股票了",
+          "level": "warning",
+          "url": "https://news.mydrivers.com/1/1174/1174622.htm"
+        },
+        {
+          "tag": "风险催化",
+          "text": "IPC大涨27% AMD Zen6处理器销量28年初正式超越Zen5",
+          "level": "warning",
+          "url": "https://news.mydrivers.com/1/1174/1174626.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "全球DRAM市场重新洗牌！三星以38%份额有望重夺第一：长鑫存储市占率升至9%",
+          "text": "内存涨价突破天花板！美光证实市价已超过长约上限：明年HBM全部售罄",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1174/1174512.htm"
+          "url": "https://news.mydrivers.com/1/1174/1174640.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "双11还没卖过10月 11月扫地机器人线上销量大跌27.9%",
+          "text": "美国只批12.7万颗H200！华为昇腾剑指200万颗：英伟达CUDA生态面临挑战",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1174/1174501.htm"
+          "url": "https://news.mydrivers.com/1/1174/1174637.htm"
         },
         {
-          "tag": "价格/供需催化",
-          "text": "加州警方破获价值逾 2 亿美元的英伟达芯片盗窃案",
+          "tag": "订单/业绩催化",
+          "text": "Zen7要上A14工艺：AMD CPU将变成美国制造 不再依赖海外代工",
           "level": "",
-          "url": "https://www.solidot.org/story?sid=86204"
-        },
-        {
-          "tag": "技术/产品催化",
-          "text": "160 块 SSD 塞进 4U 机箱：超微电脑推出 Petascale 全闪服务器，最高支持 20PB 原始容量",
-          "level": "",
-          "url": "https://www.ithome.com/1/044/333.htm"
+          "url": "https://news.mydrivers.com/1/1174/1174642.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "搭载 4 核 A78 瑞昱 RTD1501 处理器：Hardkernel 推出 ODROID-R1 单板计算机",
+          "text": "售价1983元！AMD RX 9050 8GB半高显卡发布：三风扇设计、适配小型主机",
           "level": "",
-          "url": "https://www.ithome.com/1/044/335.htm"
+          "url": "https://news.mydrivers.com/1/1174/1174624.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "美国政府将Megaspeed印尼子公司列入贸易黑名单",
+          "text": "【数智周报】 中科曙光发布新一代旗舰超节点；DeepSeek发布V4.1-Flash-1214；豆包发布世界模型 Seed-World1.0 Preview；",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1591478.htm"
+          "url": "https://www.tmtpost.com/8246516.html"
+        },
+        {
+          "tag": "技术/产品催化",
+          "text": "联想百应 AI 主机 D50 发布：AMD R5 3500U、16+500GB 存储，2999 元",
+          "level": "",
+          "url": "https://www.ithome.com/1/044/610.htm"
         },
         {
           "tag": "海外映射",
-          "text": "我们如何在 ChatGPT 中构建智能 UI",
+          "text": "这一年人工智能变得更好，但反对声音却变得更严重",
           "level": "",
-          "url": "https://openai.com/index/how-we-built-intelligent-ui"
+          "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review"
         },
         {
           "tag": "海外映射",
-          "text": "由 AMD 提供支持的 Lux 超级计算机加速美国科学和主权人工智能的发展",
+          "text": "ChatGPT 的 Skydive 语音控制现已登陆 Windows",
           "level": "",
-          "url": "https://newsroom.amd.com/news/powered-by-amd-the-lux-supercomputer-accelerates-us-science-and-sovereign-ai/"
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
         },
         {
           "tag": "海外映射",
-          "text": "Lux 超级计算机启用支持创世纪任务（事件重播）",
+          "text": "Anthropic 限制人工智能研究是为了安全，还是为了“压制”其竞争对手？",
           "level": "",
-          "url": "https://newsroom.amd.com/news/lux-supercomputer-opens-livestream-replay/"
+          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
         }
       ]
     },
@@ -620,6 +567,11 @@
       "id": "risks",
       "title": "风险提示",
       "items": [
+        {
+          "tag": "风险",
+          "text": "今日存在监管、出口管制、供需变化或信息真实性相关风险线索，请优先核验原文。",
+          "level": "warning"
+        },
         {
           "tag": "风险",
           "text": "本邮件仅做公开信息整理和产业链映射，不构成交易指令、价格判断或收益预测。",
@@ -641,10 +593,10 @@
   "sectors": [
     {
       "name": "AI芯片",
-      "rating": "偏强",
+      "rating": "中性",
       "chgText": "-0.44%",
-      "flowText": "+6.8亿",
-      "level": "good"
+      "flowText": "--",
+      "level": ""
     },
     {
       "name": "存储",
@@ -657,13 +609,6 @@
       "name": "算力/智算中心",
       "rating": "中性",
       "chgText": "-1.35%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "服务器",
-      "rating": "中性",
-      "chgText": "-1.39%",
       "flowText": "--",
       "level": ""
     },
@@ -682,9 +627,9 @@
       "level": ""
     },
     {
-      "name": "大模型/AI应用",
+      "name": "服务器",
       "rating": "中性",
-      "chgText": "-1.45%",
+      "chgText": "-1.39%",
       "flowText": "--",
       "level": ""
     },
@@ -692,6 +637,34 @@
       "name": "CPO/光模块",
       "rating": "中性",
       "chgText": "-2.31%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "先进封装",
+      "rating": "中性",
+      "chgText": "-1.14%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "大模型/AI应用",
+      "rating": "中性",
+      "chgText": "-1.45%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "电子布/玻纤",
+      "rating": "中性",
+      "chgText": "-2.26%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "MLCC",
+      "rating": "中性",
+      "chgText": "-2.61%",
       "flowText": "--",
       "level": ""
     },
@@ -708,27 +681,6 @@
       "chgText": "-2.90%",
       "flowText": "--",
       "level": ""
-    },
-    {
-      "name": "先进封装",
-      "rating": "弱",
-      "chgText": "-1.14%",
-      "flowText": "-2.1亿",
-      "level": "warning"
-    },
-    {
-      "name": "电子布/玻纤",
-      "rating": "弱",
-      "chgText": "-2.26%",
-      "flowText": "-2.2亿",
-      "level": "warning"
-    },
-    {
-      "name": "MLCC",
-      "rating": "弱",
-      "chgText": "-2.61%",
-      "flowText": "-3.6亿",
-      "level": "warning"
     }
   ],
   "stocks": [
@@ -866,10 +818,7 @@
     }
   ],
   "sources": [
-    "AMD Newsroom",
     "IT之家",
-    "OpenAI News",
-    "Solidot",
     "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
