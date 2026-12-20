@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-20",
-  "generatedAt": "2026-12-20T06:10:34+08:00",
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T06:10:13+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体走强（纳指+1.92%、费半+0.14%）；A股AI链上一交易日偏冷（AI50均值-2.02%）；今日盘前重点跟踪AI芯片、存储、人形机器人方向的消息催化。",
+  "headline": "隔夜美股科技集体走强（纳指+1.92%、费半+0.14%）；A股AI链上一交易日偏冷（AI50均值-2.02%）；资金面主力资金连续 6 日净流出，最新一日-347.8亿，较前一日扩大；今日盘前重点跟踪AI芯片、人形机器人、算力/智算中心方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
       "title": "盘前要闻",
       "items": [
         {
-          "tag": "快科技 · 2026-12-20 05:29 北京时间",
-          "text": "内存涨价突破天花板！美光证实市价已超过长约上限：明年HBM全部售罄",
-          "url": "https://news.mydrivers.com/1/1174/1174640.htm",
+          "tag": "快科技 · 2026-12-20 23:01 北京时间",
+          "text": "AI+HPC融合算力登场：AMD Lux超算正式启用 跻身全球Top500第14 — 快科技12月20日消息，AMD近日宣布， Lux SI+HPC超级计算机正式启用。该超算是Genesis Mission项目的算力底座，目标打造全球顶尖综合科学发现平台，加速能源研究、基础科学探索与国家安全相关领域技术突破。 AMD首席执行官苏姿丰博士出席橡树岭国家实验室的启用仪式并发表演讲。",
+          "url": "https://news.mydrivers.com/1/1174/1174708.htm",
           "level": ""
         },
         {
-          "tag": "The Verge AI · 2026-12-19 23:00 北京时间",
-          "text": "这一年人工智能变得更好，但反对声音却变得更严重 — 今天，Verge 高级人工智能记者 Hayden Field 回来参加我们的年终人工智能回顾，我们将深入探讨您对人工智能的问题以及我们如何报道它。我们有很多事情要讲。",
-          "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+          "tag": "The Verge AI · 2026-12-20 19:59 北京时间",
+          "text": "OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
           "level": ""
         },
         {
-          "tag": "钛媒体 · 2026-12-19 15:25 北京时间",
-          "text": "【数智周报】 中科曙光发布新一代旗舰超节点；DeepSeek发布V4.1-Flash-1214；豆包发布世界模型 Seed-World1.0 Preview； — （12月14日~12月20日）千问办公“应用”上线，首批上架20款SaaS软件；Anthropic为数据中心出租方分担利息；Meta计划于2027年上半年推出其Muse助手的企业版",
-          "url": "https://www.tmtpost.com/8246516.html",
+          "tag": "IT之家 · 2026-12-20 21:12 北京时间",
+          "text": "华硕董事长施崇棠：物理 AI 将是下一波重要发展，华硕将推出人形机器人",
+          "url": "https://www.ithome.com/1/044/824.htm",
           "level": ""
         }
       ]
@@ -155,7 +155,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,347.0（+0.61%） · 韩元走弱，外资流入承压",
+          "text": "1,344.4（+0.42%） · 韩元走弱，外资流入承压",
           "level": ""
         }
       ]
@@ -165,39 +165,39 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "每日经济证券",
-          "text": "财报公布日就是股价日...KOSPI 美光收蓝",
-          "url": "https://www.mk.co.kr/news/stock/12238408",
+          "tag": "朝鲜Biz证券",
+          "text": "当三星电子跌7%时，中小盘股上涨……因人工智能焦虑而导致KOSPI轮动",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/12/20/QESMLBS6MJGERINSKOPMFXD7AM/",
+          "level": ""
+        },
+        {
+          "tag": "电子新闻",
+          "text": "外国人卖了12万亿韩元……蚂蚁持有的KOSPI会参加圣诞老人集会吗？",
+          "url": "https://www.etnews.com/20261220000108",
+          "level": ""
+        },
+        {
+          "tag": "朝鲜Biz证券",
+          "text": "当外国人卖出230万亿韩元时，其他企业买入90万亿韩元……关注三星电子增持股票",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/12/20/BWC6ZMRPFVAV5GSPM52QOGVDX4/",
           "level": ""
         },
         {
           "tag": "亚洲经济证券",
-          "text": "我现在应该购买 Samchunix 吗？在过去的市场崩盘期间平均回报率为101%的行业是[Week Money]",
-          "url": "https://view.asiae.co.kr/article/2026121815562952045",
+          "text": "“半导体供应过剩还为时过早”大型科技公司将在 2028 年争夺内存主导地位 [Weekly Money]",
+          "url": "https://view.asiae.co.kr/article/2026121808340390510",
           "level": ""
         },
         {
           "tag": "韩联社经济",
-          "text": "股票购买限制放宽1个月...仅使用5家KOSPI上市公司",
-          "url": "https://www.yna.co.kr/view/AKR20261219057400008",
+          "text": "五家主要银行 70% 的定期存款是企业资金……由于半导体的繁荣，情况发生了变化",
+          "url": "https://www.yna.co.kr/view/AKR20261220051300002",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "他们说“明年韩元将坚挺，油价将走低”……如果是这样，我们将其分为四类。",
-          "url": "https://www.mk.co.kr/news/business/12237859",
-          "level": ""
-        },
-        {
-          "tag": "韩联社经济",
-          "text": "指数和大盘股因人工智能不确定性而下跌...中小盘股嘲笑“循环抛售”",
-          "url": "https://www.yna.co.kr/view/AKR20261219000600008",
-          "level": ""
-        },
-        {
-          "tag": "每日经济",
-          "text": "女学生用Maratang、上班族用Chat GPT……改变了固定支出，包含消费价格",
-          "url": "https://www.mk.co.kr/news/economy/12238403",
+          "text": "英伟达笑了，美光哭了……现在欢呼或失望还为时过早 [Jaewon Choi 的市场观察]",
+          "url": "https://www.mk.co.kr/news/stock/12238702",
           "level": ""
         }
       ]
@@ -324,9 +324,59 @@
       "title": "大资金流向透视",
       "items": [
         {
+          "tag": "主力资金",
+          "text": "连续 6 日净流出，最新一日-347.8亿，较前一日扩大",
+          "level": "warning"
+        },
+        {
+          "tag": "两市成交",
+          "text": "8,612亿 · 较前一日放量 8.1%，低于5日均值",
+          "level": ""
+        },
+        {
           "tag": "融资余额",
           "text": "2.20万亿 · 截至 2026-12-17，单日+34亿",
           "level": ""
+        },
+        {
+          "tag": "板块流入",
+          "text": "公用事业 +12.7亿（+1.09%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "电力 +11.6亿（+1.10%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "火力发电 +10.4亿（+1.51%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "半导体材料 +6.8亿（-0.43%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流出",
+          "text": "医疗服务 -0.6亿（-0.20%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "风电零部件 -0.6亿（-1.60%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "造纸 -0.6亿（-0.41%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "非运动服装 -0.6亿（-0.17%）",
+          "level": "warning"
         },
         {
           "tag": "个股流入",
@@ -359,8 +409,23 @@
           "level": "warning"
         },
         {
+          "tag": "量能与方向",
+          "text": "两市成交 8,612亿（较前日+8.1%），主力全日净流出 348亿，已连续 6 日净流出；量增价涨，资金承接积极。",
+          "level": ""
+        },
+        {
           "tag": "杠杆资金",
           "text": "融资余额 2.20万亿（2026-12-17），单日+34亿。",
+          "level": ""
+        },
+        {
+          "tag": "板块主线",
+          "text": "增量资金集中于：公用事业(+12.7亿)、电力(+11.6亿)、火力发电(+10.4亿)；流出集中于：医疗服务(-0.6亿)、风电零部件(-0.6亿)、造纸(-0.6亿)。其中 火力发电 今日与5日累计同向流入，主线持续性较好。",
+          "level": ""
+        },
+        {
+          "tag": "关注链条信号",
+          "text": "回调中获资金承接：AI芯片。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         }
       ]
@@ -371,62 +436,62 @@
       "items": [
         {
           "tag": "快科技",
-          "text": "内存涨价突破天花板！美光证实市价已超过长约上限：明年HBM全部售罄",
-          "url": "https://news.mydrivers.com/1/1174/1174640.htm",
+          "text": "AI+HPC融合算力登场：AMD Lux超算正式启用 跻身全球Top500第14",
+          "url": "https://news.mydrivers.com/1/1174/1174708.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "美国只批12.7万颗H200！华为昇腾剑指200万颗：英伟达CUDA生态面临挑战",
-          "url": "https://news.mydrivers.com/1/1174/1174637.htm",
+          "tag": "IT之家",
+          "text": "华硕董事长施崇棠：物理 AI 将是下一波重要发展，华硕将推出人形机器人",
+          "url": "https://www.ithome.com/1/044/824.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "售价1983元！AMD RX 9050 8GB半高显卡发布：三风扇设计、适配小型主机",
-          "url": "https://news.mydrivers.com/1/1174/1174624.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "美国要多卖芯片给中国！美网友群嘲：中国早已下定决心发展自主芯片",
-          "url": "https://news.mydrivers.com/1/1174/1174632.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "涨价到了尾声 内存巨头美光股价大反弹：但股民该卖出股票了",
-          "url": "https://news.mydrivers.com/1/1174/1174622.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "Zen7要上A14工艺：AMD CPU将变成美国制造 不再依赖海外代工",
-          "url": "https://news.mydrivers.com/1/1174/1174642.htm",
+          "tag": "cnBeta",
+          "text": "英伟达发布开源演示 《巫师4》森林技术可实时路径追踪6000万株动态植物",
+          "url": "https://www.cnbeta.com.tw/articles/science/1591704.htm",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "【数智周报】 中科曙光发布新一代旗舰超节点；DeepSeek发布V4.1-Flash-1214；豆包发布世界模型 Seed-World1.0 Preview；",
-          "url": "https://www.tmtpost.com/8246516.html",
+          "text": "美光单季净利472亿美元，HBM盈利为何不及普通内存",
+          "url": "https://www.tmtpost.com/8246915.html",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "中国豪威跻身前十！全球十大IC设计厂商排名出炉：英伟达独占65%",
-          "url": "https://news.mydrivers.com/1/1174/1174635.htm",
+          "tag": "IT之家",
+          "text": "消息称 LG 电子击败博通获得 Meta 视频编码转码 ASIC 芯片设计订单",
+          "url": "https://www.ithome.com/1/044/828.htm",
           "level": ""
         },
         {
-          "tag": "快科技",
-          "text": "HDD硬盘死不了 西数道出关键：闪存芯片投资贵了50倍",
-          "url": "https://news.mydrivers.com/1/1174/1174636.htm",
+          "tag": "cnBeta",
+          "text": "美国参议院一致通过新一轮芯片出口管制法案",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1591710.htm",
           "level": ""
         },
         {
           "tag": "钛媒体",
-          "text": "人形机器人跑一场马拉松，能改进技术上千项",
-          "url": "https://www.tmtpost.com/8246636.html",
+          "text": "“不务正业”曾毓群：电池之外又造了一个千亿帝国",
+          "url": "https://www.tmtpost.com/8246981.html",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "Anthropic 宣布限制 AI 研究后，英伟达官号发文称“试图限制研究让我们感到困惑”",
+          "url": "https://www.ithome.com/1/044/836.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "7 项核心工艺：北京人形中试验证平台实现“机器人造机器人”",
+          "url": "https://www.ithome.com/1/044/835.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "印度拟规范未成年人使用社交媒体，要求平台关闭推荐算法",
+          "url": "https://www.ithome.com/1/044/825.htm",
           "level": ""
         }
       ]
@@ -437,50 +502,26 @@
       "items": [
         {
           "tag": "The Verge AI",
-          "text": "这一年人工智能变得更好，但反对声音却变得更严重",
-          "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "ChatGPT 的 Skydive 语音控制现已登陆 Windows",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+          "text": "OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Anthropic 限制人工智能研究是为了安全，还是为了“压制”其竞争对手？",
-          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+          "text": "《沙丘》导演表示“电影中没有人工智能”",
+          "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "美国联邦航空局举报人称人工智能的推出让空中交通管制员“感到困惑和沮丧”",
-          "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+          "text": "Timothée Chalamet 因呼吁人工智能护栏而关闭 SNL",
+          "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "a16z 明星 Martin Casado 谈为什么我们不应该担心人工智能安全灾难",
-          "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "EFF 呼吁谷歌让所有人关闭搜索中的人工智能，并推出人工智能删除扩展程序",
-          "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "当然AI无法制作GTA VI",
-          "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
-          "level": ""
-        },
-        {
-          "tag": "The Verge AI",
-          "text": "2026 年我们最喜欢的安装程序",
-          "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+          "text": "a16z 的 Martin Casado 在人工智能领域非常成功，他正在打造自己的西部世界",
+          "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
           "level": ""
         }
       ]
@@ -491,75 +532,81 @@
       "items": [
         {
           "tag": "风险催化",
-          "text": "美国要多卖芯片给中国！美网友群嘲：中国早已下定决心发展自主芯片",
+          "text": "美国参议院一致通过新一轮芯片出口管制法案",
           "level": "warning",
-          "url": "https://news.mydrivers.com/1/1174/1174632.htm"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1591710.htm"
         },
         {
           "tag": "风险催化",
-          "text": "涨价到了尾声 内存巨头美光股价大反弹：但股民该卖出股票了",
+          "text": "印度拟规范未成年人使用社交媒体，要求平台关闭推荐算法",
           "level": "warning",
-          "url": "https://news.mydrivers.com/1/1174/1174622.htm"
+          "url": "https://www.ithome.com/1/044/825.htm"
         },
         {
           "tag": "风险催化",
-          "text": "IPC大涨27% AMD Zen6处理器销量28年初正式超越Zen5",
+          "text": "AMD新驱动别急着升级！修好一个Bug又来一个：视频反复卡顿",
           "level": "warning",
-          "url": "https://news.mydrivers.com/1/1174/1174626.htm"
+          "url": "https://news.mydrivers.com/1/1174/1174731.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "内存涨价突破天花板！美光证实市价已超过长约上限：明年HBM全部售罄",
+          "text": "美光单季净利472亿美元，HBM盈利为何不及普通内存",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1174/1174640.htm"
+          "url": "https://www.tmtpost.com/8246915.html"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "美国只批12.7万颗H200！华为昇腾剑指200万颗：英伟达CUDA生态面临挑战",
+          "text": "消息称 LG 电子击败博通获得 Meta 视频编码转码 ASIC 芯片设计订单",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1174/1174637.htm"
+          "url": "https://www.ithome.com/1/044/828.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "Zen7要上A14工艺：AMD CPU将变成美国制造 不再依赖海外代工",
+          "text": "7 项核心工艺：北京人形中试验证平台实现“机器人造机器人”",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1174/1174642.htm"
+          "url": "https://www.ithome.com/1/044/835.htm"
+        },
+        {
+          "tag": "价格/供需催化",
+          "text": "内存涨价逼急PC厂商！全新电脑竟然用上二手内存：好在会告诉你",
+          "level": "",
+          "url": "https://news.mydrivers.com/1/1174/1174725.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "售价1983元！AMD RX 9050 8GB半高显卡发布：三风扇设计、适配小型主机",
+          "text": "AI+HPC融合算力登场：AMD Lux超算正式启用 跻身全球Top500第14",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1174/1174624.htm"
+          "url": "https://news.mydrivers.com/1/1174/1174708.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "【数智周报】 中科曙光发布新一代旗舰超节点；DeepSeek发布V4.1-Flash-1214；豆包发布世界模型 Seed-World1.0 Preview；",
+          "text": "华硕董事长施崇棠：物理 AI 将是下一波重要发展，华硕将推出人形机器人",
           "level": "",
-          "url": "https://www.tmtpost.com/8246516.html"
+          "url": "https://www.ithome.com/1/044/824.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "联想百应 AI 主机 D50 发布：AMD R5 3500U、16+500GB 存储，2999 元",
+          "text": "英伟达发布开源演示 《巫师4》森林技术可实时路径追踪6000万株动态植物",
           "level": "",
-          "url": "https://www.ithome.com/1/044/610.htm"
+          "url": "https://www.cnbeta.com.tw/articles/science/1591704.htm"
         },
         {
           "tag": "海外映射",
-          "text": "这一年人工智能变得更好，但反对声音却变得更严重",
+          "text": "为了给电脑降温也是拼了！空调外机充当巨型冷排：一颗风扇搞定整机散热",
           "level": "",
-          "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review"
+          "url": "https://news.mydrivers.com/1/1174/1174727.htm"
         },
         {
           "tag": "海外映射",
-          "text": "ChatGPT 的 Skydive 语音控制现已登陆 Windows",
+          "text": "OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题",
           "level": "",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
         },
         {
           "tag": "海外映射",
-          "text": "Anthropic 限制人工智能研究是为了安全，还是为了“压制”其竞争对手？",
+          "text": "《沙丘》导演表示“电影中没有人工智能”",
           "level": "",
-          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+          "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/"
         }
       ]
     },
@@ -593,10 +640,10 @@
   "sectors": [
     {
       "name": "AI芯片",
-      "rating": "中性",
+      "rating": "偏强",
       "chgText": "-0.44%",
-      "flowText": "--",
-      "level": ""
+      "flowText": "+6.8亿",
+      "level": "good"
     },
     {
       "name": "存储",
@@ -641,6 +688,13 @@
       "level": ""
     },
     {
+      "name": "液冷",
+      "rating": "中性",
+      "chgText": "-2.77%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
       "name": "先进封装",
       "rating": "中性",
       "chgText": "-1.14%",
@@ -665,13 +719,6 @@
       "name": "MLCC",
       "rating": "中性",
       "chgText": "-2.61%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "液冷",
-      "rating": "中性",
-      "chgText": "-2.77%",
       "flowText": "--",
       "level": ""
     },
