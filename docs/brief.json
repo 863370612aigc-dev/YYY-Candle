@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-27",
-  "generatedAt": "2026-12-27T06:10:38+08:00",
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T06:10:19+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技涨跌分化（纳指+0.63%、费半-0.90%）；A股AI链上一交易日偏冷（AI50均值-3.25%）；资金面主力资金连续 4 日净流出，最新一日-472.5亿，较前一日扩大；今日盘前重点跟踪人形机器人、存储、AI芯片方向的消息催化。",
+  "headline": "隔夜美股科技涨跌分化（纳指+0.63%、费半-0.90%）；A股AI链上一交易日偏冷（AI50均值-3.25%）；资金面主力资金连续 4 日净流出，最新一日-472.5亿，较前一日扩大；今日盘前重点跟踪AI芯片、人形机器人、算力/智算中心方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
       "title": "盘前要闻",
       "items": [
         {
-          "tag": "IT之家 · 2026-12-26 20:19 北京时间",
-          "text": "零刻 SER8 新增 AMD R5 8540U 版本：24GB 内存型号 3299 元",
-          "url": "https://www.ithome.com/1/047/971.htm",
+          "tag": "快科技 · 2026-12-28 05:37 北京时间",
+          "text": "黑苹果换了个活法！树莓派原生跑macOS 27：一条命令搞定",
+          "url": "https://news.mydrivers.com/1/1176/1176370.htm",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI · 2026-12-27 02:25 北京时间",
-          "text": "Study finds AI chatbots abandon safe medical advice when users push back — While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
-          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+          "tag": "TechCrunch AI · 2026-12-28 03:32 北京时间",
+          "text": "谷歌表示正在增加防护措施以防止 Gemini 削弱密码学 — 对于科技公司来说，以安全的名义限制人工智能模型的功能可能是一个令人担忧的决定。",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
           "level": ""
         },
         {
-          "tag": "快科技 · 2026-12-27 04:05 北京时间",
-          "text": "国产十万卡AI超集群大显身手！曙光8000投用不到半年：助力中国团队斩获超算界最高奖 — 快科技12月26日消息，据中科曙光官方消息，2026 CCF高性能计算专委算力生态战略研讨会近日在北京举行，多支科研团队集中展示了依托国产十万卡AI超集群曙光8000取得的研究成果。 今年11月，中国科学技术大学商红慧、杨金龙等团队联合多家科研机构，凭借铁钼辅因子量子化学模拟成果，斩获被誉为超算应用领域诺贝尔奖的ACM戈登·贝尔奖。",
-          "url": "https://news.mydrivers.com/1/1176/1176274.htm",
+          "tag": "cnBeta · 2026-12-28 01:21 北京时间",
+          "text": "​黄仁勋：NVIDIA将成为“前沿AI模型公司” — 为英伟达芯片所驱动的AI训练与运行提供算力的这家公司，如今打算在AI模型的最前沿同样一争高下。英伟达首席执行官黄仁勋表示，公司将打造性能接近最强通用模型的开放模型，再由合作伙伴针对专门领域继续训练。这一计划将使英伟达在运行于其硬件之上的软件领域扮演更大角色，与此同时，公司也在调整对芯片本身的管控方式。 阅读全文",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1592814.htm",
           "level": ""
         }
       ]
@@ -162,42 +162,42 @@
     },
     {
       "id": "krnews",
-      "title": "韩国市场要闻",
+      "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "韩联社经济",
-          "text": "[2026 증시 결산] ① 산 높고 골도 깊었다…천당·지옥 오간 코스피",
-          "url": "https://www.yna.co.kr/view/AKR20261225005800008",
+          "tag": "朝鲜Biz证券",
+          "text": "Moderna飙升8倍...比亚迪·LVMH减半",
+          "url": "https://biz.chosun.com/stock/stock_general/2026/12/28/MY2TENTDHA2TAODBGI4GGYZWGM/",
           "level": ""
         },
         {
           "tag": "每日经济证券",
-          "text": "“왕창 물린 채 해 넘어가네요”…증권가는 내년 코스피 전망 슬그머니 낮춰",
-          "url": "https://www.mk.co.kr/news/stock/12243148",
+          "text": "韩国的价值产业与日本相似？东京证券交易所驳斥每一个细节",
+          "url": "https://www.mk.co.kr/news/society/12243568",
+          "level": ""
+        },
+        {
+          "tag": "韩联社产业",
+          "text": "大邱市成立物理人工智能机器人产业委员会...国家研发共同规划",
+          "url": "https://www.yna.co.kr/view/AKR20261227037800053",
           "level": ""
         },
         {
           "tag": "每日经济",
-          "text": "“동전 던져서 정하자”…13년 ‘샅바싸움’ 조선의 수도 이전 전쟁 돌아보니",
+          "text": "“抛硬币决定吧”……回顾13年的“缠腰布之战”朝鲜迁都战争",
           "url": "https://www.mk.co.kr/news/economy/12243425",
           "level": ""
         },
         {
+          "tag": "电子新闻",
+          "text": "中国家电渗透韩国数据中心冷却市场",
+          "url": "https://www.etnews.com/20261224000111",
+          "level": ""
+        },
+        {
           "tag": "每日经济证券",
-          "text": "외국인 팔자에도 ‘빚투’ 증가 조짐…신용융자잔고 15거래일 연속 증가",
-          "url": "https://www.mk.co.kr/news/stock/12243402",
-          "level": ""
-        },
-        {
-          "tag": "亚洲经济证券",
-          "text": "반도체만 축배, 내 지갑은 팍팍…내년 금리는 또 오른다고?[주末머니]",
-          "url": "https://view.asiae.co.kr/article/2026122319144974795",
-          "level": ""
-        },
-        {
-          "tag": "亚洲经济证券",
-          "text": "\"여긴 좋겠네, 강력한 복귀 신호\"…연준이 금리인상 멈추면 어떤 주식이 주목 받을까[주末머니]",
-          "url": "https://view.asiae.co.kr/article/2026122415222758783",
+          "text": "【独家】“正气之王”野村变心？……“新年半导体涨势艰难”",
+          "url": "https://www.mk.co.kr/news/stock/12243534",
           "level": ""
         }
       ]
@@ -329,13 +329,103 @@
           "level": "warning"
         },
         {
+          "tag": "两市成交",
+          "text": "1.23万亿 · 较前一日放量 2.4%，低于5日均值",
+          "level": ""
+        },
+        {
           "tag": "融资余额",
           "text": "2.18万亿 · 截至 2026-12-24，单日-7亿，连续 3 日减少",
           "level": ""
         },
         {
+          "tag": "板块流入",
+          "text": "横向通用软件 +14.9亿（+1.69%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "稀土 +11.6亿（+5.12%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "软件开发 +9.7亿（-1.63%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流入",
+          "text": "小金属 +9.3亿（-0.31%）",
+          "level": "good"
+        },
+        {
+          "tag": "板块流出",
+          "text": "电子 -119.7亿（-4.61%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "机械设备 -56.5亿（-3.93%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "通信 -49.8亿（-4.30%）",
+          "level": "warning"
+        },
+        {
+          "tag": "板块流出",
+          "text": "半导体 -47.9亿（-4.63%）",
+          "level": "warning"
+        },
+        {
+          "tag": "个股流入",
+          "text": "海光信息 +0.9亿（-1.00%）",
+          "level": "good"
+        },
+        {
+          "tag": "个股流入",
+          "text": "澜起科技 +0.3亿（-2.08%）",
+          "level": "good"
+        },
+        {
+          "tag": "个股流入",
+          "text": "鹏鼎控股 +0.1亿（-2.05%）",
+          "level": "good"
+        },
+        {
+          "tag": "个股流出",
+          "text": "中际旭创 -5.3亿（-4.20%）",
+          "level": "warning"
+        },
+        {
+          "tag": "个股流出",
+          "text": "工业富联 -4.7亿（-3.52%） · 净占比-17.4%",
+          "level": "warning"
+        },
+        {
+          "tag": "个股流出",
+          "text": "双环传动 -4.4亿（-0.70%） · 净占比-10.8%",
+          "level": "warning"
+        },
+        {
+          "tag": "量能与方向",
+          "text": "两市成交 1.23万亿（较前日+2.4%），主力全日净流出 473亿，已连续 4 日净流出；量增价跌，抛压仍在释放，关注承接力度。",
+          "level": ""
+        },
+        {
           "tag": "杠杆资金",
           "text": "融资余额 2.18万亿（2026-12-24），单日-7亿，连续 3 日减少；杠杆资金连续离场，风险偏好收缩。",
+          "level": ""
+        },
+        {
+          "tag": "板块主线",
+          "text": "增量资金集中于：横向通用软件(+14.9亿)、稀土(+11.6亿)、软件开发(+9.7亿)；流出集中于：电子(-119.7亿)、机械设备(-56.5亿)、通信(-49.8亿)。其中 横向通用软件、稀土、软件开发 今日与5日累计同向流入，主线持续性较好。",
+          "level": ""
+        },
+        {
+          "tag": "关注链条信号",
+          "text": "客户关注链条今日全线资金净流出，短线以防守观察为主，等待缩量企稳或资金回补信号。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
           "level": ""
         }
       ]
@@ -345,63 +435,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "IT之家",
-          "text": "零刻 SER8 新增 AMD R5 8540U 版本：24GB 内存型号 3299 元",
-          "url": "https://www.ithome.com/1/047/971.htm",
+          "tag": "快科技",
+          "text": "黑苹果换了个活法！树莓派原生跑macOS 27：一条命令搞定",
+          "url": "https://news.mydrivers.com/1/1176/1176370.htm",
           "level": ""
         },
         {
           "tag": "快科技",
-          "text": "数倍涨价吸干手机、PC 美国芯片巨头闪迪也遭反噬：股价跌了70%",
-          "url": "https://news.mydrivers.com/1/1176/1176283.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "国产十万卡AI超集群大显身手！曙光8000投用不到半年：助力中国团队斩获超算界最高奖",
-          "url": "https://news.mydrivers.com/1/1176/1176274.htm",
-          "level": ""
-        },
-        {
-          "tag": "钛媒体",
-          "text": "火箭运力？撑不起商业航天的万亿资本故事",
-          "url": "https://www.tmtpost.com/8253391.html",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "不到14元！华为海思发布RISC-V芯片Hi3322V：自研GPU、支持星闪2.0",
-          "url": "https://news.mydrivers.com/1/1176/1176285.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "全球最大AI芯片摊上大事！90万核心Cerebras芯片被指降温易开裂：寿命仅1.5年",
-          "url": "https://news.mydrivers.com/1/1176/1176272.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "内存涨价意外带火手机维修！消费者宁愿修旧机也不换新",
-          "url": "https://news.mydrivers.com/1/1176/1176284.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "12999元一机难求！华为Mate X8系列激活量突破20万台",
-          "url": "https://news.mydrivers.com/1/1176/1176261.htm",
+          "text": "HBM4e贵到NVIDIA都用不起 SK海力士缩水为12nm工艺：容量减少1/3",
+          "url": "https://news.mydrivers.com/1/1176/1176356.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "日本智库实探深圳机器人产业链 一小时车程内配套齐全 有时当天就能拿到样品",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1592712.htm",
+          "text": "​黄仁勋：NVIDIA将成为“前沿AI模型公司”",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1592814.htm",
           "level": ""
         },
         {
-          "tag": "新浪财经7x24",
-          "text": "我国快递年业务量首次突破2000亿件",
-          "url": "https://finance.sina.com.cn/7x24/2026-12-27/doc-inkfphck6161147.shtml",
+          "tag": "快科技",
+          "text": "做迷你主机的开始做显卡 铭凡新品预告：半高单槽96GB内存",
+          "url": "https://news.mydrivers.com/1/1176/1176364.htm",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "繁荣的HBM市场，难救存储毛利率",
+          "url": "https://www.tmtpost.com/8254393.html",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "一张RTX显卡当四张用！免费驱动想让系统原生支持：NVIDIA工程师直接否决",
+          "url": "https://news.mydrivers.com/1/1176/1176367.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "王传福出席！比亚迪再投地平线：最高追加7.8亿港元",
+          "url": "https://news.mydrivers.com/1/1176/1176371.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "影驰 GeForce RTX 3070 Ti FIRE 显卡在售，3599 元",
+          "url": "https://www.ithome.com/1/048/256.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "百度昆仑芯联合多家太空算力公司探索抗辐射改造，预计 2027 年下半年启动联合验证",
+          "url": "https://www.ithome.com/1/048/254.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "智元机器人 12 月 29 日首发超拟人智能机器人 NORA，号称“全球首个具身偶像”",
+          "url": "https://www.ithome.com/1/048/237.htm",
           "level": ""
         }
       ]
@@ -412,20 +502,20 @@
       "items": [
         {
           "tag": "TechCrunch AI",
-          "text": "North Korean crypto hacks are reportedly powered by AI and social engineering",
-          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+          "text": "谷歌表示正在增加防护措施以防止 Gemini 削弱密码学",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+          "level": ""
+        },
+        {
+          "tag": "Google DeepMind",
+          "text": "Gemini 的专用密码分析保护措施",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
           "level": ""
         },
         {
           "tag": "TechCrunch AI",
-          "text": "Study finds AI chatbots abandon safe medical advice when users push back",
-          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-          "level": ""
-        },
-        {
-          "tag": "TechCrunch AI",
-          "text": "2026 was the year AI pace-quitting became a thing",
-          "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+          "text": "2026 年亚太地区网络高度戒备",
+          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
           "level": ""
         }
       ]
@@ -435,64 +525,82 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "订单/业绩催化",
-          "text": "数倍涨价吸干手机、PC 美国芯片巨头闪迪也遭反噬：股价跌了70%",
-          "level": "",
-          "url": "https://news.mydrivers.com/1/1176/1176283.htm"
+          "tag": "风险催化",
+          "text": "芯片股暴跌26.3%！苹果、伯克希尔逆势上涨：AI交易出现新对冲标的",
+          "level": "warning",
+          "url": "https://news.mydrivers.com/1/1176/1176337.htm"
+        },
+        {
+          "tag": "风险催化",
+          "text": "美国总统特朗普：出口管制法案具有敌意且具侮辱性。",
+          "level": "warning",
+          "url": "https://finance.sina.com.cn/7x24/2026-12-28/doc-inkfrrkh5492437.shtml"
+        },
+        {
+          "tag": "风险催化",
+          "text": "美国总统特朗普：出口管制法损害农民利益。",
+          "level": "warning",
+          "url": "https://finance.sina.com.cn/7x24/2026-12-28/doc-inkfrrkh5492040.shtml"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "内存涨价意外带火手机维修！消费者宁愿修旧机也不换新",
+          "text": "做迷你主机的开始做显卡 铭凡新品预告：半高单槽96GB内存",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1176/1176284.htm"
+          "url": "https://news.mydrivers.com/1/1176/1176364.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "日本智库实探深圳机器人产业链 一小时车程内配套齐全 有时当天就能拿到样品",
+          "text": "王传福出席！比亚迪再投地平线：最高追加7.8亿港元",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1592712.htm"
+          "url": "https://news.mydrivers.com/1/1176/1176371.htm"
+        },
+        {
+          "tag": "订单/业绩催化",
+          "text": "百度昆仑芯联合多家太空算力公司探索抗辐射改造，预计 2027 年下半年启动联合验证",
+          "level": "",
+          "url": "https://www.ithome.com/1/048/254.htm"
         },
         {
           "tag": "价格/供需催化",
-          "text": "12999元一机难求！华为Mate X8系列激活量突破20万台",
+          "text": "九号一口气发布7款电摩！4299元起售：还有119km长续航",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1176/1176261.htm"
+          "url": "https://news.mydrivers.com/1/1176/1176360.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "零刻 SER8 新增 AMD R5 8540U 版本：24GB 内存型号 3299 元",
+          "text": "黑苹果换了个活法！树莓派原生跑macOS 27：一条命令搞定",
           "level": "",
-          "url": "https://www.ithome.com/1/047/971.htm"
+          "url": "https://news.mydrivers.com/1/1176/1176370.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "国产十万卡AI超集群大显身手！曙光8000投用不到半年：助力中国团队斩获超算界最高奖",
+          "text": "HBM4e贵到NVIDIA都用不起 SK海力士缩水为12nm工艺：容量减少1/3",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1176/1176274.htm"
+          "url": "https://news.mydrivers.com/1/1176/1176356.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "不到14元！华为海思发布RISC-V芯片Hi3322V：自研GPU、支持星闪2.0",
+          "text": "​黄仁勋：NVIDIA将成为“前沿AI模型公司”",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1176/1176285.htm"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1592814.htm"
         },
         {
           "tag": "海外映射",
-          "text": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+          "text": "一张RTX显卡当四张用！免费驱动想让系统原生支持：NVIDIA工程师直接否决",
           "level": "",
-          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+          "url": "https://news.mydrivers.com/1/1176/1176367.htm"
         },
         {
           "tag": "海外映射",
-          "text": "Study finds AI chatbots abandon safe medical advice when users push back",
+          "text": "谷歌表示正在增加防护措施以防止 Gemini 削弱密码学",
           "level": "",
-          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
         },
         {
           "tag": "海外映射",
-          "text": "2026 was the year AI pace-quitting became a thing",
+          "text": "Gemini 的专用密码分析保护措施",
           "level": "",
-          "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
         }
       ]
     },
@@ -500,6 +608,11 @@
       "id": "risks",
       "title": "风险提示",
       "items": [
+        {
+          "tag": "风险",
+          "text": "今日存在监管、出口管制、供需变化或信息真实性相关风险线索，请优先核验原文。",
+          "level": "warning"
+        },
         {
           "tag": "风险",
           "text": "本邮件仅做公开信息整理和产业链映射，不构成交易指令、价格判断或收益预测。",
@@ -520,23 +633,9 @@
   ],
   "sectors": [
     {
-      "name": "AI芯片",
-      "rating": "中性",
-      "chgText": "-1.27%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
       "name": "算力/智算中心",
       "rating": "中性",
       "chgText": "-1.47%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "服务器",
-      "rating": "中性",
-      "chgText": "-2.50%",
       "flowText": "--",
       "level": ""
     },
@@ -555,9 +654,23 @@
       "level": ""
     },
     {
-      "name": "液冷",
+      "name": "PCB",
       "rating": "中性",
-      "chgText": "-4.71%",
+      "chgText": "-3.46%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "CPO/光模块",
+      "rating": "中性",
+      "chgText": "-4.85%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "服务器",
+      "rating": "中性",
+      "chgText": "-2.50%",
       "flowText": "--",
       "level": ""
     },
@@ -569,20 +682,6 @@
       "level": ""
     },
     {
-      "name": "PCB",
-      "rating": "中性",
-      "chgText": "-3.46%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "MLCC",
-      "rating": "中性",
-      "chgText": "-3.71%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
       "name": "光纤光缆",
       "rating": "中性",
       "chgText": "-4.14%",
@@ -590,25 +689,39 @@
       "level": ""
     },
     {
-      "name": "先进封装",
+      "name": "液冷",
       "rating": "中性",
-      "chgText": "-4.20%",
+      "chgText": "-4.71%",
       "flowText": "--",
       "level": ""
+    },
+    {
+      "name": "AI芯片",
+      "rating": "偏弱",
+      "chgText": "-1.27%",
+      "flowText": "-8.8亿",
+      "level": "warning"
+    },
+    {
+      "name": "MLCC",
+      "rating": "弱",
+      "chgText": "-3.71%",
+      "flowText": "-2.9亿",
+      "level": "warning"
+    },
+    {
+      "name": "先进封装",
+      "rating": "弱",
+      "chgText": "-4.20%",
+      "flowText": "-4.2亿",
+      "level": "warning"
     },
     {
       "name": "电子布/玻纤",
-      "rating": "中性",
+      "rating": "弱",
       "chgText": "-4.60%",
-      "flowText": "--",
-      "level": ""
-    },
-    {
-      "name": "CPO/光模块",
-      "rating": "中性",
-      "chgText": "-4.85%",
-      "flowText": "--",
-      "level": ""
+      "flowText": "-2.3亿",
+      "level": "warning"
     }
   ],
   "stocks": [
@@ -848,6 +961,7 @@
     }
   ],
   "sources": [
+    "Google DeepMind",
     "IT之家",
     "TechCrunch AI",
     "cnBeta",
