@@ -1,29 +1,29 @@
 {
-  "date": "2027-01-01",
-  "generatedAt": "2027-01-01T06:10:36+08:00",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T06:10:33+08:00",
   "title": "AI产业链盘前情报",
-  "headline": "隔夜美股科技集体回调（纳指-0.96%、费半-1.60%）；A股AI链上一交易日偏暖（AI50均值+2.56%）；资金面主力资金净流入 272.9亿；今日盘前重点跟踪人形机器人、AI芯片、算力/智算中心方向的消息催化。",
+  "headline": "隔夜美股科技集体回调（纳指-0.96%、费半-1.60%）；A股AI链上一交易日偏暖（AI50均值+2.56%）；资金面主力资金净流入 272.9亿；今日盘前重点跟踪AI芯片、人形机器人、存储方向的消息催化。",
   "sections": [
     {
       "id": "briefing",
       "title": "盘前要闻",
       "items": [
         {
-          "tag": "IT之家 · 2026-12-31 21:07 北京时间",
-          "text": "高端光模块出口飙涨超 10000%，国产 AI 算力硬件成 2026 外贸新动能",
-          "url": "https://www.ithome.com/1/050/652.htm",
+          "tag": "cnBeta · 2027-01-01 19:36 北京时间",
+          "text": "AMD下一代 RDNA 5显卡驱动线索曝光：最多192组计算单元 Medusa核显最高8组 — AMD 的下一代 RDNA 5 GPU 家族正逐渐成形，它将为新一代 Radeon 和 Radeon Pro 产品线提供全新架构。过去几天，围绕 AMD 下一代 GPU 的信息陆续浮出水面，既有基于 RDNA 5 的独立显卡，也有基于 GFX“117X”Medusa 家族的集成显卡。 阅读全文",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1593700.htm",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI · 2027-01-01 02:30 北京时间",
-          "text": "人工智能墓地：未成功的项目和初创公司的清单 — 从苹果一再推迟 Siri AI 到 OpenAI 混乱的“超级应用”发布，以下是关闭或未达到预期的 AI 项目。",
-          "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "tag": "The Verge AI · 2027-01-02 00:56 北京时间",
+          "text": "Anthropic 表示，它“无意”将聊天和位置数据发送给第三方 — Anthropic 表示，两年多来，它“无意”将 Claude 的聊天标题和位置数据发送到第三方欺诈预防平台 Sift。正如 Axios 和 Business Insider 早些时候报道的那样，Anthropic 在周五的更新中写道，“Sift 不需要所有这些数据，我们不应该发送这些数据”。",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
           "level": ""
         },
         {
-          "tag": "快科技 · 2027-01-01 02:59 北京时间",
-          "text": "光模块开启新一轮涨价！800G现货涨10%、1.6T最高涨30%",
-          "url": "https://news.mydrivers.com/1/1177/1177420.htm",
+          "tag": "快科技 · 2027-01-02 04:08 北京时间",
+          "text": "RTX 6090有对手了：AMD要造巨型GPU！192 CU达RX 9070 XT三倍 — 快科技1月1日消息，AMD下一代RDNA 5显卡的规模可能迎来大幅扩张，omasz Gawroński在AMD Adrenalin 26.12.1驱动中发现， RDNA 5支持的着色器引擎数量上限较RDNA 4翻倍，按现有架构的组织方式推算，GPU规模理论上可以达到192个计算单元（CU）。 192个CU的推算依据，来自AMD GPU内部的分组结构。",
+          "url": "https://news.mydrivers.com/1/1177/1177515.htm",
           "level": ""
         }
       ]
@@ -155,7 +155,7 @@
         },
         {
           "tag": "美元/韩元",
-          "text": "1,330.3（-0.02%） · 韩元走强，利于外资流入",
+          "text": "1,326.8（-0.51%） · 韩元走强，利于外资流入",
           "level": ""
         }
       ]
@@ -165,21 +165,27 @@
       "title": "韩国市场要闻（已译为中文）",
       "items": [
         {
-          "tag": "每日经济证券",
-          "text": "“再次 9,000 pi”的第一步是 Samjeon 收益和 CES……他们说，即使你讨厌体育运动，也可以再次观看它们 [今天发布的报告]",
-          "url": "https://www.mk.co.kr/news/stock/12246674",
+          "tag": "电子新闻",
+          "text": "去年出口额历史首次突破1万亿美元……有望位居全球第四",
+          "url": "https://www.etnews.com/20270101000063",
           "level": ""
         },
         {
-          "tag": "韩联社经济",
-          "text": "韩国经济新一年有望增长4% 半导体插上翅膀",
-          "url": "https://www.yna.co.kr/view/AKR20261231145500002",
+          "tag": "每日经济",
+          "text": "水费冻结10年...政府“摆弄”印象卡",
+          "url": "https://www.mk.co.kr/news/economy/12247802",
+          "level": ""
+        },
+        {
+          "tag": "每日经济",
+          "text": "韩国今年的出口也获得绿灯……克服“半导体焦点”成为一项任务",
+          "url": "https://www.mk.co.kr/news/economy/12247820",
           "level": ""
         },
         {
           "tag": "亚洲经济证券",
-          "text": "【2026 KOSPI数字】国外净抛售、边车、熔断……我们创造了有史以来最好的过山车",
-          "url": "https://view.asiae.co.kr/article/2026123108492340791",
+          "text": "今年决定韩国股市的变量是……守住半导体看科斯达克【周末钱】",
+          "url": "https://view.asiae.co.kr/article/2026123017393009874",
           "level": ""
         },
         {
@@ -189,15 +195,9 @@
           "level": ""
         },
         {
-          "tag": "每日经济证券",
-          "text": "“明年半导体将再次成为趋势”...10名汉阳证券受访者中有6名预计“股市领导力”",
-          "url": "https://www.mk.co.kr/news/stock/12246858",
-          "level": ""
-        },
-        {
-          "tag": "朝鲜Biz证券",
-          "text": "明年1月KOSPI会反弹吗？...中美半导体、外国人供需矛盾正处于十字路口",
-          "url": "https://biz.chosun.com/stock/stock_general/2026/12/31/GQ3TMYRRG43TGZTGGZSTCMRYGU/",
+          "tag": "电子新闻",
+          "text": "三星电子总裁卢泰文就任韩国电子信息通信产业振兴协会会长...推动人工智能转型",
+          "url": "https://www.etnews.com/20270101000046",
           "level": ""
         }
       ]
@@ -339,46 +339,6 @@
           "level": ""
         },
         {
-          "tag": "板块流入",
-          "text": "计算机 +134.8亿（+6.10%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "软件开发 +57.5亿（+7.67%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "IT服务Ⅲ +56.5亿（+5.19%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流入",
-          "text": "IT服务Ⅱ +56.5亿（+5.19%）",
-          "level": "good"
-        },
-        {
-          "tag": "板块流出",
-          "text": "熟食 -0.0亿（+0.98%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "运动服装 -0.0亿（+1.43%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "燃料电池 -0.0亿（+2.52%）",
-          "level": "warning"
-        },
-        {
-          "tag": "板块流出",
-          "text": "涂料 -0.0亿（+1.02%）",
-          "level": "warning"
-        },
-        {
           "tag": "个股流入",
           "text": "紫光股份 +15.2亿（+10.02%） · 净占比+37.3%",
           "level": "good"
@@ -424,16 +384,6 @@
           "level": ""
         },
         {
-          "tag": "板块主线",
-          "text": "增量资金集中于：计算机(+134.8亿)、软件开发(+57.5亿)、IT服务Ⅲ(+56.5亿)；流出集中于：熟食(-0.0亿)、运动服装(-0.0亿)、燃料电池(-0.0亿)。其中 计算机、软件开发、IT服务Ⅲ 今日与5日累计同向流入，主线持续性较好。",
-          "level": ""
-        },
-        {
-          "tag": "关注链条信号",
-          "text": "量价资金共振：AI芯片、先进封装、MLCC、电子布/玻纤。请与本邮件消息面板块对照，资金与催化同向的方向优先跟踪。",
-          "level": ""
-        },
-        {
           "tag": "个股资金痕迹",
           "text": "龙虎榜上榜：紫光股份(+10.3亿)。",
           "level": ""
@@ -445,63 +395,63 @@
       "title": "国内产业要闻",
       "items": [
         {
-          "tag": "IT之家",
-          "text": "高端光模块出口飙涨超 10000%，国产 AI 算力硬件成 2026 外贸新动能",
-          "url": "https://www.ithome.com/1/050/652.htm",
-          "level": ""
-        },
-        {
-          "tag": "IT之家",
-          "text": "SemiAnalysis：通用 DRAM 毛利率约 92%，价格腰斩仍能超 80%",
-          "url": "https://www.ithome.com/1/050/663.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "光模块开启新一轮涨价！800G现货涨10%、1.6T最高涨30%",
-          "url": "https://news.mydrivers.com/1/1177/1177420.htm",
-          "level": ""
-        },
-        {
-          "tag": "Solidot",
-          "text": "SpaceX 利用 Anthropic 蒸馏训练 Grok",
-          "url": "https://www.solidot.org/story?sid=86303",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "小米徐洁云许下新年愿望：内存价格能不能少涨点",
-          "url": "https://news.mydrivers.com/1/1177/1177424.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "工信部公布最新数据：我国芯片设计收入增长23.2%！",
-          "url": "https://news.mydrivers.com/1/1177/1177418.htm",
-          "level": ""
-        },
-        {
-          "tag": "快科技",
-          "text": "三星押注High-NA EUV技术！计划2028年用于DRAM量产",
-          "url": "https://news.mydrivers.com/1/1177/1177410.htm",
-          "level": ""
-        },
-        {
-          "tag": "钛媒体",
-          "text": "换主半年后签下31.61亿算力大单，金海高科第二曲线待验收",
-          "url": "https://www.tmtpost.com/8259607.html",
+          "tag": "cnBeta",
+          "text": "AMD下一代 RDNA 5显卡驱动线索曝光：最多192组计算单元 Medusa核显最高8组",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1593700.htm",
           "level": ""
         },
         {
           "tag": "cnBeta",
-          "text": "香港理工大学建成150公里量子加密网络 在商用光纤上实现芯片级密钥分发",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1593602.htm",
+          "text": "SpaceX称Grok 5用22万块英伟达GPU训练11天 已\"打满\"火箭制导测试",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1593728.htm",
           "level": ""
         },
         {
-          "tag": "钛媒体",
-          "text": "后Astra时代，视触觉如何撬动机器人数据的下个千万小时？",
-          "url": "https://www.tmtpost.com/8259191.html",
+          "tag": "快科技",
+          "text": "RTX 6090有对手了：AMD要造巨型GPU！192 CU达RX 9070 XT三倍",
+          "url": "https://news.mydrivers.com/1/1177/1177515.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "中国联通宣布“元景算力”接入腾讯 WorkBuddy：词元包 10 元 / 月起，可选 DeepSeek-V4-Flash 等模型",
+          "url": "https://www.ithome.com/1/050/822.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "不到1MB 开发者把AI大模型塞进计算器：断网也能写代码",
+          "url": "https://news.mydrivers.com/1/1177/1177520.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "华硕CES显卡悬念再起！官方晒出神秘新品：三风扇、三槽厚",
+          "url": "https://news.mydrivers.com/1/1177/1177519.htm",
+          "level": ""
+        },
+        {
+          "tag": "cnBeta",
+          "text": "三星将停产P-Die DDR5内存 转向新一代Q-Die",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1593732.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "AMD面临关键选择：RDNA5旗舰显卡还能对抗RTX 6090否",
+          "url": "https://news.mydrivers.com/1/1177/1177513.htm",
+          "level": ""
+        },
+        {
+          "tag": "快科技",
+          "text": "厂商早已不在：玩家却还在给显卡做驱动！26年3dfx老卡焕发第二春",
+          "url": "https://news.mydrivers.com/1/1177/1177490.htm",
+          "level": ""
+        },
+        {
+          "tag": "IT之家",
+          "text": "科沃斯扫地机器人新年批量“罢工”后陆续恢复，官方给出处理方案",
+          "url": "https://www.ithome.com/1/050/817.htm",
           "level": ""
         }
       ]
@@ -511,21 +461,27 @@
       "title": "海外AI要闻",
       "items": [
         {
-          "tag": "TechCrunch AI",
-          "text": "人工智能墓地：未成功的项目和初创公司的清单",
-          "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "tag": "The Verge AI",
+          "text": "Anthropic 表示，它“无意”将聊天和位置数据发送给第三方",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "level": ""
+        },
+        {
+          "tag": "钛媒体",
+          "text": "2027年12大呼吁：伟大的重新定价——NextFin.AI创始人兼首席执行官赵何娟的新年信",
+          "url": "https://www.tmtpost.com/8259994.html",
           "level": ""
         },
         {
           "tag": "The Verge AI",
-          "text": "2026 年最大的权力游戏",
-          "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+          "text": "普劳德说黑客可能已经访问了你的私人录音和对话",
+          "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
           "level": ""
         },
         {
-          "tag": "TechCrunch AI",
-          "text": "人工智能正在提出连专家都觉得奇怪的数学",
-          "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+          "tag": "The Verge AI",
+          "text": "满足 2027 年新技术法规",
+          "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
           "level": ""
         }
       ]
@@ -535,70 +491,70 @@
       "title": "今日催化剂图谱",
       "items": [
         {
-          "tag": "订单/业绩催化",
-          "text": "高端光模块出口飙涨超 10000%，国产 AI 算力硬件成 2026 外贸新动能",
-          "level": "",
-          "url": "https://www.ithome.com/1/050/652.htm"
+          "tag": "风险催化",
+          "text": "AI 辅助攻击 4 个月增 91 倍：网安团队满负荷，超六成从业者称缺人",
+          "level": "warning",
+          "url": "https://www.ithome.com/1/050/840.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "光模块开启新一轮涨价！800G现货涨10%、1.6T最高涨30%",
+          "text": "华硕CES显卡悬念再起！官方晒出神秘新品：三风扇、三槽厚",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1177/1177420.htm"
+          "url": "https://news.mydrivers.com/1/1177/1177519.htm"
         },
         {
           "tag": "订单/业绩催化",
-          "text": "工信部公布最新数据：我国芯片设计收入增长23.2%！",
+          "text": "三星将停产P-Die DDR5内存 转向新一代Q-Die",
           "level": "",
-          "url": "https://news.mydrivers.com/1/1177/1177418.htm"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1593732.htm"
+        },
+        {
+          "tag": "订单/业绩催化",
+          "text": "网络安全从业者：AI网络攻击频繁 应急团队跟不上节奏",
+          "level": "",
+          "url": "https://www.cnbeta.com.tw/articles/tech/1593718.htm"
         },
         {
           "tag": "价格/供需催化",
-          "text": "SemiAnalysis：通用 DRAM 毛利率约 92%，价格腰斩仍能超 80%",
+          "text": "早报｜手机国补退出部分机型降千元/曝苹果接受三星内存涨价30%/国际航协新规限带两个充电宝",
           "level": "",
-          "url": "https://www.ithome.com/1/050/663.htm"
-        },
-        {
-          "tag": "价格/供需催化",
-          "text": "小米徐洁云许下新年愿望：内存价格能不能少涨点",
-          "level": "",
-          "url": "https://news.mydrivers.com/1/1177/1177424.htm"
+          "url": "https://www.ifanr.com/1706118?utm_source=rss&utm_medium=rss&utm_campaign"
         },
         {
           "tag": "技术/产品催化",
-          "text": "SpaceX 利用 Anthropic 蒸馏训练 Grok",
+          "text": "AMD下一代 RDNA 5显卡驱动线索曝光：最多192组计算单元 Medusa核显最高8组",
           "level": "",
-          "url": "https://www.solidot.org/story?sid=86303"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1593700.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "香港理工大学建成150公里量子加密网络 在商用光纤上实现芯片级密钥分发",
+          "text": "SpaceX称Grok 5用22万块英伟达GPU训练11天 已\"打满\"火箭制导测试",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1593602.htm"
+          "url": "https://www.cnbeta.com.tw/articles/tech/1593728.htm"
         },
         {
           "tag": "技术/产品催化",
-          "text": "三张图重排具身智能赛道：跑得快的未必值钱｜钛媒体研究院联合智源研究院发布《具身智能商业化落地白皮书 2026》",
+          "text": "RTX 6090有对手了：AMD要造巨型GPU！192 CU达RX 9070 XT三倍",
           "level": "",
-          "url": "https://www.tmtpost.com/8259185.html"
+          "url": "https://news.mydrivers.com/1/1177/1177515.htm"
         },
         {
           "tag": "海外映射",
-          "text": "新USB工具为老款英伟达GTX 16和RTX 20显卡带来Resizable BAR支持",
+          "text": "Anthropic 表示，它“无意”将聊天和位置数据发送给第三方",
           "level": "",
-          "url": "https://www.cnbeta.com.tw/articles/tech/1593592.htm"
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
         },
         {
           "tag": "海外映射",
-          "text": "人工智能墓地：未成功的项目和初创公司的清单",
+          "text": "普劳德说黑客可能已经访问了你的私人录音和对话",
           "level": "",
-          "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/"
+          "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
         },
         {
           "tag": "海外映射",
-          "text": "2026 年最大的权力游戏",
+          "text": "满足 2027 年新技术法规",
           "level": "",
-          "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids"
+          "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027"
         }
       ]
     },
@@ -606,6 +562,11 @@
       "id": "risks",
       "title": "风险提示",
       "items": [
+        {
+          "tag": "风险",
+          "text": "今日存在监管、出口管制、供需变化或信息真实性相关风险线索，请优先核验原文。",
+          "level": "warning"
+        },
         {
           "tag": "风险",
           "text": "本邮件仅做公开信息整理和产业链映射，不构成交易指令、价格判断或收益预测。",
@@ -626,20 +587,6 @@
   ],
   "sectors": [
     {
-      "name": "AI芯片",
-      "rating": "强",
-      "chgText": "+2.04%",
-      "flowText": "+25.9亿",
-      "level": "good"
-    },
-    {
-      "name": "电子布/玻纤",
-      "rating": "强",
-      "chgText": "+0.89%",
-      "flowText": "+0.6亿",
-      "level": "good"
-    },
-    {
       "name": "算力/智算中心",
       "rating": "偏强",
       "chgText": "+6.81%",
@@ -654,44 +601,16 @@
       "level": "good"
     },
     {
+      "name": "AI芯片",
+      "rating": "偏强",
+      "chgText": "+2.04%",
+      "flowText": "--",
+      "level": "good"
+    },
+    {
       "name": "存储",
       "rating": "偏强",
       "chgText": "+1.49%",
-      "flowText": "--",
-      "level": "good"
-    },
-    {
-      "name": "液冷",
-      "rating": "偏强",
-      "chgText": "+3.44%",
-      "flowText": "--",
-      "level": "good"
-    },
-    {
-      "name": "MLCC",
-      "rating": "偏强",
-      "chgText": "+1.52%",
-      "flowText": "+1.6亿",
-      "level": "good"
-    },
-    {
-      "name": "先进封装",
-      "rating": "偏强",
-      "chgText": "+1.40%",
-      "flowText": "+2.3亿",
-      "level": "good"
-    },
-    {
-      "name": "PCB",
-      "rating": "偏强",
-      "chgText": "+1.28%",
-      "flowText": "--",
-      "level": "good"
-    },
-    {
-      "name": "光纤光缆",
-      "rating": "偏强",
-      "chgText": "+0.88%",
       "flowText": "--",
       "level": "good"
     },
@@ -706,6 +625,48 @@
       "name": "大模型/AI应用",
       "rating": "中性",
       "chgText": "+4.26%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "液冷",
+      "rating": "中性",
+      "chgText": "+3.44%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "MLCC",
+      "rating": "中性",
+      "chgText": "+1.52%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "先进封装",
+      "rating": "中性",
+      "chgText": "+1.40%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "PCB",
+      "rating": "中性",
+      "chgText": "+1.28%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "电子布/玻纤",
+      "rating": "中性",
+      "chgText": "+0.89%",
+      "flowText": "--",
+      "level": ""
+    },
+    {
+      "name": "光纤光缆",
+      "rating": "中性",
+      "chgText": "+0.88%",
       "flowText": "--",
       "level": ""
     },
@@ -818,13 +779,10 @@
   "sources": [
     "IT之家",
     "Solidot",
-    "TechCrunch AI",
     "The Verge AI",
     "cnBeta",
     "快科技",
-    "新浪财经7x24",
     "爱范儿",
-    "证券时报",
     "钛媒体"
   ]
 }
